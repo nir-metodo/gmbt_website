@@ -7,7 +7,7 @@ import { MCP_FAQ_EN } from './mcpHub';
 export const PAGE_META = {
   home: {
     title: 'גמבוט | בוט לוואטסאפ לעסק, מערכת דיוור, CRM וריבוי נציגים',
-    description: 'גמבוט (Gambot) — מערכת וואטסאפ עסקי מובילה בישראל: בוט תפריטים ובוט AI לעסק, דיוור והודעות המוניות, CRM וריבוי נציגים באפליקציה אחת. שותף Meta רשמי. ניסיון חינם.',
+    description: 'גמבוט (Gambot) — מערכת וואטסאפ עסקי מובילה בישראל: בוט תפריטים ובוט AI לעסק, דיוור והודעות המוניות, CRM וריבוי נציגים באפליקציה אחת, ובנוסף טלפוניה, SMS, Facebook ו-Instagram וצ׳אט באתר באותה תיבה. שותף Meta רשמי. ניסיון חינם.',
     keywords: 'Gambot, gambot, גמבוט, WhatsApp API Israel, WhatsApp Business API, WhatsApp bot, WhatsApp automation, WhatsApp CRM, WhatsApp marketing Israel, Gambot WhatsApp, Gambot AI',
     canonical: 'https://gambot.co.il/',
     og: { title: 'גמבוט — בוט לוואטסאפ, דיוור, CRM וריבוי נציגים | WhatsApp Business API', description: 'שותף Meta רשמי. בוט תפריטים ובוט AI לעסק, דיוור המוני, CRM וריבוי נציגים, אפליקציה לנייד. ניסיון חינם.' },
