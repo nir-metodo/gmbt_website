@@ -5,6 +5,7 @@ import axios from 'axios';
 import { useSearchParams } from 'next/navigation';
 import { ClampedDescription, publicDocTableCss } from '../shared/ClampedDescription';
 import { renderRichText } from '../shared/richText';
+import { getQuoteColumns, customCell } from '../shared/quoteColumns';
 
 const CURRENCY_SYMBOLS = { ILS: '₪', USD: '$', EUR: '€', GBP: '£' };
 
@@ -96,6 +97,32 @@ export default function PublicQuotePage() {
     }
   };
 
+  // The customer approves the quote (button on the page, or the button inside the PDF that links here with &approve=1).
+  const approveRequested = searchParams?.get('approve') === '1';
+  const [approveName, setApproveName] = useState('');
+  const [approveBusy, setApproveBusy] = useState(false);
+  const [approveError, setApproveError] = useState('');
+  useEffect(() => {
+    if (!approveRequested || !quote?.customerCanApprove) return;
+    const el = document.getElementById('quote-approve-box');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [approveRequested, quote?.customerCanApprove]);
+
+  const approveQuote = async () => {
+    if (approveBusy || !quote) return;
+    setApproveBusy(true); setApproveError('');
+    try {
+      const res = await axios.post(`${API_BASE}/ApprovePublicQuote`, { org, quoteId, name: approveName.trim() || quote.contactName || '' });
+      if (res.data?.success && res.data.data) setQuote(res.data.data);
+      else if (res.data?.error === 'already_approved') await fetchQuote();
+      else setApproveError('לא ניתן לאשר את ההצעה כרגע');
+    } catch (e) {
+      setApproveError('לא ניתן לאשר את ההצעה כרגע, נסו שוב');
+    } finally {
+      setApproveBusy(false);
+    }
+  };
+
   if (loading) return (
     <div style={styles.centered}>
       <div style={styles.spinner}></div>
@@ -181,9 +208,24 @@ export default function PublicQuotePage() {
     taxRate = Math.round((taxAmount / afterDiscount) * 100);
   }
 
+  // "Prices include VAT" quotes: the line prices (and `subtotal`/`discountAmount` above) are gross, so the payable total is
+  // gross subtotal − discounts and the VAT is only shown as "of which" (backed out of the total).
+  const inclVat = quote.pricesIncludeVat === true;
+  if (inclVat) {
+    const rate = parseFloat(quote.taxRate ?? quote.tax) || 0;
+    total = Math.max(0, subtotal - discountAmount);
+    taxAmount = rate > 0 ? total - total / (1 + rate / 100) : 0;
+    taxRate = rate;
+  }
+
   // Show the VAT breakdown whenever VAT was actually charged (don't depend on the rate field).
   const showTax = taxAmount > 0;
   const hasDiscount = discountAmount > 0;
+
+  // Table columns (Settings → Quotes → columns; snapshotted on the quote's branding): renamed headings, hidden qty/price, custom columns.
+  const qcols = getQuoteColumns(branding, { description: 'תיאור', qty: 'כמות', unitPrice: 'מחיר יחידה', total: 'סה״כ' });
+  const hasDiscountCol = items.some(i => i.discount);
+  const colCount = (hasAnyImage ? 1 : 0) + 1 + qcols.custom.length + (qcols.show.qty ? 1 : 0) + (qcols.show.unitPrice ? 1 : 0) + (hasDiscountCol ? 1 : 0) + 1;
 
   const handleDownloadPdf = () => {
     setActionsOpen(false);
@@ -276,11 +318,12 @@ export default function PublicQuotePage() {
               <thead>
                 <tr style={{ background: primaryColor, color: 'white' }}>
                   {hasAnyImage && <th style={{ width: 50 }}></th>}
-                  <th style={{ textAlign: 'right' }}>תיאור</th>
-                  <th style={{ textAlign: 'center', whiteSpace: 'nowrap', width: 70 }}>כמות</th>
-                  <th style={{ textAlign: 'center', whiteSpace: 'nowrap', width: 120 }}>מחיר יחידה</th>
-                  {items.some(i => i.discount) && <th style={{ textAlign: 'center', width: 80 }}>הנחה</th>}
-                  <th style={{ textAlign: 'center', whiteSpace: 'nowrap', width: 110 }}>סה״כ</th>
+                  <th style={{ textAlign: 'right' }}>{qcols.label.description}</th>
+                  {qcols.custom.map(c => <th key={c.id} style={{ textAlign: 'center' }}>{c.label}</th>)}
+                  {qcols.show.qty && <th style={{ textAlign: 'center', whiteSpace: 'nowrap', width: 70 }}>{qcols.label.qty}</th>}
+                  {qcols.show.unitPrice && <th style={{ textAlign: 'center', whiteSpace: 'nowrap', width: 120 }}>{qcols.label.unitPrice}</th>}
+                  {hasDiscountCol && <th style={{ textAlign: 'center', width: 80 }}>הנחה</th>}
+                  <th style={{ textAlign: 'center', whiteSpace: 'nowrap', width: 110 }}>{qcols.label.total}</th>
                 </tr>
               </thead>
               <tbody>
@@ -288,7 +331,7 @@ export default function PublicQuotePage() {
                   if (item.type === 'section') {
                     return (
                       <tr key={idx} className="pq-section">
-                        <td colSpan={hasAnyImage ? 6 : 5} style={{ background: '#f8fafc', fontWeight: 700, color: primaryColor, paddingTop: 16, paddingBottom: 8, borderBottom: `2px solid ${primaryColor}20` }}>
+                        <td colSpan={colCount} style={{ background: '#f8fafc', fontWeight: 700, color: primaryColor, paddingTop: 16, paddingBottom: 8, borderBottom: `2px solid ${primaryColor}20` }}>
                           {item.description}
                         </td>
                       </tr>
@@ -331,19 +374,22 @@ export default function PublicQuotePage() {
                         </td>
                       )}
                       <td className="pq-desc" style={isDiscountRow ? { color: '#dc2626' } : undefined}><ClampedDescription text={item.description || ''} />{/^https?:\/\//.test(item.link || '') && (<a href={item.link} target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: '12px', color: '#2563eb' }}>🔗 פרטים באתר</a>)}</td>
-                      <td className="pq-num" data-label="כמות" style={{ textAlign: 'center' }}>{qty}</td>
-                      <td className="pq-num" data-label="מחיר יחידה" style={{ textAlign: 'center', color: isDiscountRow ? '#dc2626' : undefined }}>
-                        {isDiscountRow ? `-${currency}${formatNum(Math.abs(price))}` : `${currency}${formatNum(price)}`}
-                      </td>
-                      {items.some(i => i.discount) && <td className="pq-num" data-label="הנחה" style={{ textAlign: 'center' }}>{disc ? `${disc}%` : '—'}</td>}
-                      <td className="pq-num" data-label="סה״כ" style={{ textAlign: 'center', fontWeight: 600, color: isDiscountRow ? '#dc2626' : undefined }}>
+                      {qcols.custom.map(c => <td key={c.id} className="pq-num" data-label={c.label} style={{ textAlign: 'center' }}>{customCell(item, c)}</td>)}
+                      {qcols.show.qty && <td className="pq-num" data-label={qcols.label.qty} style={{ textAlign: 'center' }}>{qty}</td>}
+                      {qcols.show.unitPrice && (
+                        <td className="pq-num" data-label={qcols.label.unitPrice} style={{ textAlign: 'center', color: isDiscountRow ? '#dc2626' : undefined }}>
+                          {isDiscountRow ? `-${currency}${formatNum(Math.abs(price))}` : `${currency}${formatNum(price)}`}
+                        </td>
+                      )}
+                      {hasDiscountCol && <td className="pq-num" data-label="הנחה" style={{ textAlign: 'center' }}>{disc ? `${disc}%` : '—'}</td>}
+                      <td className="pq-num" data-label={qcols.label.total} style={{ textAlign: 'center', fontWeight: 600, color: isDiscountRow ? '#dc2626' : undefined }}>
                         {isDiscountRow ? `-${currency}${formatNum(Math.abs(lineTotal))}` : `${currency}${formatNum(lineTotal)}`}
                       </td>
                     </tr>
                     {/* All add-ons this product offers — one row under the product, view only (the salesperson adds the ones the customer chose as their own lines) */}
                     {!item.lineKind && Array.isArray(item.availableExtras) && item.availableExtras.length > 0 && (
                       <tr className="pq-section pq-extras">
-                        <td colSpan={hasAnyImage ? 6 : 5} style={{ background: '#faf5ff', padding: '10px 14px', borderBottom: '1px solid #e9d5ff' }}>
+                        <td colSpan={colCount} style={{ background: '#faf5ff', padding: '10px 14px', borderBottom: '1px solid #e9d5ff' }}>
                           <div style={{ fontSize: 12, fontWeight: 700, color: primaryColor, marginBottom: 6 }}>🧩 {quote.customerCanSelectExtras ? 'רוצים להוסיף תוספת? סמנו אותה — היא תתווסף להצעה והסכום יתעדכן מיד' : 'תוספות אפשריות למוצר'}{extraBusy ? ' …' : ''}</div>
                           <div className="pq-extras-list">
                             {item.availableExtras.map((ex, ei) => {
@@ -411,7 +457,7 @@ export default function PublicQuotePage() {
                 </div>
               </>
             )}
-            {showTax && (
+            {showTax && !inclVat && (
               <>
                 <div style={styles.totalRow}>
                   <span>סכום לפני מע״מ:</span>
@@ -427,6 +473,12 @@ export default function PublicQuotePage() {
               <span>{showTax ? 'סה״כ לתשלום (כולל מע״מ):' : 'סה״כ לתשלום:'}</span>
               <span>{currency}{formatNum(total)}</span>
             </div>
+            {inclVat && showTax && (
+              <div style={{ ...styles.totalRow, fontSize: 12, color: '#6b7280' }}>
+                <span>מתוכו מע״מ ({taxRate}%):</span>
+                <span>{currency}{formatNum(taxAmount)}</span>
+              </div>
+            )}
           </div>
         </div>
 
@@ -482,6 +534,33 @@ export default function PublicQuotePage() {
             <div style={styles.noteText}>
               {renderRichText(quote.terms, { linkColor: primaryColor, rawUrls: true })}
             </div>
+          </div>
+        )}
+
+        {/* Customer approval */}
+        {quote.customerCanApprove && (
+          <div id="quote-approve-box" className="no-print" style={{ ...styles.section, textAlign: 'center', background: approveRequested ? '#f0fdf4' : '#fafafa', border: `2px solid ${approveRequested ? '#16a34a' : '#e5e7eb'}`, borderRadius: 12, padding: '22px 20px' }}>
+            <div style={{ fontSize: 16, fontWeight: 700, color: '#1f2937', marginBottom: 10 }}>מאשרים את הצעת המחיר?</div>
+            <input
+              value={approveName}
+              onChange={(e) => setApproveName(e.target.value)}
+              placeholder={quote.contactName ? `שם המאשר (${quote.contactName})` : 'שם המאשר'}
+              style={{ padding: '10px 14px', border: '1px solid #d1d5db', borderRadius: 8, fontSize: 14, fontFamily: 'inherit', width: '100%', maxWidth: 320, marginBottom: 12, textAlign: 'center' }}
+            />
+            <div>
+              <button
+                type="button" onClick={approveQuote} disabled={approveBusy}
+                style={{ background: '#16a34a', color: '#fff', border: 'none', borderRadius: 10, padding: '13px 40px', fontSize: 16, fontWeight: 700, fontFamily: 'inherit', cursor: approveBusy ? 'wait' : 'pointer', opacity: approveBusy ? 0.7 : 1 }}
+              >
+                {approveBusy ? 'מאשר…' : '✅ מאשר/ת הצעת מחיר'}
+              </button>
+            </div>
+            {approveError && <div style={{ color: '#dc2626', fontSize: 13, marginTop: 8 }}>{approveError}</div>}
+          </div>
+        )}
+        {quote.status === 'accepted' && quote.acceptedAt && (
+          <div style={{ ...styles.section, textAlign: 'center', background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: 12, padding: '16px 20px', color: '#065f46', fontWeight: 700 }}>
+            ✅ ההצעה אושרה{quote.acceptedByName ? ` ע״י ${quote.acceptedByName}` : ''} ב-{new Date(quote.acceptedAt).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}
           </div>
         )}
 

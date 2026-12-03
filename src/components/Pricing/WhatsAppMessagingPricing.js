@@ -509,6 +509,101 @@ export default function WhatsAppMessagingPricing() {
         </div>
       </div>
 
+      {/* Calculator — the main content of the page, so it comes first */}
+      <div className="calculator-section">
+        <div className="calculator-header">
+          <span className="calculator-icon">🧮</span>
+          <h2>{tx.calcTitle}</h2>
+          <p>{tx.calcDesc}</p>
+        </div>
+
+        <div className="important-notice">
+          <div className="notice-icon">⚠️</div>
+          <div className="notice-content">
+            <strong>{tx.noticeLabel}</strong>
+            <p>{tx.noticeText}</p>
+            <p className="notice-explanation">{tx.noticeExp}</p>
+          </div>
+        </div>
+
+        <div className="calculator-container">
+          <div className="calculator-form">
+            <div className="form-group">
+              <label>{tx.selectCountry}</label>
+              <div className="select-wrapper">
+                <select onChange={e => setCountry(e.target.value)} value={country} className="form-input">
+                  {pricingData.map(c => (
+                    <option key={c.iso} value={c.country}>{c.country}</option>
+                  ))}
+                </select>
+              </div>
+              <small style={{ display: 'block', marginTop: '6px', fontSize: '12px', lineHeight: 1.4, color: '#888' }}>{tx.selectCountryHint}</small>
+            </div>
+
+            <div className="form-group">
+              <label>{tx.selectCategory}</label>
+              <div className="select-wrapper">
+                <select onChange={e => setCategory(e.target.value)} value={category} className="form-input">
+                  <option value="marketing">{tx.catMarketing}</option>
+                  <option value="utility">{tx.catUtility}</option>
+                  <option value="authentication">{tx.catAuth}</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>{tx.selectMessages}</label>
+              <input
+                type="number"
+                onChange={e => setMessagesPerMonth(parseInt(e.target.value) || 0)}
+                value={messagesPerMonth}
+                min="0"
+                step="100"
+                className="form-input"
+                placeholder="1000"
+              />
+            </div>
+
+            {calculatedPrice && (
+              <div className="result-display">
+                <div className="result-row">
+                  <span className="result-icon">💰</span>
+                  <div className="result-details">
+                    <div className="result-item">
+                      <span className="result-label">{tx.perMsg}</span>
+                      <span className="result-value">${calculatedPrice.perMessage.toFixed(6)} USD</span>
+                    </div>
+                    <div className="result-item total">
+                      <span className="result-label">{tx.total}</span>
+                      <span className="result-value">${calculatedPrice.totalCost.toFixed(2)} USD</span>
+                    </div>
+                    <div className="result-item">
+                      <span className="result-label">{lang === 'he' ? 'עבור:' : 'For:'}</span>
+                      <span className="result-value">{messagesPerMonth.toLocaleString()} {tx.forMessages}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Full Meta price table (all countries) right under the calculator */}
+      <div className="content-section">
+        <div className="external-link-card">
+          <div className="link-content">
+            <h4>{tx.fullTableLabel}</h4>
+            <p>{tx.fullTableDesc}</p>
+            <a href="/PriceList/MetaPricing/" className="external-link" style={{ marginBottom: '15px' }}>
+              <span>💰</span>
+              <span>{tx.fullTableBtn}</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* How it works */}
       <div className="content-section">
         <div className="section-header">
@@ -612,17 +707,6 @@ export default function WhatsAppMessagingPricing() {
         </div>
         <div className="external-link-card">
           <div className="link-content">
-            <h4>{tx.fullTableLabel}</h4>
-            <p>{tx.fullTableDesc}</p>
-            <a href="/PriceList/MetaPricing/" className="external-link" style={{ marginBottom: '15px' }}>
-              <span>💰</span>
-              <span>{tx.fullTableBtn}</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-        <div className="external-link-card">
-          <div className="link-content">
             <h4>{tx.metaLink}</h4>
             <p>{tx.metaLinkDesc}</p>
             <a href="https://developers.facebook.com/docs/whatsapp/pricing/" target="_blank" rel="noopener noreferrer" className="external-link">
@@ -641,86 +725,6 @@ export default function WhatsAppMessagingPricing() {
         </div>
         <div className="summary-content">
           <p>{tx.summaryContent}</p>
-        </div>
-      </div>
-
-      {/* Calculator */}
-      <div className="calculator-section">
-        <div className="calculator-header">
-          <span className="calculator-icon">🧮</span>
-          <h2>{tx.calcTitle}</h2>
-          <p>{tx.calcDesc}</p>
-        </div>
-
-        <div className="important-notice">
-          <div className="notice-icon">⚠️</div>
-          <div className="notice-content">
-            <strong>{tx.noticeLabel}</strong>
-            <p>{tx.noticeText}</p>
-            <p className="notice-explanation">{tx.noticeExp}</p>
-          </div>
-        </div>
-
-        <div className="calculator-container">
-          <div className="calculator-form">
-            <div className="form-group">
-              <label>{tx.selectCountry}</label>
-              <div className="select-wrapper">
-                <select onChange={e => setCountry(e.target.value)} value={country} className="form-input">
-                  {pricingData.map(c => (
-                    <option key={c.iso} value={c.country}>{c.country}</option>
-                  ))}
-                </select>
-              </div>
-              <small style={{ display: 'block', marginTop: '6px', fontSize: '12px', lineHeight: 1.4, color: '#888' }}>{tx.selectCountryHint}</small>
-            </div>
-
-            <div className="form-group">
-              <label>{tx.selectCategory}</label>
-              <div className="select-wrapper">
-                <select onChange={e => setCategory(e.target.value)} value={category} className="form-input">
-                  <option value="marketing">{tx.catMarketing}</option>
-                  <option value="utility">{tx.catUtility}</option>
-                  <option value="authentication">{tx.catAuth}</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>{tx.selectMessages}</label>
-              <input
-                type="number"
-                onChange={e => setMessagesPerMonth(parseInt(e.target.value) || 0)}
-                value={messagesPerMonth}
-                min="0"
-                step="100"
-                className="form-input"
-                placeholder="1000"
-              />
-            </div>
-
-            {calculatedPrice && (
-              <div className="result-display">
-                <div className="result-row">
-                  <span className="result-icon">💰</span>
-                  <div className="result-details">
-                    <div className="result-item">
-                      <span className="result-label">{tx.perMsg}</span>
-                      <span className="result-value">${calculatedPrice.perMessage.toFixed(6)} USD</span>
-                    </div>
-                    <div className="result-item total">
-                      <span className="result-label">{tx.total}</span>
-                      <span className="result-value">${calculatedPrice.totalCost.toFixed(2)} USD</span>
-                    </div>
-                    <div className="result-item">
-                      <span className="result-label">{lang === 'he' ? 'עבור:' : 'For:'}</span>
-                      <span className="result-value">{messagesPerMonth.toLocaleString()} {tx.forMessages}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </div>
 

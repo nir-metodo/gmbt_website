@@ -1,3 +1,11 @@
+// DISABLED for now (managed one-time broadcast): the page is not served. Original kept below for when we bring it back.
+import { notFound } from 'next/navigation';
+
+export default function ManagedBroadcastPage() {
+  notFound();
+}
+
+/* ORIGINAL (restore when re-enabling):
 import ManagedBroadcastContent from '@/components/Pricing/ManagedBroadcastContent';
 
 export const metadata = {
@@ -10,3 +18,4 @@ export const metadata = {
 export default function ManagedBroadcastPage() {
   return <ManagedBroadcastContent />;
 }
+*/

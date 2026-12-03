@@ -7,6 +7,7 @@ import './OneTimeBroadcastLanding.css';
 export const OTB_LANDING_URL_EN = 'https://gambot.co.il/one-time-whatsapp-broadcast/';
 const OTB_LANDING_URL_HE = 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/';
 const ORDER_URL = 'https://gambot.co.il/one-time-broadcast/';
+const BLOG_WHO_PATH = '/blog/55/who-is-one-time-whatsapp-broadcast-for-group-invites-webinars-conferences-and-a-test-before-whatsapp-api/';
 const BLOG_PATH = '/blog/49/one-time-whatsapp-broadcast-with-no-number-and-no-meta-verification-we-built-the-solution/';
 
 const fmt = (n) => `₪${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
@@ -246,7 +247,7 @@ export default function OneTimeBroadcastLandingEn() {
           </div>
           <p className="otbl-note">
             Each range is charged at its own rate. Prices apply to recipients in Israel; for other countries Meta&apos;s rate is higher and the calculator in the order flow shows the exact price before you pay.
-            You only send to, and pay for, valid mobile numbers. For more than {OTB_MAX_MESSAGES.toLocaleString('en-US')} messages see the <Link href="/PriceList/ManagedBroadcast/">managed broadcast service</Link>.
+            You only send to, and pay for, valid mobile numbers.{/* DISABLED for now (managed one-time broadcast): For more than {OTB_MAX_MESSAGES.toLocaleString('en-US')} messages see the <Link href="/PriceList/ManagedBroadcast/">managed broadcast service</Link>. */}
           </p>
         </div>
       </section>
@@ -279,11 +280,12 @@ export default function OneTimeBroadcastLandingEn() {
         <div className="otbl-wrap otbl-narrow">
           <h2>Read more</h2>
           <ul className="otbl-list">
+            <li><Link href={BLOG_WHO_PATH}>Who one-time broadcast is for: group invites, webinars, conferences and a test before WhatsApp API</Link></li>
             <li><Link href={BLOG_PATH}>Why we built a one-time broadcast: no number and no Meta verification</Link></li>
             <li><Link href="/recurring-whatsapp-broadcast/">Recurring WhatsApp broadcasts — weekly, monthly and scheduled</Link></li>
             <li><Link href="/whatsapp-broadcast/">WhatsApp broadcast system for regular campaigns</Link></li>
             <li><Link href="/whatsapp-newsletter/">WhatsApp newsletter — the complete guide</Link></li>
-            <li><Link href="/PriceList/ManagedBroadcast/">Managed broadcast service</Link></li>
+            {/* DISABLED for now (managed one-time broadcast): <li><Link href="/PriceList/ManagedBroadcast/">Managed broadcast service</Link></li> */}
             <li><a href={OTB_LANDING_URL_HE} hrefLang="he">גרסה בעברית: דיוור חד־פעמי בוואטסאפ</a></li>
           </ul>
         </div>

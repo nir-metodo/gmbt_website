@@ -4,6 +4,7 @@ import './OneTimeBroadcastLanding.css';
 
 export const OTB_LANDING_URL = 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/';
 const ORDER_URL = 'https://gambot.co.il/one-time-broadcast/';
+const BLOG_WHO_PATH = '/blog/55/%D7%9C%D7%9E%D7%99-%D7%9E%D7%AA%D7%90%D7%99%D7%9D-%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99-%D7%91%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4-%D7%94%D7%96%D7%9E%D7%A0%D7%94-%D7%9C%D7%A7%D7%91%D7%95%D7%A6%D7%94-%D7%95%D7%95%D7%91%D7%99%D7%A0%D7%A8-%D7%9B%D7%A0%D7%A1-%D7%95%D7%91%D7%93%D7%99%D7%A7%D7%94-%D7%9C%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4-api/';
 const BLOG_PATH = '/blog/49/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99-%D7%91%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4-%D7%91%D7%9C%D7%99-%D7%9E%D7%A1%D7%A4%D7%A8-%D7%95%D7%91%D7%9C%D7%99-%D7%90%D7%99%D7%9E%D7%95%D7%AA-%D7%9E%D7%95%D7%9C-%D7%9E%D7%98%D7%90-%D7%94%D7%A9%D7%A7%D7%A0%D7%95-%D7%A4%D7%AA%D7%A8%D7%95%D7%9F/';
 
 const fmt = (n) => `₪${Number(n).toLocaleString('he-IL', { maximumFractionDigits: 2 })}`;
@@ -243,7 +244,7 @@ export default function OneTimeBroadcastLanding() {
           </div>
           <p className="otbl-note">
             כל טווח מחויב במחירו. המחירים מתייחסים לנמענים בישראל; ביעדים אחרים תעריף Meta גבוה יותר, והמחשבון בהזמנה מציג את המחיר המדויק לפני התשלום.
-            שולחים ומשלמים רק על מספרי נייד תקינים. לכמות של מעל {OTB_MAX_MESSAGES.toLocaleString('he-IL')} הודעות — <Link href="/PriceList/ManagedBroadcast/">שירות הדיוור המנוהל</Link>.
+            שולחים ומשלמים רק על מספרי נייד תקינים.{/* DISABLED for now (managed one-time broadcast): לכמות של מעל {OTB_MAX_MESSAGES.toLocaleString('he-IL')} הודעות — <Link href="/PriceList/ManagedBroadcast/">שירות הדיוור המנוהל</Link>. */}
           </p>
         </div>
       </section>
@@ -276,12 +277,13 @@ export default function OneTimeBroadcastLanding() {
         <div className="otbl-wrap otbl-narrow">
           <h2>קראו עוד</h2>
           <ul className="otbl-list">
+            <li><Link href={BLOG_WHO_PATH}>למי מתאים דיוור חד פעמי: הזמנה לקבוצה, וובינר, כנס ובדיקה לפני וואטסאפ API</Link></li>
             <li><Link href={BLOG_PATH}>למה בנינו דיוור חד־פעמי: בלי מספר ובלי אימות מול Meta</Link></li>
             <li><Link href="/דיוור-קבוע-בוואטסאפ/">דיוור קבוע, חוזר ומתוזמן בוואטסאפ — מדריך עם דוגמאות</Link></li>
             <li><Link href="/דיוור-בוואטסאפ/">דיוור בוואטסאפ — מה זה וחוקיות</Link></li>
             <li><Link href="/מערכת-דיוור-וואטסאפ/">מערכת דיוור וואטסאפ לדיוורים קבועים</Link></li>
             <li><a href="https://gambot.co.il/one-time-whatsapp-broadcast/" hrefLang="en">English version: One-time WhatsApp broadcast</a></li>
-            <li><Link href="/PriceList/ManagedBroadcast/">שירות דיוור מנוהל</Link></li>
+            {/* DISABLED for now (managed one-time broadcast): <li><Link href="/PriceList/ManagedBroadcast/">שירות דיוור מנוהל</Link></li> */}
           </ul>
         </div>
       </section>

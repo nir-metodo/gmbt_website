@@ -15044,6 +15044,212 @@ const posts = [
 `
   },
   seoUrl: getSeoUrl('מרכזיה וירטואלית לעסק: מספר אחד, כמה מספרים או מספר לכל נציג')
+},
+{
+  id: 55,
+  seoTitle: {
+    he: 'למי מתאים דיוור חד פעמי בוואטסאפ? הזמנה לקבוצה, וובינר, כנס ובדיקה לפני וואטסאפ API | גמבוט',
+    en: 'Who Is One-Time WhatsApp Broadcast For? Group Invites, Webinars, Conferences and a Test Before WhatsApp API | Gambot'
+  },
+  metaDescription: {
+    he: 'דיוור חד פעמי בוואטסאפ מתאים להזמנה לקבוצה, וובינר, כנס, אירוע, מבצע וגם לבדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API. בלי מספר, בלי אימות מטא ובלי מנוי. מ-49 ש"ח לפני מע"מ.',
+    en: 'One-time WhatsApp broadcast fits a group invitation, a webinar, a conference, an event, a sale — and a quick test of whether WhatsApp brings results before you set up the WhatsApp API. No number, no Meta verification, no subscription. From ILS 49 before VAT.'
+  },
+  keywords: {
+    he: ['דיוור חד פעמי בוואטסאפ', 'הזמנה לקבוצת וואטסאפ', 'הזמנה לוובינר בוואטסאפ', 'הזמנה לכנס בוואטסאפ', 'שליחת וואטסאפ לרשימה פעם אחת', 'לנסות וואטסאפ API', 'דיוור וואטסאפ בלי מספר', 'דיוור וואטסאפ בלי מנוי', 'גמבוט'],
+    en: ['one-time whatsapp broadcast', 'invite to whatsapp group', 'webinar invitation whatsapp', 'conference invitation whatsapp', 'send whatsapp to a list once', 'try whatsapp api without setup', 'whatsapp broadcast no subscription', 'whatsapp broadcast no number']
+  },
+  title: {
+    he: 'למי מתאים דיוור חד פעמי בוואטסאפ? הזמנה לקבוצה, וובינר, כנס ובדיקה לפני וואטסאפ API',
+    en: 'Who Is One-Time WhatsApp Broadcast For? Group Invites, Webinars, Conferences and a Test Before WhatsApp API'
+  },
+  description: {
+    he: 'מתי כדאי לשלוח הודעת וואטסאפ אחת לרשימה בלי להקים מערכת: הזמנה לקבוצה, וובינר, כנס, אירוע, מבצע — ואיך בודקים אם וואטסאפ עובד לעסק שלכם לפני שמתחייבים.',
+    en: 'When it makes sense to send one WhatsApp message to a list without setting up a system: group invitations, webinars, conferences, events, sales — and how to test whether WhatsApp works for your business before committing.'
+  },
+  category: 'Broadcast',
+  author: 'ניר סגס',
+  publishedDate: '2026-11-30',
+  image: '/blog/blogHeader.jpg',
+  readTime: 6,
+  featured: false,
+  faq: {
+    he: [
+      { q: 'איך שולחים הודעת וואטסאפ אחת לרשימה של אנשים שאינם אנשי קשר?', a: 'רשימת תפוצה באפליקציית וואטסאפ עסקי מגיעה רק למי ששמר את המספר שלכם ומוגבלת ל-256 נמענים. כדי להגיע לאנשים שלא שמרו את המספר צריך לשלוח דרך WhatsApp Business API. בדיוור חד פעמי של גמבוט מעלים אקסל, כותבים הודעה, משלמים ומתזמנים, בלי להקים מספר ובלי אימות מול מטא.' },
+      { q: 'אפשר להזמין לקבוצת וואטסאפ בדיוור חד פעמי?', a: 'כן. כותבים הודעה עם כפתור קישור להזמנה לקבוצה, ובספריית התבניות יש תבנית מוכנה להזמנה להצטרף לקבוצת וואטסאפ. שולחים רק למי שנתן הסכמה לקבל הודעות.' },
+      { q: 'מתאים להזמנה לוובינר או לכנס?', a: 'כן. שולחים הודעה עם כפתור קישור להרשמה או לדף האירוע. אפשר לתזמן את השליחה לפי מועד האירוע, ובערך יום אחרי השליחה מקבלים דוח עם כמות ההודעות שנשלחו, נמסרו ונקראו ולחיצות על הכפתורים.' },
+      { q: 'אפשר לבדוק אם וואטסאפ מביא תוצאות בלי להקים WhatsApp API?', a: 'כן. דיוור חד פעמי נותן לשלוח לרשימה אמיתית בלי מספר, בלי אימות מטא ובלי מנוי, ולמדוד לפי הדוח: נשלחו, נמסרו, נקראו ולחיצות. זה בדיקה זולה לפני שמחליטים להקים מערכת קבועה.' },
+      { q: 'כמה זה עולה?', a: 'המחיר מדורג: 0.90 ש"ח להודעה עד 500 הודעות, 0.75 עד 2,000, 0.65 עד 5,000 ו-0.58 עד 10,000. מינימום הזמנה 49 ש"ח, לפני מע"מ, כולל עלויות וואטסאפ, ולנמענים בישראל.' },
+      { q: 'האם תשובות של הנמענים מגיעות אליי?', a: 'לא. ההודעה נשלחת מהמספר של גמבוט, ולכן כדאי להוסיף כפתור אתר או חיוג שמפנה אליכם. אם צריך שיחה דו-כיוונית ומעקב אחרי תגובות, עדיף מערכת דיוור מלאה על המספר של העסק.' }
+    ],
+    en: [
+      { q: 'How do I send one WhatsApp message to a list of people who are not my contacts?', a: 'A broadcast list in the WhatsApp Business app reaches only people who saved your number and is limited to 256 recipients. To reach people who did not save your number you must send through the WhatsApp Business API. With Gambot\'s one-time broadcast you upload a spreadsheet, write a message, pay and schedule — with no number setup and no Meta verification.' },
+      { q: 'Can I invite people to a WhatsApp group with a one-time broadcast?', a: 'Yes. Write a message with a link button to the group invitation; the template library includes a ready-made template for inviting people to a WhatsApp group. Send only to people who consented to receive messages.' },
+      { q: 'Is it suitable for a webinar or conference invitation?', a: 'Yes. Send a message with a link button to the registration or event page. You can schedule the send around the event date, and about a day after the send you get a report with messages sent, delivered and read and button clicks.' },
+      { q: 'Can I test whether WhatsApp brings results without setting up the WhatsApp API?', a: 'Yes. One-time broadcast lets you send to a real list with no number, no Meta verification and no subscription, and measure by the report: sent, delivered, read and clicks. It is a cheap test before you decide on a permanent system.' },
+      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 0.90 per message up to 500 messages, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 49, before VAT, including WhatsApp fees, for recipients in Israel.' },
+      { q: 'Do recipients\' replies reach me?', a: 'No. The message is sent from Gambot\'s number, so add a website or call button that points to you. If you need two-way conversation and reply tracking, a full broadcasting system on your own business number is a better fit.' }
+    ]
+  },
+  content: {
+    he: `
+<div style="background:linear-gradient(135deg,#128C7E 0%,#075E54 100%);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:32px;">
+  <div style="font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;">📣 דיוור חד פעמי</div>
+  <div style="font-size:1.5rem;font-weight:800;line-height:1.35;">הודעה אחת, רשימה אחת, בלי להקים מערכת</div>
+  <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">הזמנה לקבוצה, וובינר, כנס, אירוע או בדיקה אם וואטסאפ עובד לכם. בלי מספר, בלי אימות מטא ובלי מנוי.</p>
+</div>
+
+<p><strong>דיוור חד פעמי בוואטסאפ מתאים לכל מי שרוצה לשלוח הודעה אחת או כמה בודדות לרשימת טלפונים: הזמנה להצטרף לקבוצה, הרשמה לוובינר או לכנס, הודעה על אירוע או מבצע, ובדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API.</strong> מעלים אקסל, כותבים הודעה, משלמים ומתזמנים. בלי מספר ייעודי, בלי אימות עסק מול מטא ובלי מנוי. המחיר מתחיל ב-49 ש"ח לפני מע"מ.</p>
+
+<h2>איך שולחים וואטסאפ לרשימה של אנשים שאינם אנשי קשר?</h2>
+<p>יש שלוש דרכים, והן שונות מאוד:</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;">
+  <thead><tr>
+    <th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">הדרך</th>
+    <th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">למי היא מגיעה</th>
+    <th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">מה צריך להקים</th>
+  </tr></thead>
+  <tbody>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">רשימת תפוצה באפליקציית וואטסאפ עסקי</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">רק למי ששמר את המספר שלכם, עד 256 נמענים</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">כלום</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;"><strong>דיוור חד פעמי</strong></td><td style="border:1px solid #e2e8f0;padding:8px 12px;">לכל מספר ברשימה שנתן הסכמה, עד 10,000 בהזמנה</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">כלום: בלי מספר, אימות או מנוי</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;"><a href="/מערכת-דיוור-וואטסאפ/">מערכת דיוור מלאה (WhatsApp API)</a></td><td style="border:1px solid #e2e8f0;padding:8px 12px;">לכל מי שנתן הסכמה</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">מספר ייעודי, אימות עסק מול מטא ומנוי</td></tr>
+  </tbody>
+</table>
+<p>דיוור חד פעמי נמצא באמצע: מגיע לאנשים שלא שמרו אתכם, בלי ההקמה של מערכת מלאה.</p>
+
+<h2>הזמנה להצטרף לקבוצת וואטסאפ או לערוץ עדכונים</h2>
+<p>קבוצה היא המקום שבו אפשר להפגיש אנשים, אבל קישור הזמנה שנשלח בפוסט מגיע לחלק קטן מהקהל. כשיש לכם רשימת טלפונים של אנשים שאישרו לקבל הודעות, שולחים לכולם הודעה אחת עם כפתור קישור להזמנה לקבוצה. בספריית התבניות יש תבנית מוכנה להזמנה להצטרף לקבוצת וואטסאפ, כך שאפשר להתחיל בלי לנסח מאפס.</p>
+<p>זה מתאים לוועדי הורים וקהילות, חוגים ומועדונים, בתי כנסת וארגוני התנדבות, צוותי כיתה ועובדים, ולקוחות של עסק שרוצה ליצור קבוצת עדכונים.</p>
+
+<h2>הזמנה לוובינר או להרצאה מקוונת</h2>
+<p>הודעת וואטסאפ עם כפתור "להרשמה" מובילה ישר לדף ההרשמה. מתזמנים את ההודעה כמה ימים לפני המפגש, ואפשר לשלוח תזכורת בהזמנה נוספת סמוך למועד. כיום אחרי השליחה מגיע דוח: כמה הודעות נשלחו, נמסרו ונקראו, וכמה לחצו על הכפתור.</p>
+
+<h2>הזמנה לכנס, אירוע או תערוכה</h2>
+<p>מארגני כנס, אירוע, תערוכה או אירוע חברה שולחים הודעה אחת לרשימת הנרשמים או המוזמנים, עם כפתור לדף האירוע, לאישור הגעה או לחיוג למארגנים. מתזמנים לפי מועד האירוע, ובלי לפתוח מנוי לכמה ימים של שליחה.</p>
+
+<h2>לנסות וואטסאפ API בלי להקים אותו</h2>
+<p>הרבה עסקים שואלים אם וואטסאפ בכלל יביא להם תוצאות, אבל הקמה של WhatsApp API מורכבת: מספר ייעודי, אימות עסק מול מטא, תבניות ומנוי. דיוור חד פעמי נותן לבדוק את זה בלי כל זה:</p>
+<ol>
+  <li>שולחים הודעה אחת לרשימה אמיתית שנתנה הסכמה.</li>
+  <li>מקבלים דוח עם נשלחו, נמסרו, נקראו ולחיצות על הכפתורים.</li>
+  <li>משווים לערוצים שאתם מכירים (מייל, SMS) ומחליטים אם שווה להקים מערכת קבועה.</li>
+</ol>
+<p>אם התשובה היא כן, עוברים ל<a href="/מערכת-דיוור-וואטסאפ/">מערכת דיוור מלאה</a> על המספר של העסק, כולל ניסיון חינם.</p>
+
+<h2>עוד שימושים נפוצים</h2>
+<ul>
+  <li>מבצע לזמן מוגבל או פתיחת הרשמה לקורס.</li>
+  <li>הודעה על מעבר לכתובת או למספר טלפון חדש.</li>
+  <li>סקר קצר או בקשת תרומה.</li>
+  <li>עדכון חד פעמי ללקוחות, כמו שינוי בשעות פעילות לחג.</li>
+</ul>
+
+<h2>איך זה עובד</h2>
+<ol>
+  <li><strong>מעלים אקסל</strong> עם מספרי הטלפון. המערכת מסננת מספרים לא תקינים, קוויים וכפילויות.</li>
+  <li><strong>כותבים הודעה</strong> עם כפתור קישור, חיוג או תשובה מהירה, או בוחרים תבנית מוכנה.</li>
+  <li><strong>משלמים</strong> אחרי שהמחשבון הציג את המחיר המדויק.</li>
+  <li><strong>מתזמנים</strong> תאריך ושעה. השליחה מתוזמנת לפחות 25 שעות קדימה, כי כל תבנית עוברת אישור של מטא.</li>
+</ol>
+<p>לכן מזמינים לפחות יום לפני מועד השליחה הרצוי, במיוחד להזמנה לוובינר או לכנס.</p>
+
+<h2>כמה זה עולה</h2>
+<p>המחיר מדורג: ₪0.90 להודעה עד 500 הודעות, ₪0.75 עד 2,000, ₪0.65 עד 5,000 ו-₪0.58 עד 10,000. מינימום הזמנה 49 ש"ח. לדוגמה, 1,000 נמענים עולים 825 ש"ח. המחירים לפני מע"מ, כוללים את עלויות וואטסאפ ומתייחסים לנמענים בישראל.</p>
+
+<h2>מתי דיוור חד פעמי לא מתאים</h2>
+<ul>
+  <li><strong>שיחה דו-כיוונית:</strong> ההודעה יוצאת מהמספר של גמבוט ותשובות לא מגיעות אליכם. הוסיפו כפתור אתר או חיוג.</li>
+  <li><strong>דיוורים קבועים:</strong> לשליחה כל שבוע או חודש עדיף <a href="/מערכת-דיוור-וואטסאפ/">מערכת דיוור</a> על המספר שלכם.</li>
+  <li><strong>רשימה בלי הסכמה:</strong> שולחים רק למי שאישר לקבל הודעות. האחריות על הרשימה והתוכן היא שלכם.</li>
+  <li><strong>מעל 10,000 הודעות:</strong> תקרת הזמנה אחת. לכמות גדולה יותר פנו אלינו.</li>
+</ul>
+
+<div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
+  <h3 style="margin:0 0 12px;color:#fff;border:none;">מוכנים לשלוח?</h3>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">מעלים אקסל, כותבים הודעה ומתזמנים. החל מ-49 ש"ח לפני מע"מ.</p>
+  <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">להזמנת דיוור חד פעמי →</a>
+</div>
+`,
+    en: `
+<div style="background:linear-gradient(135deg,#128C7E 0%,#075E54 100%);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:32px;">
+  <div style="font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;">📣 One-time broadcast</div>
+  <div style="font-size:1.5rem;font-weight:800;line-height:1.35;">One message, one list, no system to set up</div>
+  <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">A group invitation, a webinar, a conference, an event — or a test of whether WhatsApp works for you. No number, no Meta verification, no subscription.</p>
+</div>
+
+<p><strong>One-time WhatsApp broadcast fits anyone who wants to send one message, or a few, to a list of phone numbers: an invitation to join a group, registration for a webinar or conference, an announcement about an event or a sale — and a test of whether WhatsApp brings results before setting up the WhatsApp API.</strong> You upload a spreadsheet, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. Pricing starts at ILS 49 before VAT.</p>
+
+<h2>How do I send WhatsApp to a list of people who are not my contacts?</h2>
+<p>There are three ways, and they differ a lot:</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;">
+  <thead><tr>
+    <th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">Way</th>
+    <th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">Who it reaches</th>
+    <th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">What you must set up</th>
+  </tr></thead>
+  <tbody>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">Broadcast list in the WhatsApp Business app</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">Only people who saved your number, up to 256 recipients</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">Nothing</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;"><strong>One-time broadcast</strong></td><td style="border:1px solid #e2e8f0;padding:8px 12px;">Any number on a list that consented, up to 10,000 per order</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">Nothing: no number, verification or subscription</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;"><a href="/מערכת-דיוור-וואטסאפ/">Full broadcasting system (WhatsApp API)</a></td><td style="border:1px solid #e2e8f0;padding:8px 12px;">Anyone who consented</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">A dedicated number, Meta business verification and a subscription</td></tr>
+  </tbody>
+</table>
+<p>One-time broadcast sits in the middle: it reaches people who did not save you, without the setup of a full system.</p>
+
+<h2>Inviting people to a WhatsApp group or updates channel</h2>
+<p>A group is where you can bring people together, but an invitation link posted somewhere reaches only a small part of your audience. When you have a list of phone numbers of people who agreed to receive messages, you send everyone one message with a link button to the group invitation. The template library includes a ready-made template for inviting people to join a WhatsApp group, so you can start without writing from scratch.</p>
+<p>It fits parent committees and communities, clubs and classes, congregations and volunteer organizations, staff and class groups, and businesses that want to open an updates group for customers.</p>
+
+<h2>Inviting people to a webinar or online lecture</h2>
+<p>A WhatsApp message with a "Register" button leads straight to the registration page. Schedule the message a few days before the session, and send a reminder as another order close to the date. About a day after sending you get a report: how many messages were sent, delivered and read, and how many clicked the button.</p>
+
+<h2>Inviting people to a conference, event or exhibition</h2>
+<p>Organizers of a conference, event, exhibition or company event send one message to the registrants or invitees list, with a button to the event page, to confirm attendance or to call the organizers. Schedule it around the event date, with no subscription to open for several days of sending.</p>
+
+<h2>Trying the WhatsApp API without setting it up</h2>
+<p>Many businesses ask whether WhatsApp will bring them results at all, but setting up the WhatsApp API is complex: a dedicated number, Meta business verification, templates and a subscription. One-time broadcast lets you test it without any of that:</p>
+<ol>
+  <li>Send one message to a real list that consented.</li>
+  <li>Get a report with sent, delivered, read and button clicks.</li>
+  <li>Compare with the channels you know (email, SMS) and decide whether a permanent system is worth setting up.</li>
+</ol>
+<p>If the answer is yes, move to a <a href="/מערכת-דיוור-וואטסאפ/">full broadcasting system</a> on your own business number, with a free trial.</p>
+
+<h2>More common uses</h2>
+<ul>
+  <li>A limited-time sale or opening registration for a course.</li>
+  <li>An announcement of a new address or phone number.</li>
+  <li>A short survey or a donation request.</li>
+  <li>A one-off update to customers, such as changed holiday hours.</li>
+</ul>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>Upload a spreadsheet</strong> with phone numbers. The system filters invalid numbers, landlines and duplicates.</li>
+  <li><strong>Write a message</strong> with a link, call or quick-reply button, or pick a ready template.</li>
+  <li><strong>Pay</strong> after the calculator shows the exact price.</li>
+  <li><strong>Schedule</strong> a date and time. The send is scheduled at least 25 hours ahead, because every template goes through Meta approval.</li>
+</ol>
+<p>So order at least a day before the send time you want, especially for a webinar or conference invitation.</p>
+
+<h2>What it costs</h2>
+<p>Pricing is tiered: ILS 0.90 per message up to 500 messages, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 49. For example, 1,000 recipients cost ILS 825. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.</p>
+
+<h2>When one-time broadcast does not fit</h2>
+<ul>
+  <li><strong>Two-way conversation:</strong> the message goes out from Gambot's number and replies do not reach you. Add a website or call button.</li>
+  <li><strong>Recurring broadcasts:</strong> for sending every week or month, a <a href="/מערכת-דיוור-וואטסאפ/">broadcasting system</a> on your own number is a better fit.</li>
+  <li><strong>A list without consent:</strong> send only to people who agreed to receive messages. The list and content are your responsibility.</li>
+  <li><strong>Over 10,000 messages:</strong> that is the ceiling of one order. For more volume contact us.</li>
+</ul>
+
+<div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
+  <h3 style="margin:0 0 12px;color:#fff;border:none;">Ready to send?</h3>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 49 before VAT.</p>
+  <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">Order a one-time broadcast →</a>
+</div>
+`
+  },
+  seoUrl: getSeoUrl('למי מתאים דיוור חד פעמי בוואטסאפ? הזמנה לקבוצה, וובינר, כנס ובדיקה לפני וואטסאפ API')
 }
 ];
 

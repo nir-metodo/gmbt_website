@@ -8,7 +8,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 // Final onboarding step. Used by BOTH the sign-up wizard (/OnboardingProcess, step 5) and the
 // post-payment page (/complete-waba), so it must look right on its own — all styling is in
 // WabaConnect.css under the .wc prefix and does not depend on the wizard container.
-const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber, useCoexisting, simPhoneNumber, contactPhoneNumber, organizationName, allowBuyNewNumber = false }) => {
+const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber, useCoexisting, simPhoneNumber, contactPhoneNumber, organizationName, allowBuyNewNumber = false, wide = false }) => {
     const { currentLanguage, isRTL } = useLanguage();
     const he = currentLanguage !== 'en';
     const L = (heText, enText) => (he ? heText : enText);
@@ -45,7 +45,7 @@ const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber
     const BackIcon = isRTL ? FaArrowRight : FaArrowLeft;
 
     return (
-        <div className={`wc ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
+        <div className={`wc ${isRTL ? 'rtl' : 'ltr'}${wide ? ' wc--wide' : ''}`} dir={isRTL ? 'rtl' : 'ltr'}>
             <header className="wc-header">
                 <div className="wc-header-text">
                     <h1 className="wc-title">{L('חיבור WhatsApp דרך Facebook', 'Connect WhatsApp through Facebook')}</h1>
@@ -91,7 +91,7 @@ const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber
             </section>
 
             {/* ── What to have ready ─────────────────────────────────── */}
-            <section className="wc-block" aria-labelledby="wc-ready-title">
+            <section className="wc-block wc-ready-block" aria-labelledby="wc-ready-title">
                 <h2 id="wc-ready-title" className="wc-block-title">{L('לפני שמתחילים — שלושה דברים שצריך', 'Before you start — three things you need')}</h2>
                 <ul className="wc-ready">
                     <li>
@@ -156,7 +156,7 @@ const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber
             </section>
 
             {/* ── What will happen ───────────────────────────────────── */}
-            <section className="wc-block" aria-labelledby="wc-how-title">
+            <section className="wc-block wc-how-block" aria-labelledby="wc-how-title">
                 <h2 id="wc-how-title" className="wc-block-title">{L('איך זה עובד', 'How it works')}</h2>
                 <ol className="wc-steps">
                     <li><span className="wc-step-num">1</span><span>{L('לוחצים על "התחברות עם Facebook".', 'Click "Connect with Facebook".')}</span></li>
@@ -186,7 +186,7 @@ const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber
                 THEN does the Facebook connection above use it — so the customer must go through the wizard
                 first (account-update verification code → "buy a number"), then come back here. */}
             {allowBuyNewNumber && (
-                <section className="wc-block" aria-labelledby="wc-newnum-title">
+                <section className="wc-block wc-newnum-block" aria-labelledby="wc-newnum-title">
                     <h2 id="wc-newnum-title" className="wc-block-title">{L('רוצים מספר אחר?', 'Want a different number?')}</h2>
                     <p>{L(
                         'אפשר לרכוש מספר חדש מ-Gambot ולחבר אותו במקום המספר הנוכחי. תתבקשו לאמת את החשבון בקוד שיישלח לטלפון שבחשבון, תבחרו "רכישת מספר", ובסיום תחזרו למסך הזה לחיבור עם Facebook.',

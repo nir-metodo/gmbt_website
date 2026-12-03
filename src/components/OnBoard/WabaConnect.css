@@ -109,6 +109,31 @@
 .wc-back { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid #cdd9d4; border-radius: 10px; background: #fff; color: var(--wc-brand); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .wc-back:hover { background: #f2f6f4; }
 
+/* ── Desktop, standalone /complete-waba page (.wc--wide): use the full width so the action, the checklist and the steps
+      are all on one screen without scrolling. Phones / tablets and the sign-up wizard keep the single column above. ── */
+@media (min-width: 1000px) {
+  .wc--wide {
+    max-width: 1200px;
+    padding: 20px 32px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "action ready"
+      "how    ready"
+      "newnum newnum"
+      "footer footer";
+    gap: 20px 32px;
+    align-items: start;
+  }
+  .wc--wide .wc-header { grid-area: header; margin-bottom: 0; }
+  .wc--wide .wc-action { grid-area: action; }
+  .wc--wide .wc-ready-block { grid-area: ready; margin-top: 0; }
+  .wc--wide .wc-how-block { grid-area: how; margin-top: 0; }
+  .wc--wide .wc-newnum-block { grid-area: newnum; margin-top: 0; }
+  .wc--wide .wc-footer { grid-area: footer; margin-top: 0; }
+}
+
 @media (max-width: 560px) {
   .wc { padding: 20px 14px 48px; }
   .wc-title { font-size: 21px; }

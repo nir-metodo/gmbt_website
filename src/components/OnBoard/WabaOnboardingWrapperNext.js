@@ -188,6 +188,7 @@ const WabaOnboardingWrapperNext = () => {
       contactPhoneNumber={orgData.contactPhoneNumber}
       organizationName={orgData.organizationName}
       allowBuyNewNumber
+      wide
       onPrevStep={() => router.push('/login')}
     />
   );

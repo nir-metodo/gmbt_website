@@ -2,7 +2,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import TemplateEditor, { specIssues, headerModeOf, newButton } from './TemplateEditor';
-import DeliveryInfo from './DeliveryInfo';
+import PhonePreview from './PhonePreview';
+import MessageTypeCheck from './MessageTypeCheck';
+import SmsFallbackEditor, { looksMarketing, buildDefaultSms, smsToNumbered } from './SmsFallbackEditor';
 import { LIB_DOMAINS, LIB_TEMPLATES, applyLibraryTemplate } from './templateLibrary';
 import {
   OTB_API,
@@ -140,6 +142,16 @@ function validateTemplateLocal({ body, headers, fallbacks }) {
 
 export default function OneTimeBroadcastWizard() {
   const [step, setStep] = useState(1);
+  // every step starts from its top: when the step changes, bring the progress bar / stepper (the head of the wizard) into view
+  const stepsTopRef = useRef(null);
+  const firstStepRender = useRef(true);
+  useEffect(() => {
+    if (firstStepRender.current) { firstStepRender.current = false; return; }
+    const el = stepsTopRef.current;
+    if (!el) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } // the "done" screen has no stepper
+    const y = el.getBoundingClientRect().top + window.scrollY - 84; // 84 = fixed site header
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }, [step]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -156,16 +168,25 @@ export default function OneTimeBroadcastWizard() {
   const [libNote, setLibNote] = useState('');
   // step 3
   const [order, setOrder] = useState(null);
-  const [contact, setContact] = useState({ name: '', company: '', phone: '', email: '' });
+  const [contact, setContact] = useState({ name: '', company: '', sender: '', phone: '', email: '' });
   const [consent, setConsent] = useState(false);
   const [iframeUrl, setIframeUrl] = useState('');
   // step 4
   const [runAt, setRunAt] = useState('');
   const [editBody, setEditBody] = useState(null);
+  const [smsOverride, setSmsOverride] = useState(null); // step 2: the customer's own SMS text in {{column name}} form; null = automatic (built from the WhatsApp message)
+  const [previewOpen, setPreviewOpen] = useState(false); // phones: the preview opens as a full-screen sheet
+  const [editSms, setEditSms] = useState(null); // step 4: same, in {{1}} form
+  // while the phone preview sheet is open (small screens) the page behind it must not scroll
+  useEffect(() => {
+    if (!previewOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [previewOpen]);
   const [resuming, setResuming] = useState(true);
   const [verifying, setVerifying] = useState(false);
   const [codeInput, setCodeInput] = useState('');
-  const [footerHelp, setFooterHelp] = useState(false);
 
   const headers = sheet ? sheet.headers : [];
 
@@ -230,7 +251,10 @@ export default function OneTimeBroadcastWizard() {
   useEffect(() => {
     (async () => {
       try {
-        const id = typeof window !== 'undefined' ? window.localStorage.getItem(LS_KEY) : null;
+        // ?order=<id> (link from the payment / reminder e-mail) reopens the order from any browser or device; otherwise the id saved in this browser
+        const orderFromLink = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('order') : null;
+        if (orderFromLink) { try { window.localStorage.setItem(LS_KEY, orderFromLink); } catch (_) { /* ignore */ } }
+        const id = orderFromLink || (typeof window !== 'undefined' ? window.localStorage.getItem(LS_KEY) : null);
         const qp = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('payment') : null;
         if (id) {
           const o = await api(`Order?orderId=${encodeURIComponent(id)}`);
@@ -329,6 +353,8 @@ export default function OneTimeBroadcastWizard() {
     if (v.error) { setError(v.error); return; }
     const si = specIssues(spec);
     if (si.list.length) { setError(si.list[0]); return; }
+    const smsNumbered = smsOverride === null ? {} : smsToNumbered(smsEffective, v.varColumns);
+    if (smsNumbered.error) { setError(smsNumbered.error); return; }
     const hMode = headerModeOf(spec);
     setBusy(true);
     try {
@@ -348,6 +374,7 @@ export default function OneTimeBroadcastWizard() {
           header: hMode === 'TEXT' ? spec.header : '',
           headerMedia: hMode === 'MEDIA' ? { url: spec.headerMedia.url, mime: spec.headerMedia.mime, name: spec.headerMedia.name, size: spec.headerMedia.size } : null,
           buttons: spec.buttons.map((b) => ({ type: b.type, text: b.text, url: b.url, phone: b.phone, autoReply: b.type === 'QUICK_REPLY' ? (b.autoReply || '').trim() : '' })),
+          smsText: smsNumbered.out || '',
         },
       });
       try { window.localStorage.setItem(LS_KEY, draft.orderId); } catch (_) { /* ignore */ }
@@ -415,7 +442,13 @@ export default function OneTimeBroadcastWizard() {
     setBusy(true);
     try {
       const payload = { orderId: order.orderId, runAt };
-      if (editBody !== null && order.template) payload.template = { ...order.template, body: editBody };
+      if (order.template && (editBody !== null || editSms !== null)) {
+        payload.template = {
+          ...order.template,
+          ...(editBody !== null ? { body: editBody } : {}),
+          ...(editSms !== null ? { smsText: editSms.trim() === sms4Default.trim() ? '' : editSms } : {}),
+        };
+      }
       const o = await post('Schedule', payload);
       setOrder(o);
       setStep(5);
@@ -439,7 +472,7 @@ export default function OneTimeBroadcastWizard() {
 
   const startOver = () => {
     try { window.localStorage.removeItem(LS_KEY); } catch (_) { /* ignore */ }
-    setSheet(null); setOrder(null); setIframeUrl(''); setSpec({ header: '', body: '', buttons: [] }); setCountry('IL');
+    setSheet(null); setOrder(null); setIframeUrl(''); setSpec({ header: '', body: '', buttons: [] }); setSmsOverride(null); setEditSms(null); setCountry('IL');
     setFallbacks({}); setConsent(false); setRunAt(''); setEditBody(null); setError(''); setStep(1);
   };
 
@@ -456,28 +489,35 @@ export default function OneTimeBroadcastWizard() {
     if (!s) return en ? 'Sent by Gambot' : 'נשלח על ידי גמבוט';
     return (prefix + s.slice(0, senderMax)).trim();
   };
-  const senderName = (contact.company || contact.name || '').trim();
+  // `sender` = the trade name the customer wants shown in the message; `company` is the legal/invoice name (e.g. "... בע״מ") and is only
+  // the fallback when no trade name was typed.
+  const senderName = (contact.sender || contact.company || contact.name || '').trim();
   const sentByPrefix = templateLang === 'en' ? 'Sent by Gambot on behalf of ' : 'נשלח על ידי גמבוט עבור ';
   const footer = footerFor(templateLang);
   const sentBy = senderName ? sentByFor(templateLang, senderName) : `${templateLang === 'en' ? 'Sent by Gambot on behalf of ' : 'נשלח על ידי גמבוט עבור '}‹${templateLang === 'en' ? 'your business name' : 'שם העסק שלכם'}›`;
   const q = order && order.quote;
 
-  // header = { type: 'TEXT', text } | { type: 'IMAGE' | 'VIDEO' | 'DOCUMENT', url, localUrl?, name } | null
-  const renderHeader = (h) => {
-    if (!h) return null;
-    if (h.type === 'TEXT') return h.text ? <div className="otb-bubble-header">{h.text}</div> : null;
-    const src = h.localUrl || h.url;
-    if (h.type === 'IMAGE') return <div className="otb-bubble-media">{src ? <img src={src} alt="" onError={(e) => { e.currentTarget.style.display = 'none'; }} /> : null}</div>;
-    if (h.type === 'VIDEO') return <div className="otb-bubble-media video">{src ? <video src={src} muted preload="metadata" /> : null}<span className="otb-bubble-play">▶</span></div>;
-    return <div className="otb-bubble-doc">📄 <span dir="ltr">{h.name || 'document.pdf'}</span></div>;
-  };
-
-  const specHeader = (() => {
-    const m = headerModeOf(spec);
-    if (m === 'TEXT') return { type: 'TEXT', text: (spec.header || '').trim() };
-    if (m === 'MEDIA' && spec.headerMedia) return { type: spec.headerMedia.format, url: spec.headerMedia.url, localUrl: spec.headerMedia.localUrl, name: spec.headerMedia.name };
-    return null;
+  // ── SMS fallback text (what goes by SMS to everyone WhatsApp does not deliver to) ──
+  const smsDefault = buildDefaultSms({ sentBy, body: spec.body, buttons: spec.buttons });
+  const smsEffective = smsOverride === null ? smsDefault : smsOverride;
+  const smsFields = Array.from(new Set(toNumbered(spec.body.replace(/\r\n/g, '\n').trim(), headers).varColumns)).map((c) => ({ token: `{{${c}}}`, label: c }));
+  const smsIssue = (() => {
+    if (smsOverride === null) return '';
+    if (/[‹›]/.test(smsOverride)) return 'ב-SMS: השלימו את שם העסק (בעורך ההודעה) או מחקו את הטקסט שבסוגריים ‹ ›';
+    const v = validateTemplateLocal({ body: spec.body, headers, fallbacks });
+    return v.error ? '' : (smsToNumbered(smsEffective, v.varColumns).error || '');
   })();
+  const allBlockers = smsIssue ? [...blockers, smsIssue] : blockers;
+  const onSmsChange = (text) => setSmsOverride(text.trim() === smsDefault.trim() ? null : text);
+
+  // step 4 (after payment, before scheduling): same text, in the stored {{1}} numbering
+  const ot = order && order.template;
+  const sms4Default = ot ? buildDefaultSms({ sentBy: sentByFor(ot.language, senderName), body: ot.body, buttons: ot.buttons }) : '';
+  const sms4Current = editSms !== null ? editSms : ((ot && ot.smsText) || sms4Default);
+  const sms4Custom = !!ot && sms4Current.trim() !== sms4Default.trim();
+  const sms4Fields = ot ? (ot.varColumns || []).map((c, i) => ({ token: `{{${i + 1}}}`, label: `{{${i + 1}}} = ${c}` })) : [];
+
+  const BTN_ICON = { PHONE_NUMBER: '📞', URL: '🔗', QUICK_REPLY: '↩' };
 
   const orderHeader = (() => {
     const t = order && order.template;
@@ -489,41 +529,6 @@ export default function OneTimeBroadcastWizard() {
     }
     return null;
   })();
-
-  const renderBubble = (text, btns, header) => (
-    <div className="otb-phone">
-      <div className="otb-bubble">
-        {renderHeader(header)}
-        <div className="otb-bubble-text" style={{ marginBottom: 8, opacity: 0.75 }}>{sentBy}</div>
-        <div className="otb-bubble-text">{text || 'כאן תופיע ההודעה…'}</div>
-        <div className="otb-bubble-footer">
-          <span>{footer}</span>
-          <span className="otb-help">
-            <button
-              type="button"
-              className="otb-help-btn"
-              aria-label="מידע על הפוטר ועל אישור Meta"
-              aria-expanded={footerHelp}
-              onClick={() => setFooterHelp((v) => !v)}
-              onBlur={() => setFooterHelp(false)}
-            >?</button>
-            <span role="tooltip" className={'otb-help-pop' + (footerHelp ? ' open' : '')}>
-              🔒 בראש ההודעה מתווספת אוטומטית השורה <b>“{sentBy}”</b> (את שם העסק אפשר לערוך בעורך), ובפוטר <b>“{footer}”</b> — מי שעונה “הסר” מוסר אוטומטית מהרשימה.
-              התבנית נשלחת לאישור Meta — לכן התזמון הוא לפחות {OTB_MIN_LEAD_HOURS} שעות קדימה.
-            </span>
-          </span>
-        </div>
-        {btns.map((b, i) => (<div key={i} className="otb-bubble-btn">{b}</div>))}
-      </div>
-    </div>
-  );
-
-  const BTN_ICON = { PHONE_NUMBER: '📞', URL: '🔗', QUICK_REPLY: '↩' };
-  // order of the real template: call-to-action buttons first, quick replies after them
-  const bubbleButtons = [...spec.buttons]
-    .sort((a, b) => (a.type === 'QUICK_REPLY') - (b.type === 'QUICK_REPLY'))
-    .filter((b) => b.text.trim())
-    .map((b) => `${BTN_ICON[b.type]} ${b.text.trim()}`);
 
   // live checklist: payment approved? template sent to Meta? campaign created? (shown right after payment and on the final screen)
   const renderStatus = () => {
@@ -571,7 +576,7 @@ export default function OneTimeBroadcastWizard() {
 
       {step <= 4 && (
         <>
-          <div className="otb-progress" aria-hidden="true"><div style={{ width: `${((step - 1) / 3) * 100}%` }} /></div>
+          <div className="otb-progress" aria-hidden="true" ref={stepsTopRef}><div style={{ width: `${((step - 1) / 3) * 100}%` }} /></div>
           <ol className="otb-steps">
             {STEPS.map((s, i) => {
               const done = step > i + 1;
@@ -597,11 +602,14 @@ export default function OneTimeBroadcastWizard() {
           <div className="otb-step-label">שלב 1 מתוך 4</div>
           <h2>העלו קובץ אקסל עם הנמענים</h2>
           <p className="otb-muted">שורה ראשונה = כותרות עמודות. חייבת להיות עמודת טלפון. שאר העמודות (שם, עיר, סכום…) ישמשו כשדות אישיים בהודעה. עד {OTB_MAX_MESSAGES.toLocaleString('he-IL')} נמענים.</p>
-          <div className="otb-note">
-            <b>פורמט מספרי הטלפון:</b> הכי בטוח לכתוב כל מספר עם קידומת המדינה — <span dir="ltr">+972501234567</span> או <span dir="ltr">972501234567</span> (אפשר לשלב מדינות שונות באותו קובץ).
-            מספר בלי קידומת (למשל <span dir="ltr">050-1234567</span>) נקרא כמספר ישראלי — אם יש כאלה בקובץ, תוכלו לשנות את המדינה שלהם אחרי ההעלאה.
-            שולחים רק למספרי נייד; מספרים קוויים, לא תקינים וכפילויות לא יישלחו. המחיר תלוי במדינת הנמען (תעריף Meta) — מחושב אוטומטית.
-          </div>
+          <details className="otb-note otb-fold">
+            <summary><b>פורמט מספרי הטלפון</b> — לחצו להרחבה</summary>
+            <p>
+              הכי בטוח לכתוב כל מספר עם קידומת המדינה — <span dir="ltr">+972501234567</span> או <span dir="ltr">972501234567</span> (אפשר לשלב מדינות שונות באותו קובץ).
+              מספר בלי קידומת (למשל <span dir="ltr">050-1234567</span>) נקרא כמספר ישראלי — אם יש כאלה בקובץ, תוכלו לשנות את המדינה שלהם אחרי ההעלאה.
+              שולחים רק למספרי נייד; מספרים קוויים, לא תקינים וכפילויות לא יישלחו. המחיר תלוי במדינת הנמען (תעריף Meta) — מחושב אוטומטית.
+            </p>
+          </details>
           <label className="otb-drop">
             <input type="file" accept=".xlsx,.xls,.csv" onChange={(e) => onFile(e.target.files[0])} disabled={busy} />
             <span>{busy ? 'קורא את הקובץ…' : sheet ? `📄 ${sheet.fileName} — לחצו להחלפה` : '📤 לחצו לבחירת קובץ (xlsx / xls / csv)'}</span>
@@ -717,16 +725,15 @@ export default function OneTimeBroadcastWizard() {
 
       {/* ─────────────── STEP 2 ─────────────── */}
       {step === 2 && sheet && (
-        <section className="otb-card otb-two-col">
+        <section className="otb-card otb-two-col otb-step2">
           <div>
             <div className="otb-step-label">שלב 2 מתוך 4</div>
             <div className="otb-title-row">
               <h2>כתבו את ההודעה</h2>
               <button type="button" className="otb-btn otb-lib-btn" onClick={() => setLibOpen(true)}>📚 או בחרו מספריית תבניות</button>
             </div>
-            <p className="otb-muted">לחצו ״הוסף שדה מהאקסל״ כדי לשלב עמודה כשדה אישי. כל נמען יקבל את הערכים מהשורה שלו.</p>
+            <p className="otb-muted">כתבו בטופס — התצוגה המקדימה בטלפון מתעדכנת מיד. ״שדה מהאקסל״ משלב עמודה כשדה אישי, וכל נמען יקבל את הערכים מהשורה שלו.</p>
             {libNote && <div className="otb-note otb-lib-note">📚 {libNote}</div>}
-            <DeliveryInfo />
 
             <TemplateEditor
               columns={fieldColumns}
@@ -737,27 +744,48 @@ export default function OneTimeBroadcastWizard() {
               footer={footer}
               sentBy={sentBy}
               sentByPrefix={sentByPrefix}
-              businessName={contact.company}
-              onBusinessNameChange={(v) => setContact((p) => ({ ...p, company: v }))}
+              businessName={contact.sender || contact.company}
+              onBusinessNameChange={(v) => setContact((p) => ({ ...p, sender: v }))}
               businessNameMax={senderMax}
             />
 
+            {/* Backup SMS: always here, closed by default (an advanced setting under the message). */}
+            <SmsFallbackEditor
+              value={smsEffective}
+              onChange={onSmsChange}
+              isCustom={smsOverride !== null}
+              onReset={() => setSmsOverride(null)}
+              fields={smsFields}
+              marketing={looksMarketing(`${spec.body} ${spec.header || ''}`)}
+              error={smsIssue}
+            />
+
             {error && <div className="otb-error" role="alert">{error}</div>}
-            {blockers.length > 0 && (
+            {allBlockers.length > 0 && (
               <div className="otb-blockers" role="status">
                 <b>לפני שממשיכים לתשלום:</b>
-                <ul>{blockers.map((m) => <li key={m}>{m}</li>)}</ul>
+                <ul>{allBlockers.map((m) => <li key={m}>{m}</li>)}</ul>
               </div>
             )}
             <div className="otb-actions">
               <button className="otb-btn" onClick={() => setStep(1)}>→ חזרה</button>
-              <button className="otb-btn primary" disabled={busy || blockers.length > 0} onClick={goPayment}>{busy ? 'מכין הזמנה…' : 'המשך לתשלום ←'}</button>
+              <button className="otb-btn primary" disabled={busy || allBlockers.length > 0} onClick={goPayment}>{busy ? 'מכין הזמנה…' : 'המשך לתשלום ←'}</button>
             </div>
           </div>
-          <aside>
-            <h4>תצוגה מקדימה (הנמען הראשון)</h4>
-            {renderBubble(previewText, bubbleButtons, specHeader)}
+          <aside className={`otb-preview-col${previewOpen ? ' open' : ''}`}>
+            <button type="button" className="otb-preview-close" onClick={() => setPreviewOpen(false)}>✕ סגירה וחזרה לעריכה</button>
+            <h4>תצוגה מקדימה — כך הנמען הראשון יראה</h4>
+            <PhonePreview
+              spec={spec}
+              sentBy={sentBy}
+              text={previewText}
+              footer={footer}
+              businessName={contact.sender || contact.company}
+              footerInfo={`בסוף ההודעה מתווספת אוטומטית השורה ״${footer}״ — מי שעונה ״הסר״ מוסר מהרשימה. התבנית נשלחת לאישור Meta, ולכן התזמון הוא לפחות ${OTB_MIN_LEAD_HOURS} שעות קדימה.`}
+            />
+            <MessageTypeCheck spec={spec} onApply={setSpec} />
           </aside>
+          <button type="button" className="otb-preview-fab" onClick={() => setPreviewOpen(true)}>👁 תצוגה מקדימה</button>
         </section>
       )}
 
@@ -806,7 +834,10 @@ export default function OneTimeBroadcastWizard() {
 
                 <div className="otb-row">
                   <label className="otb-field"><span>שם מלא *</span><input value={contact.name} onChange={(e) => setContact((p) => ({ ...p, name: e.target.value }))} /></label>
-                  <label className="otb-field"><span>שם העסק (יופיע בראש ההודעה אחרי ״נשלח על ידי גמבוט עבור״, עד {senderMax} תווים)</span><input value={contact.company} maxLength={senderMax} onChange={(e) => setContact((p) => ({ ...p, company: e.target.value }))} /></label>
+                  <label className="otb-field"><span>שם החברה (לחשבונית, למשל ״... בע״מ״)</span><input value={contact.company} maxLength={80} onChange={(e) => setContact((p) => ({ ...p, company: e.target.value }))} /></label>
+                </div>
+                <div className="otb-row">
+                  <label className="otb-field"><span>שם מסחרי שיוצג בהודעה — ״נשלח על ידי גמבוט עבור …״ (עד {senderMax} תווים; אם ריק יוצג שם החברה)</span><input value={contact.sender} maxLength={senderMax} placeholder={contact.company || contact.name} onChange={(e) => setContact((p) => ({ ...p, sender: e.target.value }))} /></label>
                 </div>
                 <div className="otb-row">
                   <label className="otb-field"><span>טלפון *</span><input type="tel" value={contact.phone} onChange={(e) => setContact((p) => ({ ...p, phone: e.target.value }))} /></label>
@@ -844,15 +875,20 @@ export default function OneTimeBroadcastWizard() {
           <aside>
             <h4>ההודעה שתישלח</h4>
             {order.template && (
-              <div className="otb-phone"><div className="otb-bubble">
-                {renderHeader(orderHeader)}
-                <div className="otb-bubble-text" style={{ marginBottom: 8, opacity: 0.75 }}>{sentByFor(order.template.language, senderName)}</div>
-                <div className="otb-bubble-text">{sheet ? previewText : order.template.body}</div>
-                <div className="otb-bubble-footer">{footerFor(order.template.language)}</div>
-                {(order.template.buttons || []).map((b, i) => (
-                  <div key={i} className="otb-bubble-btn">{BTN_ICON[b.type]} {b.text}</div>
-                ))}
-              </div></div>
+              <PhonePreview
+                spec={{
+                  header: order.template.header || '',
+                  headerType: order.template.headerType,
+                  // the stored media has no "format" of its own — it is the header type; keep the local blob when this browser uploaded the file
+                  headerMedia: order.template.headerMedia ? { ...order.template.headerMedia, format: order.template.headerType, localUrl: orderHeader && orderHeader.localUrl } : null,
+                  buttons: (order.template.buttons || []).map((b, i) => ({ ...b, id: `o${i}` })),
+                }}
+                sentBy={sentByFor(order.template.language, senderName)}
+                // with the file in memory: the first recipient's real values; after a reload the stored {{1}} numbering is shown by column name ({{name}})
+                text={sheet ? previewText : String(order.template.body || '').replace(/\{\{\s*(\d+)\s*\}\}/g, (m, n) => { const c = (order.template.varColumns || [])[Number(n) - 1]; return c ? `{{${c}}}` : m; })}
+                footer={footerFor(order.template.language)}
+                businessName={contact.sender || contact.company}
+              />
             )}
           </aside>
         </section>
@@ -885,6 +921,18 @@ export default function OneTimeBroadcastWizard() {
                   <h4>עריכת נוסח ההודעה (המשתנים {'{{1}}, {{2}}…'} נשארים כפי שהם)</h4>
                   <textarea className="otb-textarea" rows={6} value={editBody} onChange={(e) => setEditBody(e.target.value)} />
                 </div>
+              )}
+
+              {ot && (
+                <SmsFallbackEditor
+                  value={sms4Current}
+                  onChange={(t) => setEditSms(t)}
+                  isCustom={sms4Custom}
+                  onReset={() => setEditSms(sms4Default)}
+                  fields={sms4Fields}
+                  marketing={looksMarketing(ot.body)}
+                  hint="השדות האישיים מסומנים {{1}}, {{2}}… לפי סדר העמודות בהודעה."
+                />
               )}
 
               <div className="otb-actions">
@@ -983,7 +1031,7 @@ function PriceCalculator({ defaultOpen }) {
             </tbody>
           </table>
           <p className="otb-muted small">
-            התמחור מדורג: כל טווח מחויב במחירו. מינימום הזמנה {fmtILS(OTB_MIN_ORDER)}. לכמות של מעל {OTB_MAX_MESSAGES.toLocaleString('he-IL')} הודעות או לליווי מלא — <Link href="/PriceList/ManagedBroadcast/">שירות הדיוור המנוהל</Link>.
+            התמחור מדורג: כל טווח מחויב במחירו. מינימום הזמנה {fmtILS(OTB_MIN_ORDER)}.{/* DISABLED for now (managed one-time broadcast): לכמות של מעל {OTB_MAX_MESSAGES.toLocaleString('he-IL')} הודעות או לליווי מלא — <Link href="/PriceList/ManagedBroadcast/">שירות הדיוור המנוהל</Link>. */}
             המחירים לפני מע״מ וכוללים עלויות WhatsApp/Meta, והם לנמענים בישראל. Meta מחייבת לפי מדינת הנמען, ולכן ביעדים עם תעריף גבוה (למשל אירופה) המחיר להודעה גבוה יותר — בחרו יעד במחשבון.
           </p>
         </div>

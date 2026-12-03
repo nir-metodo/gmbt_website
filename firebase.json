@@ -1,4 +1,5 @@
 {
+  "functions": { "source": "functions" },
   "hosting": {
     "public": "out",
     "ignore": [
@@ -128,14 +129,12 @@
         "source": "/complete-waba/**",
         "destination": "/complete-waba/index.html"
       },
-      {
-        "source": "/*/esignature/*/sign/*",
-        "destination": "/esig/index.html"
-      },
-      {
-        "source": "/*/form/*/*",
-        "destination": "/form/index.html"
-      },
+      { "source": "/quote", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
+      { "source": "/quote/", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
+      { "source": "/invoice", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
+      { "source": "/invoice/", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
+      { "source": "/*/esignature/*/sign/*", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
+      { "source": "/*/form/*/*", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
       {
         "source": "/addpayment",
         "destination": "/addpayment/index.html"
@@ -151,3 +150,4 @@
     ]
   }
 }
+

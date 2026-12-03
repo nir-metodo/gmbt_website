@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { OTB_API } from '@/lib/oneTimeBroadcastPricing';
 
 /*
@@ -13,12 +13,50 @@ import { OTB_API } from '@/lib/oneTimeBroadcastPricing';
  */
 
 const LIMITS = { body: 940, header: 60, button: 25, buttons: 5, quick: 3, url: 2, phone: 1 };
-const BTN_TYPES = [
-  { value: 'QUICK_REPLY', label: 'תשובה מהירה', icon: '↩' },
-  { value: 'URL', label: 'קישור', icon: '🔗' },
-  { value: 'PHONE_NUMBER', label: 'חיוג', icon: '📞' },
-];
-const EMOJIS = ['😀', '😊', '😍', '🙏', '👍', '🎉', '🔥', '✨', '❤️', '💥', '🎁', '🛍️', '⭐', '📣', '📅', '⏰', '✅', '👋', '🤝', '💬', '📞', '📍', '💰', '🏷️'];
+// Full emoji set with search (emoji-mart), loaded only when the picker is opened. It floats over the page, so the editor never grows.
+// The library ships no Hebrew keywords, so search is by the English emoji name; the interface texts are Hebrew.
+const EMOJI_HE = {
+  search: 'חיפוש (באנגלית, למשל heart)', search_no_results_1: 'אופס!', search_no_results_2: 'לא נמצא אימוג׳י כזה', pick: 'בחרו אימוג׳י…', clear: 'נקה',
+  categories: { search: 'תוצאות חיפוש', frequent: 'בשימוש תדיר', people: 'סמיילים ואנשים', nature: 'חיות וטבע', foods: 'אוכל ושתייה', activity: 'פעילויות', places: 'מקומות וטיולים', objects: 'חפצים', symbols: 'סמלים', flags: 'דגלים', custom: 'מותאם אישית' },
+};
+function EmojiPopover({ onPick, onClose }) {
+  const wrap = useRef(null);
+  const holder = useRef(null);
+  const pick = useRef(onPick);
+  pick.current = onPick;
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const [em, data, en] = await Promise.all([import('emoji-mart'), import('@emoji-mart/data'), import('@emoji-mart/data/i18n/en.json')]);
+      if (!alive || !holder.current) return;
+      holder.current.innerHTML = '';
+      const enData = en.default || en;
+      // eslint-disable-next-line no-new
+      new em.Picker({
+        data: data.default || data,
+        i18n: { ...enData, ...EMOJI_HE, categories: { ...(enData.categories || {}), ...EMOJI_HE.categories } },
+        parent: holder.current,
+        onEmojiSelect: (e) => pick.current(e.native),
+        theme: 'light', set: 'native', previewPosition: 'none', skinTonePosition: 'search', navPosition: 'bottom',
+        perLine: 8, emojiSize: 22, emojiButtonSize: 34, maxFrequentRows: 1, dynamicWidth: false, autoFocus: true,
+      });
+    })();
+    const onDown = (e) => {
+      if (wrap.current && wrap.current.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('[data-emoji-toggle]')) return; // the toggle button handles its own click
+      onClose();
+    };
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { alive = false; document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <div className="otb-ime-emoji-pop" ref={wrap} dir="ltr">
+      <div ref={holder}><div className="otb-ime-emoji-loading">טוענים אימוג׳י…</div></div>
+    </div>
+  );
+}
 
 const uid = () => `b${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 export const newButton = (type, text = '', autoReply = '') => ({ id: uid(), type, text, url: '', phone: '', autoReply });
@@ -35,12 +73,21 @@ export const headerModeOf = (spec) => {
   return 'NONE';
 };
 
+// Strict link check (mirrors the server): http/https, no spaces / user-info / variables, and a real domain
+// (≥2 labels of letters/digits/hyphen, letters-only TLD of 2+ chars). `new URL()` alone accepts "example.c", "www..com", ".com"…
+const URL_LABEL = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+const URL_TLD = /^(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i;
 export const isValidUrl = (raw) => {
   const s = String(raw || '').trim();
-  if (!s || /\s/.test(s) || s.includes('{{')) return false;
+  if (!s || s.length > 1000 || /\s/.test(s) || s.includes('{{') || s.includes('\\')) return false;
+  const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(s);
+  if (!hasScheme && /^[a-z][a-z0-9+.-]*:/i.test(s) && !/^[^/?#]*:\d+(?:[/?#]|$)/.test(s)) return false; // mailto:, javascript:, https:/x
+  const full = hasScheme ? s : `https://${s}`;
+  const m = full.match(/^(https?):\/\/([^/?#]*)/i);
+  if (!m || !m[2] || m[2].includes('@')) return false;
   try {
-    const u = new URL(/^https?:\/\//i.test(s) ? s : `https://${s}`);
-    return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.includes('.') && !u.hostname.endsWith('.');
+    const labels = new URL(full).hostname.split('.');
+    return labels.length >= 2 && labels.every((l) => URL_LABEL.test(l)) && URL_TLD.test(labels[labels.length - 1]);
   } catch (_) { return false; }
 };
 
@@ -158,10 +205,6 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
 
   const bodyVars = useMemo(() => [...body.matchAll(/\{\{([^{}]+)\}\}/g)].map((m) => m[1].trim()), [body]);
   const usedColumns = useMemo(() => Array.from(new Set(bodyVars.filter((v) => columns.includes(v)))), [bodyVars, columns]);
-  const removeBodyVar = (idx) => {
-    let n = -1;
-    set({ body: body.replace(/\{\{[^{}]+\}\}/g, (m) => { n += 1; return n === idx ? '' : m; }) });
-  };
   const shownColumns = columns.filter((c) => !varQuery.trim() || c.toLowerCase().includes(varQuery.trim().toLowerCase()));
 
   const warns = (() => {
@@ -184,12 +227,16 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
   const delBtn = (i) => set({ buttons: buttons.filter((_, bi) => bi !== i) });
   const canAdd = (type) => !full && count(type) < (type === 'QUICK_REPLY' ? LIMITS.quick : type === 'URL' ? LIMITS.url : LIMITS.phone);
 
+  const bad = (id, k) => !!(issues.buttons[id] && issues.buttons[id][k]);
+  const btnErr = (b) => (issues.buttons[b.id] && (issues.buttons[b.id].text || issues.buttons[b.id].url || issues.buttons[b.id].phone || issues.buttons[b.id].reply)) || '';
+
+  // Editing only - the phone preview lives next to this form (PhonePreview) and updates as you type.
   return (
     <div className="otb-ime">
       <div className="otb-ime-f">
-        <span>כותרת (אופציונלי)</span>
+        <span>כותרת <em>(לא חובה)</em></span>
         <div className="otb-ime-seg" role="tablist">
-          {[['NONE', 'ללא כותרת'], ['TEXT', 'טקסט'], ['MEDIA', 'מדיה (תמונה / וידאו / מסמך)']].map(([k, label]) => (
+          {[['NONE', 'ללא'], ['TEXT', 'טקסט'], ['MEDIA', 'תמונה / וידאו / מסמך']].map(([k, label]) => (
             <button key={k} type="button" role="tab" aria-selected={headerMode === k} className={headerMode === k ? 'on' : ''} onClick={() => setHeaderMode(k)}>{label}</button>
           ))}
         </div>
@@ -227,29 +274,26 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
       </div>
 
       {sentByPrefix && onBusinessNameChange && (
-        <div className="otb-ime-f">
-          <span>שורה ראשונה בהודעה <em>🔒 ״{sentByPrefix.trim()}״ קבוע ולא ניתן למחיקה — שם העסק ניתן לעריכה</em></span>
-          <div className="otb-ime-row">
-            <input className="otb-ime-input otb-ime-footer" style={{ flex: '0 0 auto', width: 'auto', minWidth: 150 }} value={sentByPrefix.trim()} readOnly disabled />
-            <input
-              className="otb-ime-input"
-              value={businessName || ''}
-              maxLength={businessNameMax || 50}
-              placeholder="שם העסק שלכם"
-              onChange={(e) => onBusinessNameChange(e.target.value)}
-            />
-          </div>
-        </div>
+        <label className="otb-ime-f">
+          <span>שם העסק <em>(מופיע בשורה הראשונה: ״{sentByPrefix.trim()} …״)</em></span>
+          <input
+            className="otb-ime-input"
+            value={businessName || ''}
+            maxLength={businessNameMax || 50}
+            placeholder="שם העסק שלכם"
+            onChange={(e) => onBusinessNameChange(e.target.value)}
+          />
+        </label>
       )}
 
-      <div className="otb-ime-f">
-        <span>גוף ההודעה</span>
+      <div className="otb-ime-f" style={{ position: 'relative' }}>
+        <span>ההודעה</span>
         <div className="otb-ime-bodybox">
           <textarea
             ref={taRef}
             className="otb-ime-body"
             value={body}
-            rows={Math.min(10, Math.max(5, body.split('\n').length + Math.floor(body.length / 40)))}
+            rows={Math.min(10, Math.max(6, body.split('\n').length + Math.floor(body.length / 40)))}
             maxLength={LIMITS.body}
             placeholder={`שלום {{${columns[0] || 'שם'}}},\nרצינו לעדכן אתכם על…`}
             onChange={(e) => set({ body: e.target.value })}
@@ -259,27 +303,22 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
               {'{{ }}'} הוסף שדה מהאקסל
             </button>
             <div className="otb-ime-fmt">
-              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setEmojiOpen((v) => !v)} title="אימוג׳י">😀</button>
-              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('*', '*')} title="מודגש (*טקסט*)"><b>B</b></button>
-              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('_', '_')} title="נטוי (_טקסט_)"><i>I</i></button>
-              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('~', '~')} title="קו חוצה (~טקסט~)"><s>abc</s></button>
-              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('```', '```')} title="Monospace"><code>{'{ }'}</code></button>
+              <button type="button" data-emoji-toggle onMouseDown={(e) => e.preventDefault()} onClick={() => setEmojiOpen((v) => !v)} title="אימוג׳י">😀</button>
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('*', '*')} title="מודגש"><b>B</b></button>
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('_', '_')} title="נטוי"><i>I</i></button>
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => wrapSel('~', '~')} title="קו חוצה"><s>abc</s></button>
             </div>
-            <span className={'otb-ime-count' + (body.length >= LIMITS.body ? ' full' : '')}>{LIMITS.body - body.length} תווים נותרו (עד {LIMITS.body})</span>
+            {body.length >= LIMITS.body - 200 && (
+              <span className={'otb-ime-count' + (body.length >= LIMITS.body ? ' full' : '')}>{LIMITS.body - body.length} תווים נותרו</span>
+            )}
           </div>
-          {emojiOpen && (
-            <div className="otb-ime-emoji">
-              {EMOJIS.map((em) => (
-                <button key={em} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insertAtCaret(em)}>{em}</button>
-              ))}
-            </div>
-          )}
         </div>
+        {emojiOpen && <EmojiPopover onPick={insertAtCaret} onClose={() => setEmojiOpen(false)} />}
       </div>
 
       {varsOpen && (
         <div className="otb-ime-vars">
-          <input className="otb-ime-input" autoFocus value={varQuery} placeholder="חפש עמודה…" onChange={(e) => setVarQuery(e.target.value)} />
+          <input className="otb-ime-input" autoFocus value={varQuery} placeholder="חפשו עמודה…" onChange={(e) => setVarQuery(e.target.value)} />
           <div className="otb-ime-vars-list">
             {shownColumns.length === 0 && <div className="otb-ime-vars-empty">אין עמודות מתאימות</div>}
             {shownColumns.map((c) => (
@@ -293,21 +332,9 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
 
       {warns.length > 0 && <div className="otb-ime-warn">{warns.map((w) => <div key={w}>⚠️ {w}</div>)}</div>}
 
-      {bodyVars.length > 0 && (
-        <div className="otb-ime-chips">
-          {bodyVars.map((v, i) => (
-            <span key={`${i}-${v}`} className="otb-ime-chip" title={`{{${v}}}`}>
-              <span className="otb-ime-chip-idx">{`{{${i + 1}}}`}</span>
-              <span className="otb-ime-chip-name">{v}</span>
-              <button type="button" className="otb-ime-chip-x" onMouseDown={(e) => e.preventDefault()} onClick={() => removeBodyVar(i)} title="הסר שדה" aria-label="הסר שדה">✕</button>
-            </span>
-          ))}
-        </div>
-      )}
-
       {usedColumns.length > 0 && (
         <div className="otb-ime-fallbacks">
-          <span>ערך ברירת מחדל אם התא באקסל ריק</span>
+          <span>ואם בתא באקסל אין ערך — מה לכתוב במקום?</span>
           {usedColumns.map((c) => (
             <label key={c} className="otb-ime-fb">
               <b>{c}</b>
@@ -324,54 +351,38 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
         </div>
       )}
 
-      <label className="otb-ime-f">
-        <span>פוטר (הסרה מהרשימה) <em>🔒 נקבע אוטומטית</em></span>
-        <input className="otb-ime-input otb-ime-footer" value={footer} readOnly disabled />
-      </label>
-
       <div className="otb-ime-f">
-        <span>כפתורים (אופציונלי) <em>{buttons.length}/{LIMITS.buttons}</em></span>
+        <span>כפתורים <em>(לא חובה)</em></span>
         {buttons.map((b, i) => (
           <div className="otb-ime-btnbox" key={b.id}>
             <div className="otb-ime-row">
-              <select className="otb-ime-input otb-ime-btntype" value={b.type} onChange={(e) => setBtn(i, { type: e.target.value })}>
-                {BTN_TYPES.map((x) => (
-                  <option key={x.value} value={x.value} disabled={x.value !== b.type && !canAdd(x.value)}>{x.icon} {x.label}</option>
-                ))}
-              </select>
+              <span className="otb-ph-btnico">{b.type === 'URL' ? '🔗' : b.type === 'PHONE_NUMBER' ? '📞' : '↩'}</span>
               <input
-                className={'otb-ime-input otb-ime-btn' + (issues.buttons[b.id] && issues.buttons[b.id].text ? ' bad' : '')}
+                className={'otb-ime-input otb-ime-btn' + (bad(b.id, 'text') ? ' bad' : '')}
                 value={b.text}
                 maxLength={LIMITS.button}
-                placeholder={`טקסט הכפתור ${i + 1}`}
+                placeholder="טקסט הכפתור"
                 onChange={(e) => setBtn(i, { text: e.target.value })}
               />
               <button type="button" className="otb-ime-x" onClick={() => delBtn(i)} title="הסר כפתור">✕</button>
             </div>
             {b.type === 'URL' && (
-              <input className={'otb-ime-input' + (issues.buttons[b.id] && issues.buttons[b.id].url ? ' bad' : '')} dir="ltr" type="url" value={b.url} placeholder="https://example.co.il/offer" onChange={(e) => setBtn(i, { url: e.target.value })} />
+              <input className={'otb-ime-input' + (bad(b.id, 'url') ? ' bad' : '')} dir="ltr" type="url" value={b.url} placeholder="https://example.co.il/offer" onChange={(e) => setBtn(i, { url: e.target.value })} />
             )}
             {b.type === 'PHONE_NUMBER' && (
-              <input className={'otb-ime-input' + (issues.buttons[b.id] && issues.buttons[b.id].phone ? ' bad' : '')} dir="ltr" type="tel" value={b.phone} placeholder="03-1234567" onChange={(e) => setBtn(i, { phone: e.target.value })} />
-            )}
-            {issues.buttons[b.id] && (issues.buttons[b.id].text || issues.buttons[b.id].url || issues.buttons[b.id].phone) && (
-              <div className="otb-ime-err">{issues.buttons[b.id].text || issues.buttons[b.id].url || issues.buttons[b.id].phone}</div>
+              <input className={'otb-ime-input' + (bad(b.id, 'phone') ? ' bad' : '')} dir="ltr" type="tel" value={b.phone} placeholder="03-1234567" onChange={(e) => setBtn(i, { phone: e.target.value })} />
             )}
             {b.type === 'QUICK_REPLY' && (
-              <>
-                <textarea
-                  className={'otb-ime-input otb-ime-reply' + (issues.buttons[b.id] && issues.buttons[b.id].reply ? ' bad' : '')}
-                  rows={2}
-                  maxLength={1000}
-                  value={b.autoReply || ''}
-                  placeholder="תגובה אוטומטית שתישלח לנמען כשילחץ על הכפתור — למשל: תודה! נחזור אליך בהקדם 🙏"
-                  onChange={(e) => setBtn(i, { autoReply: e.target.value })}
-                />
-                {issues.buttons[b.id] && issues.buttons[b.id].reply && <div className="otb-ime-err">{issues.buttons[b.id].reply}</div>}
-                <div className="otb-ime-mini">↩ כשהנמען לוחץ — התגובה שכתבתם נשלחת אליו אוטומטית בוואטסאפ</div>
-              </>
+              <textarea
+                className={'otb-ime-input otb-ime-reply' + (bad(b.id, 'reply') ? ' bad' : '')}
+                rows={2}
+                maxLength={1000}
+                value={b.autoReply || ''}
+                placeholder="מה נשלח ללקוח כשילחץ על הכפתור? למשל: תודה! נחזור אליך בהקדם 🙏"
+                onChange={(e) => setBtn(i, { autoReply: e.target.value })}
+              />
             )}
-            {b.type !== 'QUICK_REPLY' && <div className="otb-ime-mini">{b.type === 'URL' ? '🔗 פותח את הקישור · הלחיצות נספרות אוטומטית ויופיעו בדוח' : '📞 מחייג למספר'}</div>}
+            {btnErr(b) && <div className="otb-ime-err">{btnErr(b)}</div>}
           </div>
         ))}
         <div className="otb-ime-tools">

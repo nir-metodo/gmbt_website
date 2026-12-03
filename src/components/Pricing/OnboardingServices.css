@@ -130,6 +130,10 @@
 .os-tier-contacts svg { color: var(--os-brand); font-size: 13px; }
 .os-tier-price { display: inline-flex; align-items: baseline; gap: 2px; font-size: 20px; font-weight: 800; color: var(--os-ink); }
 .os-tier-price small { font-size: 14px; font-weight: 700; color: var(--os-muted); }
+.os-addons { max-width: 720px; margin: 0 auto; }
+.os-addon-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.os-addon-desc { padding-inline-start: 23px; font-size: 12.5px; line-height: 1.5; color: var(--os-muted); }
+.os-tier-price .os-addon-vat { margin-inline-start: 6px; font-size: 12px; font-weight: 600; color: var(--os-muted); }
 .os-tier-custom { font-size: 13px; font-weight: 700; color: var(--os-brand); }
 .os-retro-note { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 18px !important; font-size: 12.5px; line-height: 1.55; color: var(--os-muted); }
 .os-retro-note svg { flex: 0 0 auto; margin-top: 2px; font-size: 14px; color: var(--os-brand); }

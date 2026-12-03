@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { FaRocket, FaStar, FaCheck, FaUsers, FaDatabase, FaClock, FaWhatsapp, FaRegCircle, FaArrowLeft } from 'react-icons/fa';
+import { FaRocket, FaStar, FaCheck, FaUsers, FaDatabase, FaClock, FaWhatsapp, FaRegCircle, FaArrowLeft, FaPlug, FaPhoneAlt } from 'react-icons/fa';
 import { FiCheckCircle, FiInfo } from 'react-icons/fi';
 import { MdVerified } from 'react-icons/md';
 import './OnboardingServices.css';
@@ -52,14 +52,32 @@ const packages = [
     features: [
       'כל מה שבהטמעה המקצועית',
       'הגדרת CRM מלא — לידים, פניות, הצעות מחיר, קטלוג',
-      'חיבור מקורות לידים: Facebook Lead Ads / Google',
+      'חיבור מקורות לידים — מוגבל ל: Facebook, Instagram, וובהוק ו/או ווידג׳ט באתר (וואטסאפ וחייגן)',
       'התאמת שדות מותאמים ללידים ולאנשי קשר',
       'הגדרת תהליך פניות (Cases) ותגובות מהירות',
       'הגדרת הצעות מחיר וקטלוג מוצרים / שירותים',
       'שילוב בין תהליכים (ליד ← סינון ← פגישה ← פולואפ)',
       'הדרכה ראשונית על כלל המערכת — WhatsApp + CRM',
     ],
+    note: 'חיבור למערכת חיצונית וטלפוניה אינם כלולים — ראו "תוספות להטמעה" למטה',
     suitable: 'מתאים לעסקים שרוצים לנהל לקוחות, לידים ומכירות — הכל ממקום אחד',
+  },
+];
+
+const addons = [
+  {
+    id: 'external',
+    icon: <FaPlug />,
+    name: 'חיבור למערכת חיצונית',
+    desc: 'חיבור והזרמת נתונים בין Gambot למערכת חיצונית (מעבר למקורות הלידים הכלולים בהטמעה המלאה)',
+    price: '1,500',
+  },
+  {
+    id: 'telephony',
+    icon: <FaPhoneAlt />,
+    name: 'הקמת טלפוניה',
+    desc: 'בתוספת להטמעה',
+    price: '890',
   },
 ];
 
@@ -134,6 +152,27 @@ export default function OnboardingServicesContent() {
             </span>
             <span className="os-banner-btn"><FaWhatsapp /> צרו איתנו קשר</span>
           </a>
+        </section>
+
+        {/* Add-ons */}
+        <section className="os-section" aria-labelledby="os-addons-title">
+          <div className="os-section-head">
+            <span className="os-section-icon"><FaPlug /></span>
+            <h2 id="os-addons-title">תוספות להטמעה</h2>
+            <p>חיבורים ושירותים שאינם כלולים במסלולי ההטמעה</p>
+          </div>
+
+          <ul className="os-tiers os-addons">
+            {addons.map((a) => (
+              <li key={a.id} className="os-tier">
+                <span className="os-addon-text">
+                  <span className="os-tier-contacts">{a.icon} {a.name}</span>
+                  <small className="os-addon-desc">{a.desc}</small>
+                </span>
+                <span className="os-tier-price"><small>₪</small>{a.price}<small className="os-addon-vat">+ מע״מ</small></span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Retro recovery */}
