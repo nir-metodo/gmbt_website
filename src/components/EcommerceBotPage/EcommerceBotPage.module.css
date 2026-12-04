@@ -1,0 +1,219 @@
+/* Extras for the e-commerce landing page. Everything else reuses InsuranceAgentsPage.module.css. */
+
+.sysEvent {
+  direction: rtl;
+  align-self: center;
+  background: #fff8e1;
+  color: #7a5b00;
+  border: 1px dashed #e6c35c;
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  text-align: center;
+  max-width: 92%;
+}
+
+.nextBtn {
+  direction: rtl;
+  align-self: center;
+  background: #fff;
+  border: 1.5px dashed #25d366;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #14213d;
+  cursor: pointer;
+  font-family: inherit;
+  max-width: 92%;
+}
+.nextBtn:hover { background: #f1fbf4; }
+
+.source {
+  direction: rtl;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  color: #5b3fb0;
+  background: #efe9fd;
+  border-radius: 8px;
+  padding: 2px 8px;
+  margin-top: -3px;
+}
+
+.typing {
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 10px;
+  border-top-left-radius: 2px;
+  padding: 8px 14px;
+  color: #8a94a6;
+  letter-spacing: 3px;
+  font-size: 1rem;
+}
+
+.chips {
+  direction: rtl;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 7px 8px;
+  background: #f6f3ec;
+  border-top: 1px solid #ddd6c6;
+  scrollbar-width: thin;
+}
+.chip {
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1px solid #cfe3d6;
+  color: #0d7a4e;
+  border-radius: 16px;
+  padding: 5px 11px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.chip:hover { background: #e6f7ef; }
+
+.inputRow {
+  direction: rtl;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: #f0f0f0;
+  border-top: 1px solid #ddd;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d5d9e0;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+}
+.input:focus { border-color: #25d366; }
+.sendBtn {
+  background: #128c7e;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.sendBtn:hover { background: #0f7a6e; }
+.sendBtn:disabled { opacity: 0.5; cursor: default; }
+
+/* "what you get" list under each section title */
+.checkList { list-style: none; margin: 14px 0 0; padding: 0; }
+.checkList li {
+  position: relative;
+  padding: 0 28px 0 0;
+  margin-bottom: 10px;
+  color: #2d3748;
+  line-height: 1.65;
+  font-size: 0.98rem;
+}
+.checkList li::before {
+  content: '✓';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d9f5e6;
+  color: #0d7a4e;
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* before / after strip */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+.flowCard {
+  background: #fff;
+  border: 1px solid #e3e8ef;
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+}
+.flowIcon { font-size: 2rem; }
+.flowCard h3 { font-size: 1rem; margin: 8px 0 6px; }
+.flowCard p { margin: 0; color: #5a6578; font-size: 0.92rem; line-height: 1.6; }
+
+/* pricing */
+.pricing { padding: 64px 0; background: #f4f6fb; }
+.priceGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+  max-width: 820px;
+  margin: 28px auto 0;
+}
+.priceCard {
+  background: #fff;
+  border: 2px solid #e3e8ef;
+  border-radius: 18px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+}
+.priceCardMain { border-color: #25d366; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.15); }
+.priceTag {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #e6f7ef;
+  color: #0d7a4e;
+  border-radius: 12px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+.priceName { font-size: 1.15rem; font-weight: 800; margin: 0 0 4px; }
+.priceAmount { font-size: 2.4rem; font-weight: 900; color: #14213d; margin: 4px 0 2px; }
+.priceAmount small { font-size: 1rem; font-weight: 600; color: #5a6578; margin-right: 4px; }
+.priceNote { font-size: 0.85rem; color: #8a94a6; margin: 0 0 14px; }
+.priceList { list-style: none; margin: 0 0 20px; padding: 0; flex: 1; }
+.priceList li {
+  padding: 0 24px 0 0;
+  position: relative;
+  margin-bottom: 9px;
+  color: #3d4757;
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+.priceList li::before {
+  content: '✓';
+  position: absolute;
+  right: 0;
+  color: #0d7a4e;
+  font-weight: 800;
+}
+.priceCta {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.priceCta:hover { background: #1fb956; }
+.priceFoot { text-align: center; color: #5a6578; font-size: 0.9rem; margin-top: 18px; }
+.priceFoot a { color: #128c7e; font-weight: 700; }

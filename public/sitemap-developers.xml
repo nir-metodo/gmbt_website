@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+      <loc>https://gambot.co.il/developers/</loc>
+      <xhtml:link rel="alternate" hreflang="en" href="https://gambot.co.il/developers/"/>
+      <xhtml:link rel="alternate" hreflang="x-default" href="https://gambot.co.il/developers/"/>
+      <lastmod>2026-09-12</lastmod><changefreq>weekly</changefreq><priority>0.90</priority>
+    </url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.90</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/chatgpt/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/claude/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/cursor/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/gemini/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/claude-code/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/codex/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/vscode-copilot/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/windsurf/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/replit/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/lovable/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/base44/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-mcp/agent-skill/</loc><lastmod>2026-10-03</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-api/campaigns/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-api/scheduled-messages/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-api/automation/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-api/analytics/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-api/webhooks/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.83</priority></url>
+  <url><loc>https://gambot.co.il/whatsapp-api/bulk-messaging/</loc><lastmod>2026-09-19</lastmod><changefreq>weekly</changefreq><priority>0.83</priority></url>
+</urlset>
