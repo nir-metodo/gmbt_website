@@ -40,6 +40,12 @@
 .pl-title-accent { color: var(--pl-brand); }
 .pl-subtitle { font-size: clamp(15px, 1.8vw, 18px); line-height: 1.6; color: var(--pl-muted); }
 
+.pl-channels-line { margin: 18px 0 10px; font-size: clamp(15px, 1.9vw, 19px); color: var(--pl-ink); }
+.pl-channels { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+.pl-channel { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--pl-line); font-size: 14px; font-weight: 700; color: #33443e; box-shadow: 0 2px 8px rgba(15, 61, 51, 0.05); }
+.pl-channel svg { font-size: 17px; }
+.pl-channels-note { margin: 12px auto 0; max-width: 560px; font-size: 13px; line-height: 1.5; color: var(--pl-muted); }
+
 .pl-main { max-width: 1120px; margin: -40px auto 0; padding: 0 20px 72px; position: relative; }
 
 /* ── Billing switch ─────────────────────────────────────────────────────── */

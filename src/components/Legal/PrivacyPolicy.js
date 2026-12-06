@@ -1,7 +1,7 @@
 'use client';
 import './TermOfUse.css';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { HebrewContent, EnglishContent } from './PrivacyPolicyContent';
+import { HebrewContent, EnglishContent, POLICY_LAST_UPDATED } from './PrivacyPolicyContent';
 
 const PrivacyPolicy = () => {
   const { currentLanguage } = useLanguage();
@@ -16,8 +16,8 @@ const PrivacyPolicy = () => {
       <div style={{ textAlign: 'center', marginBottom: '30px', color: '#666', fontSize: '14px' }}>
         <p style={{ margin: '5px 0' }}>
           {isHebrew 
-            ? `תאריך עדכון אחרון: ${new Date().toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' })}`
-            : `Last Updated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`
+            ? `תאריך עדכון אחרון: ${POLICY_LAST_UPDATED.he}`
+            : `Last Updated: ${POLICY_LAST_UPDATED.en}`
           }
         </p>
       </div>

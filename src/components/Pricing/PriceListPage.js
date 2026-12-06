@@ -1,8 +1,8 @@
 'use client';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { FaCheck, FaCrown, FaStar, FaLightbulb, FaChevronDown, FaChevronUp, FaArrowRight, FaArrowLeft, FaMoneyBillWave, FaPhoneAlt, FaClock, FaSms } from 'react-icons/fa';
-import { FaRocket } from 'react-icons/fa6';
+import { FaCheck, FaCrown, FaStar, FaLightbulb, FaChevronDown, FaChevronUp, FaArrowRight, FaArrowLeft, FaMoneyBillWave, FaPhoneAlt, FaClock, FaSms, FaWhatsapp, FaInstagram, FaEnvelope } from 'react-icons/fa';
+import { FaRocket, FaFacebookMessenger } from 'react-icons/fa6';
 import { MdVerified, MdFlashOn } from 'react-icons/md';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getFeatureInfo } from '@/lib/planFeatureInfo';
@@ -78,6 +78,26 @@ const PriceListPage = () => {
                     </h1>
                     <p className="pl-subtitle">
                         {L('אוטומציות WhatsApp מתקדמות ויכולות AI לעסקים בכל הגדלים', 'Powerful WhatsApp automation and AI for businesses of all sizes')}
+                    </p>
+                    <p className="pl-channels-line">
+                        <strong>{L('כל ערוצי התקשורת שהעסק צריך — במקום אחד', 'Every communication channel your business needs — in one place')}</strong>
+                    </p>
+                    <ul className="pl-channels" aria-label={L('ערוצי תקשורת', 'Communication channels')}>
+                        {[
+                            { icon: FaWhatsapp, label: 'WhatsApp', color: '#25d366' },
+                            { icon: FaFacebookMessenger, label: 'Facebook Messenger', color: '#0084ff' },
+                            { icon: FaInstagram, label: 'Instagram', color: '#e1306c' },
+                            { icon: FaEnvelope, label: L('מייל', 'Email'), color: '#f59e0b' },
+                            { icon: FaPhoneAlt, label: L('טלפוניה', 'Telephony'), color: '#8b5cf6' },
+                        ].map(({ icon: ChIcon, label, color }) => (
+                            <li key={label} className="pl-channel">
+                                <ChIcon aria-hidden="true" style={{ color }} /> {label}
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="pl-channels-note">
+                        {L('חיבור Facebook ו-Instagram (הודעות ותגובות) וסוכן ה-AI בפגישות Zoom זמינים מחבילת פרימיום ומעלה',
+                            'Facebook & Instagram (DMs and comments) and the AI agent in Zoom meetings are available from the Premium plan and up')}
                     </p>
                 </div>
             </header>
@@ -215,8 +235,6 @@ const PriceListPage = () => {
                     </span>
                     <span className="pl-banner-btn">{L('דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp')} <Arrow aria-hidden="true" /></span>
                 </a>
-                <p className="pl-footnote">{L('* חשבוניות: המערכת תומכת כרגע בחשבוניות עד ₪10,000 לחשבונית בודדת', '* Invoices: the system currently supports invoices of up to ₪10,000 per invoice')}</p>
-
                 {/* ── Telephony costs (same for every plan) ────────── */}
                 <section className="pl-section">
                     <div className="pl-section-head">

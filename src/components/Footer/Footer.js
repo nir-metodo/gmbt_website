@@ -107,6 +107,7 @@ export default function Footer() {
             <li><Link href="/TermOfPayments/">{isEn ? 'Payment Terms' : 'תנאי תשלום'}</Link></li>
             <li><Link href="/TermOfUse/">{isEn ? 'Terms of Use' : 'תנאי שימוש'}</Link></li>
             <li><Link href={isEn ? '/privacy/en/' : '/privacy/'}>{isEn ? 'Privacy Policy' : 'מדיניות פרטיות'}</Link></li>
+            <li><Link href="/data-deletion/">{isEn ? 'Data Deletion' : 'מחיקת מידע'}</Link></li>
             <li><Link href="/accessibility/">{isEn ? 'Accessibility Statement' : 'הצהרת נגישות'}</Link></li>
             <li>
               <button

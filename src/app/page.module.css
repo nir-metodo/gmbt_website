@@ -57,6 +57,35 @@
   line-height: 1.7;
 }
 
+.heroChannelsLabel {
+  color: #E2E8F0;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.heroChannels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+}
+
+.heroChannels li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .heroCta {
   display: flex;
   gap: 16px;

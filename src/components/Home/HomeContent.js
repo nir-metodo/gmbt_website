@@ -3,13 +3,23 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LeadForm from '@/components/LeadForm/LeadForm';
+import SocialProof from '@/components/SocialProof/SocialProof';
 import styles from '@/app/page.module.css';
 
 const DATA = {
   he: {
     badge: '🏆 שותף מטא רשמי לישראל',
     heroTitle: ['גמבוט — מערכת וואטסאפ לעסקים: ', 'בוט, דיוור, CRM', ' וריבוי נציגים'],
-    heroDesc: 'גמבוט (Gambot) — שותף מטא רשמי. בוט תפריטים ובוט AI לעסק, דיוור והודעות המוניות בוואטסאפ ובמייל, CRM, ריבוי נציגים ואפליקציה לנייד — הכול במקום אחד, ללא קוד, עם ממשק עברי מלא ותמיכה ישראלית. ובנוסף: טלפוניה, SMS, Facebook ו-Instagram וצ׳אט באתר — באותה תיבה',
+    heroDesc: 'גמבוט (Gambot) — שותף מטא רשמי. בוט תפריטים ובוט AI לעסק, דיוור והודעות המוניות בוואטסאפ ובמייל, CRM, ריבוי נציגים ואפליקציה לנייד — הכול במקום אחד, ללא קוד, עם ממשק עברי מלא ותמיכה ישראלית. הבוט עונה ללקוחות בכל הערוצים: בוואטסאפ, בטלפון, בפייסבוק ובאינסטגרם — וכל השיחות באותה תיבה',
+    heroChannelsLabel: 'כל ערוצי התקשורת שהעסק צריך — במקום אחד, ובוט AI בכל אחד מהם:',
+    heroChannels: [
+      { icon: '💬', label: 'וואטסאפ' },
+      { icon: '📞', label: 'טלפון' },
+      { icon: '📘', label: 'Facebook' },
+      { icon: '📸', label: 'Instagram' },
+      { icon: '✉️', label: 'מייל' },
+      { icon: '🌐', label: 'צ׳אט באתר' },
+    ],
     ctaPrimary: '🚀 התחילו ניסיון חינם — חודש',
     ctaSecondary: '📞 הזמינו הדגמה',
     stats: [
@@ -36,15 +46,16 @@ const DATA = {
       { href: '/ניהול-משימות', icon: '📋', title: 'ניהול משימות', desc: 'צרו, שייכו ועקבו אחר משימות — ישירות מהוואטסאפ' },
       { href: '/חשבוניות-דיגיטליות', icon: '🧾', title: 'חשבוניות דיגיטליות', desc: 'הפקת חשבוניות מס מאושרות רשות המסים — ישירות בוואטסאפ' },
       { href: '/דיווח-שעות-עובדים', icon: '⏱️', title: 'דיווח שעות', desc: 'עובדים מדווחים כניסה/יציאה בוואטסאפ — מעקב ודוחות חודשיים' },
-      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: 'טלפוניה + וואטסאפ', desc: 'לא ענה? אוטומטית הודעת וואטסאפ. הקלטות ומעקב שיחות' },
+      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: 'בוט AI בטלפון + וואטסאפ', desc: 'הבוט עונה לשיחות נכנסות בקול טבעי. לא ענו? הודעת וואטסאפ אוטומטית. הקלטות ומעקב שיחות' },
     ],
-    channelsTitle: '🧩 וואטסאפ במרכז — וכל שאר הערוצים באותה תיבה',
-    channelsDesc: 'מתחילים מוואטסאפ, ומוסיפים ערוצים בלי מערכת חדשה: אותה תיבת שיחות, אותו CRM, אותו AI ואותן אוטומציות',
+    channelsTitle: '🧩 בוט AI בכל ערוץ — וואטסאפ, טלפון, פייסבוק, אינסטגרם ועוד, באותה תיבה',
+    channelsDesc: 'אותו בוט, אותו מאגר ידע, אותו CRM ואותן אוטומציות — בכל ערוצי התקשורת שהעסק צריך, במקום אחד',
     channels: [
-      { icon: '💬', title: 'וואטסאפ', desc: 'בוט תפריטים ו-AI, דיוור, CRM וריבוי נציגים על ה-API הרשמי של Meta.', main: true, href: '/וואטסאפ-עסקי' },
-      { icon: '📞', title: 'טלפוניה', desc: 'שיחות נכנסות ויוצאות, הקלטות, סיכום AI ושיוך אוטומטי ללקוח. לא ענו? יוצאת הודעת וואטסאפ.', href: '/טלפוניה-וואטסאפ' },
-      { icon: '✉️', title: 'SMS', desc: 'הודעות SMS וקודי אימות מאותה מערכת, כשהלקוח לא בוואטסאפ.' },
-      { icon: '📸', title: 'Facebook ו-Instagram', desc: 'הודעות פרטיות ותגובות לפוסטים בתיבה אחת, עם מענה AI, כפתורים ואוטומציות.' },
+      { icon: '💬', title: 'וואטסאפ', desc: 'בוט תפריטים ובוט AI, דיוור, CRM וריבוי נציגים על ה-API הרשמי של Meta.', main: true, href: '/וואטסאפ-עסקי' },
+      { icon: '📞', title: 'בוט AI בטלפון', desc: 'בוט שעונה לשיחות נכנסות בקול טבעי בעברית, לפי מאגר הידע של העסק, ומעביר לנציג כשצריך. בנוסף: שיחות יוצאות, הקלטות, סיכום AI ושיוך אוטומטי ללקוח.', href: '/טלפוניה-וואטסאפ' },
+      { icon: '📘', title: 'בוט AI ב-Facebook', desc: 'הבוט עונה להודעות ב-Messenger ולתגובות בפוסטים של הדף — עם כפתורים ואוטומציות, בתיבה אחת עם שאר הערוצים. זמין מחבילת פרימיום.' },
+      { icon: '📸', title: 'בוט AI ב-Instagram', desc: 'הבוט עונה להודעות פרטיות ולתגובות בפוסטים באינסטגרם, ומעביר לנציג כשצריך. זמין מחבילת פרימיום.' },
+      { icon: '✉️', title: 'מייל ו-SMS', desc: 'דיוור במייל, הודעות SMS וקודי אימות מאותה מערכת, כשהלקוח לא בוואטסאפ.' },
       { icon: '🌐', title: 'צ׳אט בוט באתר', desc: 'ווידג׳ט עם תפריטים ו-AI שמעביר את השיחה לנציג, והיא ממשיכה בתיבה המשותפת.' },
     ],
     whyTitle: '💡 למה גמבוט?',
@@ -71,7 +82,7 @@ const DATA = {
       { q: 'כמה עולה השירות?', a: 'התוכניות מתחילות מ-₪179/חודש. מחיר סופי תלוי בפיצ׳רים ובנפח ההודעות. דברו איתנו להצעה אישית.' },
       { q: 'כמה זמן לוקח להקים את המערכת?', a: 'יצירת חשבון — 5 דקות. בוט מלא ואוטומציות — יום עד שבוע. אנחנו מלווים לאורך כל הדרך.' },
       { q: 'האם יש תמיכה בעברית?', a: 'כן! כל הממשק בעברית, תמיכה טכנית בעברית ומדריכים מפורטים.' },
-      { q: 'האם גמבוט עובד רק עם וואטסאפ?', a: 'וואטסאפ הוא הלב של גמבוט, ובנוסף אפשר לנהל באותה מערכת טלפוניה (שיחות נכנסות ויוצאות עם הקלטות), הודעות SMS, הודעות ותגובות ב-Facebook וב-Instagram עם מענה AI ואוטומציות, וצ׳אט בוט באתר. כל הערוצים מגיעים לאותה תיבת שיחות, לאותו CRM ולאותן אוטומציות.' },
+      { q: 'האם גמבוט עובד רק עם וואטסאפ?', a: 'וואטסאפ הוא הלב של גמבוט, ובנוסף אפשר להפעיל באותה מערכת בוט AI בטלפון (עונה לשיחות נכנסות ומעביר לנציג), הודעות SMS, הודעות ותגובות ב-Facebook וב-Instagram עם מענה AI ואוטומציות, וצ׳אט בוט באתר. כל הערוצים מגיעים לאותה תיבת שיחות, לאותו CRM ולאותן אוטומציות. חיבור Facebook ו-Instagram זמין מחבילת פרימיום ומעלה.' },
     ],
     ourFeaturesTitle: '🛠️ הפיצ׳רים שלנו',
     ourFeaturesDesc: 'כל הכלים שצריכים לנהל את הלקוחות, המכירות והשירות — ישירות מוואטסאפ',
@@ -100,7 +111,16 @@ const DATA = {
   en: {
     badge: '🏆 Official Meta Partner in Israel',
     heroTitle: ['Gambot — Leading ', 'WhatsApp API', ' Platform in Israel'],
-    heroDesc: 'Gambot is Israel\'s #1 WhatsApp Business API platform. AI Bot, Automation, Campaigns & 24/7 Customer Service — all without code. Plus phone, SMS, Facebook & Instagram DMs and a website chatbot in the same inbox. Official Meta Partner.',
+    heroDesc: 'Gambot is Israel\'s #1 WhatsApp Business API platform. AI Bot, Automation, Campaigns & 24/7 Customer Service — all without code. The bot answers your customers on every channel — WhatsApp, phone calls, Facebook and Instagram — and every conversation lands in the same inbox. Official Meta Partner.',
+    heroChannelsLabel: 'Every communication channel your business needs — in one place, with an AI bot on each:',
+    heroChannels: [
+      { icon: '💬', label: 'WhatsApp' },
+      { icon: '📞', label: 'Phone' },
+      { icon: '📘', label: 'Facebook' },
+      { icon: '📸', label: 'Instagram' },
+      { icon: '✉️', label: 'Email' },
+      { icon: '🌐', label: 'Website chat' },
+    ],
     ctaPrimary: '🚀 Start Free Trial — 1 Month',
     ctaSecondary: '📞 Book a Demo',
     stats: [
@@ -127,15 +147,16 @@ const DATA = {
       { href: '/ניהול-משימות', icon: '📋', title: 'Task Management', desc: 'Create, assign and track tasks — directly from WhatsApp' },
       { href: '/חשבוניות-דיגיטליות', icon: '🧾', title: 'Digital Invoices', desc: 'Generate Tax Authority approved invoices — send via WhatsApp' },
       { href: '/דיווח-שעות-עובדים', icon: '⏱️', title: 'Time Tracking', desc: 'Employees clock in/out on WhatsApp — monthly reports included' },
-      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: 'Telephony + WhatsApp', desc: 'Missed call? Auto WhatsApp message. Call recording & tracking' },
+      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: 'AI Phone Bot + WhatsApp', desc: 'The bot answers inbound calls in natural voice. Missed call? Auto WhatsApp message. Call recording & tracking' },
     ],
-    channelsTitle: '🧩 WhatsApp at the center — every other channel in the same inbox',
-    channelsDesc: 'Start with WhatsApp and add channels without a new system: the same inbox, CRM, AI and automations',
+    channelsTitle: '🧩 An AI bot on every channel — WhatsApp, phone, Facebook, Instagram and more, in one inbox',
+    channelsDesc: 'The same bot, knowledge base, CRM and automations — across every communication channel your business needs, in one place',
     channels: [
       { icon: '💬', title: 'WhatsApp', desc: 'Menu and AI bots, campaigns, CRM and multi-agent inbox on Meta\'s official API.', main: true, href: '/whatsapp-business' },
-      { icon: '📞', title: 'Telephony', desc: 'Inbound and outbound calls, recordings, AI summaries and automatic customer matching. Missed call? A WhatsApp message goes out.', href: '/whatsapp-telephony' },
-      { icon: '✉️', title: 'SMS', desc: 'SMS messages and verification codes from the same system, for customers who are not on WhatsApp.' },
-      { icon: '📸', title: 'Facebook & Instagram', desc: 'Direct messages and post comments in one inbox, with AI replies, buttons and automations.' },
+      { icon: '📞', title: 'AI bot on the phone', desc: 'A bot that answers inbound calls in natural Hebrew voice, based on your business knowledge base, and hands off to an agent when needed. Plus outbound calls, recordings, AI summaries and automatic customer matching.', href: '/whatsapp-telephony' },
+      { icon: '📘', title: 'AI bot on Facebook', desc: 'The bot answers Messenger messages and comments on your Page posts — with buttons and automations, in one inbox with all other channels. Available from the Premium plan.' },
+      { icon: '📸', title: 'AI bot on Instagram', desc: 'The bot answers direct messages and comments on your Instagram posts, and hands off to an agent when needed. Available from the Premium plan.' },
+      { icon: '✉️', title: 'Email & SMS', desc: 'Email campaigns, SMS messages and verification codes from the same system, for customers who are not on WhatsApp.' },
       { icon: '🌐', title: 'Website chatbot', desc: 'A widget with menus and AI that hands the conversation to an agent, and it continues in the shared inbox.' },
     ],
     whyTitle: '💡 Why Gambot?',
@@ -162,7 +183,7 @@ const DATA = {
       { q: 'How much does the service cost?', a: 'Plans start from ₪179/month. Final price depends on features and message volume. Talk to us for a personal quote.' },
       { q: 'How long does setup take?', a: 'Account creation — 5 minutes. Full bot and automations — one day to one week. We guide you every step of the way.' },
       { q: 'Is there Hebrew support?', a: 'Yes! The entire interface is in Hebrew, technical support in Hebrew and detailed guides.' },
-      { q: 'Does Gambot work only with WhatsApp?', a: 'WhatsApp is the core of Gambot. On top of it you can manage telephony (inbound and outbound calls with recordings), SMS, Facebook and Instagram messages and comments with AI replies and automations, and a website chatbot in the same system. Every channel lands in the same inbox, CRM and automations.' },
+      { q: 'Does Gambot work only with WhatsApp?', a: 'WhatsApp is the core of Gambot. On top of it you can run an AI bot on the phone (answers inbound calls and hands off to an agent), SMS, Facebook and Instagram messages and comments with AI replies and automations, and a website chatbot in the same system. Every channel lands in the same inbox, CRM and automations. Facebook and Instagram are available from the Premium plan and up.' },
     ],
     ourFeaturesTitle: '🛠️ Our Features',
     ourFeaturesDesc: 'All the tools needed to manage customers, sales and service — directly from WhatsApp',
@@ -243,7 +264,7 @@ const SCHEMA = {
       url: 'https://gambot.co.il',
       offers: { '@type': 'Offer', price: '179', priceCurrency: 'ILS', priceValidUntil: '2026-12-31' },
       description: 'Gambot — WhatsApp Business API platform with AI chatbot, automation, campaigns, CRM and customer service.',
-      featureList: 'WhatsApp AI Bot, Automation, Campaigns, CRM, Lead Management, Appointment Scheduling, Digital Invoices, Telephony, SMS, Facebook and Instagram DMs and comments with AI, Website chatbot, Shared omnichannel inbox',
+      featureList: 'WhatsApp AI Bot, Automation, Campaigns, CRM, Lead Management, Appointment Scheduling, Digital Invoices, AI phone bot (telephony), SMS, Facebook and Instagram DMs and comments with AI bot, Website chatbot, Shared omnichannel inbox',
     },
   ],
 };
@@ -265,6 +286,12 @@ export default function HomeContent() {
             {d.heroTitle[0]}<span className={styles.highlight}>{d.heroTitle[1]}</span>{d.heroTitle[2]}
           </h1>
           <p className={styles.heroDesc}>{d.heroDesc}</p>
+          <p className={styles.heroChannelsLabel}>{d.heroChannelsLabel}</p>
+          <ul className={styles.heroChannels}>
+            {d.heroChannels.map((c) => (
+              <li key={c.label}><span aria-hidden="true">{c.icon}</span> {c.label}</li>
+            ))}
+          </ul>
           <div className={styles.heroCta}>
             <a href="https://gambot.co.il/OnboardingProcess" className={styles.btnPrimary} target="_blank" rel="noopener noreferrer">
               {d.ctaPrimary}
@@ -405,6 +432,9 @@ export default function HomeContent() {
           </div>
         </div>
       </section>
+
+      {/* Customers + reviews (renders nothing until real entries are added to src/lib/customers.js) */}
+      <SocialProof isHe={isHe} />
 
       {/* Secure Area — returning customer login widget */}
       <SecureAreaWidget isHe={isHe} />

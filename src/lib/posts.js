@@ -12382,6 +12382,9 @@ const posts = [
   <li><strong>הודעה קולית או מדיה שהלקוח שולח</strong> — תמלול וניתוח, צורך יותר מהודעת טקסט.</li>
   <li><strong>החלטות AI בתוך בוטומציות, דוחות AI והקופיילוט</strong> — נמדדים לפי השימוש בפועל. שאלות עזרה בקופיילוט חינמיות.</li>
   <li><strong>יצירת מדיה AI</strong> (תמונה/נכס) — צורכת יותר מתשובת טקסט.</li>
+  <li><strong>Facebook Messenger, Instagram ותגובות בפוסטים</strong> — מענה ה‑AI להודעות ולתגובות יורד מאותה מכסה, כמו תשובת בוט בוואטסאפ.</li>
+  <li><strong>סוכן ה‑AI בפגישות (Zoom / Teams / Meet)</strong> — התמלול והסיכום יורדים מהקרדיטים. אם הסוכן מקליט את הפגישה, ההקלטה תופסת גם מקום בשטח האחסון של החבילה.</li>
+  <li><strong>שיחות טלפון</strong> — סיכום, תמלול ובוט ה‑AI בטלפון יורדים מהקרדיטים. הדקות עצמן והמספר מחויבים לפי מחירון הטלפוניה.</li>
 </ul>
 
 <h2>🔧 איך מקבלים יותר הודעות מאותה מכסה</h2>
@@ -12473,6 +12476,9 @@ const posts = [
   <li><strong>Voice notes or media sent by the customer</strong> — transcription and analysis, uses more than a text message.</li>
   <li><strong>AI decisions inside botomations, AI reports and the Copilot</strong> — measured by actual usage. Copilot help questions are free.</li>
   <li><strong>AI media generation</strong> (image/asset) — uses more than a text reply.</li>
+  <li><strong>Facebook Messenger, Instagram and post comments</strong> — the AI reply to messages and comments is deducted from the same allowance, just like a WhatsApp bot reply.</li>
+  <li><strong>The AI meeting agent (Zoom / Teams / Meet)</strong> — transcription and summary are deducted from your credits. If the agent records the meeting, the recording also uses your plan's file-storage quota.</li>
+  <li><strong>Phone calls</strong> — call summary, transcription and the AI phone bot are deducted from your credits. The call minutes and the number themselves are billed by the telephony price list.</li>
 </ul>
 
 <h2>🔧 How to Get More Messages from the Same Allowance</h2>
@@ -12950,6 +12956,7 @@ const posts = [
 <h2>🚫 מה לא נספר</h2>
 <ul>
   <li><strong>הודעות מהאפליקציה של גמבוט</strong> — שיחות, בוטים וקמפיינים שמופעלים מהממשק כלולים במכסת השיחות של החבילה.</li>
+  <li><strong>הודעות ותגובות Facebook / Instagram ושיחות טלפון</strong> — כשהן מטופלות בתוך גמבוט (תיבת הצ׳אט, בוט, מענה אוטומטי) הן אינן קרדיטי API/MCP. בהן יורד רק מענה ה‑AI, מקרדיטי ה‑AI, ושיחות הטלפון מחויבות לפי מחירון הטלפוניה.</li>
   <li><strong>בקשות שנכשלו</strong> — מפתח לא תקין, שגיאת ולידציה או שגיאת שרת. משלמים רק על מה שהצליח.</li>
   <li><strong>ניסיונות חוזרים</strong> — הודעה שהועברה אליכם פעם אחת נספרת פעם אחת, גם אם ה‑endpoint שלכם היה למטה והיינו צריכים לנסות שוב.</li>
   <li><strong>עמלות Meta</strong> — עמלות WhatsApp על שיחות והודעות תבנית מחויבות בנפרד, לפי סוג השיחה והמדינה, ואינן חלק מהקרדיטים.</li>
@@ -13066,6 +13073,7 @@ const posts = [
 <h2>🚫 What is not counted</h2>
 <ul>
   <li><strong>Messages from the Gambot app</strong> — conversations, bots and campaigns launched from the interface are covered by your plan's conversation quota.</li>
+  <li><strong>Facebook / Instagram messages and comments, and phone calls</strong> — when handled inside Gambot (inbox, bot, auto-reply) they are not API/MCP credits. Only the AI reply is deducted, from your AI credits, and phone calls are billed by the telephony price list.</li>
   <li><strong>Failed requests</strong> — an invalid key, a validation error or a server error. You only pay for what succeeded.</li>
   <li><strong>Retries</strong> — a message forwarded to you once is counted once, even if your endpoint was down and we had to try again.</li>
   <li><strong>Meta fees</strong> — WhatsApp conversation and template fees are billed separately by conversation type and country, and are not part of the credits.</li>

@@ -37,6 +37,14 @@ const TEXT = {
         en: 'API/MCP credits are a separate pool for external-interface usage: an outgoing message = 1 credit, API broadcast = 1 credit per recipient, 4 incoming messages forwarded to you = 1 credit; status updates and management calls are free. The monthly quota is included in your plan; overage is billed by plan: ₪0.08 / ₪0.04 / ₪0.02 per credit (Basic / Mid / Large).',
         he: 'קרדיטים API/MCP הם מאגר נפרד לשימוש בממשק החיצוני: הודעה יוצאת = קרדיט אחד, דיוור דרך ה‑API = קרדיט לנמען, 4 הודעות נכנסות שהועברו אליכם = קרדיט אחד; עדכוני סטטוס וקריאות ניהול חינם. המכסה החודשית כלולה בחבילה; חריגה מחויבת לפי החבילה: ₪0.08 / ₪0.04 / ₪0.02 לקרדיט (בסיסית / אמצעית / גדולה).',
     },
+    channels: {
+        en: 'Connect several sources to the same chats inbox: WhatsApp, Facebook Messenger and Instagram DMs. Gambot can also auto-reply to comments on your Facebook / Instagram posts. Available from the Premium plan and up. AI replies on these channels are deducted from your monthly AI credits.',
+        he: 'אפשר לחבר כמה מקורות לאותם צ׳אטים: וואטסאפ, Facebook Messenger והודעות Instagram. גמבוט יכול גם לענות אוטומטית לתגובות בפוסטים בפייסבוק ובאינסטגרם. זמין מחבילת פרימיום ומעלה. מענה ה‑AI בערוצים אלה יורד מקרדיטי ה‑AI החודשיים.',
+    },
+    meetingAgent: {
+        en: 'An AI agent that joins your Zoom / Teams / Google Meet meetings, transcribes them and saves an AI summary in Gambot. Available from the Premium plan and up. Usage is deducted from your monthly AI credits, and if the agent records the meeting, the recording also uses your file-storage quota.',
+        he: 'סוכן AI שמצטרף לפגישות Zoom / Teams / Google Meet, מתמלל ושומר סיכום AI בגמבוט. זמין מחבילת פרימיום ומעלה. השימוש יורד מקרדיטי ה‑AI החודשיים, ואם הסוכן מקליט את הפגישה — ההקלטה תופסת גם מקום בשטח האחסון של הקבצים.',
+    },
 };
 
 /**
@@ -44,6 +52,8 @@ const TEXT = {
  */
 export function getFeatureInfo(feature, lang) {
     const l = lang === 'en' ? 'en' : 'he';
+    if (/Facebook Messenger|Facebook \/ Instagram/i.test(feature)) return { text: TEXT.channels[l], href: null, linkLabel: null };
+    if (/Zoom/i.test(feature)) return { text: TEXT.meetingAgent[l], href: null, linkLabel: null };
     const isConversations = /שיחות[\s\S]*בחודש/.test(feature) || /conversations\s*(per month|\/\s*month)/i.test(feature);
     const isBroadcast = /הודעות דיוור/.test(feature) || /broadcast messages/i.test(feature);
     const isAiResponses = /תגובות\s*AI/i.test(feature) || /AI responses/i.test(feature);

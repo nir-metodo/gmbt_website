@@ -639,7 +639,7 @@
   </url>
   <url>
     <loc>https://gambot.co.il/privacy/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
@@ -663,7 +663,13 @@
   </url>
   <url>
     <loc>https://gambot.co.il/privacy/en/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://gambot.co.il/data-deletion/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>
