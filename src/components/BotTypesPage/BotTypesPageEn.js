@@ -146,7 +146,7 @@ function MiniLeadForm({ source = 'bot-types-en' }) {
         window.gtag('event', 'generate_lead', { event_category: 'lead_form', event_label: source });
         window.gtag('event', 'conversion', { send_to: 'AW-18018385768/zoGcCMK4-IwcEOj-6o9D', value: 1.0, currency: 'ILS' });
       }
-      window.location.href = '/thank-you';
+      window.location.href = '/תודה?lang=en';
     } catch { setStatus('error'); }
   };
   return (

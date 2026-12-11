@@ -215,7 +215,7 @@ export default function Footer() {
             <div className={styles.seoLinksRow}>
               <Link href="/PriceList/">מחירון</Link>
               <Link href="/PriceList/OnboardingServices/">שירותי הטמעה</Link>
-              <Link href="/whatsapp-api-pricing/">עלות הודעות WhatsApp</Link>
+              <Link href="/PriceList/MetaPricing/">עלות הודעות WhatsApp</Link>
               <Link href="/blog/">בלוג</Link>
               <Link href="/guide/">מדריך למשתמש</Link>
             </div>

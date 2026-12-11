@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { AI_MODELS, AI_PLANS, AI_CREDIT_TIERS, CREDITS_BATCH, recommendPlan } from '@/lib/aiCreditTiers';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Gambot Credit Calculator — token-based credit model: a bot message costs credits according to the
@@ -8,17 +9,8 @@ import { useMemo, useState } from 'react';
 // (conservative) for any model. Keep in sync with the blog table.
 // Non-bot rows (voice/report/copilot/media/proactive) keep flat estimates.
 
-// value → credits per average bot message
-const MODELS = [
-  { value: 'gpt-6-luna', he: 'ChatGPT · GPT-6 Luna — מומלץ', en: 'ChatGPT · GPT-6 Luna — recommended', credits: 8.4 },
-  { value: 'gpt-5-mini', he: 'ChatGPT · GPT-5 mini', en: 'ChatGPT · GPT-5 mini', credits: 8.4 },
-  { value: 'claude-haiku-5-5', he: 'Claude · Haiku 5.5', en: 'Claude · Haiku 5.5', credits: 8.4 },
-  { value: 'gemini-3.5-flash-lite', he: 'Gemini 3.5 Flash-Lite', en: 'Gemini 3.5 Flash-Lite', credits: 10.4 },
-  { value: 'gpt-6.1-terra', he: 'ChatGPT · GPT-6.1 Terra — חזק', en: 'ChatGPT · GPT-6.1 Terra — strong', credits: 25.6 },
-  { value: 'gemini-3.6-flash', he: 'Gemini 3.6 Flash', en: 'Gemini 3.6 Flash', credits: 38.4 },
-  { value: 'claude-sonnet-5-5', he: 'Claude · Sonnet 5.5 — יקר', en: 'Claude · Sonnet 5.5 — expensive', credits: 46 },
-  { value: 'claude-opus-5-5', he: 'Claude · Opus 5.5 — הכי יקר', en: 'Claude · Opus 5.5 — most expensive', credits: 92 },
-];
+// value → credits per average bot message (shared with the price-list AI calculator)
+const MODELS = AI_MODELS;
 const creditsForModel = (model) => (MODELS.find((m) => m.value === model) || MODELS[0]).credits;
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -99,21 +91,11 @@ const ACTIONS = [
   },
 ];
 
-// Monthly plan prices (₪, ex-VAT) mirror the pricing page so the recommendation can compare the
-// TRUE monthly cost of each option (base plan + add-on banks for any overage), not just credit
-// coverage — that's how we know when stacking banks on a small plan is more expensive than simply
-// moving up a tier.
-const PLANS = [
-  { name: 'Growth',   credits: 2500,  price: 179 },
-  { name: 'Pro',      credits: 8000,  price: 359 },
-  { name: 'Business', credits: 15000, price: 645 },
-];
-const ADDON_CREDITS = 500;
-const ADDON_PRICE = 39;
-// Enterprise is a custom tier with no public price. Once the cheapest plan + add-on banks would
-// cost at least this much per month, it's no longer worth stacking banks — recommend a tailored
-// Enterprise package instead. Tunable business threshold.
-const ENTERPRISE_PRICE = 1000;
+// Plans (included credits + monthly price, ex-VAT) and the volume-tier add-on pricing live in @/lib/aiCreditTiers,
+// mirroring the pricing page and the backend billing. The recommendation compares the TRUE monthly cost of each
+// plan (base + tiered extra credits) and falls back to a custom Enterprise package when even Business can't cover it.
+const PLANS = AI_PLANS;
+const tierTail = AI_CREDIT_TIERS.slice(1).map((x) => x.price).join(' / '); // "25 / 15 / 10"
 
 const fmt = (n) => Number(n).toLocaleString();
 
@@ -148,25 +130,7 @@ export default function CreditCalculator({ lang = 'he' }) {
 
   const total = rows.reduce((s, r) => s + r.credits, 0);
 
-  const recommended = useMemo(() => {
-    // Price out covering `total` on EACH plan = base price + add-on banks for the overage.
-    const priced = PLANS.map((p) => {
-      const extra = Math.max(0, total - p.credits);
-      const batches = Math.ceil(extra / ADDON_CREDITS);
-      const addonPrice = batches * ADDON_PRICE;
-      return { plan: p, extra, addonPrice, cost: p.price + addonPrice };
-    });
-    // Cheapest TRUE monthly cost wins — so we never suggest stacking banks on a small plan when
-    // simply moving up a tier is the same price or cheaper.
-    priced.sort((a, b) => a.cost - b.cost || a.plan.credits - b.plan.credits);
-    const best = priced[0];
-    // Overage territory: once even the cheapest option reaches Enterprise-level spend, a custom
-    // Enterprise package is the right move instead of piling on add-on banks.
-    if (best.cost >= ENTERPRISE_PRICE) {
-      return { enterprise: true, plan: { name: 'Enterprise' }, extra: best.extra, addonPrice: best.addonPrice, cost: best.cost };
-    }
-    return { enterprise: false, ...best };
-  }, [total]);
+  const recommended = useMemo(() => recommendPlan(total), [total]);
 
   const setModelFor = (key, v) => setModels((prev) => ({ ...prev, [key]: v }));
   const setQtyFor = (key, v) =>
@@ -278,22 +242,26 @@ export default function CreditCalculator({ lang = 'he' }) {
           </div>
         </div>
 
-        {/* Enterprise: stacking add-on banks would cost as much as a tailored package — move up. */}
+        {/* Enterprise: even Business + the max self-serve extra credits can't cover this volume. */}
         {recommended.enterprise && (
           <div style={S.extra}>
             {t(
-              `הצריכה גבוהה — חבילה + בנקים נוספים תעלה ≈ ₪${fmt(recommended.cost)}/חודש ועוברת את הכדאיות של חבילת Enterprise מותאמת. עדיף לעבור ל‑Enterprise.`,
-              `High usage — a plan + add‑on banks would cost ≈ ₪${fmt(recommended.cost)}/mo, past the point where a tailored Enterprise package makes sense. Better to move to Enterprise.`
+              `הצריכה גבוהה מהתקרה העצמית של Business (חבילה + קרדיטים נוספים ≈ ₪${fmt(recommended.cost)}/חודש). לכמויות כאלה נבנה חבילת Enterprise מותאמת.`,
+              `Usage is above the self-serve limit of Business (plan + extra credits ≈ ₪${fmt(recommended.cost)}/mo). For volumes like this we build a tailored Enterprise package.`
             )}
           </div>
         )}
 
-        {/* Non-enterprise overage: show the add-on banks needed on the recommended plan. */}
+        {/* Non-enterprise overage: extra credits on the recommended plan, priced in volume tiers. */}
         {!recommended.enterprise && recommended.extra > 0 && (
           <div style={S.extra}>
             {t(
-              `חריגה של ${fmt(recommended.extra)} קרדיטים מעבר ל‑${recommended.plan.name} — תוספת ≈ ₪${fmt(recommended.addonPrice)}/חודש (₪${ADDON_PRICE} לכל ${ADDON_CREDITS} קרדיטים).`,
-              `${fmt(recommended.extra)} credits over ${recommended.plan.name} — add‑on ≈ ₪${fmt(recommended.addonPrice)}/month (₪${ADDON_PRICE} per ${ADDON_CREDITS} credits).`
+              `חריגה של ${fmt(recommended.extra)} קרדיטים מעבר ל‑${recommended.plan.name} — תוספת ≈ ₪${fmt(recommended.addonPrice)}/חודש לפי מחיר מדרגות (₪${AI_CREDIT_TIERS[0].price} לכל ${CREDITS_BATCH} הראשונים, ואז ₪${tierTail} לכל ${CREDITS_BATCH} ככל שהכמות גדלה).`,
+              `${fmt(recommended.extra)} credits over ${recommended.plan.name} — extra ≈ ₪${fmt(recommended.addonPrice)}/month at volume-tier pricing (₪${AI_CREDIT_TIERS[0].price} per ${CREDITS_BATCH} for the first batches, then ₪${tierTail} per ${CREDITS_BATCH} as volume grows).`
+            )}
+            {recommended.charge.flat > recommended.addonPrice && t(
+              ` חיסכון של ₪${fmt(recommended.charge.flat - recommended.addonPrice)} לעומת מחיר קבוע.`,
+              ` You save ₪${fmt(recommended.charge.flat - recommended.addonPrice)} vs. a flat price.`
             )}
           </div>
         )}

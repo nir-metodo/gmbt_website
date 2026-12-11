@@ -30,7 +30,7 @@ const TEXT = {
         he: 'טוקנים כלליים AI מפעילים פעולות AI מתקדמות מעבר לתשובות — הודעות פרואקטיביות, בניית דוחות, ניתוח נתונים וסיכומים חכמים. כל פעולה צורכת טוקנים לפי גודלה.',
     },
     credits: {
-        en: 'AI credits are one unified pool for ALL AI usage — bot replies plus proactive messages, reports, analysis and summaries. Each action draws credits by the model used and its size; heavier/premium usage costs more. Extra: ₪39 per 500 credits.',
+        en: 'AI credits are one unified pool for ALL AI usage — bot replies plus proactive messages, reports, analysis and summaries. Each action draws credits by the model used and its size; heavier/premium usage costs more. Extra: ₪39 per 500 credits, dropping in volume tiers (₪25 / ₪15 / ₪10 per 500 as usage grows).',
         he: 'קרדיטים AI הם מאגר אחד מאוחד לכל שימושי ה‑AI — תשובות הבוט וגם הודעות פרואקטיביות, דוחות, ניתוח וסיכומים. כל פעולה צורכת קרדיטים לפי המודל והגודל; שימוש כבד/מודל יקר עולה יותר. תוספת: ₪39 לכל 500 קרדיטים.',
     },
     apiMcp: {
@@ -41,9 +41,10 @@ const TEXT = {
         en: 'Connect several sources to the same chats inbox: WhatsApp, Facebook Messenger and Instagram DMs. Gambot can also auto-reply to comments on your Facebook / Instagram posts. Available from the Premium plan and up. AI replies on these channels are deducted from your monthly AI credits.',
         he: 'אפשר לחבר כמה מקורות לאותם צ׳אטים: וואטסאפ, Facebook Messenger והודעות Instagram. גמבוט יכול גם לענות אוטומטית לתגובות בפוסטים בפייסבוק ובאינסטגרם. זמין מחבילת פרימיום ומעלה. מענה ה‑AI בערוצים אלה יורד מקרדיטי ה‑AI החודשיים.',
     },
+    // Condensed version of the "Paprika" section (#paprika) in blog post 44 — keep the numbers in sync with the article.
     meetingAgent: {
-        en: 'An AI agent that joins your Zoom / Teams / Google Meet meetings, transcribes them and saves an AI summary in Gambot. Available from the Premium plan and up. Usage is deducted from your monthly AI credits, and if the agent records the meeting, the recording also uses your file-storage quota.',
-        he: 'סוכן AI שמצטרף לפגישות Zoom / Teams / Google Meet, מתמלל ושומר סיכום AI בגמבוט. זמין מחבילת פרימיום ומעלה. השימוש יורד מקרדיטי ה‑AI החודשיים, ואם הסוכן מקליט את הפגישה — ההקלטה תופסת גם מקום בשטח האחסון של הקבצים.',
+        en: 'Paprika — the AI agent that joins your Zoom / Teams / Google Meet meetings, transcribes and summarizes them. Available from the Premium plan and up. Usage: about 9.4 AI credits per meeting minute — joining bot, transcription and summary (≈ 280 credits for a half-hour meeting) — deducted from your monthly AI credits. By default only the transcript and summary are kept — no recording and no storage used; if you choose to keep a video recording it takes about 150–175 MB per hour of your storage quota.',
+        he: 'Paprika — סוכן ה‑AI שמצטרף לפגישות Zoom / Teams / Google Meet, מתמלל ומסכם. זמין מחבילת פרימיום ומעלה. צריכה: כ‑9.4 קרדיטי AI לדקת פגישה — הבוט המצטרף, התמלול והסיכום (≈ 280 קרדיטים לפגישה של חצי שעה), מתוך קרדיטי ה‑AI החודשיים. כברירת מחדל נשמרים רק תמלול וסיכום — בלי הקלטה ובלי צריכת אחסון; אם בוחרים לשמור הקלטת וידאו היא תופסת כ‑150–175 MB לשעה ממכסת האחסון.',
     },
 };
 
@@ -53,7 +54,9 @@ const TEXT = {
 export function getFeatureInfo(feature, lang) {
     const l = lang === 'en' ? 'en' : 'he';
     if (/Facebook Messenger|Facebook \/ Instagram/i.test(feature)) return { text: TEXT.channels[l], href: null, linkLabel: null };
-    if (/Zoom/i.test(feature)) return { text: TEXT.meetingAgent[l], href: null, linkLabel: null };
+    if (/Zoom/i.test(feature)) {
+        return { text: TEXT.meetingAgent[l], href: `${BLOG.ai[l]}#paprika`, linkLabel: l === 'en' ? 'Learn more — Paprika in the credits guide →' : 'להרחבה — Paprika במדריך הטוקנים ←' };
+    }
     const isConversations = /שיחות[\s\S]*בחודש/.test(feature) || /conversations\s*(per month|\/\s*month)/i.test(feature);
     const isBroadcast = /הודעות דיוור/.test(feature) || /broadcast messages/i.test(feature);
     const isAiResponses = /תגובות\s*AI/i.test(feature) || /AI responses/i.test(feature);

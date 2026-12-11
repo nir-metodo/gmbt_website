@@ -1,15 +1,19 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import styles from './BlogPostContent.module.css';
 import LeadForm from '@/components/LeadForm/LeadForm';
 import posts, { getSeoUrl } from '@/lib/posts';
 import { useLanguage } from '@/contexts/LanguageContext';
 import CreditCalculator from '@/components/Blog/CreditCalculator';
+import AiVolumePricing from '@/components/Pricing/AiVolumePricing';
+import MeetingAgentPricing from '@/components/Pricing/MeetingAgentPricing';
 
 
 export default function BlogPostContent({ post }) {
   const { currentLanguage } = useLanguage();
+  const router = useRouter();
   const lang = currentLanguage || 'he';
   const dir = lang === 'he' ? 'rtl' : 'ltr';
 
@@ -25,6 +29,20 @@ export default function BlogPostContent({ post }) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Deep links such as /blog/44/…#paprika: the visitor's language is resolved client-side after mount
+  // (ClientLayout → LangSync), so the article body can be swapped after the browser's native hash-scroll
+  // already happened. Re-align to the anchor once the final-language content is rendered.
+  useEffect(() => {
+    let id = '';
+    try { id = decodeURIComponent((window.location.hash || '').slice(1)); } catch { /* malformed hash */ }
+    if (!id) return undefined;
+    const timer = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: 'start' });
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [lang, post.id]);
 
   const loc = (val) => (val && typeof val === 'object' ? val[lang] || val.he || val.en || '' : val || '');
   // FAQ items may use either { question, answer } or { q, a } keys
@@ -179,6 +197,13 @@ export default function BlogPostContent({ post }) {
           )}
 
           {/* Interactive credit calculator — only on the Gambot Tokens/Credits guide (post 44) */}
+          {post.id === 44 && (
+            <div className="pl-embed" dir={dir}>
+              {/* The same two calculators as the price list (AI messages by volume; Paprika meetings) — open here, closed there. */}
+              <AiVolumePricing onSignup={() => router.push('/OnboardingProcess')} collapsible defaultOpen />
+              <MeetingAgentPricing onSignup={() => router.push('/OnboardingProcess')} collapsible defaultOpen />
+            </div>
+          )}
           {post.id === 44 && <CreditCalculator lang={lang} />}
 
           {/* FAQ Schema */}

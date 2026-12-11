@@ -197,28 +197,28 @@ export default function PublicInvoicePage() {
 
       <div style={styles.container}>
         {/* Header */}
-        <div style={{ ...styles.header, borderBottom: `1px solid ${primaryColor}33` }}>
-          <div style={styles.headerLeft}>
+        <div className="pq-header" style={{ ...styles.header, borderBottom: `1px solid ${primaryColor}33` }}>
+          <div className="pq-brand" style={styles.headerLeft}>
             {branding.logo && (
-              <img src={branding.logo} alt="לוגו" style={styles.logo} />
+              <img className="pq-logo" src={branding.logo} alt="לוגו" style={styles.logo} />
             )}
             <div style={{ background: `${primaryColor}14`, padding: '12px 16px', borderRadius: 10 }}>
-              {branding.companyName && <div style={{ ...styles.companyName, color: primaryColor }}>{branding.companyName}</div>}
-              {branding.companyAddress && <div style={styles.companyDetail}>{branding.companyAddress}</div>}
-              {branding.companyPhone && <div style={styles.companyDetail}>{branding.companyPhone}</div>}
-              {branding.companyEmail && <div style={styles.companyDetail}>{branding.companyEmail}</div>}
-              {(branding.taxId || branding.companyId) && <div style={styles.companyDetail}>ח.פ / ע.מ: {branding.taxId || branding.companyId}</div>}
+              {branding.companyName && <div className="pq-company" style={{ ...styles.companyName, color: primaryColor }}>{branding.companyName}</div>}
+              {branding.companyAddress && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyAddress}</div>}
+              {branding.companyPhone && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyPhone}</div>}
+              {branding.companyEmail && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyEmail}</div>}
+              {(branding.taxId || branding.companyId) && <div className="pq-company-detail" style={styles.companyDetail}>ח.פ / ע.מ: {branding.taxId || branding.companyId}</div>}
             </div>
           </div>
-          <div style={styles.headerRight}>
-            <div style={styles.docTitle}>{docLabel}</div>
+          <div className="pq-meta" style={styles.headerRight}>
+            <div className="pq-doc-title" style={styles.docTitle}>{docLabel}</div>
             {invoice.documentNumber && <div style={styles.docNumber}>מס׳ {stripDocPrefix(invoice.documentNumber)}</div>}
             {invoice.date && <div style={styles.docDate}>תאריך: {invoice.date}</div>}
             {invoice.dueDate && <div style={styles.docDate}>תאריך פירעון: {invoice.dueDate}</div>}
             {(invoice.allocationNumberShort || invoice.allocationNumber) && (
               <div style={styles.docDate}>מספר הקצאה: {invoice.allocationNumberShort || invoice.allocationNumber}</div>
             )}
-            <div style={{ ...styles.statusBadge, background: status.color }}>
+            <div className="pq-badge" style={{ ...styles.statusBadge, background: status.color }}>
               {status.he}
             </div>
           </div>

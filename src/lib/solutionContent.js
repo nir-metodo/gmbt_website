@@ -39,7 +39,7 @@ export const SOLUTIONS = {
         { label: 'דיוור בוואטסאפ', href: '/דיוור-בוואטסאפ/' },
         { label: 'אוטומציה בוואטסאפ (Botomation)', href: '/אוטומציה-בוואטסאפ/' },
         { label: 'איזה סוג בוט מתאים לעסק שלכם?', href: '/סוגי-בוט-וואטסאפ/' },
-        { label: 'מחירי Gambot ו-WhatsApp API', href: '/whatsapp-api-pricing/' },
+        { label: 'מחירי Gambot ו-WhatsApp API', href: '/PriceList/' },
         { label: 'מדריך: בוט לוואטסאפ לעסק — סוגים, מחירים ומה השתנה ב-2026', href: '/מדריך-בוט-לוואטסאפ-לעסק/' },
       ],
       useCases: [
@@ -1111,7 +1111,7 @@ export const SOLUTIONS = {
         { label: 'דיוור חד־פעמי בוואטסאפ — בלי מספר ובלי אימות', href: '/דיוור-חד-פעמי/' },
         { label: 'בוט לוואטסאפ לעסק', href: '/בוט-וואטסאפ/' },
         { label: 'ריבוי נציגים ו-CRM', href: '/מערכת-וואטסאפ-לעסקים/' },
-        { label: 'מחירי Gambot', href: '/whatsapp-api-pricing/' },
+        { label: 'מחירי Gambot', href: '/PriceList/' },
       ],
       useCases: [
         { icon: '🛒', title: 'איקומרס', desc: 'עדכוני מוצרים, מבצעים ועגלות נטושות' },
@@ -1219,7 +1219,7 @@ export const SOLUTIONS = {
       { label: 'בוט AI לוואטסאפ', href: '/בוט-ai-וואטסאפ/' },
       { label: 'ריבוי נציגים ו-CRM בוואטסאפ', href: '/מערכת-וואטסאפ-לעסקים/' },
       { label: 'דיוור בוואטסאפ', href: '/דיוור-בוואטסאפ/' },
-      { label: 'מחירי Gambot', href: '/whatsapp-api-pricing/' },
+      { label: 'מחירי Gambot', href: '/PriceList/' },
     ],
     pageTitle: 'מדריך בוט לוואטסאפ לעסק',
   },
@@ -2255,7 +2255,7 @@ export const SOLUTIONS = {
         { href: '/קמפיינים-בוואטסאפ/', label: 'קמפיינים בוואטסאפ' },
         { href: '/דיוור-חד-פעמי/', label: 'דיוור חד־פעמי — בלי מספר ובלי אימות' },
         { href: '/blog/37/דיוור-חוקי-בוואטסאפ-חוק-הספאם-הסכמות-ואיך-להגן-על-העסק-שלך/', label: 'דיוור חוקי בוואטסאפ — חוק הספאם והסכמות' },
-        { href: '/whatsapp-api-pricing/', label: 'מחירי Gambot' },
+        { href: '/PriceList/', label: 'מחירי Gambot' },
       ],
       pageTitle: 'דיוור קבוע בוואטסאפ',
       article: [

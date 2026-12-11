@@ -771,7 +771,7 @@ const posts = [
       <h3 style="margin: 0 0 20px;">🚀 מוכנים לנצל את השימושים המתקדמים ולהוביל את השוק?</h3>
       <p style="font-size: 20px; margin: 20px 0;"><strong>הצטרפו לעסקים החכמים שכבר מכפילים מכירות עם השימושים המתקדמים של גמבוט!</strong></p>
       <div style="margin: 30px 0;">
-        <a href="/signup" style="background: white; color: #00b894; padding: 20px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">🎯 התחל עם השימושים המתקדמים היום!</a>
+        <a href="/OnboardingProcess/" style="background: white; color: #00b894; padding: 20px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">🎯 התחל עם השימושים המתקדמים היום!</a>
         <a href="/demo" style="background: transparent; border: 3px solid white; color: white; padding: 17px 37px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px;">📞 הזמן הדגמה של הפיצ'רים המתקדמים</a>
       </div>
       <p style="font-size: 16px; margin: 20px 0; opacity: 0.9;">💥 הקמה תוך 48 שעות | 🎁 חודש ניסיון בחינם | 💰 החזר מובטח תוך 60 יום</p>
@@ -945,7 +945,7 @@ const posts = [
       <h3 style="margin: 0 0 20px;">🚀 Ready to Leverage Advanced Uses and Lead the Market?</h3>
       <p style="font-size: 20px; margin: 20px 0;"><strong>Join the smart businesses already doubling sales with Gambot's advanced uses!</strong></p>
       <div style="margin: 30px 0;">
-        <a href="/signup" style="background: white; color: #00b894; padding: 20px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">🎯 Start with Advanced Uses Today!</a>
+        <a href="/OnboardingProcess/" style="background: white; color: #00b894; padding: 20px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">🎯 Start with Advanced Uses Today!</a>
         <a href="/demo" style="background: transparent; border: 3px solid white; color: white; padding: 17px 37px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px;">📞 Book Demo of Advanced Features</a>
       </div>
       <p style="font-size: 16px; margin: 20px 0; opacity: 0.9;">💥 Setup within 48 hours | 🎁 Free trial month | 💰 Guaranteed refund within 60 days</p>
@@ -12296,17 +12296,19 @@ const posts = [
       { q: 'מה זה קרדיט בגמבוט?', a: 'קרדיט הוא יחידת המדידה של שימוש ב‑AI במערכת. כל תשובת AI צורכת קרדיטים לפי המודל שנבחר ולפי כמות המידע שהמודל קרא וכתב. כל חבילה כוללת מכסת קרדיטים חודשית שמתאפסת בתחילת כל חודש.' },
       { q: 'כמה הודעות AI יש בכל חבילה?', a: 'במודל המומלץ (GPT‑6 Luna): Growth (2,500 קרדיטים) כ‑300 הודעות, Pro (8,000) כ‑950, Business (15,000) כ‑1,800. במודל יקר יותר (Claude Sonnet / Opus) מקבלים פחות. הטבלה בכתבה מראה את המספרים לכל מודל.' },
       { q: 'האם המודל שבחרתי משפיע על כמות ההודעות?', a: 'כן. מודל יקר יותר צורך יותר קרדיטים בכל הודעה. GPT‑6 Luna, GPT‑5 mini ו‑Claude Haiku 5.5 הם הזולים ביותר, ומודלים חזקים כמו GPT‑6.1 Terra, Sonnet ו‑Opus צורכים כמה פעמים יותר.' },
-      { q: 'אילו פעולות צורכות קרדיטים?', a: 'תשובות הבוט, תמלול הודעות קוליות ומדיה, החלטות AI בתוך בוטומציות, דוחות AI, הקופיילוט (שאלות עזרה חינמיות) ויצירת מדיה AI.' },
+      { q: 'אילו פעולות צורכות קרדיטים?', a: 'תשובות הבוט, תמלול הודעות קוליות ומדיה, החלטות AI בתוך בוטומציות, דוחות AI, פגישות של Paprika (הבוט המצטרף, תמלול וסיכום), הקופיילוט (שאלות עזרה חינמיות) ויצירת מדיה AI.' },
+      { q: 'כמה קרדיטים ואחסון צורכת פגישה של Paprika (סוכן ה‑AI בפגישות)?', a: 'בממוצע כ‑9.4 קרדיטים לדקת פגישה (≈ 8.7 לבוט המצטרף ולתמלול ו‑0.7 לסיכום ה‑AI) — כ‑280 קרדיטים לפגישה של חצי שעה וכ‑560 לשעה, מאותה מכסת קרדיטים של החבילה. כברירת מחדל נשמרים רק תמלול וסיכום, בלי הקלטה ובלי צריכת אחסון. אם בוחרים לשמור הקלטת וידאו, היא תופסת כ‑150–175 MB לשעה במכסת האחסון של החבילה.' },
       { q: 'איך אני מעריך כמה קרדיטים אצרוך בחודש?', a: 'בחרו מודל, העריכו כמה הודעות בוט צפויות בחודש, והשתמשו בטבלה או במחשבון שבכתבה כדי לראות כמה קרדיטים זה יעלה ואיזו חבילה מתאימה.' },
-      { q: 'מה קורה אם נגמרו הקרדיטים?', a: 'אפשר להוסיף חבילות של 500 קרדיטים ב‑₪39 כל אחת, או לעבור לחבילה גבוהה יותר. ניתן להגדיר תקרת הוצאה חודשית כדי לשלוט בעלות.' }
+      { q: 'מה קורה אם נגמרו הקרדיטים?', a: 'אפשר להוסיף חבילות של 500 קרדיטים, החל מ‑₪39 לחבילה, או לעבור לחבילה גבוהה יותר. המחיר יורד ככל שמוסיפים יותר: ₪39 לכל 500 עד 5,000 קרדיטים נוספים בחודש, ₪25 עד 20,000, ₪15 עד 60,000 ו‑₪10 מעל זה. ניתן להגדיר תקרת הוצאה חודשית כדי לשלוט בעלות.' }
     ],
     en: [
       { q: 'What is a credit in Gambot?', a: 'A credit is the unit that measures AI usage in the system. Every AI reply uses credits according to the chosen model and how much information the model read and wrote. Each plan includes a monthly credit allowance that resets at the start of every month.' },
       { q: 'How many AI messages are in each plan?', a: 'On the recommended model (GPT‑6 Luna): Growth (2,500 credits) about 300 messages, Pro (8,000) about 950, Business (15,000) about 1,800. A more expensive model (Claude Sonnet / Opus) gives fewer. The table in the article shows the numbers for every model.' },
       { q: 'Does the model I choose affect the number of messages?', a: 'Yes. A more expensive model uses more credits per message. GPT‑6 Luna, GPT‑5 mini and Claude Haiku 5.5 are the cheapest, and strong models like GPT‑6.1 Terra, Sonnet and Opus use several times more.' },
-      { q: 'Which actions consume credits?', a: 'Bot replies, voice-note and media transcription, AI decisions inside botomations, AI reports, the Copilot (help questions are free) and AI media generation.' },
+      { q: 'Which actions consume credits?', a: 'Bot replies, voice-note and media transcription, AI decisions inside botomations, AI reports, Paprika meetings (joining bot, transcription and summary), the Copilot (help questions are free) and AI media generation.' },
+      { q: 'How many credits and how much storage does a Paprika meeting (the AI meeting agent) use?', a: 'On average about 9.4 credits per meeting minute (≈ 8.7 for the joining bot and transcription and 0.7 for the AI summary) — roughly 280 credits for a half-hour meeting and 560 for an hour, from the same credit allowance as your plan. By default only the transcript and summary are kept, with no recording and no storage used. If you choose to keep a video recording, it takes about 150–175 MB per hour of your plan\'s storage quota.' },
       { q: 'How do I estimate my monthly credits?', a: 'Pick a model, estimate how many bot messages you expect per month, and use the table or the calculator in the article to see how many credits that costs and which plan fits.' },
-      { q: 'What happens if I run out of credits?', a: 'You can add credit packs of 500 credits for ₪39 each, or move to a higher plan. You can set a monthly spending cap to control the cost.' }
+      { q: 'What happens if I run out of credits?', a: 'You can add credit packs of 500 credits, from ₪39 per pack, or move to a higher plan. The price drops the more you add: ₪39 per 500 up to 5,000 extra credits a month, ₪25 up to 20,000, ₪15 up to 60,000 and ₪10 above that. You can set a monthly spending cap to control the cost.' }
     ]
   },
   content: {
@@ -12338,7 +12340,7 @@ const posts = [
     </tbody>
   </table>
 </div>
-<p style="font-size:0.9rem;color:#64748b;">קרדיטים נוספים: ₪39 ל‑500 קרדיטים (≈ 60 הודעות נוספות במודל המומלץ).</p>
+<p style="font-size:0.9rem;color:#64748b;">קרדיטים נוספים: ₪39 ל‑500 קרדיטים (≈ 60 הודעות נוספות במודל המומלץ), והמחיר יורד במדרגות ככל שהשימוש גדל — ראו הטבלה בהמשך.</p>
 <div style="background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:18px 20px;margin:20px 0;">
   <strong style="color:#0e7490;">הכוונה:</strong>
   <p style="margin:8px 0 0;color:#374151;">חבילת Pro מספיקה לכ‑950 הודעות AI בחודש במודל המומלץ — מתאים לרוב העסקים הקטנים והבינוניים.</p>
@@ -12356,7 +12358,7 @@ const posts = [
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Growth<br><small>2,500</small></th>
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Pro<br><small>8,000</small></th>
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Business<br><small>15,000</small></th>
-        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">תוספת<br><small>500 קרדיטים · ₪39</small></th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">תוספת<br><small>500 קרדיטים · מ‑₪39</small></th>
       </tr>
     </thead>
     <tbody>
@@ -12383,9 +12385,45 @@ const posts = [
   <li><strong>החלטות AI בתוך בוטומציות, דוחות AI והקופיילוט</strong> — נמדדים לפי השימוש בפועל. שאלות עזרה בקופיילוט חינמיות.</li>
   <li><strong>יצירת מדיה AI</strong> (תמונה/נכס) — צורכת יותר מתשובת טקסט.</li>
   <li><strong>Facebook Messenger, Instagram ותגובות בפוסטים</strong> — מענה ה‑AI להודעות ולתגובות יורד מאותה מכסה, כמו תשובת בוט בוואטסאפ.</li>
-  <li><strong>סוכן ה‑AI בפגישות (Zoom / Teams / Meet)</strong> — התמלול והסיכום יורדים מהקרדיטים. אם הסוכן מקליט את הפגישה, ההקלטה תופסת גם מקום בשטח האחסון של החבילה.</li>
+  <li><strong>סוכן ה‑AI בפגישות — Paprika (Zoom / Teams / Meet)</strong> — הפגישה יורדת מהקרדיטים לפי אורכה (כ‑9.4 קרדיטים לדקה: הבוט המצטרף, התמלול והסיכום). הקלטה, אם בחרתם לשמור, תופסת גם מקום בשטח האחסון של החבילה. <a href="#paprika">הפירוט המלא בסעיף Paprika ↓</a></li>
   <li><strong>שיחות טלפון</strong> — סיכום, תמלול ובוט ה‑AI בטלפון יורדים מהקרדיטים. הדקות עצמן והמספר מחויבים לפי מחירון הטלפוניה.</li>
 </ul>
+
+<h2 id="paprika" style="scroll-margin-top:90px;">🎥 Paprika — סוכן ה‑AI בפגישות: איך נצרכים קרדיטים ואחסון</h2>
+<p>Paprika מצטרף לפגישות Zoom / Teams / Google Meet, מתמלל אותן ומפיק סיכום AI עם נקודות עיקריות, החלטות ומשימות. הוא זמין בחבילות Pro ו‑Business. בניגוד לבוט שמשיב ללקוחות, אין כאן בחירת מודל — Paprika פועל על מודל קבוע של גמבוט (GPT‑4o), והצריכה תלויה באורך הפגישה ובכמות הדיבור בה.</p>
+
+<h3>🪙 כמה קרדיטים פגישה צורכת</h3>
+<p>הקרדיטים נמדדים לפי עלות הספקים בפועל: הבוט שמצטרף לפגישה והתמלול (כ‑8.7 קרדיטים לדקה, לפי אורך הפגישה), והסיכום של ה‑AI שנמדד לפי כמה טקסט הוא קרא (התמלול המלא) וכמה כתב (כ‑0.7 קרדיט לדקה, ופגישה פעילה צורכת יותר). כלל אצבע: <strong>כ‑9.4 קרדיטים לכל דקת פגישה</strong>.</p>
+<div style="overflow-x:auto;margin:20px 0;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
+    <thead>
+      <tr style="background:#0369a1;color:#fff;">
+        <th style="padding:12px;text-align:right;border:1px solid #e5e7eb;">אורך הפגישה</th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">קרדיטים לפגישה (≈)</th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">פגישות כאלה במכסת Pro<br><small>8,000</small></th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">פגישות כאלה במכסת Business<br><small>15,000</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:12px;border:1px solid #e5e7eb;">15 דקות</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~141</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~56</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~106</td></tr>
+      <tr style="background:#f8fafc;"><td style="padding:12px;border:1px solid #e5e7eb;">30 דקות</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~281</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~28</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~53</td></tr>
+      <tr><td style="padding:12px;border:1px solid #e5e7eb;">שעה</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~562</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~14</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~26</td></tr>
+      <tr style="background:#f8fafc;"><td style="padding:12px;border:1px solid #e5e7eb;">90 דקות</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~843</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~9</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~17</td></tr>
+    </tbody>
+  </table>
+</div>
+<p style="font-size:0.9rem;color:#64748b;">* הערכה: כ‑8.7 קרדיטים לדקה לבוט ולתמלול ועוד כ‑0.7 לסיכום (נמדד בפגישות אמיתיות של 41–56 דקות: בין כ‑28 לכ‑44 קרדיטים לסיכום). המכסה משותפת — הקרדיטים של Paprika יורדים מאותו מאגר של תשובות הבוט והדוחות, והעמודות האחרונות מניחות שכל המכסה מוקדשת לפגישות בלבד. אם הופעלה יצירת טיוטת הצעת מחיר מהפגישה, מתווספת קריאת AI נוספת על אותו תמלול והצריכה לפגישה עשויה לגדול עד פי שניים. <a href="#paprika-pricing">מחשבון עלות לפי מספר הפגישות ←</a></p>
+
+<h3>💾 ומה עם אחסון?</h3>
+<ul>
+  <li><strong>ברירת מחדל — בלי הקלטה.</strong> נשמרים רק התמלול והסיכום, בלי קובץ הקלטה ובלי צריכת שטח אחסון.</li>
+  <li><strong>הקלטת שמע או וידאו (אופציונלי).</strong> הקובץ נשמר בשטח האחסון של הארגון ותופס מקום במכסת אחסון הקבצים של החבילה (Growth 2 GB · Pro 10 GB · Business 50 GB; כל GB נוסף ₪5).</li>
+  <li><strong>כמה זה תופס.</strong> וידאו: כ‑150–175 MB לשעה (נמדד בפגישות אמיתיות) — כ‑12 שעות ב‑2 GB, כ‑60 שעות ב‑10 GB וכ‑300 שעות ב‑50 GB. הקלטת שמע בלבד קטנה משמעותית (כ‑50 MB לשעה, הערכה). בפגישות עם שיתוף מסך כבד הוידאו יכול להגיע לכ‑900 MB לשעה.</li>
+</ul>
+<div style="background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:18px 20px;margin:20px 0;">
+  <strong style="color:#0e7490;">איפה רואים את הצריכה:</strong>
+  <p style="margin:8px 0 0;color:#374151;">בעמוד Paprika באפליקציה מוצג שימוש חודשי: מספר פגישות, דקות, טוקנים של AI והקלטות שמורות יחד עם שטח האחסון שהן תופסות.</p>
+</div>
 
 <h2>🔧 איך מקבלים יותר הודעות מאותה מכסה</h2>
 <ul>
@@ -12432,7 +12470,7 @@ const posts = [
     </tbody>
   </table>
 </div>
-<p style="font-size:0.9rem;color:#64748b;">Extra credits: ₪39 per 500 credits (≈ 60 extra messages on GPT‑5 mini).</p>
+<p style="font-size:0.9rem;color:#64748b;">Extra credits: ₪39 per 500 credits (≈ 60 extra messages on GPT‑5 mini), and the price drops in tiers as usage grows — see the table below.</p>
 <div style="background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:18px 20px;margin:20px 0;">
   <strong style="color:#0e7490;">Guideline:</strong>
   <p style="margin:8px 0 0;color:#374151;">The Pro plan covers about 950 AI messages per month on the recommended model — a fit for most small and mid-size businesses.</p>
@@ -12450,7 +12488,7 @@ const posts = [
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Growth<br><small>2,500</small></th>
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Pro<br><small>8,000</small></th>
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Business<br><small>15,000</small></th>
-        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Add-on<br><small>500 credits · ₪39</small></th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Add-on<br><small>500 credits · from ₪39</small></th>
       </tr>
     </thead>
     <tbody>
@@ -12477,9 +12515,45 @@ const posts = [
   <li><strong>AI decisions inside botomations, AI reports and the Copilot</strong> — measured by actual usage. Copilot help questions are free.</li>
   <li><strong>AI media generation</strong> (image/asset) — uses more than a text reply.</li>
   <li><strong>Facebook Messenger, Instagram and post comments</strong> — the AI reply to messages and comments is deducted from the same allowance, just like a WhatsApp bot reply.</li>
-  <li><strong>The AI meeting agent (Zoom / Teams / Meet)</strong> — transcription and summary are deducted from your credits. If the agent records the meeting, the recording also uses your plan's file-storage quota.</li>
+  <li><strong>The AI meeting agent — Paprika (Zoom / Teams / Meet)</strong> — the meeting is deducted from your credits by its length (about 9.4 credits per minute: the joining bot, transcription and summary). A recording, if you choose to keep one, also uses your plan's file-storage quota. <a href="#paprika">Full details in the Paprika section ↓</a></li>
   <li><strong>Phone calls</strong> — call summary, transcription and the AI phone bot are deducted from your credits. The call minutes and the number themselves are billed by the telephony price list.</li>
 </ul>
+
+<h2 id="paprika" style="scroll-margin-top:90px;">🎥 Paprika — the AI Meeting Agent: How Credits and Storage Are Used</h2>
+<p>Paprika joins Zoom / Teams / Google Meet meetings, transcribes them and produces an AI summary with key points, decisions and tasks. It is available on the Pro and Business plans. Unlike a bot that replies to customers, there is no model choice here — Paprika runs on a fixed Gambot model (GPT‑4o), and usage depends on the meeting's length and how much is said in it.</p>
+
+<h3>🪙 How Many Credits a Meeting Uses</h3>
+<p>Credits are metered at the providers' real cost: the bot that joins the meeting and the transcription (about 8.7 credits per minute, by meeting length), and the AI summary, which is measured by how much text it read (the full transcript) and wrote (about 0.7 credits per minute — a talkative meeting uses more). Rule of thumb: <strong>about 9.4 credits per meeting minute</strong>.</p>
+<div style="overflow-x:auto;margin:20px 0;">
+  <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
+    <thead>
+      <tr style="background:#0369a1;color:#fff;">
+        <th style="padding:12px;text-align:left;border:1px solid #e5e7eb;">Meeting length</th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Credits per meeting (≈)</th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Such meetings in the Pro allowance<br><small>8,000</small></th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Such meetings in the Business allowance<br><small>15,000</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:12px;border:1px solid #e5e7eb;">15 minutes</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~141</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~56</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~106</td></tr>
+      <tr style="background:#f8fafc;"><td style="padding:12px;border:1px solid #e5e7eb;">30 minutes</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~281</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~28</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~53</td></tr>
+      <tr><td style="padding:12px;border:1px solid #e5e7eb;">1 hour</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~562</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~14</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~26</td></tr>
+      <tr style="background:#f8fafc;"><td style="padding:12px;border:1px solid #e5e7eb;">90 minutes</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;font-weight:700;color:#0369a1;">~843</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~9</td><td style="padding:12px;border:1px solid #e5e7eb;text-align:center;">~17</td></tr>
+    </tbody>
+  </table>
+</div>
+<p style="font-size:0.9rem;color:#64748b;">* Estimate: about 8.7 credits per minute for the bot and transcription plus about 0.7 for the summary (measured on real 41–56 minute meetings: about 28 to 44 credits per summary). The allowance is shared — Paprika's credits come out of the same pool as bot replies and reports, and the last two columns assume the whole allowance is used for meetings only. If drafting a quote from the meeting is switched on, one more AI call runs over the same transcript, and the cost per meeting can grow by up to 2×. <a href="#paprika-pricing">Cost calculator by number of meetings →</a></p>
+
+<h3>💾 What About Storage?</h3>
+<ul>
+  <li><strong>Default — no recording.</strong> Only the transcript and summary are kept: no recording file and no storage used.</li>
+  <li><strong>Audio or video recording (optional).</strong> The file is saved in your organization's storage and uses your plan's file-storage quota (Growth 2 GB · Pro 10 GB · Business 50 GB; each extra GB ₪5).</li>
+  <li><strong>How much space it takes.</strong> Video: about 150–175 MB per hour (measured on real meetings) — roughly 12 hours in 2 GB, 60 hours in 10 GB and 300 hours in 50 GB. Audio-only recordings are significantly smaller (about 50 MB per hour, an estimate). In meetings with heavy screen sharing, video can reach about 900 MB per hour.</li>
+</ul>
+<div style="background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:18px 20px;margin:20px 0;">
+  <strong style="color:#0e7490;">Where to see your usage:</strong>
+  <p style="margin:8px 0 0;color:#374151;">The Paprika page in the app shows monthly usage: number of meetings, minutes, AI tokens and stored recordings together with the storage they take.</p>
+</div>
 
 <h2>🔧 How to Get More Messages from the Same Allowance</h2>
 <ul>
@@ -12881,7 +12955,7 @@ const posts = [
       { q: 'למה הודעה יוצאת עולה יותר מהודעה נכנסת?', a: 'הודעה יוצאת עוברת אצלנו את כל תהליך השליחה: אימות, שליחה ל‑Meta, שמירה וניסיונות חוזרים. הודעה נכנסת רק נשמרת ומועברת אליכם, ולכן היא עולה חצי.' },
       { q: 'כמה קרדיטים כלולים בכל חבילה ומה העלות בחריגה?', a: 'Growth כוללת 1,500 קרדיטים בחודש, Pro כוללת 5,000 ו‑Business כוללת 20,000. המכסה מתאפסת בכל חודש. אין חסימה בחריגה — מחויבים לפי החבילה: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 לכל קרדיט נוסף (כלומר באותו מחיר להודעה יוצאת, ורבע ממנו להודעה נכנסת).' },
       { q: 'האם עמלות WhatsApp של Meta כלולות בקרדיטים?', a: 'לא. עמלות Meta על שיחות והודעות תבנית מחויבות בנפרד לפי סוג השיחה והמדינה, ואינן חלק מקרדיטי הממשק.' },
-      { q: 'מה לגבי פעולות AI?', a: 'פעולות AI מחויבות ממאגר קרדיטי ה‑AI של החבילה (כל 500 קרדיטי AI נוספים ₪39), ולא מקרדיטי הממשק.' },
+      { q: 'מה לגבי פעולות AI?', a: 'פעולות AI מחויבות ממאגר קרדיטי ה‑AI של החבילה (כל 500 קרדיטי AI נוספים מ‑₪39, ובכמויות גדולות פחות), ולא מקרדיטי הממשק.' },
       { q: 'איפה רואים כמה קרדיטים ניצלתי?', a: 'בהגדרות ← כללי מוצגים לוג הפעילות של ה‑API/MCP ומד צריכה חודשי: כמה קרדיטים נוצלו מתוך המכסה, בפירוט לפי הודעות יוצאות ונכנסות.' }
     ],
     en: [
@@ -12891,7 +12965,7 @@ const posts = [
       { q: 'Why does an outgoing message cost more than an incoming one?', a: 'An outgoing message goes through our whole sending pipeline: authentication, delivery to Meta, storage and retries. An incoming message is only stored and forwarded to you, so it costs half.' },
       { q: 'How many credits does each plan include and what does overage cost?', a: 'Growth includes 1,500 credits per month, Pro 5,000 and Business 20,000. The quota resets every month. Nothing is blocked on overage — you pay by plan: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 per extra credit (the same per outgoing message, a quarter of it per incoming message).' },
       { q: 'Are Meta\'s WhatsApp fees included in the credits?', a: 'No. Meta\'s conversation and template fees are billed separately by conversation type and country, and are not part of interface credits.' },
-      { q: 'What about AI actions?', a: 'AI actions are charged from your plan\'s AI credits pool (each additional 500 AI credits costs ₪39), not from interface credits.' },
+      { q: 'What about AI actions?', a: 'AI actions are charged from your plan\'s AI credits pool (each additional 500 AI credits costs from ₪39, less at higher volumes), not from interface credits.' },
       { q: 'Where do I see how many credits I used?', a: 'Settings → General shows the API/MCP activity log and a monthly usage meter: how many credits you used out of your quota, broken down into outgoing and incoming messages.' }
     ]
   },
@@ -13237,7 +13311,7 @@ const posts = [
     </thead>
     <tbody>
       <tr><td style="padding:10px;border:1px solid #e5e7eb;">כל 1,000 הודעות דיוור נוספות</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪149</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪99</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪49</td></tr>
-      <tr style="background:#f9fafb;"><td style="padding:10px;border:1px solid #e5e7eb;">כל 500 קרדיטים AI נוספים</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">₪39 (בכל החבילות)</td></tr>
+      <tr style="background:#f9fafb;"><td style="padding:10px;border:1px solid #e5e7eb;">כל 500 קרדיטים AI נוספים</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">מ‑₪39, יורד במדרגות (בכל החבילות)</td></tr>
       <tr><td style="padding:10px;border:1px solid #e5e7eb;">קרדיט API/MCP נוסף</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪0.08</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪0.04</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪0.02</td></tr>
       <tr style="background:#f9fafb;"><td style="padding:10px;border:1px solid #e5e7eb;">GB אחסון נוסף</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">₪5</td></tr>
       <tr><td style="padding:10px;border:1px solid #e5e7eb;">משתמש נוסף</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">₪30</td></tr>
@@ -13401,7 +13475,7 @@ const posts = [
     </thead>
     <tbody>
       <tr><td style="padding:10px;border:1px solid #e5e7eb;">Each extra 1,000 broadcast messages</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪149</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪99</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪49</td></tr>
-      <tr style="background:#f9fafb;"><td style="padding:10px;border:1px solid #e5e7eb;">Each extra 500 AI credits</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">₪39 (all plans)</td></tr>
+      <tr style="background:#f9fafb;"><td style="padding:10px;border:1px solid #e5e7eb;">Each extra 500 AI credits</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">From ₪39, dropping in volume tiers (all plans)</td></tr>
       <tr><td style="padding:10px;border:1px solid #e5e7eb;">Extra API/MCP credit</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪0.08</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪0.04</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;">₪0.02</td></tr>
       <tr style="background:#f9fafb;"><td style="padding:10px;border:1px solid #e5e7eb;">Extra GB of storage</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">₪5</td></tr>
       <tr><td style="padding:10px;border:1px solid #e5e7eb;">Extra user</td><td style="padding:10px;text-align:center;border:1px solid #e5e7eb;" colspan="3">₪30</td></tr>

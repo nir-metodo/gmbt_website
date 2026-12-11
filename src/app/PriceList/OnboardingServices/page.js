@@ -2,7 +2,7 @@ import OnboardingServicesContent from '@/components/Pricing/OnboardingServicesCo
 
 export const metadata = {
   title: 'הטמעה ושירותים מקצועיים',
-  description: 'שירותי הטמעה מקצועיים לפלטפורמת גמבוט לוואטסאפ — בסיסית ₪1,800, מקצועית ₪3,500, מלאה (בוט + CRM) ₪4,970. תוספות: חיבור למערכת חיצונית ₪1,500, הקמת טלפוניה ₪890. שחזור רטרו ושירותים נוספים.',
+  description: 'שירותי הטמעה מקצועיים לפלטפורמת גמבוט לוואטסאפ — בסיסית ₪2,400, מקצועית ₪4,900, מלאה (בוט + CRM) החל מ-₪6,900. תוספות: חיבור למערכת חיצונית החל מ-₪2,200, הקמת טלפוניה ₪975. שירותים נוספים בתעריף שעתי ₪700.',
   alternates: { canonical: 'https://gambot.co.il/PriceList/OnboardingServices/' },
 };
 

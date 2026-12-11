@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { FaRocket, FaStar, FaCheck, FaUsers, FaDatabase, FaClock, FaWhatsapp, FaRegCircle, FaArrowLeft, FaPlug, FaPhoneAlt } from 'react-icons/fa';
+import { FaRocket, FaStar, FaCheck, FaClock, FaWhatsapp, FaRegCircle, FaArrowLeft, FaPlug, FaPhoneAlt } from 'react-icons/fa';
 import { FiCheckCircle, FiInfo } from 'react-icons/fi';
 import { MdVerified } from 'react-icons/md';
 import './OnboardingServices.css';
@@ -10,7 +10,7 @@ const packages = [
   {
     id: 'basic',
     name: 'הטמעה בסיסית',
-    price: 1800,
+    price: 2400,
     icon: <FiCheckCircle />,
     color: '#2e6155',
     description: 'מיועד לעסקים שרוצים להתחיל בצורה מסודרת, עם ליווי ראשוני',
@@ -28,7 +28,7 @@ const packages = [
   {
     id: 'professional',
     name: 'הטמעה מקצועית',
-    price: 3500,
+    price: 4900,
     icon: <FaStar />,
     color: '#7c3aed',
     description: 'כולל כל מה שבמסלול הבסיסי, ובנוסף',
@@ -44,7 +44,8 @@ const packages = [
   {
     id: 'advanced',
     name: 'הטמעה מלאה — Bot + CRM',
-    price: 4970,
+    price: 6900,
+    from: true,
     icon: <FaRocket />,
     color: '#10b981',
     popular: true,
@@ -70,25 +71,17 @@ const addons = [
     icon: <FaPlug />,
     name: 'חיבור למערכת חיצונית',
     desc: 'חיבור והזרמת נתונים בין Gambot למערכת חיצונית (מעבר למקורות הלידים הכלולים בהטמעה המלאה)',
-    price: '1,500',
+    price: '2,200',
+    from: true,
   },
   {
     id: 'telephony',
     icon: <FaPhoneAlt />,
     name: 'הקמת טלפוניה',
     desc: 'בתוספת להטמעה',
-    price: '890',
+    price: '975',
   },
 ];
-
-const retroTiers = [
-  { contacts: 'עד 2,000 אנשי קשר', price: 890 },
-  { contacts: '2,001-5,000 אנשי קשר', price: 1290 },
-  { contacts: '5,001-10,000 אנשי קשר', price: 1790 },
-  { contacts: 'מעל 10,000 אנשי קשר', price: null },
-];
-
-const retroIncludes = ['ייבוא אנשי קשר', 'ייבוא שיחות והודעות', 'שמירה על רצף היסטורי', 'באמצעות קבצי: wa.db, msgstore.db'];
 
 const ENTERPRISE_WA = 'https://wa.me/97233768997?text=%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%94%D7%98%D7%9E%D7%A2%D7%94%20Enterprise';
 
@@ -122,6 +115,7 @@ export default function OnboardingServicesContent() {
                 </div>
 
                 <div className="os-price">
+                  {pkg.from && <span className="os-price-from">החל מ-</span>}
                   <span className="os-price-currency">₪</span>
                   <span className="os-price-amount">{pkg.price.toLocaleString('en-US')}</span>
                 </div>
@@ -169,49 +163,10 @@ export default function OnboardingServicesContent() {
                   <span className="os-tier-contacts">{a.icon} {a.name}</span>
                   <small className="os-addon-desc">{a.desc}</small>
                 </span>
-                <span className="os-tier-price"><small>₪</small>{a.price}<small className="os-addon-vat">+ מע״מ</small></span>
+                <span className="os-tier-price">{a.from && <small className="os-addon-from">החל מ-</small>}<small>₪</small>{a.price}<small className="os-addon-vat">+ מע״מ</small></span>
               </li>
             ))}
           </ul>
-        </section>
-
-        {/* Retro recovery */}
-        <section className="os-section" aria-labelledby="os-retro-title">
-          <div className="os-section-head">
-            <span className="os-section-icon"><FaDatabase /></span>
-            <h2 id="os-retro-title">שחזור רטרו</h2>
-            <p>ייבוא היסטוריית שיחות קיימת מ-WhatsApp Business שעל הטלפון אל מערכת Gambot</p>
-          </div>
-
-          <div className="os-retro">
-            <div className="os-retro-what">
-              <h3>מה זה שחזור רטרו?</h3>
-              <ul>
-                {retroIncludes.map((item) => (
-                  <li key={item}><FaCheck className="os-check" /><span dir={item.includes('wa.db') ? 'auto' : undefined}>{item}</span></li>
-                ))}
-              </ul>
-              <p className="os-retro-suitable">מתאים למי שעובר מוואטסאפ על הטלפון ולא רוצה לאבד מידע היסטורי</p>
-            </div>
-
-            <div className="os-retro-pricing">
-              <h3>תמחור לפי כמות אנשי קשר</h3>
-              <ul className="os-tiers">
-                {retroTiers.map((tier) => (
-                  <li key={tier.contacts} className="os-tier">
-                    <span className="os-tier-contacts"><FaUsers /> {tier.contacts}</span>
-                    {tier.price ? (
-                      <span className="os-tier-price"><small>₪</small>{tier.price.toLocaleString('en-US')}</span>
-                    ) : (
-                      <span className="os-tier-custom">תמחור מותאם אישית</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <p className="os-retro-note"><FiInfo /> ככל שכמות הנתונים גדלה, כך תהליך העיבוד, הבדיקות והטעינה מורכב וארוך יותר</p>
-              <Link href="/ContactUs/" className="os-btn">בקשת שחזור רטרו</Link>
-            </div>
-          </div>
         </section>
 
         {/* Additional services */}
@@ -224,7 +179,7 @@ export default function OnboardingServicesContent() {
             </div>
             <div className="os-hourly-rate">
               <span className="os-hourly-currency">₪</span>
-              <span className="os-hourly-amount">555</span>
+              <span className="os-hourly-amount">700</span>
               <span className="os-hourly-period">/ לשעה</span>
             </div>
           </div>

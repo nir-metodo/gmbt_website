@@ -216,7 +216,7 @@ const FAQS = [
   },
   {
     q: 'כמה זה עולה?',
-    a: 'הקמה של הבוט ₪3,500, וחיבור למערכת הארגונית ולמערכת המשלוחים ₪1,500. את מחירי ההודעות והמנוי אפשר לראות במחירון, ואנחנו נחזור אליכם עם הצעה מסודרת לפי הנפח שלכם.',
+    a: 'הקמה של הבוט ₪4,900, וחיבור למערכת הארגונית ולמערכת המשלוחים החל מ-₪2,200 (לפי היקף החיבור). את מחירי ההודעות והמנוי אפשר לראות במחירון, ואנחנו נחזור אליכם עם הצעה מסודרת לפי הנפח שלכם.',
   },
 ];
 
@@ -288,7 +288,7 @@ export default function EcommerceBotPage() {
               💬 דברו עם הבוט שלנו בוואטסאפ
             </button>
           </div>
-          <p className={base.ctaSub}>הקמה ₪3,500 · חיבור למערכת הארגונית והמשלוחים ₪1,500</p>
+          <p className={base.ctaSub}>הקמה ₪4,900 · חיבור למערכת הארגונית והמשלוחים החל מ-₪2,200</p>
         </div>
       </section>
 
@@ -430,7 +430,7 @@ export default function EcommerceBotPage() {
             <div className={x.priceCard}>
               <span className={x.priceTag}>הבוט</span>
               <h3 className={x.priceName}>הקמה</h3>
-              <div className={x.priceAmount}><small>₪</small>3,500</div>
+              <div className={x.priceAmount}><small>₪</small>4,900</div>
               <p className={x.priceNote}>בוט AI מוכן לחנות שלכם</p>
               <ul className={x.priceList}>
                 <li>בוט AI לפי האתר, מדיניות המשלוחים וההחזרות, והשאלות הנפוצות של החנות</li>
@@ -446,7 +446,7 @@ export default function EcommerceBotPage() {
             <div className={`${x.priceCard} ${x.priceCardMain}`}>
               <span className={x.priceTag}>החיבור שחוסך את רוב הפניות</span>
               <h3 className={x.priceName}>חיבור למערכת הארגונית והמשלוחים</h3>
-              <div className={x.priceAmount}><small>₪</small>1,500</div>
+              <div className={x.priceAmount}><small>החל מ-₪</small>2,200</div>
               <p className={x.priceNote}>עדכוני הזמנה אוטומטיים ובירור הזמנה מלא</p>
               <ul className={x.priceList}>
                 <li>חיבור למערכת ההזמנות, המערכת הארגונית ומערכת המשלוחים</li>

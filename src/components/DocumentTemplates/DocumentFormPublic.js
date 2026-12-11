@@ -32,7 +32,7 @@ const PDF_OPTIONS = {
 // `variable` = a document/auto field authored in the TEMPLATE editor (template-role fields are stored
 // as `variable`, e.g. an auto date). It carries a stamped/resolved value and is shown READ-ONLY so it
 // no longer silently vanishes from the public form.
-const INPUT_TYPES = ['text', 'multiline_text', 'address', 'id_number', 'email', 'phone', 'number', 'dropdown', 'radio_group', 'checkbox', 'name', 'date', 'date_today', 'signature', 'initials', 'variable'];
+const INPUT_TYPES = ['text', 'multiline_text', 'address', 'id_number', 'email', 'phone', 'number', 'dropdown', 'radio_group', 'checkbox', 'name', 'date', 'time', 'date_today', 'signature', 'initials', 'variable'];
 
 const isValidIsraeliId = (rawId) => {
   const digits = String(rawId ?? '').trim();
@@ -319,6 +319,7 @@ const DocumentFormPublic = () => {
       case 'name': return L('שם מלא', 'Full name');
       case 'dropdown': return L('בחר...', 'Select...');
       case 'date': return L('בחר תאריך', 'Pick a date');
+      case 'time': return L('בחר שעה', 'Pick a time');
       default: return L('הקלד כאן...', 'Type here...');
     }
   };
@@ -511,6 +512,10 @@ const DocumentFormPublic = () => {
     }
     if (ft === 'date') {
       return <input {...navProps(f)} type="date" style={base} value={val ?? ''} onClick={stop} onBlur={onBlur} onChange={(e) => setVal(id, e.target.value)} />;
+    }
+    if (ft === 'time') {
+      // <input type="time"> submits HH:mm (24h) — stored and stamped on the PDF exactly like that.
+      return <input {...navProps(f)} type="time" dir="ltr" style={base} value={val ?? ''} onClick={stop} onBlur={onBlur} onChange={(e) => setVal(id, e.target.value)} />;
     }
     if (ft === 'dropdown') {
       const opts = Array.isArray(f.options) ? f.options : [];

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { useSearchParams } from 'next/navigation';
-import { ClampedDescription, publicDocTableCss } from '../shared/ClampedDescription';
+import { ProductDescription, publicDocTableCss } from '../shared/ClampedDescription';
 import { renderRichText } from '../shared/richText';
 import { getQuoteColumns, customCell } from '../shared/quoteColumns';
 
@@ -34,6 +34,8 @@ export default function PublicQuotePage() {
   const [actionsOpen, setActionsOpen] = useState(false);
   const [extraBusy, setExtraBusy] = useState(false);
   const [extraError, setExtraError] = useState('');
+  // Add-ons box of a product: open / closed per product row. Starts as the org's Settings → Quotes default (quote.extrasDefaultOpen, open unless switched off); the customer can flip it.
+  const [extrasOpenByRow, setExtrasOpenByRow] = useState({});
 
   const openLightbox = useCallback((images) => {
     if (!images || images.length === 0) return;
@@ -278,23 +280,23 @@ export default function PublicQuotePage() {
 
       <div style={styles.container}>
         {/* Header */}
-        <div style={{ ...styles.header, borderBottom: `4px solid ${primaryColor}` }}>
-          <div style={styles.headerLeft}>
+        <div className="pq-header" style={{ ...styles.header, borderBottom: `4px solid ${primaryColor}` }}>
+          <div className="pq-brand" style={styles.headerLeft}>
             {branding.logo && (
-              <img src={branding.logo} alt="לוגו" style={styles.logo} />
+              <img className="pq-logo" src={branding.logo} alt="לוגו" style={styles.logo} />
             )}
             <div>
-              {branding.companyName && <div style={{ ...styles.companyName, color: primaryColor }}>{branding.companyName}</div>}
-              {branding.companyAddress && <div style={styles.companyDetail}>{branding.companyAddress}</div>}
-              {branding.companyPhone && <div style={styles.companyDetail}>{branding.companyPhone}</div>}
-              {branding.companyEmail && <div style={styles.companyDetail}>{branding.companyEmail}</div>}
+              {branding.companyName && <div className="pq-company" style={{ ...styles.companyName, color: primaryColor }}>{branding.companyName}</div>}
+              {branding.companyAddress && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyAddress}</div>}
+              {branding.companyPhone && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyPhone}</div>}
+              {branding.companyEmail && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyEmail}</div>}
             </div>
           </div>
-          <div style={styles.headerRight}>
-            <div style={styles.quoteTitle}>{quote.title || 'הצעת מחיר'}</div>
+          <div className="pq-meta" style={styles.headerRight}>
+            <div className="pq-doc-title" style={styles.quoteTitle}>{quote.title || 'הצעת מחיר'}</div>
             {quote.quoteNumber && <div style={styles.quoteNumber}>מס׳ {quote.quoteNumber}</div>}
             {quote.date && <div style={styles.quoteDate}>{quote.date}</div>}
-            <div style={{ ...styles.statusBadge, background: status.color }}>
+            <div className="pq-badge" style={{ ...styles.statusBadge, background: status.color }}>
               {status.he}
             </div>
           </div>
@@ -373,7 +375,7 @@ export default function PublicQuotePage() {
                           )}
                         </td>
                       )}
-                      <td className="pq-desc" style={isDiscountRow ? { color: '#dc2626' } : undefined}><ClampedDescription text={item.description || ''} />{/^https?:\/\//.test(item.link || '') && (<a href={item.link} target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: '12px', color: '#2563eb' }}>🔗 פרטים באתר</a>)}</td>
+                      <td className="pq-desc" style={isDiscountRow ? { color: '#dc2626' } : undefined}><ProductDescription item={item} />{/^https?:\/\//.test(item.link || '') && (<a href={item.link} target="_blank" rel="noopener noreferrer" style={{ display: 'block', fontSize: '12px', color: '#2563eb' }}>🔗 פרטים באתר</a>)}</td>
                       {qcols.custom.map(c => <td key={c.id} className="pq-num" data-label={c.label} style={{ textAlign: 'center' }}>{customCell(item, c)}</td>)}
                       {qcols.show.qty && <td className="pq-num" data-label={qcols.label.qty} style={{ textAlign: 'center' }}>{qty}</td>}
                       {qcols.show.unitPrice && (
@@ -390,8 +392,21 @@ export default function PublicQuotePage() {
                     {!item.lineKind && Array.isArray(item.availableExtras) && item.availableExtras.length > 0 && (
                       <tr className="pq-section pq-extras">
                         <td colSpan={colCount} style={{ background: '#faf5ff', padding: '10px 14px', borderBottom: '1px solid #e9d5ff' }}>
-                          <div style={{ fontSize: 12, fontWeight: 700, color: primaryColor, marginBottom: 6 }}>🧩 {quote.customerCanSelectExtras ? 'רוצים להוסיף תוספת? סמנו אותה — היא תתווסף להצעה והסכום יתעדכן מיד' : 'תוספות אפשריות למוצר'}{extraBusy ? ' …' : ''}</div>
-                          <div className="pq-extras-list">
+                          {(() => {
+                            const extrasOpen = extrasOpenByRow[idx] ?? (quote.extrasDefaultOpen !== false);
+                            const pickedCount = item.availableExtras.filter(ex => (items || []).some(x => x.lineKind === 'extra' && (x.description || '').trim() === ex.name)).length;
+                            return (
+                              <button
+                                type="button" className="pq-extras-toggle" aria-expanded={extrasOpen}
+                                onClick={() => setExtrasOpenByRow(prev => ({ ...prev, [idx]: !extrasOpen }))}
+                                style={{ display: 'flex', alignItems: 'center', gap: 8, width: '100%', padding: 0, margin: extrasOpen ? '0 0 6px' : 0, background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 12, fontWeight: 700, color: primaryColor, textAlign: 'start' }}
+                              >
+                                <span style={{ flex: 1 }}>🧩 {quote.customerCanSelectExtras ? 'רוצים להוסיף תוספת? סמנו אותה — היא תתווסף להצעה והסכום יתעדכן מיד' : 'תוספות אפשריות למוצר'} ({item.availableExtras.length}){!extrasOpen && pickedCount > 0 ? ` · נבחרו ${pickedCount}` : ''}{extraBusy ? ' …' : ''}</span>
+                                <span aria-hidden="true" style={{ fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap' }}>{extrasOpen ? 'הסתר ▲' : 'הצג ▼'}</span>
+                              </button>
+                            );
+                          })()}
+                          <div className="pq-extras-list" style={(extrasOpenByRow[idx] ?? (quote.extrasDefaultOpen !== false)) ? undefined : { display: 'none' }}>
                             {item.availableExtras.map((ex, ei) => {
                               const chosenLine = items.find(x => x.lineKind === 'extra' && (x.description || '').trim() === ex.name);
                               const chosen = !!chosenLine;
@@ -653,7 +668,7 @@ const styles = {
   page: {
     minHeight: '100vh',
     background: '#f3f4f6',
-    padding: '24px 16px',
+    padding: '24px clamp(8px, 3vw, 16px)',
     fontFamily: "'Heebo', Arial, sans-serif",
     direction: 'rtl',
   },
@@ -669,7 +684,7 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    padding: '28px 32px',
+    padding: '28px clamp(16px, 4vw, 32px)',
     gap: 16,
     flexWrap: 'wrap',
   },
@@ -723,7 +738,7 @@ const styles = {
     fontWeight: 600,
   },
   section: {
-    padding: '20px 32px',
+    padding: '20px clamp(16px, 4vw, 32px)',
     borderBottom: '1px solid #f1f5f9',
   },
   sectionTitle: {
@@ -745,10 +760,10 @@ const styles = {
   totalsWrapper: {
     display: 'flex',
     justifyContent: 'flex-start',
-    padding: '20px 32px',
+    padding: '20px clamp(16px, 4vw, 32px)',
   },
   totals: {
-    minWidth: 280,
+    minWidth: 'min(280px, 100%)',
     maxWidth: 380,
   },
   totalRow: {

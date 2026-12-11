@@ -526,7 +526,7 @@ const PublicSigningPage = () => {
   // ✅ Field types the signer actively fills in (as opposed to signature/date/variable)
   // Keep in sync with the app signing page + SignatureFieldEditor. Includes multiline_text/address so
   // fields authored in the shared editor never silently vanish on the signing link.
-  const INPUT_FIELD_TYPES = ['text', 'multiline_text', 'address', 'id_number', 'email', 'phone', 'number', 'dropdown', 'radio_group', 'checkbox', 'name'];
+  const INPUT_FIELD_TYPES = ['text', 'multiline_text', 'address', 'id_number', 'email', 'phone', 'number', 'time', 'dropdown', 'radio_group', 'checkbox', 'name'];
 
   // ✅ Current signer role (multi-signer). When unknown, treat every field as fillable by this signer.
   const currentSignerRole =
@@ -851,7 +851,7 @@ const PublicSigningPage = () => {
         const fieldType = field.fieldType?.toLowerCase();
 
         // Stamp-able / display value types keep flowing through fieldValues (legacy behavior + new inputs)
-        if (['name', 'date', 'date_today', 'text', 'multiline_text', 'address', 'variable', 'id_number', 'email', 'phone', 'number', 'dropdown', 'radio_group', 'checkbox'].includes(fieldType)) {
+        if (['name', 'date', 'time', 'date_today', 'text', 'multiline_text', 'address', 'variable', 'id_number', 'email', 'phone', 'number', 'dropdown', 'radio_group', 'checkbox'].includes(fieldType)) {
           currentFieldValues[field.fieldId] = resolveFieldValue(field);
         }
 
@@ -1420,6 +1420,28 @@ const PublicSigningPage = () => {
                                         </div>
                                       )}
 
+                                      {/* Time Field - the signer picks a time (HH:mm) */}
+                                      {fieldType === 'time' && (
+                                        <input
+                                          type="time"
+                                          dir="ltr"
+                                          value={textFieldValues[field.fieldId] ?? (field.value || '')}
+                                          onClick={(e) => e.stopPropagation()}
+                                          onChange={(e) => setTextFieldValues(prev => ({ ...prev, [field.fieldId]: e.target.value }))}
+                                          style={{
+                                            background: 'white',
+                                            padding: '6px 10px',
+                                            borderRadius: '4px',
+                                            width: '100%',
+                                            height: '100%',
+                                            fontSize: '15px',
+                                            color: '#374151',
+                                            border: '2px solid #6b7280',
+                                            outline: 'none'
+                                          }}
+                                        />
+                                      )}
+
                                       {/* Free Text / Address Field - Signer types a value */}
                                       {(fieldType === 'text' || fieldType === 'address') && (
                                         <input
@@ -1691,6 +1713,24 @@ const PublicSigningPage = () => {
                                     border: '2px solid #10b981'
                                   }}>
                                     {new Date().toLocaleDateString(language === 'he' ? 'he-IL' : 'en-US')}
+                                  </div>
+                                )}
+                                {fieldType === 'time' && (
+                                  <div style={{
+                                    background: 'white',
+                                    padding: '8px 12px',
+                                    borderRadius: '4px',
+                                    width: '100%',
+                                    height: '100%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '16px',
+                                    fontWeight: '600',
+                                    color: '#92400e',
+                                    border: '2px solid #10b981'
+                                  }}>
+                                    {textFieldValues[field.fieldId] ?? (field.value || '')}
                                   </div>
                                 )}
                               </div>

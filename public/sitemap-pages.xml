@@ -534,7 +534,7 @@
     <priority>0.85</priority>
   </url>
 
-  <!-- ===== API & developers | API ומפתחים (7) ===== -->
+  <!-- ===== API & developers | API ומפתחים (6) ===== -->
   <url>
     <loc>https://gambot.co.il/whatsapp-api-for-ai-agents/</loc>
     <lastmod>2026-09-19</lastmod>
@@ -571,13 +571,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.82</priority>
   </url>
-  <url>
-    <loc>https://gambot.co.il/whatsapp-api-pricing/</loc>
-    <lastmod>2026-10-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
-  </url>
-
   <!-- ===== Industries | ענפים (3) ===== -->
   <url>
     <loc>https://gambot.co.il/%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4-%D7%9C%D7%91%D7%AA%D7%99-%D7%A1%D7%A4%D7%A8/</loc>

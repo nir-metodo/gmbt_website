@@ -6,6 +6,8 @@ import { FaRocket, FaFacebookMessenger } from 'react-icons/fa6';
 import { MdVerified, MdFlashOn } from 'react-icons/md';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getFeatureInfo } from '@/lib/planFeatureInfo';
+import AiVolumePricing from './AiVolumePricing';
+import MeetingAgentPricing from './MeetingAgentPricing';
 import './PriceListPage.css';
 
 // Same three plans (names, copy, prices) as the sign-up wizard — keep both in sync.
@@ -55,8 +57,8 @@ const PriceListPage = () => {
             icon: '🔧', tone: 'extra',
             title: L('שירותים נוספים', 'Additional services'),
             items: en
-                ? ['Development & customization — ₪555/hour + VAT', 'Staff training — from ₪600', 'One-time consulting call — ₪400 + VAT', 'Building bots / automations — by scope']
-                : ['פיתוח והתאמות — ₪555/שעה + מע״מ', 'הדרכת עובדים — החל מ-₪600', 'שיחת ייעוץ חד-פעמית — ₪400 + מע״מ', 'בניית בוטים / אוטומציות — לפי היקף'],
+                ? ['Development & customization — ₪700/hour + VAT', 'Staff training — from ₪600', 'One-time consulting call — ₪400 + VAT', 'Building bots / automations — by scope']
+                : ['פיתוח והתאמות — ₪700/שעה + מע״מ', 'הדרכת עובדים — החל מ-₪600', 'שיחת ייעוץ חד-פעמית — ₪400 + מע״מ', 'בניית בוטים / אוטומציות — לפי היקף'],
             note: L('* המנוי הוא על המערכת. שירותים נוספים תמיד בתשלום נפרד.', '* The subscription covers the system. Additional services are always billed separately.'),
         },
     ];
@@ -235,6 +237,12 @@ const PriceListPage = () => {
                     </span>
                     <span className="pl-banner-btn">{L('דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp')} <Arrow aria-hidden="true" /></span>
                 </a>
+                {/* ── AI credits: volume tiers + monthly cost calculator ── */}
+                <AiVolumePricing onSignup={startSignup} collapsible defaultOpen={false} />
+
+                {/* ── Paprika (AI agent in Zoom meetings): credits + storage calculator ── */}
+                <MeetingAgentPricing onSignup={startSignup} collapsible defaultOpen={false} />
+
                 {/* ── Telephony costs (same for every plan) ────────── */}
                 <section className="pl-section">
                     <div className="pl-section-head">
@@ -363,7 +371,6 @@ const PriceListPage = () => {
                             <ul>
                                 <li><FaCheck aria-hidden="true" /> {L('שירות הטמעה מלא', 'Full onboarding service')}</li>
                                 <li><FaCheck aria-hidden="true" /> {L('בניית בוטים ואוטומציות', 'Bot & automation building')}</li>
-                                <li><FaCheck aria-hidden="true" /> {L('שחזור היסטוריית וואטסאפ', 'WhatsApp history recovery')}</li>
                                 <li><FaCheck aria-hidden="true" /> {L('תמיכה ייעודית', 'Dedicated support')}</li>
                             </ul>
                             <button type="button" className="pl-path-btn" onClick={() => router.push('/PriceList/OnboardingServices')}>
