@@ -3,8 +3,8 @@ import React from 'react';
 import { headerModeOf } from './TemplateEditor';
 
 // A WhatsApp chat inside a phone showing the message EXACTLY as the first recipient will get it:
-// header (text / image / video / document), the "sent by" line + body with *bold* _italic_ ~strike~ applied,
-// the fixed footer, the time, and the link / call / quick-reply buttons under the bubble.
+// header (text / image / video / document), the body with *bold* _italic_ ~strike~ applied,
+// the fixed footer ("sent by Gambot for {business} - reply STOP to unsubscribe"), the time, and the link / call / quick-reply buttons under the bubble.
 
 function renderFormatted(text) {
   const parts = String(text || '').split(/(\*[^*\n]+\*|_[^_\n]+_|~[^~\n]+~)/g);
@@ -26,7 +26,7 @@ function PvImage({ src, name }) {
   return <img className="otb-pv-img" src={src} alt="" onError={() => setBad(true)} />;
 }
 
-export default function PhonePreview({ spec, sentBy, text, footer, footerInfo, businessName }) {
+export default function PhonePreview({ spec, text, footer, footerInfo, businessName }) {
   const mode = headerModeOf(spec);
   const media = spec.headerMedia;
   const src = media && (media.localUrl || media.url);
@@ -71,8 +71,6 @@ export default function PhonePreview({ spec, sentBy, text, footer, footerInfo, b
             {mode === 'TEXT' && (spec.header || '').trim() && <div className="otb-pv-header" dir="auto">{spec.header.trim()}</div>}
 
             <div className="otb-pv-body" dir="auto">
-              {renderFormatted(sentBy)}
-              {'\n\n'}
               {(text || '').trim() ? renderFormatted(text) : <span className="otb-pv-empty">כאן תופיע ההודעה שלכם…</span>}
             </div>
             <div className="otb-pv-foot">

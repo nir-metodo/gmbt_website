@@ -95,7 +95,11 @@ async function api(path, opts) {
     headers: { 'Content-Type': 'application/json', ...(opts && opts.headers) },
   });
   const data = await res.json().catch(() => ({}));
-  if (!data || data.success === false) throw new Error((data && data.error) || 'שגיאת תקשורת');
+  if (!data || data.success === false) {
+    const err = new Error((data && data.error) || 'שגיאת תקשורת');
+    if (data && data.code) { err.code = data.code; err.utilityScore = data.utilityScore; } // e.g. service_gate
+    throw err;
+  }
   return data;
 }
 
@@ -176,6 +180,12 @@ export default function OneTimeBroadcastWizard() {
   const [editBody, setEditBody] = useState(null);
   const [smsOverride, setSmsOverride] = useState(null); // step 2: the customer's own SMS text in {{column name}} form; null = automatic (built from the WhatsApp message)
   const [previewOpen, setPreviewOpen] = useState(false); // phones: the preview opens as a full-screen sheet
+  // service-only gate: the one-time broadcast carries SERVICE messages only (RSVP, joining a group, conferences, webinars, reminders, updates);
+  // the server refuses any text that does not read as one - the way forward is the "make it a service message" rewrite
+  const [serviceGate, setServiceGate] = useState(null); // { score, message } while the gate is showing
+  const [rewriteSignal, setRewriteSignal] = useState(0); // bumps MessageTypeCheck to run its "make it a service message" rewrite
+  // live verdict of MessageTypeCheck for the current text: { score: 0-100 | null, pending } - "continue to payment" stays locked below the gate
+  const [typeCheck, setTypeCheck] = useState({ score: null, pending: false });
   const [editSms, setEditSms] = useState(null); // step 4: same, in {{1}} form
   // while the phone preview sheet is open (small screens) the page behind it must not scroll
   useEffect(() => {
@@ -382,11 +392,15 @@ export default function OneTimeBroadcastWizard() {
       setIframeUrl('');
       setStep(3);
     } catch (e) {
-      setError(e.message);
+      if (e.code === 'service_gate') { setServiceGate({ score: e.utilityScore, message: e.message }); setPreviewOpen(false); }
+      else setError(e.message);
     } finally {
       setBusy(false);
     }
   };
+
+  // a changed text invalidates the gate - the new text is checked again at the next "continue"
+  useEffect(() => { setServiceGate(null); }, [spec.body, spec.header]);
 
   // ── step 3: checkout ──
   const startPayment = async () => {
@@ -453,7 +467,10 @@ export default function OneTimeBroadcastWizard() {
       setOrder(o);
       setStep(5);
     } catch (e) {
-      setError(e.message);
+      if (e.code === 'service_gate') {
+        // the text was edited after payment into one that does not read as a service message: it cannot be scheduled until it does (editing the text re-checks)
+        setError(`${e.message}\n\nערכו את הנוסח כך שיהיה הודעת שירות (למשל: אישור הגעה שהתקבל, תזכורת או פרטי אירוע למי שכבר נרשם) ולחצו שוב על ״תזמון הדיוור״.`);
+      } else setError(e.message);
       try { setOrder(await api(`Order?orderId=${order.orderId}`)); } catch (_) { /* ignore */ }
       if (editBody === null && order.template) setEditBody(order.template.body);
     } finally {
@@ -476,24 +493,44 @@ export default function OneTimeBroadcastWizard() {
     setFallbacks({}); setConsent(false); setRunAt(''); setEditBody(null); setError(''); setStep(1);
   };
 
-  // The footer is the opt-out instruction (fixed text, Meta: footer ≤ 60 chars, no variables).
-  const footerFor = (lang) => (lang === 'en' ? 'To unsubscribe reply STOP' : 'להסרה השב הסר');
-  // The FIRST line of the message body names who the message is really from: "Sent by Gambot on behalf of {business}".
-  // The prefix is fixed (the customer can't delete it); the business name is editable in the editor (same field as the company in
-  // step 3, else the person's name); the server builds the same text.
-  const senderMax = 50;
+  // The message FOOTER names who the message is really from AND carries the opt-out instruction:
+  // "נשלח על ידי גמבוט עבור {business} - להסרה השב הסר". Meta: footer ≤ 60 chars, no variables — so the business name is fixed text,
+  // cut (at a word when possible) to what is left after the fixed parts (he: 21 chars, en: 13). The fixed parts are added by the
+  // server (the customer can't delete them); the server builds the same text (OneTimeBroadcastService.FooterFor).
+  const FOOTER_MAX = 60;
+  const footerPrefix = (lang) => (lang === 'en' ? 'Sent by Gambot for ' : 'נשלח על ידי גמבוט עבור ');
+  const footerOptOut = (lang) => (lang === 'en' ? 'Reply STOP to unsubscribe' : 'להסרה השב הסר');
+  const senderMaxFor = (lang) => FOOTER_MAX - footerPrefix(lang).length - 3 - footerOptOut(lang).length;
+  const footerFor = (lang, sender) => {
+    const en = lang === 'en';
+    let s = String(sender || '').replace(/[{}*_~`\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return `${en ? 'Sent by Gambot' : 'נשלח על ידי גמבוט'} - ${footerOptOut(lang)}`;
+    const max = senderMaxFor(lang);
+    if (s.length > max) {
+      let cut = s.slice(0, max);
+      const sp = cut.lastIndexOf(' ');
+      if (sp >= max / 2) cut = cut.slice(0, sp);
+      if (/[\uD800-\uDBFF]$/.test(cut)) cut = cut.slice(0, -1);
+      s = cut.trim();
+    }
+    return `${footerPrefix(lang)}${s} - ${footerOptOut(lang)}`;
+  };
+  // The SMS fallback has no footer, so it keeps "Sent by Gambot on behalf of {business}" as its first line (the server builds the same text).
+  const smsSenderMax = 50;
   const sentByFor = (lang, sender) => {
     const en = lang === 'en';
     const s = String(sender || '').replace(/[{}*_~`\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim();
     const prefix = en ? 'Sent by Gambot on behalf of ' : 'נשלח על ידי גמבוט עבור ';
     if (!s) return en ? 'Sent by Gambot' : 'נשלח על ידי גמבוט';
-    return (prefix + s.slice(0, senderMax)).trim();
+    return (prefix + s.slice(0, smsSenderMax)).trim();
   };
   // `sender` = the trade name the customer wants shown in the message; `company` is the legal/invoice name (e.g. "... בע״מ") and is only
   // the fallback when no trade name was typed.
   const senderName = (contact.sender || contact.company || contact.name || '').trim();
-  const sentByPrefix = templateLang === 'en' ? 'Sent by Gambot on behalf of ' : 'נשלח על ידי גמבוט עבור ';
-  const footer = footerFor(templateLang);
+  const senderMax = senderMaxFor(templateLang);
+  const sentByPrefix = footerPrefix(templateLang);
+  const footer = senderName ? footerFor(templateLang, senderName) : `${sentByPrefix}‹${templateLang === 'en' ? 'business name' : 'שם העסק'}› - ${footerOptOut(templateLang)}`;
+  // SMS text only (see above): with no name yet it shows a ‹placeholder› the customer must complete (smsIssue)
   const sentBy = senderName ? sentByFor(templateLang, senderName) : `${templateLang === 'en' ? 'Sent by Gambot on behalf of ' : 'נשלח על ידי גמבוט עבור '}‹${templateLang === 'en' ? 'your business name' : 'שם העסק שלכם'}›`;
   const q = order && order.quote;
 
@@ -508,6 +545,11 @@ export default function OneTimeBroadcastWizard() {
     return v.error ? '' : (smsToNumbered(smsEffective, v.varColumns).error || '');
   })();
   const allBlockers = smsIssue ? [...blockers, smsIssue] : blockers;
+  // same bar as the server gate (ServiceGateMinScore = 70): a text that reads as marketing / borderline cannot go on to payment until it is a service message.
+  // While the check of the current text is still running the button waits too (the server gate stays as the backstop if the check itself is unavailable).
+  const OTB_SERVICE_MIN_SCORE = 70;
+  const typeBlocked = typeCheck.score !== null && typeCheck.score < OTB_SERVICE_MIN_SCORE;
+  const typeChecking = typeCheck.pending;
   const onSmsChange = (text) => setSmsOverride(text.trim() === smsDefault.trim() ? null : text);
 
   // step 4 (after payment, before scheduling): same text, in the stored {{1}} numbering
@@ -733,6 +775,9 @@ export default function OneTimeBroadcastWizard() {
               <button type="button" className="otb-btn otb-lib-btn" onClick={() => setLibOpen(true)}>📚 או בחרו מספריית תבניות</button>
             </div>
             <p className="otb-muted">כתבו בטופס — התצוגה המקדימה בטלפון מתעדכנת מיד. ״שדה מהאקסל״ משלב עמודה כשדה אישי, וכל נמען יקבל את הערכים מהשורה שלו.</p>
+            <div className="otb-note" style={{ margin: '8px 0' }}>
+              ℹ️ הדיוור החד־פעמי מיועד ל<b>הודעות שירות בלבד</b> — הודעות על משהו שהנמען כבר עשה: אישור הגעה שהתקבל ותזכורת למי שאישר, הצטרפות לקבוצות, פרטי כנסים ווובינרים למי שנרשם, תזכורות ועדכונים. הודעה שיווקית או מבצע לא ניתן לשלוח כאן — המערכת בודקת את הנוסח ועוזרת להפוך אותו להודעת שירות.
+            </div>
             {libNote && <div className="otb-note otb-lib-note">📚 {libNote}</div>}
 
             <TemplateEditor
@@ -742,7 +787,6 @@ export default function OneTimeBroadcastWizard() {
               fallbacks={fallbacks}
               onFallbacksChange={setFallbacks}
               footer={footer}
-              sentBy={sentBy}
               sentByPrefix={sentByPrefix}
               businessName={contact.sender || contact.company}
               onBusinessNameChange={(v) => setContact((p) => ({ ...p, sender: v }))}
@@ -761,6 +805,27 @@ export default function OneTimeBroadcastWizard() {
             />
 
             {error && <div className="otb-error" role="alert">{error}</div>}
+            {serviceGate && (
+              <div className="otb-blockers" role="alert" style={{ borderColor: '#f59e0b', background: '#fffbeb' }}>
+                <b>📢 ההודעה נראית שיווקית{Number.isFinite(Number(serviceGate.score)) ? ` — ${serviceGate.score}% סיכוי לשירות` : ''}</b>
+                <p style={{ margin: '6px 0' }}>{serviceGate.message}</p>
+                <div className="otb-actions" style={{ marginTop: 8 }}>
+                  <button type="button" className="otb-btn primary" onClick={() => { setPreviewOpen(true); setRewriteSignal((n) => n + 1); }}>✨ הפוך להודעת שירות</button>
+                </div>
+              </div>
+            )}
+            {typeBlocked && !serviceGate && (
+              <div className="otb-blockers" role="alert" style={{ borderColor: '#f59e0b', background: '#fffbeb' }}>
+                <b>📢 {typeCheck.score >= 40 ? 'ההודעה גבולית' : 'ההודעה נראית שיווקית'} — {typeCheck.score}% סיכוי לשירות</b>
+                <p style={{ margin: '6px 0' }}>
+                  אי אפשר להמשיך לתשלום עם הנוסח הזה. בדיוור חד פעמי שולחים <b>הודעת שירות בלבד</b> — הודעה על משהו שהנמען כבר עשה (אישור שהתקבל, תזכורת למי שאישר, פרטי אירוע למי שנרשם).
+                  כדי להמשיך, הפכו את ההודעה להודעת שירות: לחצו על הכפתור, אשרו את הניסוח המוצע, והכפתור ״המשך לתשלום״ ייפתח.
+                </p>
+                <div className="otb-actions" style={{ marginTop: 8 }}>
+                  <button type="button" className="otb-btn primary" onClick={() => { setPreviewOpen(true); setRewriteSignal((n) => n + 1); }}>✨ הפוך להודעת שירות</button>
+                </div>
+              </div>
+            )}
             {allBlockers.length > 0 && (
               <div className="otb-blockers" role="status">
                 <b>לפני שממשיכים לתשלום:</b>
@@ -769,7 +834,12 @@ export default function OneTimeBroadcastWizard() {
             )}
             <div className="otb-actions">
               <button className="otb-btn" onClick={() => setStep(1)}>→ חזרה</button>
-              <button className="otb-btn primary" disabled={busy || allBlockers.length > 0} onClick={goPayment}>{busy ? 'מכין הזמנה…' : 'המשך לתשלום ←'}</button>
+              <button
+                className="otb-btn primary"
+                disabled={busy || allBlockers.length > 0 || typeBlocked || typeChecking}
+                title={typeBlocked ? 'כדי להמשיך — הפכו את ההודעה להודעת שירות' : undefined}
+                onClick={goPayment}
+              >{busy ? 'מכין הזמנה…' : (typeChecking && !typeBlocked && allBlockers.length === 0) ? 'בודקים את סוג ההודעה…' : 'המשך לתשלום ←'}</button>
             </div>
           </div>
           <aside className={`otb-preview-col${previewOpen ? ' open' : ''}`}>
@@ -777,13 +847,12 @@ export default function OneTimeBroadcastWizard() {
             <h4>תצוגה מקדימה — כך הנמען הראשון יראה</h4>
             <PhonePreview
               spec={spec}
-              sentBy={sentBy}
               text={previewText}
               footer={footer}
               businessName={contact.sender || contact.company}
-              footerInfo={`בסוף ההודעה מתווספת אוטומטית השורה ״${footer}״ — מי שעונה ״הסר״ מוסר מהרשימה. התבנית נשלחת לאישור Meta, ולכן התזמון הוא לפחות ${OTB_MIN_LEAD_HOURS} שעות קדימה.`}
+              footerInfo={`בתחתית ההודעה מתווספת אוטומטית השורה ״${footer}״ — מי שעונה ״הסר״ מוסר מהרשימה. התבנית נשלחת לאישור Meta, ולכן התזמון הוא לפחות ${OTB_MIN_LEAD_HOURS} שעות קדימה.`}
             />
-            <MessageTypeCheck spec={spec} onApply={setSpec} />
+            <MessageTypeCheck spec={spec} onApply={setSpec} rewriteSignal={rewriteSignal} onStatus={setTypeCheck} />
           </aside>
           <button type="button" className="otb-preview-fab" onClick={() => setPreviewOpen(true)}>👁 תצוגה מקדימה</button>
         </section>
@@ -837,7 +906,7 @@ export default function OneTimeBroadcastWizard() {
                   <label className="otb-field"><span>שם החברה (לחשבונית, למשל ״... בע״מ״)</span><input value={contact.company} maxLength={80} onChange={(e) => setContact((p) => ({ ...p, company: e.target.value }))} /></label>
                 </div>
                 <div className="otb-row">
-                  <label className="otb-field"><span>שם מסחרי שיוצג בהודעה — ״נשלח על ידי גמבוט עבור …״ (עד {senderMax} תווים; אם ריק יוצג שם החברה)</span><input value={contact.sender} maxLength={senderMax} placeholder={contact.company || contact.name} onChange={(e) => setContact((p) => ({ ...p, sender: e.target.value }))} /></label>
+                  <label className="otb-field"><span>שם מסחרי שיוצג בתחתית ההודעה — ״נשלח על ידי גמבוט עבור …״ (עד {senderMax} תווים; אם ריק יוצג שם החברה)</span><input value={contact.sender} maxLength={senderMax} placeholder={contact.company || contact.name} onChange={(e) => setContact((p) => ({ ...p, sender: e.target.value }))} /></label>
                 </div>
                 <div className="otb-row">
                   <label className="otb-field"><span>טלפון *</span><input type="tel" value={contact.phone} onChange={(e) => setContact((p) => ({ ...p, phone: e.target.value }))} /></label>
@@ -883,10 +952,9 @@ export default function OneTimeBroadcastWizard() {
                   headerMedia: order.template.headerMedia ? { ...order.template.headerMedia, format: order.template.headerType, localUrl: orderHeader && orderHeader.localUrl } : null,
                   buttons: (order.template.buttons || []).map((b, i) => ({ ...b, id: `o${i}` })),
                 }}
-                sentBy={sentByFor(order.template.language, senderName)}
                 // with the file in memory: the first recipient's real values; after a reload the stored {{1}} numbering is shown by column name ({{name}})
                 text={sheet ? previewText : String(order.template.body || '').replace(/\{\{\s*(\d+)\s*\}\}/g, (m, n) => { const c = (order.template.varColumns || [])[Number(n) - 1]; return c ? `{{${c}}}` : m; })}
-                footer={footerFor(order.template.language)}
+                footer={footerFor(order.template.language, senderName)}
                 businessName={contact.sender || contact.company}
               />
             )}

@@ -13820,8 +13820,8 @@ const posts = [
     en: 'One-Time WhatsApp Broadcast With No Number and No Meta Verification — We Built the Solution | Gambot'
   },
   metaDescription: {
-    he: 'רוצים לשלוח הודעת וואטסאפ אחת לרשימה — למשל הזמנה לקבוצה — בלי להקים מספר ובלי לעבור אימות עסק מול מטא? בנינו דיוור חד פעמי: מעלים אקסל, כותבים הודעה, משלמים ומתזמנים. החל מ-49 ש"ח לפני מע"מ.',
-    en: 'Want to send a single WhatsApp message to a list — for example an invitation to a group — without setting up a number or going through Meta business verification? We built one-time broadcast: upload a spreadsheet, write a message, pay and schedule. From ILS 49 before VAT.'
+    he: 'רוצים לשלוח הודעת וואטסאפ אחת לרשימה — למשל הזמנה לקבוצה — בלי להקים מספר ובלי לעבור אימות עסק מול מטא? בנינו דיוור חד פעמי: מעלים אקסל, כותבים הודעה, משלמים ומתזמנים. החל מ-59 ש"ח לפני מע"מ.',
+    en: 'Want to send a single WhatsApp message to a list — for example an invitation to a group — without setting up a number or going through Meta business verification? We built one-time broadcast: upload a spreadsheet, write a message, pay and schedule. From ILS 59 before VAT.'
   },
   keywords: {
     he: ['דיוור חד פעמי', 'דיוור חד פעמי בוואטסאפ', 'שליחת הודעה חד פעמית בוואטסאפ', 'הזמנה לקבוצת וואטסאפ', 'דיוור וואטסאפ בלי מספר', 'דיוור וואטסאפ בלי אימות מטא', 'שליחת וואטסאפ לרשימה', 'גמבוט'],
@@ -13845,15 +13845,15 @@ const posts = [
     he: [
       { q: 'האם צריך מספר טלפון ייעודי כדי לשלוח דיוור חד פעמי?', a: 'לא. ההודעות נשלחות דרך חשבון WhatsApp Business API המאומת של גמבוט, ולכן אין צורך להקים מספר, לפתוח חשבון משלכם או לעבור אימות עסק מול מטא.' },
       { q: 'האם אפשר לשלוח מיד?', a: 'ההזמנה נעשית תוך דקות וללא הקמה מוקדמת, אבל השליחה מתוזמנת לפחות 25 שעות קדימה, כי כל תבנית הודעה צריכה אישור של מטא (בדרך כלל עד 24 שעות). מקבלים מייל כשהתבנית אושרה.' },
-      { q: 'כמה זה עולה?', a: 'המחיר מדורג: 0.90 ש"ח להודעה עד 500 הודעות, 0.75 עד 2,000, 0.65 עד 5,000 ו-0.58 עד 10,000. מינימום הזמנה 49 ש"ח. המחירים לפני מע"מ, כוללים את עלויות וואטסאפ ומתייחסים לנמענים בישראל.' },
-      { q: 'מי נראה כשולח ההודעה?', a: 'ההודעה נשלחת מהמספר של גמבוט, בראש ההודעה מופיע “נשלח על ידי גמבוט עבור [שם העסק שלכם]”, ובפוטר “להסרה השב הסר”. תשובות לא מגיעות אליכם, ולכן כדאי להוסיף כפתור אתר או חיוג.' },
+      { q: 'כמה זה עולה?', a: 'המחיר מדורג: 1.08 ש"ח להודעה עד 500 הודעות, 0.90 עד 1,000, 0.75 עד 2,000, 0.65 עד 5,000 ו-0.58 עד 10,000. מינימום הזמנה 59 ש"ח. המחירים לפני מע"מ, כוללים את עלויות וואטסאפ ומתייחסים לנמענים בישראל.' },
+      { q: 'מי נראה כשולח ההודעה?', a: 'ההודעה נשלחת מהמספר של גמבוט, ובתחתית ההודעה (בפוטר) מופיעה השורה “נשלח על ידי גמבוט עבור [שם העסק שלכם] - להסרה השב הסר”. תשובות לא מגיעות אליכם, ולכן כדאי להוסיף כפתור אתר או חיוג.' },
       { q: 'אפשר להשתמש בזה להזמנה לקבוצת וואטסאפ?', a: 'כן, זה אחד השימושים המרכזיים. כותבים הודעה עם כפתור קישור להזמנה לקבוצה, ובספריית התבניות יש תבנית מוכנה לכך. חשוב לשלוח רק למי שנתן הסכמה לקבל הודעות.' }
     ],
     en: [
       { q: 'Do I need a dedicated phone number to send a one-time broadcast?', a: 'No. Messages are sent through Gambot\'s verified WhatsApp Business API account, so there is no need to set up a number, open your own account or go through Meta business verification.' },
       { q: 'Can I send right away?', a: 'Ordering takes minutes with no prior setup, but the send itself is scheduled at least 25 hours ahead, because every message template needs Meta approval (usually within 24 hours). You get an email as soon as the template is approved.' },
-      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 0.90 per message up to 500 messages, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 49. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.' },
-      { q: 'Who appears as the sender?', a: 'The message is sent from Gambot\'s number, starting with "Sent by Gambot on behalf of [your business name]" and the footer "To unsubscribe reply STOP". Replies do not reach you, so add a website or call button.' },
+      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.' },
+      { q: 'Who appears as the sender?', a: 'The message is sent from Gambot\'s number, and its footer reads "Sent by Gambot for [your business name] - Reply STOP to unsubscribe". Replies do not reach you, so add a website or call button.' },
       { q: 'Can I use it to invite people to a WhatsApp group?', a: 'Yes, that is one of the main uses. Write a message with a link button to the group invitation; the template library includes a ready-made template. Send only to people who gave consent to receive messages.' }
     ]
   },
@@ -13865,10 +13865,10 @@ const posts = [
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">בלי מספר ייעודי, בלי אימות עסק מול מטא ובלי מנוי. מעלים אקסל, כותבים הודעה, משלמים ומתזמנים.</p>
 </div>
 
-<p><strong>דיוור חד פעמי בוואטסאפ של גמבוט הוא שירות שבו מעלים אקסל עם מספרי טלפון, כותבים הודעה, משלמים ומתזמנים — בלי מספר וואטסאפ עסקי, בלי אימות מול מטא ובלי מנוי.</strong> המחיר מתחיל ב-49 ש"ח לפני מע"מ וכולל את עלויות וואטסאפ.</p>
+<p><strong>דיוור חד פעמי בוואטסאפ של גמבוט הוא שירות שבו מעלים אקסל עם מספרי טלפון, כותבים הודעה, משלמים ומתזמנים — בלי מספר וואטסאפ עסקי, בלי אימות מול מטא ובלי מנוי.</strong> המחיר מתחיל ב-59 ש"ח לפני מע"מ וכולל את עלויות וואטסאפ.</p>
 
 <h2>הבעיה: כדי לשלוח הודעה אחת צריך להקים הכול</h2>
-<p>שוב ושוב פנו אלינו אנשים עם צורך פשוט: לשלוח הודעה אחת לרשימה. להזמין אנשים להצטרף לקבוצת וואטסאפ, להודיע על אירוע, על מבצע או על מעבר לכתובת חדשה. והדרך הרגילה לעשות את זה דרשה:</p>
+<p>שוב ושוב פנו אלינו אנשים עם צורך פשוט: לשלוח הודעה אחת לרשימה. לשלוח קישור להצטרפות לקבוצת וואטסאפ, פרטי אירוע או הודעה על מעבר לכתובת חדשה. והדרך הרגילה לעשות את זה דרשה:</p>
 <ul>
   <li><strong>מספר טלפון ייעודי</strong> שמחובר ל-WhatsApp Business API (ולא לאפליקציה הרגילה).</li>
   <li><strong>אימות עסק מול מטא</strong> — תהליך שלעיתים לוקח ימים ואף יותר.</li>
@@ -13903,17 +13903,18 @@ const posts = [
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
   <thead><tr><th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">טווח הודעות</th><th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">מחיר להודעה (לפני מע"מ)</th></tr></thead>
   <tbody>
-    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">1–500</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪0.90</td></tr>
-    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">501–2,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪0.75</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">1–500</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪1.08</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">501–1,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪0.90</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">1,001–2,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪0.75</td></tr>
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">2,001–5,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪0.65</td></tr>
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">5,001–10,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">₪0.58</td></tr>
   </tbody>
 </table>
-<p>כל טווח מחויב במחירו, ומינימום ההזמנה הוא 49 ש"ח. לדוגמה: 1,000 נמענים עולים 825 ש"ח לפני מע"מ. המחירים מתייחסים לנמענים בישראל; ביעדים אחרים תעריף מטא גבוה יותר והמחשבון יציג את המחיר המדויק לפני התשלום.</p>
+<p>כל טווח מחויב במחירו, ומינימום ההזמנה הוא 59 ש"ח. לדוגמה: 1,000 נמענים עולים 990 ש"ח לפני מע"מ. המחירים מתייחסים לנמענים בישראל; ביעדים אחרים תעריף מטא גבוה יותר והמחשבון יציג את המחיר המדויק לפני התשלום.</p>
 
 <h2>מה חשוב לדעת — ומה לא ניתן לעשות</h2>
 <ul>
-  <li><strong>השולח הוא גמבוט.</strong> ההודעה יוצאת מהמספר של גמבוט, בראש ההודעה כתוב “נשלח על ידי גמבוט עבור [שם העסק שלכם]”, ובפוטר “להסרה השב הסר”.</li>
+  <li><strong>השולח הוא גמבוט.</strong> ההודעה יוצאת מהמספר של גמבוט, ובפוטר שבתחתית ההודעה כתוב “נשלח על ידי גמבוט עבור [שם העסק שלכם] - להסרה השב הסר”.</li>
   <li><strong>תשובות לא מגיעות אליכם.</strong> לכן כדאי להוסיף כפתור אתר או חיוג שמפנה אליכם ישירות.</li>
   <li><strong>רק למי שהסכים.</strong> שולחים רק לאנשים שנתנו הסכמה לקבל מכם הודעות, והאחריות על הרשימה והתוכן היא שלכם.</li>
   <li><strong>עד 10,000 הודעות להזמנה.</strong> לכמות גדולה יותר או לליווי מלא יש את שירות הדיוור המנוהל.</li>
@@ -13921,11 +13922,11 @@ const posts = [
 </ul>
 
 <h2>למי זה מתאים</h2>
-<p>הזמנה להצטרף לקבוצת וואטסאפ או לערוץ עדכונים, אירוע או הרצאה חד פעמיים, מבצע לזמן מוגבל, מעבר לכתובת או למספר חדש, סקר קצר או בקשת תרומה. פירוט נוסף בדף <a href="/דיוור-חד-פעמי/">דיוור חד פעמי בוואטסאפ</a>.</p>
+<p>קישור להצטרפות לקבוצת וואטסאפ או לערוץ עדכונים, אישור הגעה שהתקבל, פרטי כנס, וובינר או הרצאה, תזכורת או עדכון חד פעמי, מעבר לכתובת או למספר חדש. השירות מיועד להודעות שירות בלבד, ולא לשליחת מבצעים. פירוט נוסף בדף <a href="/דיוור-חד-פעמי/">דיוור חד פעמי בוואטסאפ</a>.</p>
 
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">מוכנים לשלוח?</h3>
-  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">מעלים אקסל, כותבים הודעה ומתזמנים. החל מ-49 ש"ח לפני מע"מ.</p>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">מעלים אקסל, כותבים הודעה ומתזמנים. החל מ-59 ש"ח לפני מע"מ.</p>
   <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">להזמנת דיוור חד פעמי →</a>
 </div>
 `,
@@ -13936,10 +13937,10 @@ const posts = [
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">No dedicated number, no Meta business verification, no subscription. Upload a spreadsheet, write a message, pay and schedule.</p>
 </div>
 
-<p><strong>Gambot's one-time WhatsApp broadcast is a service where you upload a spreadsheet of phone numbers, write a message, pay and schedule — with no WhatsApp business number, no Meta verification and no subscription.</strong> Pricing starts at ILS 49 before VAT and includes WhatsApp fees.</p>
+<p><strong>Gambot's one-time WhatsApp broadcast is a service where you upload a spreadsheet of phone numbers, write a message, pay and schedule — with no WhatsApp business number, no Meta verification and no subscription.</strong> Pricing starts at ILS 59 before VAT and includes WhatsApp fees.</p>
 
 <h2>The problem: sending one message meant setting everything up</h2>
-<p>People kept coming to us with a simple need: send one message to a list. Invite people to a WhatsApp group, announce an event, a sale or a change of address. The usual way required:</p>
+<p>People kept coming to us with a simple need: send one message to a list. Send a link to join a WhatsApp group, event details or a change of address. The usual way required:</p>
 <ul>
   <li><strong>A dedicated phone number</strong> connected to the WhatsApp Business API (not the regular app).</li>
   <li><strong>Meta business verification</strong> — a process that can take days or longer.</li>
@@ -13974,17 +13975,18 @@ const posts = [
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
   <thead><tr><th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">Messages</th><th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">Price per message (before VAT)</th></tr></thead>
   <tbody>
-    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">1–500</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 0.90</td></tr>
-    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">501–2,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 0.75</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">1–500</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 1.08</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">501–1,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 0.90</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">1,001–2,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 0.75</td></tr>
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">2,001–5,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 0.65</td></tr>
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">5,001–10,000</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">ILS 0.58</td></tr>
   </tbody>
 </table>
-<p>Each band is charged at its own rate, and the minimum order is ILS 49. For example, 1,000 recipients cost ILS 825 before VAT. Prices apply to recipients in Israel; for other countries Meta's rates are higher and the calculator shows the exact price before payment.</p>
+<p>Each band is charged at its own rate, and the minimum order is ILS 59. For example, 1,000 recipients cost ILS 990 before VAT. Prices apply to recipients in Israel; for other countries Meta's rates are higher and the calculator shows the exact price before payment.</p>
 
 <h2>What to know — and what it can't do</h2>
 <ul>
-  <li><strong>The sender is Gambot.</strong> The message goes out from Gambot's number, starting with "Sent by Gambot on behalf of [your business name]" and the footer "To unsubscribe reply STOP".</li>
+  <li><strong>The sender is Gambot.</strong> The message goes out from Gambot's number, and its footer reads "Sent by Gambot for [your business name] - Reply STOP to unsubscribe".</li>
   <li><strong>Replies don't reach you.</strong> Add a website or call button that sends people to you directly.</li>
   <li><strong>Only to people who consented.</strong> Send only to people who agreed to receive messages from you; the list and content are your responsibility.</li>
   <li><strong>Up to 10,000 messages per order.</strong> For more volume or full assistance there is the managed broadcast service.</li>
@@ -13992,11 +13994,11 @@ const posts = [
 </ul>
 
 <h2>Who it is for</h2>
-<p>Invitations to a WhatsApp group or updates channel, a one-off event or lecture, a limited-time sale, a move to a new address or number, a short survey or a donation request. More details on the <a href="/דיוור-חד-פעמי/">one-time WhatsApp broadcast</a> page.</p>
+<p>A link to join a WhatsApp group or updates channel, a received attendance confirmation, details of a conference, webinar or lecture, a one-off reminder or update, a move to a new address or number. The service is for service messages only, not for sending promotions. More details on the <a href="/דיוור-חד-פעמי/">one-time WhatsApp broadcast</a> page.</p>
 
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">Ready to send?</h3>
-  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 49 before VAT.</p>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 59 before VAT.</p>
   <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">Order a one-time broadcast →</a>
 </div>
 `
@@ -14526,7 +14528,8 @@ const posts = [
       { q: 'מה קורה אם אני לא עונה?', a: 'כשיש הפניה כשאין מענה, השיחה עוברת למרכזייה. שם היא מצלצלת בצוות, ואם אף אחד לא עונה היא מגיעה למסלול הגיבוי: העברה למספר ברירת מחדל, הודעה קולית או ניתוק. אפשר גם להפעיל בוט AI טלפוני שיענה ויאסוף פרטים.' },
       { q: 'איך מפעילים בוט AI שעונה כשאני לא עונה?', a: 'בונים אוטומציה עם הטריגר "שיחה נכנסת" ושלב GAMBOT AI בערוץ טלפון. כדי שה-AI יענה רק על שיחות מופנות, מומלץ להשתמש במספר ארגון ייעודי להפניות ולשייך אליו את האוטומציה, כי האוטומציה פועלת על כל שיחה שעומדת בתנאים שלה.' },
       { q: 'אפשר לקבוע כמה זמן הנייד מצלצל לפני ההפניה?', a: 'ברוב המפעילים כן: **61*DID**20# מצלצל 20 שניות לפני ההפניה, בטווח של 5 עד 30 שניות. אם המפעיל לא תומך, מגדירים באזור האישי שלו או בשירות הלקוחות.' },
-      { q: 'האם צריך מספר נפרד לכל איש מכירות?', a: 'לא. כל אנשי המכירות מפנים לאותו מספר ארגון, והמערכת מזהה כל אחד לפי הנייד שרשום בשלוחה שלו. מספר נפרד נדרש רק אם רוצים אוטומציה ייעודית, למשל AI שעונה רק על שיחות מופנות.' }
+      { q: 'האם צריך מספר נפרד לכל איש מכירות?', a: 'לא. כל אנשי המכירות מפנים לאותו מספר ארגון, והמערכת מזהה כל אחד לפי הנייד שרשום בשלוחה שלו. מספר נפרד נדרש רק אם רוצים אוטומציה ייעודית, למשל AI שעונה רק על שיחות מופנות.' },
+      { q: 'לקוח התקשר ולא עניתי, איך הוא מקבל אוטומטית הודעת וואטסאפ? יש הבדל בין אנדרואיד לאייפון?', a: 'כן, יש הבדל. באנדרואיד: מתקינים את האפליקציה של גמבוט ומפעילים בה את Call2Chat, והיא מזהה שיחה שלא נענתה בנייד ומפעילה אוטומציה, למשל שליחת הודעת וואטסאפ ללקוח. באייפון: אפל לא מאפשרת לאפליקציה לראות שיחות רגילות, ולכן מפנים את השיחות מהנייד (כשאין מענה, תפוס או לא זמין) למספר הארגון במרכזייה של גמבוט. השיחה מגיעה למרכזייה, וכשאף אחד לא עונה מופעלת האוטומציה "שיחה שלא נענתה". ההפניה מצריכה שלוחה פעילה, ושלוחה עולה 29 ₪ לחודש (לא כולל מע״מ). את המספר שמפנים אליו לוקחים מהגדרות ← טלפוניה ← "מספרי הטלפון שלי".' }
     ],
     en: [
       { q: 'How do I forward my mobile to the Gambot PBX?', a: 'Dial a conditional forward from the mobile to the organization PBX number, for example *61*DID# for no answer, *67*DID# for busy and *62*DID# for unreachable. Copy the number from Settings → Telephony → "My Phone Numbers". Cancel forwarding with ##21#.' },
@@ -14536,7 +14539,8 @@ const posts = [
       { q: 'What happens if I do not answer?', a: 'With a no-answer forward, the call moves to the PBX. It rings the team, and if nobody answers it reaches the fallback: forward to a default number, voicemail or hang up. You can also enable a phone AI bot that answers and collects details.' },
       { q: 'How do I enable an AI bot that answers when I do not?', a: 'Build an automation with the "incoming call" trigger and a GAMBOT AI step on the phone channel. To make the AI answer only forwarded calls, use a dedicated organization number for forwarding and attach the automation to it, because the automation runs on every call that meets its conditions.' },
       { q: 'Can I set how long the mobile rings before forwarding?', a: 'On most carriers, yes: **61*DID**20# rings 20 seconds before forwarding, in a 5 to 30 second range. If your carrier does not support it, set it in its portal or through customer service.' },
-      { q: 'Do I need a separate number per salesperson?', a: 'No. All salespeople forward to the same organization number, and the system recognizes each one by the mobile saved on their extension. A separate number is only needed for a dedicated automation, for example an AI that answers only forwarded calls.' }
+      { q: 'Do I need a separate number per salesperson?', a: 'No. All salespeople forward to the same organization number, and the system recognizes each one by the mobile saved on their extension. A separate number is only needed for a dedicated automation, for example an AI that answers only forwarded calls.' },
+      { q: 'A customer called and I did not answer. How do they get an automatic WhatsApp message, and is Android different from iPhone?', a: 'Yes, it differs. On Android, install the Gambot app and turn on Call2Chat. It detects a call that went unanswered on the phone and triggers an automation, for example a WhatsApp message to the customer. On iPhone, Apple does not let an app see regular calls, so you forward the calls from the phone (on no answer, busy or unreachable) to the organization number on the Gambot PBX. The call reaches the PBX, and when nobody answers the "missed call" automation runs. Forwarding requires an active extension, and an extension costs 29 NIS per month (excluding VAT). Take the number to forward to from Settings → Telephony → "My Phone Numbers".' }
     ]
   },
   content: {
@@ -15134,8 +15138,8 @@ const posts = [
     en: 'Who Is One-Time WhatsApp Broadcast For? Group Invites, Webinars, Conferences and a Test Before WhatsApp API | Gambot'
   },
   metaDescription: {
-    he: 'דיוור חד פעמי בוואטסאפ מתאים להזמנה לקבוצה, וובינר, כנס, אירוע, מבצע וגם לבדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API. בלי מספר, בלי אימות מטא ובלי מנוי. מ-49 ש"ח לפני מע"מ.',
-    en: 'One-time WhatsApp broadcast fits a group invitation, a webinar, a conference, an event, a sale — and a quick test of whether WhatsApp brings results before you set up the WhatsApp API. No number, no Meta verification, no subscription. From ILS 49 before VAT.'
+    he: 'דיוור חד פעמי בוואטסאפ מתאים להצטרפות לקבוצה, פרטי וובינר או כנס, אישור הגעה שהתקבל ותזכורות למי שאישר (הודעות שירות) וגם לבדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API. בלי מספר, בלי אימות מטא ובלי מנוי. מ-59 ש"ח לפני מע"מ.',
+    en: 'One-time WhatsApp broadcast fits joining a group, webinar or conference details, and received-attendance confirmations and reminders for guests who confirmed (service messages) — and a quick test of whether WhatsApp brings results before you set up the WhatsApp API. No number, no Meta verification, no subscription. From ILS 59 before VAT.'
   },
   keywords: {
     he: ['דיוור חד פעמי בוואטסאפ', 'הזמנה לקבוצת וואטסאפ', 'הזמנה לוובינר בוואטסאפ', 'הזמנה לכנס בוואטסאפ', 'שליחת וואטסאפ לרשימה פעם אחת', 'לנסות וואטסאפ API', 'דיוור וואטסאפ בלי מספר', 'דיוור וואטסאפ בלי מנוי', 'גמבוט'],
@@ -15146,7 +15150,7 @@ const posts = [
     en: 'Who Is One-Time WhatsApp Broadcast For? Group Invites, Webinars, Conferences and a Test Before WhatsApp API'
   },
   description: {
-    he: 'מתי כדאי לשלוח הודעת וואטסאפ אחת לרשימה בלי להקים מערכת: הזמנה לקבוצה, וובינר, כנס, אירוע, מבצע — ואיך בודקים אם וואטסאפ עובד לעסק שלכם לפני שמתחייבים.',
+    he: 'מתי כדאי לשלוח הודעת וואטסאפ אחת לרשימה בלי להקים מערכת: הצטרפות לקבוצה, פרטי וובינר או כנס, אישור הגעה שהתקבל (הודעות שירות) — ואיך בודקים אם וואטסאפ עובד לעסק שלכם לפני שמתחייבים.',
     en: 'When it makes sense to send one WhatsApp message to a list without setting up a system: group invitations, webinars, conferences, events, sales — and how to test whether WhatsApp works for your business before committing.'
   },
   category: 'Broadcast',
@@ -15161,7 +15165,7 @@ const posts = [
       { q: 'אפשר להזמין לקבוצת וואטסאפ בדיוור חד פעמי?', a: 'כן. כותבים הודעה עם כפתור קישור להזמנה לקבוצה, ובספריית התבניות יש תבנית מוכנה להזמנה להצטרף לקבוצת וואטסאפ. שולחים רק למי שנתן הסכמה לקבל הודעות.' },
       { q: 'מתאים להזמנה לוובינר או לכנס?', a: 'כן. שולחים הודעה עם כפתור קישור להרשמה או לדף האירוע. אפשר לתזמן את השליחה לפי מועד האירוע, ובערך יום אחרי השליחה מקבלים דוח עם כמות ההודעות שנשלחו, נמסרו ונקראו ולחיצות על הכפתורים.' },
       { q: 'אפשר לבדוק אם וואטסאפ מביא תוצאות בלי להקים WhatsApp API?', a: 'כן. דיוור חד פעמי נותן לשלוח לרשימה אמיתית בלי מספר, בלי אימות מטא ובלי מנוי, ולמדוד לפי הדוח: נשלחו, נמסרו, נקראו ולחיצות. זה בדיקה זולה לפני שמחליטים להקים מערכת קבועה.' },
-      { q: 'כמה זה עולה?', a: 'המחיר מדורג: 0.90 ש"ח להודעה עד 500 הודעות, 0.75 עד 2,000, 0.65 עד 5,000 ו-0.58 עד 10,000. מינימום הזמנה 49 ש"ח, לפני מע"מ, כולל עלויות וואטסאפ, ולנמענים בישראל.' },
+      { q: 'כמה זה עולה?', a: 'המחיר מדורג: 1.08 ש"ח להודעה עד 500 הודעות, 0.90 עד 1,000, 0.75 עד 2,000, 0.65 עד 5,000 ו-0.58 עד 10,000. מינימום הזמנה 59 ש"ח, לפני מע"מ, כולל עלויות וואטסאפ, ולנמענים בישראל.' },
       { q: 'האם תשובות של הנמענים מגיעות אליי?', a: 'לא. ההודעה נשלחת מהמספר של גמבוט, ולכן כדאי להוסיף כפתור אתר או חיוג שמפנה אליכם. אם צריך שיחה דו-כיוונית ומעקב אחרי תגובות, עדיף מערכת דיוור מלאה על המספר של העסק.' }
     ],
     en: [
@@ -15169,7 +15173,7 @@ const posts = [
       { q: 'Can I invite people to a WhatsApp group with a one-time broadcast?', a: 'Yes. Write a message with a link button to the group invitation; the template library includes a ready-made template for inviting people to a WhatsApp group. Send only to people who consented to receive messages.' },
       { q: 'Is it suitable for a webinar or conference invitation?', a: 'Yes. Send a message with a link button to the registration or event page. You can schedule the send around the event date, and about a day after the send you get a report with messages sent, delivered and read and button clicks.' },
       { q: 'Can I test whether WhatsApp brings results without setting up the WhatsApp API?', a: 'Yes. One-time broadcast lets you send to a real list with no number, no Meta verification and no subscription, and measure by the report: sent, delivered, read and clicks. It is a cheap test before you decide on a permanent system.' },
-      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 0.90 per message up to 500 messages, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 49, before VAT, including WhatsApp fees, for recipients in Israel.' },
+      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59, before VAT, including WhatsApp fees, for recipients in Israel.' },
       { q: 'Do recipients\' replies reach me?', a: 'No. The message is sent from Gambot\'s number, so add a website or call button that points to you. If you need two-way conversation and reply tracking, a full broadcasting system on your own business number is a better fit.' }
     ]
   },
@@ -15181,7 +15185,7 @@ const posts = [
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">הזמנה לקבוצה, וובינר, כנס, אירוע או בדיקה אם וואטסאפ עובד לכם. בלי מספר, בלי אימות מטא ובלי מנוי.</p>
 </div>
 
-<p><strong>דיוור חד פעמי בוואטסאפ מתאים לכל מי שרוצה לשלוח הודעה אחת או כמה בודדות לרשימת טלפונים: הזמנה להצטרף לקבוצה, הרשמה לוובינר או לכנס, הודעה על אירוע או מבצע, ובדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API.</strong> מעלים אקסל, כותבים הודעה, משלמים ומתזמנים. בלי מספר ייעודי, בלי אימות עסק מול מטא ובלי מנוי. המחיר מתחיל ב-49 ש"ח לפני מע"מ.</p>
+<p><strong>דיוור חד פעמי בוואטסאפ מתאים לכל מי שרוצה לשלוח הודעה אחת או כמה בודדות לרשימת טלפונים: קישור להצטרפות לקבוצה, פרטי הרשמה לוובינר או לכנס, אישור הגעה שהתקבל ותזכורת למי שאישר, ובדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API.</strong> השירות מיועד להודעות שירות בלבד (לא למבצעים ופרסום). מעלים אקסל, כותבים הודעה, משלמים ומתזמנים. בלי מספר ייעודי, בלי אימות עסק מול מטא ובלי מנוי. המחיר מתחיל ב-59 ש"ח לפני מע"מ.</p>
 
 <h2>איך שולחים וואטסאפ לרשימה של אנשים שאינם אנשי קשר?</h2>
 <p>יש שלוש דרכים, והן שונות מאוד:</p>
@@ -15207,7 +15211,7 @@ const posts = [
 <p>הודעת וואטסאפ עם כפתור "להרשמה" מובילה ישר לדף ההרשמה. מתזמנים את ההודעה כמה ימים לפני המפגש, ואפשר לשלוח תזכורת בהזמנה נוספת סמוך למועד. כיום אחרי השליחה מגיע דוח: כמה הודעות נשלחו, נמסרו ונקראו, וכמה לחצו על הכפתור.</p>
 
 <h2>הזמנה לכנס, אירוע או תערוכה</h2>
-<p>מארגני כנס, אירוע, תערוכה או אירוע חברה שולחים הודעה אחת לרשימת הנרשמים או המוזמנים, עם כפתור לדף האירוע, לאישור הגעה או לחיוג למארגנים. מתזמנים לפי מועד האירוע, ובלי לפתוח מנוי לכמה ימים של שליחה.</p>
+<p>מארגני כנס, אירוע, תערוכה או אירוע חברה שולחים הודעה אחת לרשימת הנרשמים, עם כפתור לדף האירוע, לשינוי או ביטול הגעה או לחיוג למארגנים. מתזמנים לפי מועד האירוע, ובלי לפתוח מנוי לכמה ימים של שליחה.</p>
 
 <h2>לנסות וואטסאפ API בלי להקים אותו</h2>
 <p>הרבה עסקים שואלים אם וואטסאפ בכלל יביא להם תוצאות, אבל הקמה של WhatsApp API מורכבת: מספר ייעודי, אימות עסק מול מטא, תבניות ומנוי. דיוור חד פעמי נותן לבדוק את זה בלי כל זה:</p>
@@ -15220,9 +15224,9 @@ const posts = [
 
 <h2>עוד שימושים נפוצים</h2>
 <ul>
-  <li>מבצע לזמן מוגבל או פתיחת הרשמה לקורס.</li>
+  <li>הודעה על שינוי במועד או במיקום של אירוע.</li>
   <li>הודעה על מעבר לכתובת או למספר טלפון חדש.</li>
-  <li>סקר קצר או בקשת תרומה.</li>
+  <li>תזכורת לאירוע שכבר נקבע.</li>
   <li>עדכון חד פעמי ללקוחות, כמו שינוי בשעות פעילות לחג.</li>
 </ul>
 
@@ -15236,7 +15240,7 @@ const posts = [
 <p>לכן מזמינים לפחות יום לפני מועד השליחה הרצוי, במיוחד להזמנה לוובינר או לכנס.</p>
 
 <h2>כמה זה עולה</h2>
-<p>המחיר מדורג: ₪0.90 להודעה עד 500 הודעות, ₪0.75 עד 2,000, ₪0.65 עד 5,000 ו-₪0.58 עד 10,000. מינימום הזמנה 49 ש"ח. לדוגמה, 1,000 נמענים עולים 825 ש"ח. המחירים לפני מע"מ, כוללים את עלויות וואטסאפ ומתייחסים לנמענים בישראל.</p>
+<p>המחיר מדורג: ₪1.08 להודעה עד 500 הודעות, ₪0.90 עד 1,000, ₪0.75 עד 2,000, ₪0.65 עד 5,000 ו-₪0.58 עד 10,000. מינימום הזמנה 59 ש"ח. לדוגמה, 1,000 נמענים עולים 990 ש"ח. המחירים לפני מע"מ, כוללים את עלויות וואטסאפ ומתייחסים לנמענים בישראל.</p>
 
 <h2>מתי דיוור חד פעמי לא מתאים</h2>
 <ul>
@@ -15248,7 +15252,7 @@ const posts = [
 
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">מוכנים לשלוח?</h3>
-  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">מעלים אקסל, כותבים הודעה ומתזמנים. החל מ-49 ש"ח לפני מע"מ.</p>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">מעלים אקסל, כותבים הודעה ומתזמנים. החל מ-59 ש"ח לפני מע"מ.</p>
   <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">להזמנת דיוור חד פעמי →</a>
 </div>
 `,
@@ -15259,7 +15263,7 @@ const posts = [
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">A group invitation, a webinar, a conference, an event — or a test of whether WhatsApp works for you. No number, no Meta verification, no subscription.</p>
 </div>
 
-<p><strong>One-time WhatsApp broadcast fits anyone who wants to send one message, or a few, to a list of phone numbers: an invitation to join a group, registration for a webinar or conference, an announcement about an event or a sale — and a test of whether WhatsApp brings results before setting up the WhatsApp API.</strong> You upload a spreadsheet, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. Pricing starts at ILS 49 before VAT.</p>
+<p><strong>One-time WhatsApp broadcast fits anyone who wants to send one message, or a few, to a list of phone numbers: a link to join a group, registration details for a webinar or conference, a received attendance confirmation and a reminder for guests who confirmed — and a test of whether WhatsApp brings results before setting up the WhatsApp API.</strong> The service is for service messages only (not promotions or sales). You upload a spreadsheet, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. Pricing starts at ILS 59 before VAT.</p>
 
 <h2>How do I send WhatsApp to a list of people who are not my contacts?</h2>
 <p>There are three ways, and they differ a lot:</p>
@@ -15285,7 +15289,7 @@ const posts = [
 <p>A WhatsApp message with a "Register" button leads straight to the registration page. Schedule the message a few days before the session, and send a reminder as another order close to the date. About a day after sending you get a report: how many messages were sent, delivered and read, and how many clicked the button.</p>
 
 <h2>Inviting people to a conference, event or exhibition</h2>
-<p>Organizers of a conference, event, exhibition or company event send one message to the registrants or invitees list, with a button to the event page, to confirm attendance or to call the organizers. Schedule it around the event date, with no subscription to open for several days of sending.</p>
+<p>Organizers of a conference, event, exhibition or company event send one message to the registrants list, with a button to the event page, to change or cancel attendance or to call the organizers. Schedule it around the event date, with no subscription to open for several days of sending.</p>
 
 <h2>Trying the WhatsApp API without setting it up</h2>
 <p>Many businesses ask whether WhatsApp will bring them results at all, but setting up the WhatsApp API is complex: a dedicated number, Meta business verification, templates and a subscription. One-time broadcast lets you test it without any of that:</p>
@@ -15298,9 +15302,9 @@ const posts = [
 
 <h2>More common uses</h2>
 <ul>
-  <li>A limited-time sale or opening registration for a course.</li>
+  <li>A change of date or place of an event.</li>
   <li>An announcement of a new address or phone number.</li>
-  <li>A short survey or a donation request.</li>
+  <li>A reminder for an event that is already scheduled.</li>
   <li>A one-off update to customers, such as changed holiday hours.</li>
 </ul>
 
@@ -15314,7 +15318,7 @@ const posts = [
 <p>So order at least a day before the send time you want, especially for a webinar or conference invitation.</p>
 
 <h2>What it costs</h2>
-<p>Pricing is tiered: ILS 0.90 per message up to 500 messages, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 49. For example, 1,000 recipients cost ILS 825. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.</p>
+<p>Pricing is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59. For example, 1,000 recipients cost ILS 990. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.</p>
 
 <h2>When one-time broadcast does not fit</h2>
 <ul>
@@ -15326,7 +15330,7 @@ const posts = [
 
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">Ready to send?</h3>
-  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 49 before VAT.</p>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 59 before VAT.</p>
   <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">Order a one-time broadcast →</a>
 </div>
 `

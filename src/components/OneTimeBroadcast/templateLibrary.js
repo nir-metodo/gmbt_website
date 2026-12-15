@@ -1,11 +1,12 @@
 /*
  * Ready-made WhatsApp templates for the one-time broadcast wizard.
  *
- * A one-time broadcast is for a message that is genuinely sent ONCE: an update, an invitation to join a group or a
- * community, a one-off sale or event, a one-time request or survey. Recurring / transactional messages (appointment
- * reminders, order tracking, payment reminders…) are not what this product is for, so they are not offered here.
+ * The one-time broadcast carries SERVICE messages only (the server refuses anything that does not read as one): confirmations and
+ * reminders for guests who already confirmed attendance, joining a WhatsApp group or channel, conference / webinar / event details and reminders, and one-off updates.
+ * The texts below are written the way Meta's service (UTILITY) messages look in practice: plain logistics, the facts of the event,
+ * one neutral request, no invitation or hype wording, no emojis, no exclamation marks, no perks.
  *
- * Bodies use concept tokens — {{name}} {{date}} {{time}} {{product}} — which applyLibraryTemplate() maps to the
+ * Bodies use concept tokens — {{name}} {{subject}} {{date}} {{time}} {{place}} — which applyLibraryTemplate() maps to the
  * customer's Excel columns by header synonyms. A concept with no matching column becomes plain text instead
  * (the name falls back to "לקוח/ה יקר/ה"; the others become a [placeholder] the customer must complete — the wizard
  * blocks the order until no [placeholder] is left). Link / call buttons come without an address on purpose: the
@@ -13,41 +14,90 @@
  */
 
 export const LIB_DOMAINS = [
-  { id: 'group', label: 'הצטרפות לקבוצה / קהילה', icon: '👥' },
+  { id: 'rsvp', label: 'אישורי הגעה (למי שאישר)', icon: '✅' },
+  { id: 'group', label: 'הצטרפות לקבוצה / ערוץ', icon: '👥' },
+  { id: 'event', label: 'כנס / וובינר / הרצאה', icon: '🎟️' },
   { id: 'update', label: 'עדכון חד פעמי', icon: '📣' },
-  { id: 'event', label: 'אירוע / מבצע חד פעמי', icon: '🎟️' },
-  { id: 'request', label: 'בקשה / סקר חד פעמי', icon: '📝' },
 ];
 
 export const LIB_TEMPLATES = [
-  // ── הצטרפות לקבוצה / קהילה ──
+  // ── אישורי הגעה ──
+  // Meta: a message is a service (UTILITY) message only when it is about something the recipient already did. A first-contact invitation or a
+  // request to confirm attendance is MARKETING (Meta's own example), however factual. These texts are for guests who ALREADY confirmed
+  // (tested live: this wording was approved by Meta as UTILITY, with and without an image header).
   {
-    id: 'group-whatsapp', domain: 'group', title: 'הזמנה להצטרף לקבוצת וואטסאפ',
-    header: 'מזמינים אתכם להצטרף',
-    body: 'שלום {{name}}, פתחנו קבוצת וואטסאפ לעדכונים והטבות לחברי הקהילה שלנו.\nההצטרפות חופשית, ואפשר לעזוב את הקבוצה בכל רגע. נשמח שתהיו איתנו.',
+    id: 'rsvp-confirmed', domain: 'rsvp', title: 'אישור הגעה שהתקבל + פרטי האירוע (למי שאישר)',
+    body: 'שלום {{name}}, אישור ההגעה שלך לאירוע {{subject}} נקלט במערכת.\nתזכורת לפרטי האירוע:\nמועד: {{date}} בשעה {{time}}\nמקום: {{place}}\n\nלשינוי או ביטול של אישור ההגעה ניתן להיכנס לטופס בלחצן למטה.',
+    buttons: [
+      { type: 'URL', text: 'שינוי אישור הגעה' },
+    ],
+  },
+  {
+    // only for recipients who really asked to receive the invitation (e.g. left their number in a form for it) - the text says so
+    id: 'rsvp-requested-invitation', domain: 'rsvp', title: 'שליחת ההזמנה למי שביקש לקבל אותה (ההזמנה בתמונה)',
+    body: 'שלום, בהמשך לבקשתך לקבל את ההזמנה ל{{subject}}, ההזמנה מצורפת בתמונה, עם מועד ומקום האירוע.\nלאישור ההגעה ניתן להשתמש בלחצן למטה.',
+    buttons: [
+      { type: 'URL', text: 'אישור הגעה' },
+    ],
+  },
+  {
+    id: 'rsvp-reminder', domain: 'rsvp', title: 'תזכורת לאירוע (למי שאישר הגעה)',
+    body: 'שלום {{name}}, תזכורת: האירוע {{subject}}, שאישרת הגעה אליו, יתקיים בתאריך {{date}} בשעה {{time}}.\nמקום: {{place}}.\nאם חל שינוי בתכניות שלך, ניתן לעדכן אותנו בלחצן למטה.',
+    buttons: [
+      { type: 'QUICK_REPLY', text: 'לא אוכל להגיע', autoReply: 'תודה על העדכון, רשמנו שלא תוכל/י להגיע.' },
+      { type: 'URL', text: 'לפרטי האירוע' },
+    ],
+  },
+
+  // ── הצטרפות לקבוצה / ערוץ ──
+  {
+    id: 'group-whatsapp', domain: 'group', title: 'קישור להצטרפות לקבוצת וואטסאפ',
+    body: 'שלום {{name}}, קישור להצטרפות לקבוצת הוואטסאפ: {{subject}}.\nהקבוצה משמשת להודעות ועדכונים בנושא זה בלבד. ההצטרפות בלחיצה על הלחצן למטה, וניתן לעזוב את הקבוצה בכל עת.',
     buttons: [
       { type: 'URL', text: 'להצטרפות לקבוצה' },
-      { type: 'QUICK_REPLY', text: 'רוצה פרטים', autoReply: 'תודה על ההתעניינות! נשלח לך כאן בקרוב את כל הפרטים על הקבוצה 🙏' },
     ],
   },
   {
-    id: 'group-channel', domain: 'group', title: 'הזמנה לערוץ עדכונים',
-    body: 'היי {{name}}, יצרנו ערוץ וואטסאפ שבו נשתף עדכונים חשובים ומבצעים ראשונים.\nההצטרפות בלחיצה אחת, בלי לחשוף את המספר שלך לאחרים.',
+    id: 'group-channel', domain: 'group', title: 'קישור להצטרפות לערוץ עדכונים',
+    body: 'שלום {{name}}, קישור להצטרפות לערוץ הוואטסאפ: {{subject}}.\nהערוץ משמש לפרסום עדכונים בנושא זה. ההצטרפות בלחיצה על הלחצן למטה, וניתן לעזוב את הערוץ בכל עת.',
     buttons: [
       { type: 'URL', text: 'להצטרפות לערוץ' },
-      { type: 'QUICK_REPLY', text: 'לא מעוניין', autoReply: 'אין בעיה, תודה על הזמן! אם תרצו להצטרף בהמשך, אנחנו כאן 🙏' },
+    ],
+  },
+
+  // ── כנס / וובינר / הרצאה ──
+  {
+    id: 'event-webinar', domain: 'event', title: 'פרטי הצטרפות לוובינר / מפגש מקוון',
+    body: 'שלום {{name}}, פרטי ההשתתפות במפגש המקוון: {{subject}}.\nמועד: {{date}} בשעה {{time}}.\nקישור ההצטרפות בלחצן למטה. מומלץ להתחבר מספר דקות לפני תחילת המפגש.',
+    buttons: [
+      { type: 'URL', text: 'להצטרפות למפגש' },
     ],
   },
   {
-    id: 'group-community', domain: 'group', title: 'הקמת קהילה / מועדון חדש',
-    header: 'קהילה חדשה',
-    body: 'שלום {{name}}, אנחנו מקימים קהילה חדשה ונשמח שתהיו חלק ממנה.\nמי שמצטרף ראשון יקבל הטבות והזמנות לאירועים. כדי להצטרף, השאירו תגובה או לחצו על הכפתור.',
+    id: 'event-conference', domain: 'event', title: 'פרטי כנס / אירוע',
+    body: 'שלום {{name}}, להלן פרטי האירוע: {{subject}}.\nמועד: {{date}} בשעה {{time}}.\nמקום: {{place}}.\nלפרטים נוספים ולמסלול ההגעה ניתן להשתמש בלחצן למטה.',
     buttons: [
-      { type: 'QUICK_REPLY', text: 'מצטרף לקהילה', autoReply: 'ברוכים הבאים! רשמנו אותך, ונחזור אליך בקרוב עם כל הפרטים 🎉' },
       { type: 'URL', text: 'לפרטים נוספים' },
     ],
   },
+  {
+    id: 'event-reminder', domain: 'event', title: 'תזכורת לכנס / וובינר / הרצאה',
+    body: 'שלום {{name}}, תזכורת: {{subject}} מתקיים בתאריך {{date}} בשעה {{time}}.\nאם חל שינוי בתכניות שלך, ניתן לעדכן אותנו בלחצן למטה.',
+    buttons: [
+      { type: 'QUICK_REPLY', text: 'לא אוכל להגיע', autoReply: 'תודה על העדכון, רשמנו שלא תוכל/י להגיע.' },
+      { type: 'URL', text: 'לפרטי האירוע' },
+    ],
+  },
+
   // ── עדכון חד פעמי ──
+  {
+    id: 'update-event-change', domain: 'update', title: 'שינוי במועד / במיקום האירוע',
+    body: 'שלום {{name}}, עדכון לגבי האירוע: {{subject}}.\nהמועד החדש: {{date}} בשעה {{time}}. מקום: {{place}}.\nמתנצלים על אי הנוחות.',
+    buttons: [
+      { type: 'QUICK_REPLY', text: 'קיבלתי, תודה', autoReply: 'תודה על העדכון.' },
+      { type: 'QUICK_REPLY', text: 'לא אוכל להגיע', autoReply: 'תודה על העדכון, רשמנו שלא תוכל/י להגיע.' },
+    ],
+  },
   {
     id: 'update-new-number', domain: 'update', title: 'עברנו למספר וואטסאפ חדש',
     body: 'שלום {{name}}, עדכון חד פעמי: מעכשיו אנחנו זמינים בוואטסאפ במספר הזה.\nאפשר לשמור אותו ולפנות אלינו בכל שאלה. תודה שאתם איתנו.',
@@ -57,8 +107,7 @@ export const LIB_TEMPLATES = [
   },
   {
     id: 'update-address', domain: 'update', title: 'מעבר לכתובת חדשה / סניף חדש',
-    header: 'עברנו דירה',
-    body: 'שלום {{name}}, רצינו לעדכן שעברנו לכתובת חדשה, ושעות הפעילות נשארו כפי שהיו.\nנשמח לראות אתכם במקום החדש!',
+    body: 'שלום {{name}}, רצינו לעדכן שעברנו לכתובת חדשה, ושעות הפעילות נשארו כפי שהיו.',
     buttons: [
       { type: 'URL', text: 'לניווט לכתובת החדשה' },
       { type: 'PHONE_NUMBER', text: 'התקשרו אלינו' },
@@ -72,85 +121,15 @@ export const LIB_TEMPLATES = [
       { type: 'PHONE_NUMBER', text: 'צרו קשר' },
     ],
   },
-  {
-    id: 'update-launch', domain: 'update', title: 'השקה / פתיחת עסק או מוצר חדש',
-    header: 'חדש אצלנו',
-    body: 'היי {{name}}, יש לנו חדשות: אנחנו משיקים {{product}}.\nרצינו שתהיו הראשונים לדעת. לפרטים נוספים לחצו על הכפתור.',
-    buttons: [
-      { type: 'URL', text: 'לפרטים על ההשקה' },
-      { type: 'QUICK_REPLY', text: 'רוצה לשמוע עוד', autoReply: 'תודה על ההתעניינות! נחזור אליך כאן בקרוב עם כל הפרטים 🙏' },
-    ],
-  },
-  // ── אירוע / מבצע חד פעמי ──
-  {
-    id: 'event-sale', domain: 'event', title: 'מבצע חד פעמי ולזמן מוגבל',
-    header: 'מבצע חד פעמי',
-    body: 'היי {{name}}, מבצע חד פעמי ולזמן מוגבל: *{{product}}* בהנחה מיוחדת.\nהמבצע בתוקף עד {{date}} בלבד, או עד גמר המלאי.',
-    buttons: [
-      { type: 'URL', text: 'למימוש המבצע' },
-      { type: 'QUICK_REPLY', text: 'רוצה פרטים', autoReply: 'תודה על ההתעניינות! נחזור אליך כאן בקרוב עם כל פרטי המבצע 🙏' },
-    ],
-  },
-  {
-    id: 'event-invite', domain: 'event', title: 'הזמנה לאירוע חד פעמי',
-    header: 'מוזמנים לאירוע',
-    body: 'שלום {{name}}, אנחנו מזמינים אותך לאירוע מיוחד שיתקיים בתאריך {{date}} בשעה {{time}}.\nמספר המקומות מוגבל, ולכן כדאי לאשר הגעה מראש.',
-    buttons: [
-      { type: 'QUICK_REPLY', text: 'מאשר הגעה', autoReply: 'מעולה, רשמנו אותך! נשלח פרטים נוספים סמוך למועד 🎉' },
-      { type: 'QUICK_REPLY', text: 'לא אוכל להגיע', autoReply: 'חבל, תודה שעדכנת! נשמח לראותך באירוע הבא 🙏' },
-      { type: 'URL', text: 'לפרטי האירוע' },
-    ],
-  },
-  {
-    id: 'event-webinar', domain: 'event', title: 'הרשמה למפגש / הרצאה חד פעמית',
-    body: 'היי {{name}}, אנחנו מארגנים מפגש מיוחד בתאריך {{date}} בשעה {{time}}, בהשתתפות חינם.\nההרשמה פתוחה למספר מוגבל של משתתפים.',
-    buttons: [
-      { type: 'URL', text: 'להרשמה' },
-      { type: 'QUICK_REPLY', text: 'רוצה פרטים', autoReply: 'תודה על ההתעניינות! נשלח לך כאן את כל הפרטים על המפגש 🙏' },
-    ],
-  },
-  {
-    id: 'event-opening', domain: 'event', title: 'פתיחה חגיגית / יום פתוח',
-    header: 'פתיחה חגיגית',
-    body: 'שלום {{name}}, בתאריך {{date}} נקיים פתיחה חגיגית, עם הטבות מיוחדות לכל מי שמגיע.\nנשמח לראות אתכם ולחגוג יחד.',
-    buttons: [
-      { type: 'QUICK_REPLY', text: 'מגיע בשמחה', autoReply: 'איזה כיף! רשמנו אותך ונשמח לראותך 🎉' },
-      { type: 'URL', text: 'להגעה ולפרטים' },
-    ],
-  },
-  // ── בקשה / סקר חד פעמי ──
-  {
-    id: 'req-join', domain: 'request', title: 'בקשה להצטרף / רשימת המתנה',
-    body: 'שלום {{name}}, פתחנו הרשמה ראשונית ל{{product}}, והמקומות מוגבלים.\nמי שרוצה להירשם ברשימה מוזמן ללחוץ על הכפתור, ונחזור אליו עם כל הפרטים.',
-    buttons: [
-      { type: 'QUICK_REPLY', text: 'רושם אותי', autoReply: 'מעולה, רשמנו אותך ברשימה! נחזור אליך כאן בקרוב עם כל הפרטים 🙏' },
-      { type: 'URL', text: 'לפרטים נוספים' },
-    ],
-  },
-  {
-    id: 'req-survey', domain: 'request', title: 'סקר קצר חד פעמי',
-    body: 'היי {{name}}, נשמח לשמוע את דעתך בסקר קצר שלוקח פחות מדקה.\nהתשובות שלך יעזרו לנו להתאים את השירות בדיוק בשבילך. תודה מראש!',
-    buttons: [
-      { type: 'URL', text: 'למענה על הסקר' },
-    ],
-  },
-  {
-    id: 'req-donation', domain: 'request', title: 'בקשת תרומה / התנדבות חד פעמית',
-    header: 'מבקשים את עזרתכם',
-    body: 'שלום {{name}}, אנחנו יוצאים ביוזמה חד פעמית ונשמח לעזרתכם: תרומה או התנדבות ביום {{date}}.\nכל תרומה, גם קטנה, עושה הבדל גדול. תודה מכל הלב.',
-    buttons: [
-      { type: 'QUICK_REPLY', text: 'רוצה להתנדב', autoReply: 'תודה רבה על הרצון לעזור! ניצור איתך קשר בקרוב עם כל הפרטים 🙏' },
-      { type: 'URL', text: 'לתרומה' },
-    ],
-  },
 ];
 
 // concept → how to find a column for it, and what to use when the customer's file has none
 const CONCEPTS = {
   name: { rx: /שם|name|לקוח|customer|contact/i, prefer: /פרטי|first/i, fallback: 'לקוח/ה יקר/ה', literal: 'לקוח/ה יקר/ה' },
+  subject: { rx: /אירוע|כנס|וובינר|ובינר|הרצאה|מפגש|קבוצה|ערוץ|נושא|event|webinar|group|channel|subject|topic/i, fallback: 'האירוע', literal: '[שם האירוע / הקבוצה]' },
   date: { rx: /תאריך|date|יום|day/i, fallback: 'בקרוב', literal: '[תאריך]' },
   time: { rx: /שעה|time|hour/i, fallback: 'השעה שנקבעה', literal: '[שעה]' },
-  product: { rx: /מוצר|פריט|דגם|שירות|טיפול|product|item|model|service|treatment/i, fallback: 'המוצרים שבחרתם', literal: '[שם המוצר או השירות]' },
+  place: { rx: /מקום|מיקום|כתובת|אולם|place|location|venue|address/i, fallback: 'המקום שנקבע', literal: '[מקום האירוע]' },
 };
 
 /**

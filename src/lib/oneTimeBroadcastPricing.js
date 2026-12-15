@@ -14,13 +14,14 @@
 export const OTB_API = 'https://gambot.azurewebsites.net/api/OneTimeBroadcast';
 
 export const OTB_TIERS = [
-  { from: 1, to: 500, price: 0.9 },
-  { from: 501, to: 2000, price: 0.75 },
+  { from: 1, to: 500, price: 1.08 },
+  { from: 501, to: 1000, price: 0.9 },
+  { from: 1001, to: 2000, price: 0.75 },
   { from: 2001, to: 5000, price: 0.65 },
   { from: 5001, to: 10000, price: 0.58 },
 ];
 
-export const OTB_MIN_ORDER = 49; // ₪ before VAT
+export const OTB_MIN_ORDER = 59; // ₪ before VAT
 export const OTB_VAT = 0.18;
 export const OTB_MAX_MESSAGES = 10000;
 export const OTB_MIN_LEAD_HOURS = 25;

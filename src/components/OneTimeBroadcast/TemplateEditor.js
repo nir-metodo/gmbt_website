@@ -137,7 +137,7 @@ export function specIssues(spec) {
   return out;
 }
 
-export default function TemplateEditor({ columns, value, onChange, fallbacks, onFallbacksChange, footer, sentBy, sentByPrefix, businessName, onBusinessNameChange, businessNameMax }) {
+export default function TemplateEditor({ columns, value, onChange, fallbacks, onFallbacksChange, footer, sentByPrefix, businessName, onBusinessNameChange, businessNameMax }) {
   const taRef = useRef(null);
   const [varsOpen, setVarsOpen] = useState(false);
   const [varQuery, setVarQuery] = useState('');
@@ -275,7 +275,7 @@ export default function TemplateEditor({ columns, value, onChange, fallbacks, on
 
       {sentByPrefix && onBusinessNameChange && (
         <label className="otb-ime-f">
-          <span>שם העסק <em>(מופיע בשורה הראשונה: ״{sentByPrefix.trim()} …״)</em></span>
+          <span>שם העסק <em>(מופיע בתחתית ההודעה: ״{sentByPrefix.trim()} …״ · עד {businessNameMax || 50} תווים)</em></span>
           <input
             className="otb-ime-input"
             value={businessName || ''}

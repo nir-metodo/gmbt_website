@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import {
   API_BASE, API_BASE_FALLBACK, API_INTRO, API_SECTIONS, API_SCOPES, API_INBOUND, API_MCP, DEV_GUIDE_TX,
@@ -251,6 +251,30 @@ export default function DeveloperGuideContent() {
 
             <h3>{API_INBOUND.requestTitle[lang]}</h3>
             <p dangerouslySetInnerHTML={{ __html: API_INBOUND.request[lang] }} />
+
+            <h3>{API_INBOUND.eventsTitle[lang]}</h3>
+            <div className={styles.tableScroll}>
+              <table className={styles.paramsTable}>
+                <thead>
+                  <tr>
+                    <th>type</th>
+                    <th>{tx.description}</th>
+                    <th>{lang === 'he' ? 'מתג' : 'Switch'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {API_INBOUND.events.map((ev) => (
+                    <tr key={ev.type}>
+                      <td><code>{ev.type}</code></td>
+                      <td dangerouslySetInnerHTML={{ __html: ev[lang] }} />
+                      <td><code>{ev.toggle}</code></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p dangerouslySetInnerHTML={{ __html: API_INBOUND.eventsNote[lang] }} />
+
             <div className={styles.tableScroll}>
               <table className={styles.paramsTable}>
                 <thead>
@@ -268,6 +292,12 @@ export default function DeveloperGuideContent() {
             </div>
             <p className={styles.subLabel}>{API_INBOUND.payloadNote[lang]}</p>
             <CodeBlock code={API_INBOUND.payload} copyLabel={tx.copy} copiedLabel={tx.copied} />
+            {API_INBOUND.examples.map((ex) => (
+              <Fragment key={ex.title.en}>
+                <p className={styles.subLabel}>{ex.title[lang]}</p>
+                <CodeBlock code={ex.code} copyLabel={tx.copy} copiedLabel={tx.copied} />
+              </Fragment>
+            ))}
             <div className={styles.note} dangerouslySetInnerHTML={{ __html: API_INBOUND.tip[lang] }} />
           </section>
 

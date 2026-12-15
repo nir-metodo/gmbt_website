@@ -2,9 +2,9 @@ import OneTimeBroadcastLandingEn from '@/components/OneTimeBroadcast/OneTimeBroa
 
 const CANONICAL = 'https://gambot.co.il/one-time-whatsapp-broadcast/';
 const HE = 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/';
-const TITLE = 'One-Time WhatsApp Broadcast — No Number, No Meta Verification | From ₪49';
+const TITLE = 'One-Time WhatsApp Broadcast — No Number, No Meta Verification | From ₪59';
 const DESCRIPTION =
-  'Need to send one WhatsApp message to a list — for example an invitation to a WhatsApp group? Upload Excel, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. From ₪49 before VAT.';
+  'Need to send one WhatsApp message to a list — for example an invitation to a WhatsApp group? Upload Excel, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. From ₪59 before VAT.';
 
 export const metadata = {
   title: TITLE,

@@ -19,7 +19,7 @@ async function post(path, payload) {
   return data;
 }
 
-export default function MessageTypeCheck({ spec, onApply }) {
+export default function MessageTypeCheck({ spec, onApply, rewriteSignal = 0, onStatus }) {
   const body = (spec.body || '').trim();
   const payload = {
     body,
@@ -68,6 +68,8 @@ export default function MessageTypeCheck({ spec, onApply }) {
     catch (e) { setRwErr(e.message || 'לא הצלחנו לשכתב כרגע — נסו שוב'); }
     finally { setRewriting(false); }
   };
+  // the wizard's "make it a service message" button (shown when the server holds a marketing-looking text) asks for the same rewrite
+  useEffect(() => { if (rewriteSignal > 0 && body.length >= 5) rewrite(); }, [rewriteSignal]); // eslint-disable-line react-hooks/exhaustive-deps
   const apply = () => {
     if (!suggestion) return;
     setBackup(spec);
@@ -79,14 +81,22 @@ export default function MessageTypeCheck({ spec, onApply }) {
 
   const score = result ? Math.max(0, Math.min(100, Number(result.utilityScore) || 0)) : 0;
   const stale = !!result && key !== lastKey.current;
+  // Tell the wizard what the check says about the CURRENT text, so "continue to payment" can be locked while it reads as marketing.
+  // score = last known verdict (kept while a re-check runs); pending = a verdict for the current text is not in yet.
+  // A failed check (network / old endpoint) is not "pending": the server gate still stops a marketing text at the next step.
+  const checkPending = body.length >= MIN_CHARS && !failed && (!result || stale || loading);
+  useEffect(() => {
+    if (typeof onStatus === 'function') onStatus({ score: result ? score : null, pending: checkPending });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, score, checkPending]);
   const level = score >= 70 ? 'service' : score >= 40 ? 'mid' : 'marketing';
-  const title = { service: '✅ נוטה לשירות', mid: '⚠️ גבולי — עלול להיחשב שיווק', marketing: '📢 נוטה לשיווק' }[level];
+  const title = { service: '✅ נוטה לשירות — אפשר להמשיך', mid: '⚠️ גבולי — צריך ניסוח שירותי כדי להמשיך', marketing: '📢 נוטה לשיווק — לא ניתן להמשיך כך' }[level];
   // what the classification means in practice: reach among recipients who have WhatsApp
   const reach = level === 'service'
     ? { pct: 'כמעט 100%', color: '#15803d', text: 'הודעת שירות מגיעה כמעט לכל הנמענים שיש להם וואטסאפ.' }
     : level === 'mid'
-      ? { pct: '90%–100%', color: '#b45309', text: 'אם Meta תסווג כשיווק — כ-90% מהנמענים שיש להם וואטסאפ יקבלו; אם כשירות — כמעט כולם. הנמענים שלא קיבלו בוואטסאפ יקבלו את ה-SMS הגיבוי.' }
-      : { pct: 'כ-90%', color: '#b45309', text: 'בהודעת שיווק Meta מגבילה כמה הודעות שיווק נמען מקבל (מכל העסקים), ולכן ההודעה תגיע לכ-90% מהנמענים שיש להם וואטסאפ. השאר יקבלו את ה-SMS הגיבוי.' };
+      ? { pct: '50%–100%', color: '#b45309', text: 'אם Meta תסווג כשיווק — חלק מהנמענים שיש להם וואטסאפ לא יקבלו (בדיוורים שיווקיים גדולים נמדדו אצלנו 20%–65% שלא קיבלו); אם כשירות — כמעט כולם. הנמענים שלא קיבלו בוואטסאפ יקבלו את ה-SMS הגיבוי.' }
+      : { pct: '35%–90%', color: '#b45309', text: 'בהודעת שיווק Meta מגבילה כמה הודעות שיווק נמען מקבל (מכל העסקים). בדיוורים שיווקיים גדולים נמדדו אצלנו 20%–65% מהנמענים שלא קיבלו, ובחלק מהמקרים יותר ממחצית. הנמענים שלא קיבלו בוואטסאפ יקבלו את ה-SMS הגיבוי, אבל כשלונות מעלים גם הסרות מהרשימה — לכן מומלץ לנסח כהודעת שירות.' };
   const delivery = reach.text;
 
   const card = { margin: '12px 0 0', padding: '10px 12px', borderRadius: 12, border: '1px solid #bae6fd', background: '#f0f9ff', textAlign: 'start', opacity: stale || loading ? 0.75 : 1 };
@@ -141,8 +151,8 @@ export default function MessageTypeCheck({ spec, onApply }) {
             </>
           )}
           <div style={{ color: '#475569' }}>
-            Meta קובעת אם ההודעה היא <b>שירות</b> (עדכון, תזכורת או אישור שקשורים לפעולה של הלקוח) או <b>שיווק</b> (מבצע, קידום, פנייה יזומה) לפי <b>התוכן</b>, לא לפי בחירה בטופס.
-            הציון הוא הערכה בלבד. אם ההודעה באמת שיווקית — זה בסדר, אל תסווּ אותה כשירות.
+            Meta קובעת אם ההודעה היא <b>שירות</b> (עדכון, תזכורת, פרטי אירוע או אישור שקשורים לנמען) או <b>שיווק</b> (מבצע, קידום, הזמנה משכנעת) לפי <b>התוכן</b>, לא לפי בחירה בטופס.
+            בדיוור חד פעמי אפשר לשלוח הודעות שירות בלבד, ולכן כדי להמשיך ההודעה צריכה להיות מסומנת ״נוטה לשירות״. הציון הוא הערכה בלבד — Meta מחליטה בסוף.
           </div>
           {body.length >= MIN_CHARS && level === 'service' && !suggestion && (
             <div style={{ marginTop: 6 }}>
@@ -167,8 +177,21 @@ export default function MessageTypeCheck({ spec, onApply }) {
             </ul>
           )}
           {suggestion.note ? <div style={{ fontSize: 13, color: '#92400e', marginTop: 6 }}>{suggestion.note}</div> : null}
-          {suggestion.canBeUtility === false && (
-            <div style={{ fontSize: 13, color: '#b91c1c', marginTop: 6 }}>⚠️ ההודעה שיווקית מטבעה — Meta כנראה עדיין תסווג אותה כשיווק גם אחרי השכתוב.</div>
+          {suggestion.meetsGate === true && Number.isFinite(Number(suggestion.utilityScore)) && (
+            <div style={{ fontSize: 13, color: '#15803d', marginTop: 6 }}>✅ אחרי השכתוב: {suggestion.utilityScore}% סיכוי לשירות — אפשר להמשיך.</div>
+          )}
+          {suggestion.meetsGate === false && (
+            <div style={{ fontSize: 13, color: '#b91c1c', marginTop: 6 }}>
+              ⚠️ גם אחרי השכתוב ההודעה עדיין נראית שיווקית{Number.isFinite(Number(suggestion.utilityScore)) ? ` (${suggestion.utilityScore}% סיכוי לשירות)` : ''}, ובדיוור חד פעמי אי אפשר להמשיך איתה.
+              הודעת שירות היא הודעה על משהו שהנמען כבר עשה — למשל אישור הגעה שהתקבל, תזכורת למי שאישר או פרטי אירוע למי שנרשם: תאריך, שעה, מקום וקישור, בלי הזמנה ובלי בקשה לאשר הגעה.
+              {Array.isArray(suggestion.issues) && suggestion.issues.length > 0 && (
+                <ul style={{ margin: '4px 0 0', paddingInlineStart: 20, color: '#475569' }}>
+                  {suggestion.issues.slice(0, 4).map((it, i) => (
+                    <li key={i}>{it.quote ? <b>״{it.quote}״ — </b> : null}{it.why}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
           <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
             <button type="button" onClick={apply} style={{ ...btn, background: '#16a34a', color: '#fff', border: 'none' }}>✓ החל על ההודעה</button>

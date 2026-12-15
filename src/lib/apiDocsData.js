@@ -156,14 +156,18 @@ export const API_SECTIONS = [
           { name: 'to', in: 'body', type: 'string', required: true, desc: { he: 'הנמען. מקבל גם phoneNumber.', en: 'Recipient. phoneNumber also accepted.' } },
           { name: 'templateId', in: 'body', type: 'string', required: true, desc: { he: 'מזהה התבנית.', en: 'Template id.' } },
           { name: 'variables', in: 'body', type: 'string[]', required: false, desc: { he: 'משתני ה-Body לפי הסדר (גוף ההודעה בלבד — לא הכפתור). לחלופין templateVariableQuery.', en: 'Body variables in order (message body only — not the button). Or use templateVariableQuery.' } },
-          { name: 'buttonVariables', in: 'body', type: 'string[] | object', required: false, desc: { he: 'ערך לכפתור URL דינמי (כתובת שמסתיימת ב-{{1}}). מערך/מחרוזת = הכפתור הדינמי הראשון בתבנית; אובייקט {"1": "ערך"} = כפתור לפי מיקומו בתבנית (מ-1). בלי הערך הזה נשלח ערך הדוגמה של התבנית לכל הנמענים.', en: 'Value for a dynamic URL button (a URL ending in {{1}}). An array/string = the template\'s first dynamic button; an object {"1": "value"} = a button by its position in the template (1-based). Without it, the template\'s example value is sent to every recipient.' } },
+          { name: 'buttonVariables', in: 'body', type: 'string[] | object', required: false, desc: { he: 'ערך לכפתור URL דינמי (כתובת שמסתיימת ב-{{1}}). מערך/מחרוזת = הכפתור הדינמי הראשון בתבנית; אובייקט {"1": "ערך"} = כפתור לפי מיקומו בתבנית (מ-1). אפשר להעביר רק את הערך שמחליף את {{1}} (למשל "aB3xK9pQ2mZ7") או את הכתובת המלאה (למשל "https://site.com/he/pay/aB3xK9pQ2mZ7") — שניהם נתמכים, וגם כשיש נתיב קבוע לפני {{1}}. בלי הערך הזה נשלח ערך הדוגמה של התבנית לכל הנמענים.', en: 'Value for a dynamic URL button (a URL ending in {{1}}). An array/string = the template\'s first dynamic button; an object {"1": "value"} = a button by its position in the template (1-based). Pass either just the value that replaces {{1}} (e.g. "aB3xK9pQ2mZ7") or the full URL (e.g. "https://site.com/he/pay/aB3xK9pQ2mZ7") — both work, including when the URL has a fixed path before {{1}}. Without it, the template\'s example value is sent to every recipient.' } },
+          { name: 'headerMediaUrl', in: 'body', type: 'string (https URL)', required: false, desc: { he: 'לתבנית שהכותרת שלה היא מסמך / תמונה / סרטון: קישור ציבורי (https) לקובץ של הנמען הזה — למשל חשבונית ה-PDF שלו. סוג הכותרת נלקח מהתבנית עצמה. מי ששולח בלי הפרמטר הזה — כל הנמענים מקבלים את קובץ הדוגמה שצורף לתבנית. וואטסאפ מורידה את הקובץ מהקישור, לכן הוא חייב להיות נגיש מהאינטרנט (קישור חתום זמני מתאים).', en: 'For a template whose header is a DOCUMENT / IMAGE / VIDEO: a public https link to THIS recipient\'s file — e.g. their invoice PDF. The header type is taken from the template itself. Without it every recipient gets the sample file attached to the template. WhatsApp downloads the file from the link, so it must be reachable from the internet (a temporary signed link is fine).' } },
+          { name: 'headerFilename', in: 'body', type: 'string', required: false, desc: { he: 'שם הקובץ שהלקוח רואה (למסמכים בלבד), למשל "invoice-1234.pdf". ברירת מחדל: סוף הקישור כשהוא נראה כשם קובץ, אחרת שם שנוצר אוטומטית.', en: 'The file name the customer sees (documents only), e.g. "invoice-1234.pdf". Default: the end of the link when it looks like a file name, otherwise a generated one.' } },
           { name: 'from', in: 'body', type: 'string', required: false, desc: { he: 'ארגונים מרובי-מספרים: מאיזה מספר לשלוח — מספר תצוגה או phoneNumberId (ראו GET /numbers). ברירת מחדל: המספר הראשי.', en: 'Multi-number orgs: which number to send FROM — a display number or phoneNumberId (see GET /numbers). Defaults to the primary number.' } },
         ],
         request: `{
   "to": "972501234567",
-  "templateId": "welcome_new_customer_0626",
+  "templateId": "invoice_ready_0626",
   "variables": ["דנה", "הזמנה #1234"],
-  "buttonVariables": ["abc123"]
+  "buttonVariables": ["abc123"],
+  "headerMediaUrl": "https://files.example.com/invoices/1234.pdf",
+  "headerFilename": "invoice-1234.pdf"
 }`,
         curl: curl('POST', '/messages/send-template', `{ "to": "972501234567", "templateId": "welcome_0626", "variables": ["Dana"] }`),
         response: `{
@@ -1448,6 +1452,267 @@ export const API_SECTIONS = [
     ],
   },
   {
+    id: 'customers',
+    title: { he: 'לקוחות', en: 'Customers' },
+    description: {
+      he: 'לקוח = חברה או אדם פרטי שכבר רכש. זו רשומה נפרדת מאיש קשר ומליד: אנשי קשר, לידים, הצעות מחיר, פניות, חשבוניות והזמנות יכולים להצביע על לקוח (<code>customerId</code> + <code>customerEntityName</code>). יצירה, הצגה/חיפוש, שליפה, עדכון ומחיקה של לקוחות, ניהול אנשי הקשר שלהם, המרה של איש קשר או ליד ללקוח ("המר ללקוח"), ותצוגת 360° של הלקוח. <strong>כפילויות:</strong> לקוח קיים עם אותו ח.פ./עוסק (<code>taxId</code>), טלפון או אימייל (נבדק בסדר הזה) לא נוצר שוב — יצירה/עדכון מחזירים 409 עם <code>code=DUPLICATE_CUSTOMER</code> ו-<code>data.customerId</code> של הלקוח הקיים, אלא אם נשלח <code>allowDuplicate: true</code>. ה-API פועל גם כשמודול "לקוחות" כבוי באפליקציה (המתג רק מסתיר את המסכים).',
+      en: 'A customer is a company or a private person that already bought. It is a separate record from a contact and from a lead: contacts, leads, quotes, cases, invoices and orders can point at a customer (<code>customerId</code> + <code>customerEntityName</code>). Create, list/search, fetch, update and delete customers, manage their contacts, convert a contact or a lead into a customer ("Convert to customer"), and get a 360° view of a customer. <strong>Duplicates:</strong> an existing customer with the same tax id (<code>taxId</code>), phone or email (checked in that order) is not created again — create/update return 409 with <code>code=DUPLICATE_CUSTOMER</code> and the existing customer\'s <code>data.customerId</code>, unless you send <code>allowDuplicate: true</code>. The API works even when the "Customers" module is switched off in the app (the switch only hides the screens).',
+    },
+    endpoints: [
+      {
+        method: 'GET',
+        path: '/customers',
+        scope: 'customers:read',
+        summary: {
+          he: 'הצגה/חיפוש לקוחות (ממוינים לפי שם, עם עימוד). ללא ציר הפעילות — לשליפת הציר השתמשו ב-GET /customers/{customerId}.',
+          en: 'List/search customers (sorted by name, paginated). Without the activity timeline — use GET /customers/{customerId} for that.',
+        },
+        params: [
+          { name: 'search', in: 'query', type: 'string', required: false, desc: { he: 'טקסט חופשי: שם או אימייל מכילים אותו; 3 ספרות ומעלה מתאימות גם ל-taxId / טלפון.', en: 'Free text: name or email contains it; 3+ digits also match the taxId / phone.' } },
+          { name: 'status', in: 'query', type: 'string', required: false, desc: { he: 'active | inactive.', en: 'active | inactive.' } },
+          { name: 'type', in: 'query', type: 'string', required: false, desc: { he: 'company | private.', en: 'company | private.' } },
+          { name: 'limit', in: 'query', type: 'int', required: false, desc: { he: 'ברירת מחדל 50 (מקסימום 200).', en: 'Default 50 (max 200).' } },
+          { name: 'offset', in: 'query', type: 'int', required: false, desc: { he: 'כמה רשומות לדלג (ברירת מחדל 0).', en: 'How many records to skip (default 0).' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/customers?search=acme&status=active&limit=50" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "total": 1, "count": 1, "limit": 50, "offset": 0,
+    "items": [
+      { "id": "CUSTOMER_ID", "name": "Acme Ltd", "type": "company", "taxId": "514000000", "phone": "035551234", "email": "office@acme.co.il", "status": "active", "contactsCount": 2, "customerSince": "2026-12-14T09:00:00Z", "createdVia": "api", "createdOn": "2026-12-14T09:00:00Z", "modifiedOn": "2026-12-14T09:00:00Z" }
+    ]
+  }
+}`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_list_customers({ search: "acme", status: "active" })` },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/customers/{customerId}',
+        scope: 'customers:read',
+        summary: { he: 'שליפת לקוח בודד כולל ציר הפעילות (activity).', en: 'Fetch a single customer, including its activity timeline.' },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/customers/CUSTOMER_ID" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "id": "CUSTOMER_ID", "name": "Acme Ltd", "type": "company", "taxId": "514000000", "status": "active",
+    "primaryContactName": "Dana Levi", "primaryContactPhone": "972501234567", "contactsCount": 1,
+    "tags": ["vip"], "customFields": { "region": "center" },
+    "activity": [ { "type": "created", "note": "Customer created via the API", "userName": "API", "timestamp": "2026-12-14T09:00:00Z" } ]
+  }
+}`,
+      },
+      {
+        method: 'POST',
+        path: '/customers',
+        scope: 'customers:write',
+        summary: {
+          he: 'יצירת לקוח. נדרש name. אם קיים לקוח עם אותו taxId / טלפון / אימייל — לא נוצר כפול: מוחזר 409 DUPLICATE_CUSTOMER (עם data.customerId), אלא אם allowDuplicate=true.',
+          en: 'Create a customer. name is required. If a customer with the same taxId / phone / email exists nothing is duplicated: 409 DUPLICATE_CUSTOMER is returned (with data.customerId) unless allowDuplicate=true.',
+        },
+        params: [
+          { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם הלקוח (שם החברה או השם המלא).', en: 'Customer name (the company name or the full name).' } },
+          { name: 'type', in: 'body', type: 'string', required: false, desc: { he: 'company (ברירת מחדל) | private.', en: 'company (default) | private.' } },
+          { name: 'taxId', in: 'body', type: 'string', required: false, desc: { he: 'ח.פ. / עוסק / ת.ז. — מפתח הכפילויות החזק ביותר.', en: 'Company number / VAT id / personal id — the strongest duplicate key.' } },
+          { name: 'phone', in: 'body', type: 'string', required: false, desc: { he: 'הטלפון של הלקוח (גם מפתח כפילויות).', en: 'The customer\'s own phone (also a duplicate key).' } },
+          { name: 'email', in: 'body', type: 'string', required: false, desc: { he: 'אימייל (גם מפתח כפילויות).', en: 'Email (also a duplicate key).' } },
+          { name: 'website', in: 'body', type: 'string', required: false, desc: { he: 'אתר.', en: 'Website.' } },
+          { name: 'address', in: 'body', type: 'string', required: false, desc: { he: 'כתובת.', en: 'Address.' } },
+          { name: 'city', in: 'body', type: 'string', required: false, desc: { he: 'עיר.', en: 'City.' } },
+          { name: 'country', in: 'body', type: 'string', required: false, desc: { he: 'מדינה (טקסט).', en: 'Country (text).' } },
+          { name: 'industry', in: 'body', type: 'string', required: false, desc: { he: 'תחום פעילות.', en: 'Industry.' } },
+          { name: 'notes', in: 'body', type: 'string', required: false, desc: { he: 'הערות חופשיות על הלקוח (עד 5000 תווים).', en: 'Free-text notes on the customer (max 5000 chars).' } },
+          { name: 'ownerId', in: 'body', type: 'string', required: false, desc: { he: 'מזהה משתמש הבעלים (uID).', en: 'Owner user id (uID).' } },
+          { name: 'ownerName', in: 'body', type: 'string', required: false, desc: { he: 'שם הבעלים.', en: 'Owner name.' } },
+          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active (ברירת מחדל) | inactive.', en: 'active (default) | inactive.' } },
+          { name: 'tags', in: 'body', type: 'array', required: false, desc: { he: 'תגיות (מערך מחרוזות או מחרוזת מופרדת בפסיקים).', en: 'Tags (array of strings, or a comma-separated string).' } },
+          { name: 'customFields', in: 'body', type: 'object', required: false, desc: { he: 'ערכי שדות מותאמים, לפי מזהה השדה.', en: 'Custom field values keyed by field id.' } },
+          { name: 'customerSince', in: 'body', type: 'string', required: false, desc: { he: 'תאריך ISO שבו הפך ללקוח (ברירת מחדל: עכשיו).', en: 'ISO date the person/company became a customer (default: now).' } },
+          { name: 'allowDuplicate', in: 'body', type: 'boolean', required: false, desc: { he: 'true = ליצור גם כשקיים לקוח עם אותו taxId / טלפון / אימייל.', en: 'true = create even when a customer with the same taxId / phone / email exists.' } },
+        ],
+        request: `{ "name": "Acme Ltd", "type": "company", "taxId": "514000000", "phone": "035551234", "email": "office@acme.co.il", "city": "Tel Aviv", "tags": ["vip"] }`,
+        curl: curl('POST', '/customers', `{ "name": "Acme Ltd", "type": "company", "taxId": "514000000", "email": "office@acme.co.il" }`),
+        response: `{ "success": true, "message": "Customer created.", "data": { "customerId": "CUSTOMER_ID", "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd", "type": "company", "status": "active", "createdVia": "api" } } }`,
+        examples: [
+          {
+            label: { he: 'תגובת כפילות — 409', en: 'Duplicate response — 409' },
+            code: `{
+  "success": false,
+  "error": "duplicate_customer",
+  "code": "DUPLICATE_CUSTOMER",
+  "message": "A customer with the same taxId already exists (id CUSTOMER_ID). Use that customer, or send allowDuplicate:true to proceed anyway.",
+  "data": { "customerId": "CUSTOMER_ID", "duplicateField": "taxId", "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd", "taxId": "514000000" } }
+}`,
+          },
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_create_customer({\n  name: "Acme Ltd",\n  type: "company",\n  taxId: "514000000",\n  email: "office@acme.co.il"\n})` },
+        ],
+      },
+      {
+        method: 'PATCH',
+        path: '/customers/{customerId}',
+        scope: 'customers:write',
+        summary: {
+          he: 'עדכון לקוח — רק השדות שנשלחו (מחרוזת ריקה מנקה שדה טקסט; customFields ממוזגים עם הקיימים; tags מחליף את הרשימה). אותם שדות כמו ביצירה. שינוי taxId / טלפון / אימייל לערך של לקוח אחר מחזיר 409 DUPLICATE_CUSTOMER, אלא אם allowDuplicate=true. שינוי סטטוס/שם נרשם בציר הלקוח (ושינוי שם מתעדכן באנשי הקשר והרשומות המקושרים). מקבל גם POST.',
+          en: 'Update a customer — only the fields sent (an empty string clears a text field; customFields are merged with the existing ones; tags replaces the list). Same fields as create. Changing taxId / phone / email to another customer\'s value returns 409 DUPLICATE_CUSTOMER unless allowDuplicate=true. A status/name change is recorded in the customer\'s timeline (a rename is propagated to the linked contacts and records). POST also accepted.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active | inactive.', en: 'active | inactive.' } },
+          { name: 'name', in: 'body', type: 'string', required: false, desc: { he: 'שם הלקוח (לא יכול להיות ריק).', en: 'Customer name (cannot be empty).' } },
+          { name: 'allowDuplicate', in: 'body', type: 'boolean', required: false, desc: { he: 'true = לאפשר taxId / טלפון / אימייל שכבר שייכים ללקוח אחר.', en: 'true = allow a taxId / phone / email that another customer already has.' } },
+        ],
+        request: `{ "status": "inactive", "notes": "Paused until Q2", "customFields": { "region": "north" } }`,
+        curl: curl('PATCH', '/customers/CUSTOMER_ID', `{ "status": "inactive" }`),
+        response: `{ "success": true, "message": "Customer updated.", "data": { "customerId": "CUSTOMER_ID", "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd", "status": "inactive" } } }`,
+      },
+      {
+        method: 'DELETE',
+        path: '/customers/{customerId}',
+        scope: 'customers:write',
+        summary: {
+          he: 'מחיקת לקוח. אנשי הקשר, הלידים, הצעות המחיר, הפניות, החשבוניות וההזמנות שלו לא נמחקים — הם רק מנותקים ממנו.',
+          en: 'Delete a customer. Its contacts, leads, quotes, cases, invoices and orders are not deleted — they are only detached from it.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+        ],
+        request: null,
+        curl: `curl -X DELETE "${API_BASE}/customers/CUSTOMER_ID" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "message": "Customer deleted. Its contacts and records were detached, not deleted.", "data": { "id": "CUSTOMER_ID", "name": "Acme Ltd" } }`,
+      },
+      {
+        method: 'GET',
+        path: '/customers/{customerId}/contacts',
+        scope: 'customers:read',
+        summary: { he: 'אנשי הקשר ששייכים ללקוח.', en: 'The contacts that belong to the customer.' },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/customers/CUSTOMER_ID/contacts" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "customerId": "CUSTOMER_ID", "count": 1, "items": [ { "id": "972501234567", "phoneNumber": "972501234567", "name": "Dana Levi", "email": "dana@acme.co.il" } ] } }`,
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/contacts',
+        scope: 'customers:write',
+        summary: {
+          he: 'שיוך איש קשר קיים ללקוח (איש קשר ששייך ללקוח אחר מועבר) + שיוך הלידים/הצעות/פניות/חשבוניות/הזמנות של איש הקשר שעוד אין להם לקוח.',
+          en: 'Put an existing contact under the customer (a contact that belonged to another customer is moved) and attach the contact\'s leads / quotes / cases / invoices / orders that have no customer yet.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'phone', in: 'body', type: 'string', required: true, desc: { he: 'הטלפון של איש הקשר (כל פורמט, עדיף E.164).', en: 'The contact\'s phone (any format, E.164 preferred).' } },
+          { name: 'makePrimary', in: 'body', type: 'boolean', required: false, desc: { he: 'true = איש הקשר הראשי של הלקוח (הופך לראשי גם אם אין ללקוח ראשי).', en: 'true = make it the customer\'s primary contact (it becomes primary anyway when there is none).' } },
+          { name: 'phoneCountry', in: 'body', type: 'string', required: false, desc: { he: 'ISO-3166 alpha-2 להמרת מספר מקומי (ברירת מחדל: מדינת הארגון).', en: 'ISO-3166 alpha-2 to internationalize a local number (default: the organization\'s country).' } },
+        ],
+        request: `{ "phone": "972501234567", "makePrimary": true }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/contacts', `{ "phone": "972501234567", "makePrimary": true }`),
+        response: `{ "success": true, "message": "Contact linked to the customer.", "data": { "customerId": "CUSTOMER_ID", "contact": { "contactPhone": "972501234567", "contactName": "Dana Levi" } } }`,
+      },
+      {
+        method: 'DELETE',
+        path: '/customers/{customerId}/contacts/{phone}',
+        scope: 'customers:write',
+        summary: {
+          he: 'הוצאת איש קשר מהלקוח. איש הקשר והרשומות שלו נשמרים (רק הקישור ללקוח מתנקה); אם איש הקשר לא שייך ללקוח הזה — לא קורה דבר.',
+          en: 'Take a contact out of the customer. The contact and its records are kept (only the customer link is cleared); nothing changes when the contact does not belong to this customer.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'phone', in: 'path', type: 'string', required: true, desc: { he: 'הטלפון של איש הקשר (ספרות בלבד, E.164).', en: 'The contact\'s phone (digits only, E.164).' } },
+        ],
+        request: null,
+        curl: `curl -X DELETE "${API_BASE}/customers/CUSTOMER_ID/contacts/972501234567" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "message": "Contact removed from the customer.", "data": { "customerId": "CUSTOMER_ID", "contactPhone": "972501234567" } }`,
+      },
+      {
+        method: 'POST',
+        path: '/customers/convert-contact',
+        scope: 'customers:write',
+        summary: {
+          he: '"המר ללקוח" עבור איש קשר קיים: יוצר לקוח מפרטי איש הקשר (חברה/שם, טלפון, אימייל, ח.פ., בעלים, כתובת) ומשייך אליו את איש הקשר. אידמפוטנטי: איש קשר ששייך כבר ללקוח מחזיר אותו; לקוח עם אותו taxId / טלפון / אימייל נעשה בו שימוש חוזר במקום ליצור כפילות. אפשר לשלוח כל שדה לקוח כדי לדרוס את ברירות המחדל (הטלפון של הלקוח עצמו — customerPhone, כי phone הוא של איש הקשר).',
+          en: '"Convert to customer" for an existing contact: creates a customer from the contact\'s details (company/name, phone, email, tax id, owner, address) and links the contact to it. Idempotent: a contact that already belongs to a customer returns it; a customer with the same taxId / phone / email is reused instead of duplicated. Send any customer field to override the defaults (the customer\'s own phone is customerPhone, since phone is the contact\'s).',
+        },
+        params: [
+          { name: 'phone', in: 'body', type: 'string', required: true, desc: { he: 'הטלפון של איש הקשר (כל פורמט, עדיף E.164).', en: 'The contact\'s phone (any format, E.164 preferred).' } },
+          { name: 'phoneCountry', in: 'body', type: 'string', required: false, desc: { he: 'ISO-3166 alpha-2 להמרת מספר מקומי (ברירת מחדל: מדינת הארגון).', en: 'ISO-3166 alpha-2 to internationalize a local number (default: the organization\'s country).' } },
+          { name: 'name', in: 'body', type: 'string', required: false, desc: { he: 'דריסת שם הלקוח (ברירת מחדל: החברה או שם איש הקשר).', en: 'Override the customer name (default: the company or the contact\'s name).' } },
+          { name: 'type', in: 'body', type: 'string', required: false, desc: { he: 'company | private (ברירת מחדל: company אם לאיש הקשר יש חברה, אחרת private).', en: 'company | private (default: company when the contact has a company, else private).' } },
+          { name: 'taxId', in: 'body', type: 'string', required: false, desc: { he: 'ח.פ. / עוסק / ת.ז.', en: 'Company number / VAT id / personal id.' } },
+          { name: 'customerPhone', in: 'body', type: 'string', required: false, desc: { he: 'הטלפון של הלקוח עצמו, אם שונה מזה של איש הקשר.', en: 'The customer\'s own phone, when different from the contact\'s.' } },
+        ],
+        request: `{ "phone": "972501234567", "type": "company", "name": "Acme Ltd", "taxId": "514000000" }`,
+        curl: curl('POST', '/customers/convert-contact', `{ "phone": "972501234567", "name": "Acme Ltd", "taxId": "514000000" }`),
+        response: `{ "success": true, "message": "Customer created.", "data": { "customerId": "CUSTOMER_ID", "created": true, "note": null, "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd", "type": "company", "primaryContactPhone": "972501234567", "contactsCount": 1, "createdVia": "convert_contact" } } }`,
+        examples: [
+          {
+            label: { he: 'כשלא נוצר לקוח חדש', en: 'When nothing new is created' },
+            code: `// the contact already belongs to a customer
+{ "success": true, "message": "The contact already belongs to a customer - nothing was created.", "data": { "customerId": "CUSTOMER_ID", "created": false, "note": "existing_link", "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd" } } }
+
+// a customer with the same taxId / phone / email already existed -> the contact was linked to it
+{ "success": true, "message": "Linked to the existing customer that matches by taxId - nothing was created.", "data": { "customerId": "CUSTOMER_ID", "created": false, "note": "duplicate:taxId", "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd" } } }`,
+          },
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_convert_contact_to_customer({\n  phone: "972501234567",\n  name: "Acme Ltd",\n  taxId: "514000000"\n})` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/convert-lead',
+        scope: 'customers:write',
+        summary: {
+          he: '"המר ללקוח" עבור ליד קיים (למשל אחרי שהעסקה נסגרה): ממיר את איש הקשר של הליד (או בונה לקוח משדות הליד כשאין רשומת איש קשר) ומשייך אליו את הליד. לקוח עם אותו taxId / טלפון / אימייל נעשה בו שימוש חוזר. אפשר לדרוס שדות לקוח כמו ב-convert-contact.',
+          en: '"Convert to customer" for an existing lead (e.g. after the deal is won): converts the lead\'s contact (or builds the customer from the lead\'s own fields when it has no contact record) and links the lead to it. A customer with the same taxId / phone / email is reused. Override customer fields as in convert-contact.',
+        },
+        params: [
+          { name: 'leadId', in: 'body', type: 'string', required: true, desc: { he: 'מזהה הליד.', en: 'Lead id.' } },
+          { name: 'name', in: 'body', type: 'string', required: false, desc: { he: 'דריסת שם הלקוח.', en: 'Override the customer name.' } },
+          { name: 'type', in: 'body', type: 'string', required: false, desc: { he: 'company | private.', en: 'company | private.' } },
+          { name: 'taxId', in: 'body', type: 'string', required: false, desc: { he: 'ח.פ. / עוסק / ת.ז.', en: 'Company number / VAT id / personal id.' } },
+          { name: 'customerPhone', in: 'body', type: 'string', required: false, desc: { he: 'הטלפון של הלקוח עצמו, אם שונה מזה של הליד.', en: 'The customer\'s own phone, when different from the lead\'s contact.' } },
+        ],
+        request: `{ "leadId": "LEAD_ID", "type": "company", "name": "Acme Ltd" }`,
+        curl: curl('POST', '/customers/convert-lead', `{ "leadId": "LEAD_ID", "name": "Acme Ltd" }`),
+        response: `{ "success": true, "message": "Customer created.", "data": { "customerId": "CUSTOMER_ID", "created": true, "note": null, "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd", "createdVia": "convert_lead" } } }`,
+      },
+      {
+        method: 'GET',
+        path: '/customers/{customerId}/overview',
+        scope: 'customers:read',
+        summary: {
+          he: 'תצוגת 360° של הלקוח: הלקוח, אנשי הקשר שלו וכל מה שמקושר אליו — לידים, הצעות מחיר, פניות, חשבוניות, הזמנות ומשימות (עד 200 הרשומות החדשות ביותר מכל סוג, עם שדות המפתח בלבד) + סיכומי KPI.',
+          en: '360° view of the customer: the customer, its contacts and everything linked to it — leads, quotes, cases, invoices, orders and tasks (the newest 200 of each, key fields only) — plus KPI totals.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/customers/CUSTOMER_ID/overview" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "customer": { "id": "CUSTOMER_ID", "name": "Acme Ltd", "status": "active" },
+    "contacts": [ { "id": "972501234567", "phoneNumber": "972501234567", "name": "Dana Levi" } ],
+    "leads": [ { "id": "LEAD_ID", "title": "Website lead", "stageName": "Won", "value": 12000 } ],
+    "quotes": [], "cases": [], "invoices": [], "orders": [], "tasks": [],
+    "kpis": { "contacts": 1, "leads": 1, "quotes": 0, "cases": 0, "invoices": 0, "orders": 0, "tasks": 0, "quotesWonTotal": 0, "invoicesTotal": 0, "invoicesPaidTotal": 0, "ordersTotal": 0 }
+  }
+}`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_customer_overview({ customerId: "CUSTOMER_ID" })` },
+        ],
+      },
+    ],
+  },
+  {
     id: 'campaigns',
     title: { he: 'קמפיינים', en: 'Campaigns' },
     description: {
@@ -2621,8 +2886,8 @@ export const API_SECTIONS = [
     id: 'webhooks',
     title: { he: 'Webhooks (רישום והעברת אירועים)', en: 'Webhooks (register & event forwarding)' },
     description: {
-      he: 'מיועד למי שבונה מערכת/אינטגרציה שצריכה <strong>לקבל הודעות ועדכונים בחזרה</strong> מגמבוט בזמן אמת — למשל לסנכרן ל-CRM/DB שלכם, להפעיל סוכן, או לעדכן אפליקציה. רשמו את נקודת הקצה שלכם פעם אחת (<code>POST /webhooks/forward</code>) וגמבוט תשלח לכם (POST) כל אירוע תואם ברגע שהוא קורה — הודעות נכנסות, סטטוסי הודעה ועדכוני תבניות. זהו ה-webhook <em>של המערכת</em>: מטא שולחת אלינו, ואנחנו מעבירים אליכם — אינכם צריכים לנהל מנוי Meta Graph. Best practice: אמתו כל בקשה מול כותרת ה-<code>Authorization</code> שהגדרתם, השיבו 2xx במהירות ועבדו את האירוע אסינכרונית, נתבו לפי <code>X-Gambot-Event</code>, והשתמשו במזהה ההודעה שב-<code>meta_obj</code> ל-idempotency (מניעת כפילויות). <strong>מדיה (תמונות, קבצים, הודעות קוליות):</strong> אחסון המדיה פרטי, ולכן כל הודעה נכנסת עם מדיה מוסיפה לאירוע רשימת <code>media[]</code> — בכל פריט <code>metaMediaId</code>, <code>from</code>, <code>type</code>, <code>mimeType</code>, <code>caption</code> ו-<code>downloadUrl</code> מוכן. שלחו <code>GET</code> לכתובת הזו עם ה-Gambot Token (<code>Authorization: Bearer gmbt_…</code>) כדי לקבל את הקובץ — הוסיפו <code>?format=stream</code> לקבלת הקובץ עצמו, או <code>?format=json</code> לקישור חתום קצר-מועד (ראו <code>GET /media/meta/{metaMediaId}</code>).',
-      en: 'For developers building a system/integration that needs to <strong>receive messages and updates back</strong> from Gambot in real time — e.g. to sync to your CRM/DB, trigger an agent, or update your app. Register your endpoint once (<code>POST /webhooks/forward</code>) and Gambot POSTs every matching event as it happens — inbound messages, message statuses and template updates. This is the <em>system</em> webhook: Meta sends to us, we forward to you — no Meta Graph subscription to manage on your side. Best practice: verify each request against the <code>Authorization</code> header you configured, return 2xx quickly and process the event asynchronously, route on <code>X-Gambot-Event</code>, and use the message id inside <code>meta_obj</code> for idempotency (de-duplication). <strong>Media (images, files, voice notes):</strong> media storage is private, so every inbound media message adds a <code>media[]</code> list to the event — each item has <code>metaMediaId</code>, <code>from</code>, <code>type</code>, <code>mimeType</code>, <code>caption</code> and a ready <code>downloadUrl</code>. <code>GET</code> that URL with your Gambot Token (<code>Authorization: Bearer gmbt_…</code>) to get the file — add <code>?format=stream</code> for the bytes, or <code>?format=json</code> for a short-lived signed link (see <code>GET /media/meta/{metaMediaId}</code>).',
+      he: 'מיועד למי שבונה מערכת/אינטגרציה שצריכה <strong>לקבל הודעות ועדכונים בחזרה</strong> מגמבוט בזמן אמת — למשל לסנכרן ל-CRM/DB שלכם, להפעיל סוכן, או לעדכן אפליקציה. רשמו את נקודת הקצה שלכם פעם אחת (<code>POST /webhooks/forward</code>) וגמבוט תשלח לכם (POST) כל אירוע תואם ברגע שהוא קורה — הודעות נכנסות, סטטוסי הודעה, עדכוני תבניות, ובחיבור Coexistence גם הודעות שהעסק שלח מאפליקציית WhatsApp Business ושינויים באנשי קשר (<code>smb_message_echoes</code>, <code>smb_app_state_sync</code>). זהו ה-webhook <em>של המערכת</em>: מטא שולחת אלינו, ואנחנו מעבירים אליכם — אינכם צריכים לנהל מנוי Meta Graph. Best practice: אמתו כל בקשה מול כותרת ה-<code>Authorization</code> שהגדרתם, השיבו 2xx במהירות ועבדו את האירוע אסינכרונית, נתבו לפי <code>X-Gambot-Event</code>, והשתמשו במזהה ההודעה שב-<code>meta_obj</code> ל-idempotency (מניעת כפילויות). <strong>מדיה (תמונות, קבצים, הודעות קוליות):</strong> אחסון המדיה פרטי, ולכן כל הודעה נכנסת עם מדיה מוסיפה לאירוע רשימת <code>media[]</code> — בכל פריט <code>metaMediaId</code>, <code>from</code>, <code>type</code>, <code>mimeType</code>, <code>caption</code> ו-<code>downloadUrl</code> מוכן (גם מדיה שהעסק שלח מהאפליקציה, <code>smb_message_echoes</code>, מופיעה כאן עם <code>direction: "outbound"</code> ו-<code>to</code>). שלחו <code>GET</code> לכתובת הזו עם ה-Gambot Token (<code>Authorization: Bearer gmbt_…</code>) כדי לקבל את הקובץ — הוסיפו <code>?format=stream</code> לקבלת הקובץ עצמו, או <code>?format=json</code> לקישור חתום קצר-מועד (ראו <code>GET /media/meta/{metaMediaId}</code>).',
+      en: 'For developers building a system/integration that needs to <strong>receive messages and updates back</strong> from Gambot in real time — e.g. to sync to your CRM/DB, trigger an agent, or update your app. Register your endpoint once (<code>POST /webhooks/forward</code>) and Gambot POSTs every matching event as it happens — inbound messages, message statuses, template updates and, on Coexistence connections, messages the business sent from the WhatsApp Business app and contact changes (<code>smb_message_echoes</code>, <code>smb_app_state_sync</code>). This is the <em>system</em> webhook: Meta sends to us, we forward to you — no Meta Graph subscription to manage on your side. Best practice: verify each request against the <code>Authorization</code> header you configured, return 2xx quickly and process the event asynchronously, route on <code>X-Gambot-Event</code>, and use the message id inside <code>meta_obj</code> for idempotency (de-duplication). <strong>Media (images, files, voice notes):</strong> media storage is private, so every inbound media message adds a <code>media[]</code> list to the event — each item has <code>metaMediaId</code>, <code>from</code>, <code>type</code>, <code>mimeType</code>, <code>caption</code> and a ready <code>downloadUrl</code> (media the business sent from the app, <code>smb_message_echoes</code>, is listed here too, with <code>direction: "outbound"</code> and <code>to</code>). <code>GET</code> that URL with your Gambot Token (<code>Authorization: Bearer gmbt_…</code>) to get the file — add <code>?format=stream</code> for the bytes, or <code>?format=json</code> for a short-lived signed link (see <code>GET /media/meta/{metaMediaId}</code>).',
     },
     endpoints: [
       {
@@ -2636,7 +2901,7 @@ export const API_SECTIONS = [
         params: [
           { name: 'url', in: 'body', type: 'string', required: true, desc: { he: 'כתובת היעד שתקבל POST-ים (מומלץ https). לדוגמה https://your-server.com/webhook.', en: 'Destination URL that will receive POSTs (https recommended), e.g. https://your-server.com/webhook.' } },
           { name: 'authHeader', in: 'body', type: 'string', required: false, desc: { he: 'ערך שיישלח מילולית ככותרת Authorization בכל קריאה (למשל "Bearer my-secret"). אמתו אותו אצלכם.', en: 'Value sent verbatim as the Authorization header on every call (e.g. "Bearer my-secret"). Verify it on your side.' } },
-          { name: 'events', in: 'body', type: 'object', required: false, desc: { he: 'אילו אירועים להעביר: { incomingMessage, messageStatus, templateStatus, other } — כולם boolean, ברירת מחדל true (הכל). אפשר גם לשלוח אותם ברמת השורש.', en: 'Which events to forward: { incomingMessage, messageStatus, templateStatus, other } — all boolean, default true (everything). May also be sent at the top level.' } },
+          { name: 'events', in: 'body', type: 'object', required: false, desc: { he: 'אילו אירועים להעביר: { incomingMessage, messageStatus, templateStatus, other } — כולם boolean, ברירת מחדל true (הכל). other = כל אירוע אחר של Meta, כולל הודעות שנשלחו מאפליקציית WhatsApp Business (smb_message_echoes), עדכוני אנשי קשר (smb_app_state_sync) והיסטוריה (history). אפשר גם לשלוח אותם ברמת השורש.', en: 'Which events to forward: { incomingMessage, messageStatus, templateStatus, other } — all boolean, default true (everything). other = every other Meta event, including messages sent from the WhatsApp Business app (smb_message_echoes), contact updates (smb_app_state_sync) and history (history). May also be sent at the top level.' } },
           { name: 'subscribe', in: 'body', type: 'string[]', required: false, desc: { he: 'אירועי מסמכים/טפסים/תשלומים לקבלה באותה כתובת (כבויים כברירת מחדל): signature.signed, document.submitted, form.submitted, payment.succeeded, invoice.issued. מחליף את הרשימה הנוכחית; ללא שליחה — הרשימה נשארת. אפשר גם דגלי boolean ב-events: signatureSigned, documentSubmitted, formSubmitted, paymentSucceeded, invoiceIssued.', en: 'Documents/forms/payments events to ALSO receive at the same URL (off by default): signature.signed, document.submitted, form.submitted, payment.succeeded, invoice.issued. Replaces the current list; omit to keep it. You can also use boolean flags inside events: signatureSigned, documentSubmitted, formSubmitted, paymentSucceeded, invoiceIssued.' } },
         ],
         request: `{
@@ -2770,17 +3035,42 @@ export const API_SECTIONS = [
           { name: 'cc', in: 'body', type: 'string[]', required: false, desc: { he: 'עותק (CC).', en: 'CC recipients.' } },
           { name: 'bcc', in: 'body', type: 'string[]', required: false, desc: { he: 'עותק מוסתר (BCC).', en: 'BCC recipients.' } },
           { name: 'provider', in: 'body', type: 'string', required: false, desc: { he: 'תיבה לשליחה: google/microsoft או connectionId. ריק ⇒ הראשונה הזמינה.', en: 'Mailbox to send from: google/microsoft or a connectionId. Blank ⇒ first available.' } },
+          { name: 'attachments', in: 'body', type: 'object[]', required: false, desc: { he: 'קבצים מצורפים: [{ name?, contentType?, url | contentBase64 }]. עד 10 קבצים ו-10MB בסך הכול. url = קובץ ציבורי (למשל ה-url שמחזיר POST /email/media עם kind=attachment), contentBase64 = הקובץ עצמו.', en: 'File attachments: [{ name?, contentType?, url | contentBase64 }]. Up to 10 files and 10MB in total. url = a public file (e.g. the url returned by POST /email/media with kind=attachment), contentBase64 = the file itself.' } },
         ],
         request: `{
   "to": "customer@example.com",
   "subject": "Your quote",
   "body": "<p>Hi, your quote is attached.</p>",
-  "isHtml": true
+  "isHtml": true,
+  "attachments": [
+    { "name": "quote.pdf", "url": "https://example.com/files/quote.pdf" }
+  ]
 }`,
-        curl: curl('POST', '/email/send', `{ "to": "customer@example.com", "subject": "Your quote", "body": "<p>Hi!</p>" }`),
-        response: `{ "success": true, "message": "Email sent.", "data": { "messageId": "…", "provider": "microsoft", "sentAt": "2026-07-01T09:00:00Z" } }`,
+        curl: curl('POST', '/email/send', `{ "to": "customer@example.com", "subject": "Your quote", "body": "<p>Hi!</p>", "attachments": [{ "name": "quote.pdf", "url": "https://example.com/files/quote.pdf" }] }`),
+        response: `{ "success": true, "message": "Email sent.", "data": { "messageId": "…", "provider": "microsoft", "sentAt": "2026-07-01T09:00:00Z", "attachmentCount": 1 } }`,
         examples: [
           { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_send_email({\n  to: "customer@example.com",\n  subject: "Your quote",\n  body: "<p>Hi!</p>"\n})` },
+        ],
+      },
+      {
+        method: 'POST', path: '/email/media', scope: 'email:write',
+        summary: { he: 'אחסון קובץ לשימוש במייל (עד 10MB, כל סוג קובץ). kind=attachment (ברירת מחדל) מחזיר אובייקט attachment להעברה ב-attachments של שליחה / קמפיין; kind=image מחזיר url ו-markdown לתמונה בתוך גוף המייל.', en: 'Host a file for use in an email (up to 10MB, any file type). kind=attachment (default) returns an attachment object to pass in the attachments of a send / campaign; kind=image returns a url and markdown for an image inside the email body.' },
+        params: [
+          { name: 'url', in: 'body', type: 'string', required: false, desc: { he: 'כתובת ציבורית של הקובץ (Gambot מורידה ומאחסנת אותו). או contentBase64.', en: 'Public url of the file (Gambot downloads and re-hosts it). Or contentBase64.' } },
+          { name: 'contentBase64', in: 'body', type: 'string', required: false, desc: { he: 'תוכן הקובץ ב-base64 (חלופה ל-url).', en: 'The file content, base64-encoded (alternative to url).' } },
+          { name: 'fileName', in: 'body', type: 'string', required: false, desc: { he: 'שם הקובץ כולל סיומת (למשל quote.pdf).', en: 'File name incl. extension (e.g. quote.pdf).' } },
+          { name: 'contentType', in: 'body', type: 'string', required: false, desc: { he: 'סוג MIME; מנוחש מהסיומת אם לא נשלח.', en: 'MIME type; guessed from the extension when omitted.' } },
+          { name: 'kind', in: 'body', type: 'string', required: false, desc: { he: 'attachment (ברירת מחדל) או image.', en: 'attachment (default) or image.' } },
+        ],
+        request: `{
+  "url": "https://example.com/files/quote.pdf",
+  "fileName": "quote.pdf",
+  "kind": "attachment"
+}`,
+        curl: curl('POST', '/email/media', `{ "url": "https://example.com/files/quote.pdf", "fileName": "quote.pdf" }`),
+        response: `{ "success": true, "message": "File hosted.", "data": { "kind": "attachment", "url": "https://…", "name": "quote.pdf", "contentType": "application/pdf", "size": 48213, "attachment": { "name": "quote.pdf", "contentType": "application/pdf", "url": "https://…" } } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_upload_email_media({\n  url: "https://example.com/files/quote.pdf",\n  fileName: "quote.pdf",\n  kind: "attachment"\n})` },
         ],
       },
       {
@@ -2810,6 +3100,7 @@ export const API_SECTIONS = [
           { name: 'subject', in: 'body', type: 'string', required: false, desc: { he: 'נושא מוטבע.', en: 'Inline subject.' } },
           { name: 'body', in: 'body', type: 'string', required: false, desc: { he: 'גוף HTML מוטבע.', en: 'Inline HTML body.' } },
           { name: 'provider', in: 'body', type: 'string', required: false, desc: { he: 'תיבה לשליחה: google/microsoft או connectionId.', en: 'Mailbox: google/microsoft or a connectionId.' } },
+          { name: 'attachments', in: 'body', type: 'object[]', required: false, desc: { he: 'קבצים מצורפים לכל מייל (תוכן מוטבע בלבד): [{ name, contentType, url }] — ה-attachment שמחזיר POST /email/media. בקמפיין עם templateId הקבצים נמצאים על התבנית.', en: 'Files attached to every email (inline content only): [{ name, contentType, url }] — the attachment returned by POST /email/media. For a templateId campaign the files live on the template.' } },
           { name: 'contactFilters', in: 'body', type: 'object', required: false, desc: { he: 'סגמנט CRM: { filters:[…], logic:"AND" }.', en: 'CRM segment: { filters:[…], logic:"AND" }.' } },
           { name: 'excelRecipients', in: 'body', type: 'object[]', required: false, desc: { he: 'נמענים מפורשים: [{ email, name, variables }].', en: 'Explicit recipients: [{ email, name, variables }].' } },
           { name: 'run', in: 'body', type: 'bool', required: false, desc: { he: 'יצירה ושליחה מיידית בקריאה אחת.', en: 'Create AND send now in one call.' } },
@@ -2934,6 +3225,8 @@ export const API_SCOPES = [
   { scope: 'tasks:read', he: 'קריאת משימות', en: 'Read tasks' },
   { scope: 'tasks:write', he: 'יצירה/עדכון משימות', en: 'Create/update tasks' },
   { scope: 'notes:read', he: 'קריאת הערות', en: 'Read notes' },
+  { scope: 'customers:read', he: 'קריאת לקוחות, אנשי הקשר שלהם ותצוגת 360°', en: 'Read customers, their contacts and the 360° view' },
+  { scope: 'customers:write', he: 'יצירה/עדכון/מחיקת לקוחות, שיוך אנשי קשר והמרת איש קשר/ליד ללקוח', en: 'Create/update/delete customers, link contacts, convert a contact/lead to a customer' },
   { scope: 'quotes:read', he: 'קריאת הצעות מחיר', en: 'Read quotes' },
   { scope: 'quotes:write', he: 'יצירה/עדכון הצעות מחיר', en: 'Create/update quotes' },
   { scope: 'catalog:read', he: 'קריאת קטלוג והגדרות סריקת אתר', en: 'Read catalog and website-scan settings' },
@@ -2985,9 +3278,87 @@ export const API_INBOUND = {
   },
   requestTitle: { he: 'מה מקבלים', en: 'What you receive' },
   request: {
-    he: 'עבור כל אירוע אנחנו שולחים <code>POST</code> אל ה-URL שלכם עם המעטפת (הנתונים המקוריים של Meta תחת <code>meta_obj</code>) והכותרות. ערכי ה-<code>type</code> הם: <code>incoming_message</code> (הודעה נכנסת), <code>message_status</code> (נשלח/נמסר/נקרא/נכשל), <code>template_status_update</code> (שינוי/אישור תבנית), <code>template_category_update</code>, <code>template_quality_update</code>, ואחר.',
-    en: 'For each event we send a <code>POST</code> to your URL with the envelope (Meta\'s original data under <code>meta_obj</code>) and the headers. The <code>type</code> values are: <code>incoming_message</code>, <code>message_status</code> (sent/delivered/read/failed), <code>template_status_update</code> (template change/approval), <code>template_category_update</code>, <code>template_quality_update</code>, and other.',
+    he: 'עבור כל אירוע אנחנו שולחים <code>POST</code> אל ה-URL שלכם עם המעטפת (הנתונים המקוריים של Meta תחת <code>meta_obj</code>) והכותרות. השדה <code>type</code> (וגם הכותרת <code>X-Gambot-Event</code>) מציין את סוג האירוע — הרשימה המלאה בטבלה הבאה.',
+    en: 'For each event we send a <code>POST</code> to your URL with the envelope (Meta\'s original data under <code>meta_obj</code>) and the headers. The <code>type</code> field (and the <code>X-Gambot-Event</code> header) tells you the event kind — the full list is in the next table.',
   },
+  eventsTitle: { he: 'סוגי האירועים (type)', en: 'Event types (type)' },
+  eventsNote: {
+    he: 'חיבור <strong>Coexistence</strong> (מספר שפועל גם באפליקציית WhatsApp Business) מוסיף שלושה אירועים: הודעות שהעסק שלח מהאפליקציה (<code>smb_message_echoes</code>), שינויים באנשי קשר (<code>smb_app_state_sync</code>) וייבוא היסטוריית שיחות (<code>history</code>). הם, וכל אירוע אחר של Meta, מועברים לפי המתג <code>other</code> (<strong>"אירועים נוספים ממטא"</strong> בהגדרות), שפעיל כברירת מחדל — אם כיביתם אותו לא תקבלו אותם. אירוע ש-Meta שולחת ואינו ברשימה מועבר כמות שהוא, וה-<code>type</code> שלו הוא שם ה-<code>field</code>.',
+    en: '<strong>Coexistence</strong> connections (a number that also runs in the WhatsApp Business app) add three events: messages the business sent from the app (<code>smb_message_echoes</code>), contact changes (<code>smb_app_state_sync</code>) and chat-history import (<code>history</code>). They, and every other Meta event, follow the <code>other</code> switch (<strong>"Other Meta events"</strong> in Settings), which is ON by default — turn it off and you will not receive them. An event Meta sends that is not listed is forwarded as-is, and its <code>type</code> is the <code>field</code> name.',
+  },
+  events: [
+    { type: 'incoming_message', toggle: 'incomingMessage', he: 'הודעה נכנסת מלקוח — <code>value.messages[]</code>. הודעות עם מדיה מקבלות גם <code>media[]</code> בשורש המעטפת.', en: 'Message received from a customer — <code>value.messages[]</code>. Media messages also get a <code>media[]</code> list at the envelope root.' },
+    { type: 'message_status', toggle: 'messageStatus', he: 'סטטוס הודעה שנשלחה: נשלח / נמסר / נקרא / נכשל — <code>value.statuses[]</code>.', en: 'Status of a sent message: sent / delivered / read / failed — <code>value.statuses[]</code>.' },
+    { type: 'template_status_update', toggle: 'templateStatus', he: 'שינוי או אישור של תבנית (APPROVED / REJECTED / PAUSED…).', en: 'Template change or approval (APPROVED / REJECTED / PAUSED…).' },
+    { type: 'template_category_update', toggle: 'templateStatus', he: 'שינוי קטגוריה של תבנית (למשל UTILITY ← MARKETING).', en: 'Template category change (e.g. UTILITY → MARKETING).' },
+    { type: 'template_quality_update', toggle: 'templateStatus', he: 'שינוי באיכות / דירוג של תבנית.', en: 'Template quality rating change.' },
+    { type: 'smb_message_echoes', toggle: 'other', he: '<strong>הודעה שהעסק שלח מאפליקציית WhatsApp Business</strong> (Coexistence) — <code>value.message_echoes[]</code>: <code>from</code> = מספר העסק, <code>to</code> = הלקוח, <code>id</code>, <code>type</code>, ותוכן ההודעה. עריכה מגיעה כ-<code>type: "edit"</code> ומחיקה כ-<code>type: "revoke"</code> עם <code>original_message_id</code>. מדיה מקבלת <code>media[]</code> עם <code>direction: "outbound"</code>.', en: '<strong>A message the business sent from the WhatsApp Business app</strong> (Coexistence) — <code>value.message_echoes[]</code>: <code>from</code> = the business number, <code>to</code> = the customer, <code>id</code>, <code>type</code> and the content. An edit arrives as <code>type: "edit"</code> and a deletion as <code>type: "revoke"</code>, both with <code>original_message_id</code>. Media gets a <code>media[]</code> entry with <code>direction: "outbound"</code>.' },
+    { type: 'smb_app_state_sync', toggle: 'other', he: '<strong>שינוי באנשי קשר באפליקציית WhatsApp Business</strong> — איש קשר חדש, שם ששונה או איש קשר שהוסר. <code>value.state_sync[]</code>: <code>type: "contact"</code>, <code>action</code> (למשל add / remove), ו-<code>contact</code> = <code>{ phone_number, full_name, first_name }</code>.', en: '<strong>Contact changes in the WhatsApp Business app</strong> — a new contact, a renamed contact or a removed one. <code>value.state_sync[]</code>: <code>type: "contact"</code>, <code>action</code> (e.g. add / remove) and <code>contact</code> = <code>{ phone_number, full_name, first_name }</code>.' },
+    { type: 'history', toggle: 'other', he: 'ייבוא היסטוריית שיחות לאחר חיבור Coexistence — <code>value.history[]</code>. מגיע במנות, בעיקר סמוך לחיבור המספר.', en: 'Chat-history import after a Coexistence connection — <code>value.history[]</code>. Arrives in batches, mostly right after the number is connected.' },
+    { type: '<Meta field>', toggle: 'other', he: 'כל אירוע אחר של Meta (למשל <code>account_update</code>) — ה-<code>type</code> הוא שם ה-<code>field</code> של Meta.', en: 'Any other Meta event (e.g. <code>account_update</code>) — the <code>type</code> is Meta\'s <code>field</code> name.' },
+  ],
+  examples: [
+    {
+      title: { he: 'דוגמה: הודעה שנשלחה מאפליקציית WhatsApp Business (smb_message_echoes)', en: 'Example: a message sent from the WhatsApp Business app (smb_message_echoes)' },
+      code: `{
+  "type": "smb_message_echoes",
+  "types": ["smb_message_echoes"],
+  "event": "smb_message_echoes",
+  "organization": "your-org",
+  "receivedAt": "2026-01-01T12:00:00.000Z",
+  "meta_obj": {
+    "object": "whatsapp_business_account",
+    "entry": [{
+      "id": "<WABA_ID>",
+      "changes": [{
+        "field": "smb_message_echoes",
+        "value": {
+          "messaging_product": "whatsapp",
+          "metadata": { "display_phone_number": "9725...", "phone_number_id": "..." },
+          "message_echoes": [{
+            "from": "9725...",
+            "to": "972501234567",
+            "id": "wamid.HBg...",
+            "timestamp": "1757600000",
+            "type": "text",
+            "text": { "body": "היי, מצרף את ההצעה" }
+          }]
+        }
+      }]
+    }]
+  }
+}`,
+    },
+    {
+      title: { he: 'דוגמה: איש קשר חדש / שם ששונה באפליקציה (smb_app_state_sync)', en: 'Example: a new / renamed contact in the app (smb_app_state_sync)' },
+      code: `{
+  "type": "smb_app_state_sync",
+  "types": ["smb_app_state_sync"],
+  "event": "smb_app_state_sync",
+  "organization": "your-org",
+  "receivedAt": "2026-01-01T12:00:00.000Z",
+  "meta_obj": {
+    "object": "whatsapp_business_account",
+    "entry": [{
+      "id": "<WABA_ID>",
+      "changes": [{
+        "field": "smb_app_state_sync",
+        "value": {
+          "messaging_product": "whatsapp",
+          "metadata": { "display_phone_number": "9725...", "phone_number_id": "..." },
+          "state_sync": [{
+            "type": "contact",
+            "action": "add",
+            "contact": { "phone_number": "972501234567", "full_name": "דנה כהן", "first_name": "דנה" },
+            "metadata": { "timestamp": "1757600000" }
+          }]
+        }
+      }]
+    }]
+  }
+}`,
+    },
+  ],
   headers: [
     { key: 'Authorization', he: 'הערך שהגדרתם (אם קיים).', en: 'The value you configured (if any).' },
     { key: 'X-Gambot-Organization', he: 'שם הארגון שלכם.', en: 'Your organization name.' },
@@ -3022,8 +3393,8 @@ export const API_INBOUND = {
   }
 }`,
   tip: {
-    he: 'טיפ: החזירו <code>200 OK</code> מהר ועבדו אסינכרונית. ההעברה היא fire-and-forget (ללא ניסיון חוזר). Meta בדרך כלל שולחת סוג אירוע אחד לכל webhook — אם כיביתם את הסוג הזה, הוא פשוט לא יועבר.',
-    en: 'Tip: return <code>200 OK</code> fast and process asynchronously. Forwarding is fire-and-forget (no retry). Meta usually sends one event type per webhook — if you turned that type off, it simply won\'t be forwarded.',
+    he: 'טיפ: החזירו <code>200 OK</code> מהר ועבדו אסינכרונית. מסירה שנכשלה נוסתה שוב עד כ-24 שעות, ולכן הטמיעו מניעת כפילויות לפי הכותרת <code>X-Gambot-Message-Id</code> (מזהה ההודעה, wamid). Meta בדרך כלל שולחת סוג אירוע אחד לכל webhook — אם כיביתם את הסוג הזה, הוא פשוט לא יועבר.',
+    en: 'Tip: return <code>200 OK</code> fast and process asynchronously. Failed deliveries are retried for up to ~24h, so de-duplicate on the <code>X-Gambot-Message-Id</code> header (the message id, wamid). Meta usually sends one event type per webhook — if you turned that type off, it simply won\'t be forwarded.',
   },
 };
 

@@ -34,17 +34,17 @@ const EXAMPLES = [100, 500, 1000, 2000, 5000, 10000].map((n) => {
 });
 
 const USE_CASES = [
-  { icon: '👥', title: 'Invite people to a WhatsApp group', text: 'Opening a new group or community? Send one message with a join button to your list — everyone interested joins in one tap.' },
-  { icon: '📢', title: 'Updates channel & community', text: 'Invite your audience to an updates channel or a new club, without building a permanent broadcasting setup.' },
-  { icon: '🎉', title: 'Event, meetup or lecture', text: 'A one-off invitation to an event, open day or launch — with a registration button and link.' },
-  { icon: '🏷️', title: 'Limited-time sale', text: 'A promotion that ends in a few days? One message to your customers with a coupon code and a purchase link.' },
+  { icon: '👥', title: 'Joining a WhatsApp group', text: 'Opening a new group or community? Send one message with a join button to your list — everyone interested joins in one tap.' },
+  { icon: '📢', title: 'Updates channel & community', text: 'Send a join link to an updates channel or a community, without building a permanent broadcasting setup.' },
+  { icon: '✅', title: 'Attendance confirmation and reminder for those who confirmed', text: 'A message that their attendance was received, with the event details and a link to change or cancel — one message to everyone who already confirmed.' },
+  { icon: '🎟️', title: 'Conferences, webinars and lectures', text: 'Joining details, link and a reminder for the participants of a conference, webinar or lecture — with a link button.' },
   { icon: '📍', title: 'New number or address', text: '“We moved to a new WhatsApp number” or “We moved to a new branch” — one update to the whole list.' },
-  { icon: '📝', title: 'Quick survey or request', text: 'A one-time survey, donation request, volunteer call or waiting list.' },
+  { icon: '🔔', title: 'One-off reminder or update', text: 'A change of date or place, an event reminder or a notice of a temporary closure.' },
 ];
 
 const STEPS = [
   { name: 'Upload an Excel file', text: 'Upload a spreadsheet with phone numbers (and personal fields such as a name, if you like). The system validates the numbers and filters out invalid numbers, landlines and duplicates.' },
-  { name: 'Write the message', text: 'Write your message with personal fields from the file and add a button (link, call or quick reply) — or pick a ready-made template from the library, for example “Invitation to join a WhatsApp group”.' },
+  { name: 'Write the message', text: 'Write your message with personal fields from the file and add a button (link, call or quick reply) — or pick a ready-made template from the library, for example “Link to join a WhatsApp group” or “Attendance confirmation received + event details”.' },
   { name: 'Pay', text: 'A calculator shows the exact price before you pay. You pay by credit card on a secure page and receive an invoice.' },
   { name: 'Schedule', text: `Pick a date and time to send (at least ${OTB_MIN_LEAD_HOURS} hours ahead, so Meta has time to approve the template). You get an email when the template is approved, an email when the broadcast finishes, and a results report about a day later.` },
 ];
@@ -62,12 +62,13 @@ const COMPARE = [
 
 const FAQ = [
   { q: 'How do I send a one-time WhatsApp message to a list without setting up a broadcasting system?', a: 'Use a ready-made one-time broadcast service such as Gambot\'s: upload an Excel file of phone numbers, write the message, pay and schedule. You do not need a business WhatsApp number, Meta business verification or a subscription. Messages are sent from Gambot\'s verified number and the price includes WhatsApp fees.' },
-  { q: 'Can I send an invitation to join a WhatsApp group to a list of people?', a: 'Yes. It is one of the most common uses. Write a short message with a link button that leads to the group (or channel) invitation and send it to the whole list. Recipients join in one tap. A ready template is available in the library.' },
+  { q: 'What kinds of messages can I send in a one-time broadcast?', a: 'Service messages only, meaning messages about something the recipient already did or asked for: a received attendance confirmation and reminders for those who confirmed, joining groups and channels, conference and webinar details for registrants, reminders and updates. Promotional messages and sales cannot be sent with this service. Invitations to an event (especially private ones such as a wedding, bar/bat mitzvah or a party) and requests to confirm attendance sent to people who have not confirmed yet are classified by Meta as marketing, so they cannot be sent here either. The system checks the text you write, offers a service-style rewrite in one click, and does not let you continue to the order until the message qualifies as a service message. Meta makes the final classification based on the content.' },
+  { q: 'Can I send a link to join a WhatsApp group to a list of people?', a: 'Yes. It is one of the most common uses. Write a short message with a link button that leads to the group (or channel) and send it to the whole list. Recipients join in one tap. A ready template is available in the library.' },
   { q: 'Do I need a dedicated phone number or Meta business verification?', a: 'No. The broadcast is sent through Gambot\'s verified WhatsApp Business API account, so you do not have to set up a number, pass business verification or open your own account.' },
   { q: 'How much does it cost?', a: `Graduated pricing: ${OTB_TIERS.map((t) => `${rangeLabel(t)} messages — ${fmt(t.price)} per message`).join('; ')}. Minimum order ${fmt(OTB_MIN_ORDER)}. All prices are before VAT (${Math.round(OTB_VAT * 100)}%), include WhatsApp/Meta fees and apply to recipients in Israel — for other destinations Meta's rate may be higher and the calculator shows it.` },
   { q: 'When are the messages sent — can it be immediate?', a: `Ordering takes minutes and needs no advance setup. The send itself is scheduled at least ${OTB_MIN_LEAD_HOURS} hours ahead because every message template is approved by Meta (usually within 24 hours). You receive an email as soon as the template is approved.` },
   { q: 'What happens if Meta rejects the message?', a: 'If the template is rejected we come back to you to fix it at no extra charge, and the broadcast is rescheduled.' },
-  { q: 'What do recipients see, and where do replies go?', a: 'The message is sent from Gambot\'s number and the line “Sent by Gambot on behalf of [your business name]” is added automatically at the top of the text, with “To unsubscribe reply STOP” as the footer. Recipients\' replies do not reach you, so add a website or call button that sends people to you directly.' },
+  { q: 'What do recipients see, and where do replies go?', a: 'The message is sent from Gambot\'s number, and the footer “Sent by Gambot for [your business name] - Reply STOP to unsubscribe” is added automatically at the bottom of the message. Recipients\' replies do not reach you, so add a website or call button that sends people to you directly.' },
   { q: 'What reports do I get?', a: 'An email when the template is approved, an email when the broadcast finishes, and about a day after sending a results report: how many messages were sent, delivered and read, how many people clicked buttons and links, and what they replied.' },
   { q: 'Can I send to any list?', a: 'Only to people who agreed to receive messages from you. When ordering you confirm that you have such consent and that you are responsible for the content and the list. Recipients can ask to be removed. Marketing messages without consent are prohibited by law and by Meta\'s policy.' },
   { q: 'What if I have more than 10,000 recipients, or need hands-on help?', a: 'For large volumes or full service there is Gambot\'s managed broadcast service, and for recurring broadcasts you can open a full WhatsApp broadcasting system with a free trial.' },
@@ -128,7 +129,7 @@ export default function OneTimeBroadcastLandingEn() {
           <span className="otbl-badge">⚡ No number · No Meta verification · No subscription</span>
           <h1>One-Time WhatsApp Broadcast — Nothing to Set Up</h1>
           <p className="otbl-lead">
-            Need to send one message to a list — an invitation to a WhatsApp group, an event, a sale or an update? Upload an Excel file, write the message, pay and schedule.
+            Need to send one message to a list — a reminder for those who confirmed attendance, joining a WhatsApp group, conference or webinar details, or an update? Upload an Excel file, write the message, pay and schedule.
             Prices start at {fmt(OTB_MIN_ORDER)} before VAT, with no dedicated number and no business verification with Meta.
           </p>
           <div className="otbl-cta-row">
@@ -151,7 +152,7 @@ export default function OneTimeBroadcastLandingEn() {
             business verification with Meta or a subscription: messages go out through Gambot&apos;s verified WhatsApp Business API account, and the price includes WhatsApp fees.
           </p>
           <p>
-            It suits anyone who needs to send a message once, or once in a while — for example to invite people to join a WhatsApp group — and does not want to wait for verification, set up a number or pay a monthly fee.
+            It suits anyone who needs to send a message once, or once in a while — for example to send people a link to join a WhatsApp group — and does not want to wait for verification, set up a number or pay a monthly fee.
             If you broadcast on a regular schedule, move to a <Link href="/recurring-whatsapp-broadcast/">recurring WhatsApp broadcast</Link> or the full <Link href="/whatsapp-broadcast/">WhatsApp broadcast system</Link>.
           </p>
         </div>
@@ -256,7 +257,7 @@ export default function OneTimeBroadcastLandingEn() {
         <div className="otbl-wrap otbl-narrow">
           <h2>Good to know before you order</h2>
           <ul className="otbl-list">
-            <li><b>Gambot is the sender.</b> The message goes out from Gambot&apos;s number and starts with “Sent by Gambot on behalf of [your business name]”, with “To unsubscribe reply STOP” as the footer. Recipients&apos; replies do not reach you — add a website or call button.</li>
+            <li><b>Gambot is the sender.</b> The message goes out from Gambot&apos;s number, and its footer reads “Sent by Gambot for [your business name] - Reply STOP to unsubscribe”. Recipients&apos; replies do not reach you — add a website or call button.</li>
             <li><b>Scheduled in advance.</b> The send is scheduled at least {OTB_MIN_LEAD_HOURS} hours ahead because of Meta&apos;s template approval.</li>
             <li><b>Only to people who agreed.</b> Send only to people who consented to receive messages from you; you are responsible for the content and the list.</li>
             <li><b>Mobile numbers only.</b> Landlines, invalid numbers and duplicates are not sent and not charged.</li>
