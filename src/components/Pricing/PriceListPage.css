@@ -235,6 +235,9 @@
 .pl-tel-currency { font-size: 18px; font-weight: 700; color: var(--pl-muted); }
 .pl-tel-amount { font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; color: var(--pl-ink); }
 .pl-tel-unit { font-size: 13.5px; color: var(--pl-muted); }
+.pl-tel-from { font-size: 15px; font-weight: 700; color: var(--pl-muted); }
+.pl-tel-note { margin-top: 8px !important; font-size: 13px; line-height: 1.6; color: var(--pl-muted); }
+.pl-tel-detail { margin-top: 20px; }
 
 @media (max-width: 960px) {
   .pl-tel-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
@@ -300,6 +303,7 @@
 .pl-ai-table-examples tbody tr.is-active { background: #e8f1ed; }
 .pl-ai-table-examples td strong { font-size: 15px; }
 .pl-ai-cta { width: 100%; margin-top: 16px; }
+.pl-tel-table { min-width: 0; }
 .pl-mt-table { min-width: 0; }
 .pl-mt-table th small { font-weight: 600; }
 .pl-mt-table td, .pl-mt-table th { padding-inline: 6px; }

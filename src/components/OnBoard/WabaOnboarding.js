@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import FacebookLogin from './FacebookLogin';
-import TutorialVideoButton from './TutorialVideoButton';
+import TutorialVideoButton, { finalStepVideoUrl } from './TutorialVideoButton';
 import './WabaConnect.css';
 import { FaFacebookF, FaUser, FaCreditCard, FaPhoneAlt, FaCopy, FaCheck, FaShieldAlt, FaChevronDown, FaPlay, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -26,9 +26,8 @@ const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber
         ? 'Use an existing WhatsApp Business Account'
         : (!hasSim && !useFreeNumber ? 'Create a new WhatsApp Business Account' : null);
 
-    const videoSrc = useCoexisting
-        ? 'https://www.youtube.com/embed/mBBmoxCRRmI?start=330&rel=0&autoplay=1'
-        : 'https://www.youtube.com/embed/6y8A61Z7Zv4?start=140&rel=0&autoplay=1';
+    const accountType = useCoexisting ? 'coexistence' : 'api';
+    const videoSrc = finalStepVideoUrl(accountType, true);
 
     const verificationText = L(
         `קוד האימות יישלח ל-${contactPhoneNumber || ''} ול-${email || ''}`,
@@ -51,7 +50,7 @@ const WabaOnboarding = ({ onPrevStep, organization, email, hasSim, useFreeNumber
                     <h1 className="wc-title">{L('חיבור WhatsApp דרך Facebook', 'Connect WhatsApp through Facebook')}</h1>
                     <p className="wc-subtitle">{L('הצעד האחרון: מחברים את מספר ה-WhatsApp העסקי שלכם למערכת.', 'Last step: connect your business WhatsApp number to Gambot.')}</p>
                 </div>
-                <TutorialVideoButton step={5} />
+                <TutorialVideoButton step={5} accountType={accountType} />
             </header>
 
             {/* ── The one action that matters ─────────────────────────── */}

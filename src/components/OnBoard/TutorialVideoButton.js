@@ -3,7 +3,20 @@ import './TutorialVideoButton.css';
 import { FaPlay, FaTimes, FaYoutube, FaWhatsapp, FaExchangeAlt } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
-const TutorialVideoButton = ({ step }) => {
+// Final step ("connect with Facebook"): the part of each account type's onboarding video that covers Meta's popup.
+// start = seconds into the video (Coexistence 5:40, regular API 2:20).
+const FINAL_STEP_VIDEOS = {
+    coexistence: { id: 'mBBmoxCRRmI', start: 340 },
+    api: { id: '6y8A61Z7Zv4', start: 140 },
+};
+
+export const finalStepVideoUrl = (accountType, autoplay = false) => {
+    const v = FINAL_STEP_VIDEOS[accountType] || FINAL_STEP_VIDEOS.api;
+    return `https://www.youtube.com/embed/${v.id}?start=${v.start}&rel=0${autoplay ? '&autoplay=1' : ''}`;
+};
+
+// accountType ('coexistence' | 'api'): on the final step (step > 4) the tutorial is the one of the organization's own account type.
+const TutorialVideoButton = ({ step, accountType }) => {
     const { t, currentLanguage, isRTL } = useLanguage();
     const [showModal, setShowModal] = useState(false);
     const [selectedVideoType, setSelectedVideoType] = useState(null); // 'api' | 'coexistence' | null
@@ -32,6 +45,12 @@ const TutorialVideoButton = ({ step }) => {
 
     const getVideoTitle = () => {
         if (step > 4) {
+            if (accountType === 'coexistence') {
+                return getText('tutorial.setup.coex.title', '📹 הדרכה: חיבור חשבון Coexistence', '📹 Tutorial: Connect a Coexistence Account');
+            }
+            if (accountType === 'api') {
+                return getText('tutorial.setup.api.title', '📹 הדרכה: חיבור חשבון WhatsApp API', '📹 Tutorial: Connect a WhatsApp API Account');
+            }
             return getText('tutorial.setup.title', '📹 הדרכה: השלמת ההתקנה', '📹 Tutorial: Complete Setup');
         }
         if (selectedVideoType === 'api') {
@@ -44,7 +63,7 @@ const TutorialVideoButton = ({ step }) => {
     };
 
     const getVideoUrl = () => {
-        if (step > 4) return videos.metaVerification;
+        if (step > 4) return accountType ? finalStepVideoUrl(accountType) : videos.metaVerification;
         if (selectedVideoType === 'api') return videos.apiOnboarding;
         if (selectedVideoType === 'coexistence') return videos.coexistenceOnboarding;
         return videos.apiOnboarding;

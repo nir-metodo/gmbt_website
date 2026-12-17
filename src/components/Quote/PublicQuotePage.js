@@ -6,6 +6,8 @@ import { useSearchParams } from 'next/navigation';
 import { ProductDescription, publicDocTableCss } from '../shared/ClampedDescription';
 import { renderRichText } from '../shared/richText';
 import { getQuoteColumns, customCell } from '../shared/quoteColumns';
+import { getExtraCompanyFields, formatExtraCompanyField } from '../shared/quoteCompanyFields';
+import QuoteAttachedPdfs, { getQuoteAttachedPdfs } from './QuoteAttachedPdfs';
 
 const CURRENCY_SYMBOLS = { ILS: '₪', USD: '$', EUR: '€', GBP: '£' };
 
@@ -290,6 +292,9 @@ export default function PublicQuotePage() {
               {branding.companyAddress && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyAddress}</div>}
               {branding.companyPhone && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyPhone}</div>}
               {branding.companyEmail && <div className="pq-company-detail" style={styles.companyDetail}>{branding.companyEmail}</div>}
+              {getExtraCompanyFields(branding).map((f) => (
+                <div key={f.id} className="pq-company-detail" style={styles.companyDetail}>{formatExtraCompanyField(f)}</div>
+              ))}
             </div>
           </div>
           <div className="pq-meta" style={styles.headerRight}>
@@ -551,6 +556,9 @@ export default function PublicQuotePage() {
             </div>
           </div>
         )}
+
+        {/* PDF attachments (Settings → Quotes for all quotes + the quote's own): extra pages under the quote, also in print / "הורד PDF" */}
+        <QuoteAttachedPdfs pdfs={getQuoteAttachedPdfs(quote, branding)} />
 
         {/* Customer approval */}
         {quote.customerCanApprove && (
