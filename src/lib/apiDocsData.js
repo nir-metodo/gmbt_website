@@ -1040,6 +1040,19 @@ export const API_SECTIONS = [
         response: `{ "success": true, "data": { "phoneNumber": "972501234567", "isSpam": true }, "message": "Contact marked as spam and excluded from broadcasts." }`,
       },
       {
+        method: 'POST',
+        path: '/contacts/{phone}/owner',
+        scope: 'contacts:write',
+        summary: { he: 'שיוך בעלים לאיש קשר (כמו "הקצה" בצ׳אט). owner="gambot_ai" מחזיר את השיחה ל-Gambot AI (הסוכן יענה להודעה הבאה); "unassigned" = לא מוקצה; או מזהה משתמש מ-GET /users.', en: 'Assign the contact\'s owner (like "Assign" in the chat). owner="gambot_ai" hands the chat back to Gambot AI (the AI agent answers the next message); "unassigned" = no owner; or a user id from GET /users.' },
+        params: [
+          { name: 'phone', in: 'path', type: 'string', required: true, desc: { he: 'מספר הטלפון.', en: 'Phone number.' } },
+          { name: 'owner', in: 'body', type: 'string', required: true, desc: { he: '"gambot_ai" | "unassigned" | מזהה משתמש (uID).', en: '"gambot_ai" | "unassigned" | a user id (uID).' } },
+        ],
+        request: `{ "owner": "gambot_ai" }`,
+        curl: curl('POST', '/contacts/972501234567/owner', `{ "owner": "gambot_ai" }`),
+        response: `{ "success": true, "data": { "phoneNumber": "972501234567", "ownerId": "4Y1MxCp8x1UkYc1y1dkRkKzQiflK", "ownerName": "Gambot AI" }, "message": "Contact handed to Gambot AI - the AI agent answers its next message." }`,
+      },
+      {
         method: 'GET',
         path: '/contacts/tags',
         scope: 'contacts:read',
