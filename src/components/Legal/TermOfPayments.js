@@ -43,19 +43,20 @@ const CONTENT = {
         ),
         invoicesHeading: 'חשבוניות:',
         invoices: 'חשבונית עבור כל חיוב תישלח אוטומטית אחת לחודש למייל שהוזן בעת ההרשמה או למייל המעודכן באזור הניהול. המשתמש מסכים לקבל את החשבונית באופן אלקטרוני ומוודא שכתובת המייל שלו נכונה ומעודכנת. בחשבונית זו יצויין מספר תיק ברשויות המסים בישראל של ניר סגס מפתח ובעל התוכנה',
+        invoicesSelfService: 'כל החשבוניות זמינות בכל עת בתוך המערכת, בהגדרות ← תשלומים, ושם ניתן לצפות בהן, להוריד אותן או לשלוח אותן למייל לבחירה. מי שמעוניין בחשבונית (או בעותק נוסף שלה) מפיק אותה בעצמו משם. גמבוט אינה אחראית לספק חשבוניות, או להשיב לפניות ולבקשות לשליחת חשבוניות במייל (בדוא"ל, בוואטסאפ, בטלפון או בפנייה לתמיכה).',
         vatHeading: 'מע"מ:',
         vat: 'המחירים המוצגים באתר אינם כוללים מע"מ. המע"מ יתווסף למחיר בהתאם לשיעור המע"מ הנכון ביום החיוב בישראל.',
         cancelHeading: 'ביטול מנוי ותנאי ביטול:',
         cancelHowLabel: 'איך מבטלים מנוי:',
         cancelHow: (
             <>
-                ניתן לבטל את המנוי בכל עת על ידי שליחת בקשת ביטול במייל לכתובת: <a href="mailto:info@gambot.co.il">info@gambot.co.il</a>
+                ניתן לבטל את המנוי בכל עת, <strong>אך ורק דרך האזור האישי</strong> במערכת: הגדרות ← הגדרת מסלול ← &quot;ביטול המנוי&quot;.
                 <br />
-                יש לציין במייל את שם הארגון ופרטי ההתקשרות.
+                בקשת ביטול שתישלח בכל דרך אחרת (דוא&quot;ל, וואטסאפ, טלפון, פנייה לתמיכה וכדומה) אינה נחשבת לביטול מנוי ולא תביא להפסקת החיוב.
             </>
         ),
         monthlyLabel: 'מנוי חודשי:',
-        monthly: 'ביטול מנוי חודשי ייכנס לתוקף בתום תקופת החיוב הנוכחית. לאחר קבלת הודעת הביטול, המשתמש ימשיך ליהנות מהשירות עד תום החודש המשולם, ולאחר מכן החשבון יבוטל ולא יבוצע חיוב נוסף.',
+        monthly: 'ביטול מנוי חודשי ייכנס לתוקף בתום תקופת החיוב הנוכחית. לאחר הביטול באזור האישי, המשתמש ימשיך ליהנות מהשירות עד תום החודש המשולם, ולאחר מכן החשבון יבוטל ולא יבוצע חיוב נוסף.',
         monthlyExample: 'לדוגמה: אם ביטלת ב-15 לחודש והחיוב הבא אמור להיות ב-1 לחודש הבא, תמשיך להשתמש במערכת עד ה-1 לחודש הבא וזה החיוב האחרון.',
         yearlyLabel: 'מנוי שנתי:',
         yearly: (
@@ -67,7 +68,7 @@ const CONTENT = {
         ),
         yearlyExample: 'לדוגמה: אם שילמת לשנה ב-1.1.2025 וביטלת ב-1.6.2025, תמשיך להשתמש במערכת עד 1.1.2026 ללא חיובים נוספים.',
         afterCancelLabel: 'לאחר הביטול:',
-        afterCancel: 'בתום תקופת המנוי המשולמת, תיחסם הגישה לחשבון ונתוני החשבון יישמרו למשך 30 יום נוספים. לאחר 30 יום, כל המידע והנתונים הקשורים לחשבון עלולים להימחק ולא יהיו נגישים יותר. מומלץ לגבות את הנתונים החשובים לפני סיום המנוי.',
+        afterCancel: 'בתום תקופת המנוי המשולמת החשבון מנותק: לא יישלחו עוד הודעות מהחשבון (בוטים, אוטומציות, קמפיינים ותשובות AI), ה-API וה-MCP יפסיקו לעבוד, והגישה לחשבון תיחסם. נתוני החשבון יישמרו למשך 30 יום נוספים. לאחר 30 יום, כל המידע והנתונים הקשורים לחשבון עלולים להימחק ולא יהיו נגישים יותר. מומלץ לגבות את הנתונים החשובים לפני סיום המנוי.',
         nonPaymentHeading: 'היעדר תשלום:',
         nonPayment: 'היה וחלפו 3 נסיונות תשלום כושלים - ניסיון אחד בכל חודש , ייחסם החשבון ונתוני הארגון ייאבדו ומאותו רגע אנו רואים בחשבון זה בטל ומבוטל זאת כנ"ל לגבי הסים במידה ונרכש מאיתנו. היה ומבסגרת ה-3 חודשים חיובים כושלים שלאחר מכן צלחו , יחוייב החשבון במעמד החיוב המצליח כמספר הפעמים שכשלו כולל החודש הנוכחי על מנת ליישר קו ולסגור את החשבון הפתוח',
     },
@@ -108,19 +109,20 @@ const CONTENT = {
         ),
         invoicesHeading: 'Invoices:',
         invoices: 'An invoice for each charge is sent automatically once a month to the email entered at sign-up or to the email updated in the management area. You agree to receive the invoice electronically and confirm that your email address is correct and up to date. This invoice will list the Israeli Tax Authority file number of Nir Segas, the developer and owner of the software.',
+        invoicesSelfService: 'All invoices are available at any time inside the system, under Settings → Payments, where you can view them, download them or send them to an e-mail address of your choice. Anyone who needs an invoice (or an additional copy of it) can produce it there on their own. Gambot is not responsible for supplying invoices, or for responding to inquiries and requests to send invoices by e-mail (by e-mail, WhatsApp, phone or a message to support).',
         vatHeading: 'VAT:',
         vat: 'Prices shown on the website do not include VAT. VAT will be added to the price according to the VAT rate in effect in Israel on the day of the charge.',
         cancelHeading: 'Subscription Cancellation & Cancellation Terms:',
         cancelHowLabel: 'How to cancel a subscription:',
         cancelHow: (
             <>
-                You may cancel your subscription at any time by sending a cancellation request by email to: <a href="mailto:info@gambot.co.il">info@gambot.co.il</a>
+                You may cancel your subscription at any time, <strong>only through the personal area</strong> of the system: Settings &rarr; Plan Settings &rarr; &quot;Cancel subscription&quot;.
                 <br />
-                Please include your organization name and contact details in the email.
+                A cancellation request sent in any other way (e-mail, WhatsApp, phone, a message to support, etc.) is not a subscription cancellation and will not stop billing.
             </>
         ),
         monthlyLabel: 'Monthly subscription:',
-        monthly: 'Cancellation of a monthly subscription takes effect at the end of the current billing period. After we receive the cancellation notice, you will continue to enjoy the service until the end of the paid month, after which the account will be cancelled and no further charge will be made.',
+        monthly: 'Cancellation of a monthly subscription takes effect at the end of the current billing period. After you cancel in the personal area, you will continue to enjoy the service until the end of the paid month, after which the account will be cancelled and no further charge will be made.',
         monthlyExample: 'Example: if you cancel on the 15th of the month and the next charge is due on the 1st of the following month, you will keep using the system until the 1st of the following month, and that will be the final charge.',
         yearlyLabel: 'Annual subscription:',
         yearly: (
@@ -132,7 +134,7 @@ const CONTENT = {
         ),
         yearlyExample: 'Example: if you paid for a year on 1/1/2025 and cancelled on 1/6/2025, you will keep using the system until 1/1/2026 with no additional charges.',
         afterCancelLabel: 'After cancellation:',
-        afterCancel: 'At the end of the paid subscription period, access to the account will be blocked and the account data will be retained for an additional 30 days. After 30 days, all information and data related to the account may be deleted and will no longer be accessible. We recommend backing up important data before your subscription ends.',
+        afterCancel: 'At the end of the paid subscription period the account is disconnected: no more messages are sent from it (bots, automations, campaigns and AI replies), API and MCP access stops, and access to the account is blocked. The account data will be retained for an additional 30 days. After 30 days, all information and data related to the account may be deleted and will no longer be accessible. We recommend backing up important data before your subscription ends.',
         nonPaymentHeading: 'Non-Payment:',
         nonPayment: 'If 3 payment attempts fail - one attempt per month - the account will be blocked and the organization\'s data will be lost, and from that point we consider the account null and void; the same applies to a SIM, if one was purchased from us. If, within those 3 months of failed charges, a later charge succeeds, the account will be charged at the moment of the successful charge for the number of times it failed, including the current month, in order to settle the balance and close the open account.',
     },
@@ -176,6 +178,7 @@ const TermOfPayments = () => {
 
             <h2>{c.invoicesHeading}</h2>
             <p>{c.invoices}</p>
+            <p>{c.invoicesSelfService}</p>
 
             <h2>{c.vatHeading}</h2>
             <p>{c.vat}</p>

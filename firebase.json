@@ -130,6 +130,22 @@
         "source": "/complete-waba/**",
         "destination": "/complete-waba/index.html"
       },
+      {
+        "source": "/connection-help",
+        "destination": "/connection-help/index.html"
+      },
+      {
+        "source": "/connection-help/**",
+        "destination": "/connection-help/index.html"
+      },
+      {
+        "source": "/work-session",
+        "destination": "/work-session/index.html"
+      },
+      {
+        "source": "/work-session/**",
+        "destination": "/work-session/index.html"
+      },
       { "source": "/quote", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
       { "source": "/quote/", "function": { "functionId": "shareMeta", "region": "europe-west1" } },
       { "source": "/invoice", "function": { "functionId": "shareMeta", "region": "europe-west1" } },

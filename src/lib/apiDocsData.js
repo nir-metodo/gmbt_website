@@ -77,6 +77,11 @@ export const API_INTRO = {
       { code: '404', machineCode: 'RESOURCE_NOT_FOUND', key: 'not_found', he: 'המשאב לא נמצא', en: 'Resource not found' },
       { code: '409', machineCode: 'CONVERSATION_WINDOW_CLOSED', key: 'conversation_closed', he: 'חלון 24 השעות סגור — שלחו תבנית מאושרת', en: '24-hour window closed — send an approved template' },
       { code: '409', machineCode: 'CONFIRMATION_REQUIRED', key: 'regular_window_confirmation_required', he: 'דיוור טקסט חופשי ידלג על נמענים בחלון סגור — נדרש אישור/תבנית', en: 'A regular broadcast would skip closed-window recipients — confirm or use a template' },
+      { code: '409', machineCode: 'SOCIAL_WINDOW_CLOSED', key: 'social_window_closed', he: 'חלון 24 השעות של הודעה ישירה ב-Messenger / Instagram סגור — אין תבניות בהודעות ישירות; הלקוח צריך לכתוב שוב', en: 'The 24-hour window of a Messenger / Instagram direct message is closed — DMs have no templates; the customer has to write again' },
+      { code: '409', machineCode: 'ACCOUNT_NOT_CONNECTED', key: 'account_not_connected', he: 'דף הפייסבוק / חשבון האינסטגרם של השיחה כבר לא מחובר — אדם מחבר מחדש באפליקציה', en: 'The Facebook Page / Instagram account of the chat is no longer connected — a person reconnects it in the app' },
+      { code: '404', machineCode: 'NO_FACEBOOK_CONNECTION', key: 'no_facebook_connection', he: 'לארגון אין חיבור Facebook Lead Ads — אין נתוני מודעות של Meta; אדם מחבר באפליקציה (חיבורים ← Facebook Lead Ads)', en: 'The organization has no Facebook Lead Ads connection, so there is no Meta Ads data — a person connects it in the app (Connections → Facebook Lead Ads)' },
+      { code: '409', machineCode: 'NO_AD_ACCOUNTS / FACEBOOK_REAUTH_REQUIRED / ADS_NOT_AUTHORIZED', key: 'no_ad_accounts / facebook_reauth_required / ads_not_authorized', he: 'לחיבור אין חשבון מודעות, ההרשאה פגה, או שחסרה הרשאת מודעות (ads_read) — אדם עושה "חיבור מחדש" באפליקציה ומסמן את חשבון המודעות', en: 'The connection has no ad account, its access expired, or it lacks the ads permission (ads_read) — a person reconnects in the app and ticks the ad account' },
+      { code: '429', machineCode: 'META_RATE_LIMITED', key: 'meta_rate_limited', he: 'Meta מגבילה קריאות לחשבון המודעות — להמתין כמה דקות, לא לנסות בלולאה', en: 'Meta is rate-limiting ad reads for the account — wait a few minutes, do not loop' },
       { code: '502', machineCode: 'TEMPLATE_NOT_FOUND', key: 'send_failed', he: 'התבנית לא נמצאה', en: 'Template not found' },
       { code: '502', machineCode: 'MISSING_TEMPLATE_VARIABLES', key: 'send_failed', he: 'חסרים משתני תבנית או שאינם תואמים', en: 'Template variables missing or mismatched' },
       { code: '502', machineCode: 'TEMPLATE_NOT_APPROVED', key: 'send_failed', he: 'התבנית אינה מאושרת ע"י Meta', en: 'Template not approved by Meta' },
@@ -92,6 +97,9 @@ export const API_INTRO = {
     },
     rows: [
       { code: 'CONVERSATION_WINDOW_CLOSED', he: 'חלון 24 השעות סגור — שלחו תבנית מאושרת (list templates → send-template). data.canSendTemplate=true.', en: 'The 24h window is closed — send an approved template (list templates → send-template). data.canSendTemplate=true.' },
+      { code: 'SOCIAL_WINDOW_CLOSED', he: 'הודעה ישירה ב-Messenger / Instagram: חלון 24 השעות נסגר. אל תנסו שוב ואל תחפשו תבנית (אין) — הלקוח צריך לכתוב שוב; איש צוות עדיין יכול לענות מתיבת הצ׳אט של גמבוט עד 7 ימים.', en: 'Messenger / Instagram DM: the 24h window is closed. Do not retry and do not look for a template (there is none) — the customer has to write again; a team member can still answer from the Gambot inbox for up to 7 days.' },
+      { code: 'NO_FACEBOOK_CONNECTION / NO_AD_ACCOUNTS / FACEBOOK_REAUTH_REQUIRED / ADS_NOT_AUTHORIZED', he: 'נתוני Meta Ads: אין חיבור, אין חשבון מודעות, או שההרשאה פגה — אי אפשר לתקן מה-API. הסבירו למשתמש שאדם צריך להתחבר / "חיבור מחדש" במסך חיבורים ← Facebook Lead Ads ולסמן את חשבון המודעות. אל תנסו שוב. נתוני ה-CRM ב-GET /ads/roi עדיין עובדים.', en: 'Meta Ads data: no connection, no ad account, or the access expired — the API cannot fix it. Tell the user a person must connect / "reconnect" in Connections → Facebook Lead Ads and tick the ad account. Do not retry. The CRM side, GET /ads/roi, still works.' },
+      { code: 'META_RATE_LIMITED', he: 'Meta מגבילה קריאות מודעות — המתינו כמה דקות. התשובות נשמרות במטמון ~2 דקות, אז אל תשאלו את אותה שאלה שוב ושוב.', en: 'Meta is limiting ad reads — wait a few minutes. Answers are cached for ~2 minutes, so do not repeat the same question.' },
       { code: 'MISSING_TEMPLATE_VARIABLES', he: 'שלפו את משתני התבנית (GET /templates/{id}/variables), בקשו מהמשתמש ערכים חסרים, ושלחו שוב עם כולם.', en: 'Fetch the template variables (GET /templates/{id}/variables), ask the user for missing values, and resend with all of them.' },
       { code: 'CONFIRMATION_REQUIRED', he: 'דיוור טקסט חופשי ידלג על נמענים בחלון סגור — הציגו את הכמות (data.closedWindowCount) והעדיפו תבנית, או אשרו במפורש.', en: 'A regular broadcast will skip closed-window recipients — show the count (data.closedWindowCount) and prefer a template, or confirm explicitly.' },
       { code: 'RESOURCE_NOT_FOUND / contact', he: 'אל תנחשו נמען — חפשו איש קשר (GET /contacts) או צרו אחד לפני שליחה.', en: 'Do not guess a recipient — search contacts (GET /contacts) or create one before sending.' },
@@ -390,6 +398,102 @@ export const API_SECTIONS = [
     "defaultTemplateId": null
   }
 }`,
+      },
+      {
+        method: 'GET',
+        path: '/social/accounts',
+        scope: 'conversations:read',
+        summary: {
+          he: 'דפי הפייסבוק וחשבונות האינסטגרם שמחוברים לארגון להודעות ישירות (Messenger + Instagram DMs). רשימה ריקה = לא מחובר, ורק אדם יכול לחבר באפליקציה (הגדרות ← חיבורים, חבילת פרימיום ומעלה). בלי טוקנים. ב-API זמינות הודעות ישירות בלבד — תגובות לא.',
+          en: 'The Facebook Pages and Instagram accounts connected to the organization for direct messages (Messenger + Instagram DMs). An empty list = nothing connected, and only a person can connect it in the app (Settings → Connections, Premium and above). No tokens. Only DMs are available through the API — comments are not.',
+        },
+        params: [],
+        request: null,
+        curl: `curl "${API_BASE}/social/accounts" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "count": 1,
+    "items": [ { "pageId": "100000000000000", "pageName": "My Business", "messenger": true, "instagram": { "userId": "17841400000000000", "username": "my_business" }, "subscribed": true, "needsReauth": false, "autoReplyDm": false, "autoReplyComments": false, "privateReplyToComments": false, "connectedAt": "2026-12-21T09:00:00.0000000Z" } ]
+  }
+}`,
+        notes: { he: 'needsReauth=true — החיבור פג ואדם צריך לחבר מחדש באפליקציה.', en: 'needsReauth=true — the connection expired and a person has to reconnect it in the app.' },
+      },
+      {
+        method: 'GET',
+        path: '/social/conversations',
+        scope: 'conversations:read',
+        summary: {
+          he: 'שיחות הודעות ישירות של Messenger ו-Instagram לפי ההודעה האחרונה (מטא-דאטה בלבד). אין להן מספר טלפון: כל שיחה מזוהה ב-chatKey (ms_ig_… = אינסטגרם, ms_fb_… = מסנג׳ר) — בו משתמשים בקריאת ההודעות ובשליחה.',
+          en: 'Messenger and Instagram direct-message conversations, most recent message first (metadata only). They have no phone number: each one is identified by a chatKey (ms_ig_… = Instagram, ms_fb_… = Messenger), which you use to read the messages and to send.',
+        },
+        params: [
+          { name: 'platform', in: 'query', type: 'string', required: false, desc: { he: 'instagram או messenger. בלי ערך — שניהם.', en: 'instagram or messenger. Omit for both.' } },
+          { name: 'pageNumber', in: 'query', type: 'int', required: false, desc: { he: 'ברירת מחדל 1.', en: 'Default 1.' } },
+          { name: 'pageSize', in: 'query', type: 'int', required: false, desc: { he: 'ברירת מחדל 50 (מקסימום 200).', en: 'Default 50 (max 200).' } },
+          { name: 'search', in: 'query', type: 'string', required: false, desc: { he: 'חלק משם הלקוח.', en: 'Part of the customer\'s name.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/social/conversations?platform=instagram" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "pageNumber": 1, "pageSize": 50, "count": 1, "total": 1,
+    "items": [ { "chatKey": "ms_ig_1234567890123456", "channel": "instagram", "pageId": "100000000000000", "name": "דנה כהן", "lastMessage": "שלום, יש מקום ביום שלישי?", "lastMessageTime": "2026-12-21T09:15:00Z", "lastMessageDirection": "incoming", "unreadCount": 1 } ]
+  }
+}`,
+        notes: { he: 'GET /conversations (וואטסאפ) מציג גם שיחות כאלה עם שדה channel — אבל שם phone הוא chatKey; השתמשו בנקודות הקצה של /social.', en: 'GET /conversations (WhatsApp) also lists such chats with a channel field — but there `phone` is the chatKey; use the /social endpoints.' },
+      },
+      {
+        method: 'GET',
+        path: '/social/conversations/{chatKey}/messages',
+        scope: 'conversations:read',
+        summary: {
+          he: 'היסטוריית ההודעות של שיחת Messenger / Instagram אחת, מהחדשה לישנה. בעמוד הראשון (בלי before/after) חוזר גם window: האם עדיין אפשר לענות (הלקוח כתב ב-24 השעות האחרונות). הודעה שהלקוח מחק לא נחשפת (deletedByCustomer). מדיה (תמונה / הקלטה / קובץ) מגיעה כטקסט מציין-מקום בלבד.',
+          en: 'The message history of one Messenger / Instagram conversation, newest first. The first page (no before/after) also returns window: whether you can still answer (the customer wrote in the last 24 hours). A message the customer deleted is not exposed (deletedByCustomer). Media (photo / voice note / file) arrives as a placeholder text only.',
+        },
+        params: [
+          { name: 'chatKey', in: 'path', type: 'string', required: true, desc: { he: 'ms_ig_… / ms_fb_… מ-GET /social/conversations או מ-message.chatKey באירוע ה-webhook.', en: 'ms_ig_… / ms_fb_… from GET /social/conversations or from message.chatKey of the webhook event.' } },
+          { name: 'pageSize', in: 'query', type: 'int', required: false, desc: { he: 'ברירת מחדל 50 (מקסימום 200).', en: 'Default 50 (max 200).' } },
+          { name: 'before', in: 'query', type: 'string', required: false, desc: { he: 'messageId: הודעות ישנות ממנו.', en: 'messageId: messages older than it.' } },
+          { name: 'after', in: 'query', type: 'string', required: false, desc: { he: 'messageId: הודעות חדשות ממנו.', en: 'messageId: messages newer than it.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/social/conversations/ms_ig_1234567890123456/messages?pageSize=20" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "chatKey": "ms_ig_1234567890123456", "channel": "instagram", "name": "דנה כהן",
+    "window": { "open": true, "canSendFreeText": true, "lastCustomerMessageAt": "2026-12-21T09:15:00Z", "expiresAt": "2026-12-22T09:15:00Z" },
+    "count": 2, "hasMore": false,
+    "messages": [
+      { "messageId": "mid.$cAAB...", "direction": "incoming", "senderName": "דנה כהן", "text": "שלום, יש מקום ביום שלישי?", "time": "2026-12-21T09:15:00Z" },
+      { "messageId": "mid.$cAAC...", "direction": "outgoing", "senderName": "Gambot API", "text": "בטח, ב-10:00?", "time": "2026-12-21T09:16:00Z", "status": "read" }
+    ]
+  }
+}`,
+        notes: { he: 'status של הודעה יוצאת: sent ← delivered ← read. זה גם אישור המסירה של הודעה ששלחתם.', en: 'An outgoing message\'s status goes sent → delivered → read. This is also how you confirm delivery of a message you sent.' },
+      },
+      {
+        method: 'POST',
+        path: '/social/messages/send-text',
+        scope: 'messages:send',
+        summary: {
+          he: 'מענה בטקסט חופשי להודעה ישירה ב-Messenger / Instagram. אפשר רק לענות למי שכתב לעסק — אי אפשר לפתוח שיחה עם אדם שלא כתב, ואין תבניות בהודעות ישירות. Meta מאפשרת שליחה אוטומטית רק עד 24 שעות מהודעת הלקוח האחרונה; אחרי זה 409 social_window_closed והלקוח צריך לכתוב שוב (איש צוות עדיין יכול לענות מתיבת הצ׳אט של גמבוט עד 7 ימים). נספר כהודעה בקרדיטי ה-API של תקופת הניסיון.',
+          en: 'Answer a Messenger / Instagram direct message with free text. You can only answer someone who wrote to the business — there is no way to start a DM with a person who did not, and there are no templates in DMs. Meta allows an automated send only within 24 hours of the customer\'s last message; after that you get 409 social_window_closed and the customer has to write again (a team member can still answer from the Gambot inbox for up to 7 days). Counted as a message in the trial API credits.',
+        },
+        params: [
+          { name: 'chatKey', in: 'body', type: 'string', required: true, desc: { he: 'ms_ig_… / ms_fb_… (גם "to" מתקבל).', en: 'ms_ig_… / ms_fb_… ("to" is accepted too).' } },
+          { name: 'text', in: 'body', type: 'string', required: true, desc: { he: 'תוכן ההודעה, עד 1000 תווים (ארוך יותר נדחה, לא נחתך).', en: 'The message, up to 1000 characters (longer is rejected, never cut).' } },
+        ],
+        request: `{ "chatKey": "ms_ig_1234567890123456", "text": "בטח, ב-10:00?" }`,
+        curl: curl('POST', '/social/messages/send-text', `{ "chatKey": "ms_ig_1234567890123456", "text": "בטח, ב-10:00?" }`),
+        response: `{
+  "success": true,
+  "message": "Accepted by Meta for sending - this is NOT a delivery confirmation. Read the chat to see the message's status.",
+  "data": { "messageId": "mid.$cAAC...", "chatKey": "ms_ig_1234567890123456", "channel": "instagram", "deliveryConfirmed": false, "checkStatus": "GET /api/v1/social/conversations/ms_ig_1234567890123456/messages (…)" }
+}`,
+        notes: { he: 'שגיאות: 404 not_found (chatKey לא קיים בארגון), 409 social_window_closed (חלון 24 השעות נסגר), 409 account_not_connected (הדף/החשבון כבר לא מחובר — אדם מחבר מחדש באפליקציה), 400 על טקסט ארוך מדי. ב-409 social_window_closed אין תבנית לשלוח — מחכים שהלקוח יכתוב שוב.', en: 'Errors: 404 not_found (no such chatKey in the organization), 409 social_window_closed (the 24-hour window is closed), 409 account_not_connected (the Page / account is no longer connected — a person reconnects it in the app), 400 for a too-long text. On 409 social_window_closed there is no template to send — wait for the customer to write again.' },
       },
       {
         method: 'GET',
@@ -698,8 +802,8 @@ export const API_SECTIONS = [
         path: '/templates',
         scope: 'templates:write',
         summary: {
-          he: 'יצירת תבנית חדשה (נשלחת ל-Meta לאישור). תומכת ב-Header טקסט/מדיה, Body עם משתנים, Footer וכפתורים. שמות חייבים להיות באנגלית, lowercase_with_underscores.',
-          en: 'Create a new template (submitted to Meta for approval). Supports text/media Header, Body with variables, Footer and Buttons. Names must be English, lowercase_with_underscores.',
+          he: 'יצירת תבנית חדשה (נשלחת ל-Meta לאישור). תומכת ב-Header טקסט/מדיה, Body עם משתנים, Footer וכפתורים. שמות חייבים להיות באנגלית, lowercase_with_underscores. ברירת המחדל לכל תבנית: להגיש קודם כשירות (UTILITY) - אי אפשר לדעת מראש איך Meta תסווג, ואם היא תסווג מחדש התבנית פשוט ממשיכה כשיווק. רק הודעה קידומית בבירור נוצרת מיד כשיווק. ההמלצה חוזרת בתשובה ב-categoryGuidance.recommendation; בדקו את הקטגוריה האמיתית ב-GET /templates/{id}.',
+          en: 'Create a new template (submitted to Meta for approval). Supports text/media Header, Body with variables, Footer and Buttons. Names must be English, lowercase_with_underscores. Default for every template: submit it as service (UTILITY) first - nobody can know in advance how Meta will classify it, and if Meta re-labels it, it simply continues as marketing. Only a clearly promotional message is created as MARKETING right away. The advice comes back in the response as categoryGuidance.recommendation; check the real category with GET /templates/{id}.',
         },
         params: [
           { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם התבנית (אנגלית, קווים תחתונים).', en: 'Template name (English, underscores).' } },
@@ -734,6 +838,7 @@ export const API_SECTIONS = [
     "requestedCategory": "UTILITY",
     "metaDecides": true,
     "guide": "GET /api/v1/templates/category-guide",
+    "recommendation": "Default for EVERY template: submit it as UTILITY (service) first ...",
     "estimate": { "verdict": "...", "utilityScore": 40, "issues": ["..."], "tips": ["..."] },
     "likelyMetaCategory": "MARKETING",
     "warning": "..."
@@ -1468,8 +1573,8 @@ export const API_SECTIONS = [
     id: 'customers',
     title: { he: 'לקוחות', en: 'Customers' },
     description: {
-      he: 'לקוח = חברה או אדם פרטי שכבר רכש. זו רשומה נפרדת מאיש קשר ומליד: אנשי קשר, לידים, הצעות מחיר, פניות, חשבוניות והזמנות יכולים להצביע על לקוח (<code>customerId</code> + <code>customerEntityName</code>). יצירה, הצגה/חיפוש, שליפה, עדכון ומחיקה של לקוחות, ניהול אנשי הקשר שלהם, המרה של איש קשר או ליד ללקוח ("המר ללקוח"), ותצוגת 360° של הלקוח. <strong>כפילויות:</strong> לקוח קיים עם אותו ח.פ./עוסק (<code>taxId</code>), טלפון או אימייל (נבדק בסדר הזה) לא נוצר שוב — יצירה/עדכון מחזירים 409 עם <code>code=DUPLICATE_CUSTOMER</code> ו-<code>data.customerId</code> של הלקוח הקיים, אלא אם נשלח <code>allowDuplicate: true</code>. ה-API פועל גם כשמודול "לקוחות" כבוי באפליקציה (המתג רק מסתיר את המסכים).',
-      en: 'A customer is a company or a private person that already bought. It is a separate record from a contact and from a lead: contacts, leads, quotes, cases, invoices and orders can point at a customer (<code>customerId</code> + <code>customerEntityName</code>). Create, list/search, fetch, update and delete customers, manage their contacts, convert a contact or a lead into a customer ("Convert to customer"), and get a 360° view of a customer. <strong>Duplicates:</strong> an existing customer with the same tax id (<code>taxId</code>), phone or email (checked in that order) is not created again — create/update return 409 with <code>code=DUPLICATE_CUSTOMER</code> and the existing customer\'s <code>data.customerId</code>, unless you send <code>allowDuplicate: true</code>. The API works even when the "Customers" module is switched off in the app (the switch only hides the screens).',
+      he: 'לקוח = חברה או אדם פרטי שכבר רכש. זו רשומה נפרדת מאיש קשר ומליד: אנשי קשר, לידים, הצעות מחיר, פניות, חשבוניות והזמנות יכולים להצביע על לקוח (<code>customerId</code> + <code>customerEntityName</code>). יצירה, הצגה/חיפוש, שליפה, עדכון ומחיקה של לקוחות, ניהול אנשי הקשר שלהם, המרה של איש קשר או ליד ללקוח ("המר ללקוח"), ותצוגת 360° של הלקוח. מעבר לזה: הערות ומשימות ללקוח, שיוך/הוצאה של רשומה בודדת (ליד, הצעה, פנייה, חשבונית, הזמנה), מסמכים/פגישות/תשלומים של הלקוח, סיכום לפי סטטוס, הגדרות הלקוחות (סטטוסים), ייבוא המוני, וקבצים ותיקיות של הלקוח. <strong>כפילויות:</strong> לקוח קיים עם אותו ח.פ./עוסק (<code>taxId</code>), טלפון או אימייל (נבדק בסדר הזה) לא נוצר שוב — יצירה/עדכון מחזירים 409 עם <code>code=DUPLICATE_CUSTOMER</code> ו-<code>data.customerId</code> של הלקוח הקיים, אלא אם נשלח <code>allowDuplicate: true</code>. ה-API פועל גם כשמודול "לקוחות" כבוי באפליקציה (המתג רק מסתיר את המסכים).',
+      en: 'A customer is a company or a private person that already bought. It is a separate record from a contact and from a lead: contacts, leads, quotes, cases, invoices and orders can point at a customer (<code>customerId</code> + <code>customerEntityName</code>). Create, list/search, fetch, update and delete customers, manage their contacts, convert a contact or a lead into a customer ("Convert to customer"), and get a 360° view of a customer. Beyond that: notes and tasks on a customer, linking / unlinking a single record (lead, quote, case, invoice, order), a customer\'s documents / meetings / payments, a summary per status, the customer settings (statuses), bulk import, and a customer\'s files and folders. <strong>Duplicates:</strong> an existing customer with the same tax id (<code>taxId</code>), phone or email (checked in that order) is not created again — create/update return 409 with <code>code=DUPLICATE_CUSTOMER</code> and the existing customer\'s <code>data.customerId</code>, unless you send <code>allowDuplicate: true</code>. The API works even when the "Customers" module is switched off in the app (the switch only hides the screens).',
     },
     endpoints: [
       {
@@ -1482,8 +1587,12 @@ export const API_SECTIONS = [
         },
         params: [
           { name: 'search', in: 'query', type: 'string', required: false, desc: { he: 'טקסט חופשי: שם או אימייל מכילים אותו; 3 ספרות ומעלה מתאימות גם ל-taxId / טלפון.', en: 'Free text: name or email contains it; 3+ digits also match the taxId / phone.' } },
-          { name: 'status', in: 'query', type: 'string', required: false, desc: { he: 'active | inactive.', en: 'active | inactive.' } },
+          { name: 'status', in: 'query', type: 'string', required: false, desc: { he: 'active | inactive (קבוצות "פתוח" / "סגור"), או ה-id / השם של אחד הסטטוסים של הארגון (ראו GET /customers/settings).', en: 'active | inactive (the open / closed groups), or the id / name of one of the organization\'s own statuses (see GET /customers/settings).' } },
           { name: 'type', in: 'query', type: 'string', required: false, desc: { he: 'company | private.', en: 'company | private.' } },
+          { name: 'tag', in: 'query', type: 'string', required: false, desc: { he: 'רק לקוחות עם התגית הזו (התאמה מדויקת, בלי הבדל אותיות).', en: 'Only customers that carry this tag (exact match, case-insensitive).' } },
+          { name: 'ownerId', in: 'query', type: 'string', required: false, desc: { he: 'רק לקוחות של הבעלים הזה (uID).', en: 'Only customers owned by this user (uID).' } },
+          { name: 'city', in: 'query', type: 'string', required: false, desc: { he: 'העיר מכילה את הטקסט.', en: 'City contains this text.' } },
+          { name: 'industry', in: 'query', type: 'string', required: false, desc: { he: 'תחום הפעילות מכיל את הטקסט.', en: 'Industry contains this text.' } },
           { name: 'limit', in: 'query', type: 'int', required: false, desc: { he: 'ברירת מחדל 50 (מקסימום 200).', en: 'Default 50 (max 200).' } },
           { name: 'offset', in: 'query', type: 'int', required: false, desc: { he: 'כמה רשומות לדלג (ברירת מחדל 0).', en: 'How many records to skip (default 0).' } },
         ],
@@ -1544,7 +1653,7 @@ export const API_SECTIONS = [
           { name: 'notes', in: 'body', type: 'string', required: false, desc: { he: 'הערות חופשיות על הלקוח (עד 5000 תווים).', en: 'Free-text notes on the customer (max 5000 chars).' } },
           { name: 'ownerId', in: 'body', type: 'string', required: false, desc: { he: 'מזהה משתמש הבעלים (uID).', en: 'Owner user id (uID).' } },
           { name: 'ownerName', in: 'body', type: 'string', required: false, desc: { he: 'שם הבעלים.', en: 'Owner name.' } },
-          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active (ברירת מחדל) | inactive.', en: 'active (default) | inactive.' } },
+          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active (ברירת מחדל) | inactive, או ה-id / השם של אחד הסטטוסים של הארגון (GET /customers/settings).', en: 'active (default) | inactive, or the id / name of one of the organization\'s own statuses (GET /customers/settings).' } },
           { name: 'tags', in: 'body', type: 'array', required: false, desc: { he: 'תגיות (מערך מחרוזות או מחרוזת מופרדת בפסיקים).', en: 'Tags (array of strings, or a comma-separated string).' } },
           { name: 'customFields', in: 'body', type: 'object', required: false, desc: { he: 'ערכי שדות מותאמים, לפי מזהה השדה.', en: 'Custom field values keyed by field id.' } },
           { name: 'customerSince', in: 'body', type: 'string', required: false, desc: { he: 'תאריך ISO שבו הפך ללקוח (ברירת מחדל: עכשיו).', en: 'ISO date the person/company became a customer (default: now).' } },
@@ -1577,7 +1686,7 @@ export const API_SECTIONS = [
         },
         params: [
           { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
-          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active | inactive.', en: 'active | inactive.' } },
+          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active | inactive, או ה-id / השם של אחד הסטטוסים של הארגון.', en: 'active | inactive, or the id / name of one of the organization\'s own statuses.' } },
           { name: 'name', in: 'body', type: 'string', required: false, desc: { he: 'שם הלקוח (לא יכול להיות ריק).', en: 'Customer name (cannot be empty).' } },
           { name: 'allowDuplicate', in: 'body', type: 'boolean', required: false, desc: { he: 'true = לאפשר taxId / טלפון / אימייל שכבר שייכים ללקוח אחר.', en: 'true = allow a taxId / phone / email that another customer already has.' } },
         ],
@@ -1721,6 +1830,331 @@ export const API_SECTIONS = [
 }`,
         examples: [
           { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_customer_overview({ customerId: "CUSTOMER_ID" })` },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/customers/summary',
+        scope: 'customers:read',
+        summary: {
+          he: 'סיכום מהיר: כמה לקוחות יש בסך הכול וכמה בכל סטטוס, והתגיות הנפוצות ביותר — בלי לעבור על כל הרשימה.',
+          en: 'Quick summary: how many customers there are in total and per status, and the most used tags — without paging the whole list.',
+        },
+        params: [],
+        request: null,
+        curl: `curl "${API_BASE}/customers/summary" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "total": 120, "byStatus": [ { "id": "active", "name": "פעיל", "isInactive": false, "count": 97 }, { "id": "inactive", "name": "לא פעיל", "isInactive": true, "count": 23 } ], "topTags": [ { "tag": "vip", "count": 14 } ] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_customers_summary({})` },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/customers/settings',
+        scope: 'customers:read',
+        summary: {
+          he: 'הגדרות הלקוחות של הארגון: הסטטוסים (תמיד כולל active ו-inactive; לארגון יכולים להיות סטטוסים משלו), הגדרות השדות המותאמים (המזהה הוא המפתח ב-customFields) ומתג "צור לקוח אוטומטית כשליד נסגר".',
+          en: 'The organization\'s customer settings: the statuses (always including active and inactive; the organization may have its own), the custom field definitions (the id is the key inside customFields) and the "create a customer automatically when a lead is won" switch.',
+        },
+        params: [],
+        request: null,
+        curl: `curl "${API_BASE}/customers/settings" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "statuses": [
+      { "id": "active", "name": "פעיל", "nameEn": "Active", "color": "#22c55e", "isInactive": false, "isDefault": true, "order": 0 },
+      { "id": "inactive", "name": "לא פעיל", "nameEn": "Inactive", "color": "#6b7280", "isInactive": true, "isDefault": false, "order": 1 }
+    ],
+    "customFields": [ { "id": "region", "label": "אזור", "type": "select", "options": ["צפון", "מרכז", "דרום"] } ],
+    "autoCreateOnWon": true
+  }
+}`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_customer_settings({})` },
+        ],
+      },
+      {
+        method: 'PATCH',
+        path: '/customers/settings',
+        scope: 'customers:write',
+        summary: {
+          he: 'עדכון סטטוסי הלקוחות ו/או מתג "צור לקוח אוטומטית כשליד נסגר" (נדרש לפחות אחד). <strong>statuses מחליף את כל הרשימה</strong>: קראו עם GET, ערכו ושלחו את כולה בחזרה (שמרו את ה-id של סטטוס קיים; בלי id נוצר סטטוס חדש). active ו-inactive תמיד קיימים. סטטוס שיש בו לקוחות לא ניתן להסרה — 409 עם code=STATUS_IN_USE ו-data.statusesInUse. הגדרות שדות מותאמים מנוהלות באפליקציה. מקבל גם PUT ו-POST.',
+          en: 'Update the customer statuses and/or the "create a customer automatically when a lead is won" switch (at least one). <strong>statuses replaces the whole list</strong>: read it with GET, edit it and send all of it back (keep the id of an existing status; without an id a new status is created). active and inactive always exist. A status that customers still use cannot be removed — 409 with code=STATUS_IN_USE and data.statusesInUse. Custom field definitions are managed in the app. PUT and POST are also accepted.',
+        },
+        params: [
+          { name: 'statuses', in: 'body', type: 'array', required: false, desc: { he: 'כל רשימת הסטטוסים (עד 30): [{ id?, name, nameEn?, color? (#rrggbb), isInactive?, isDefault? }]. name חובה.', en: 'The complete list of statuses (max 30): [{ id?, name, nameEn?, color? (#rrggbb), isInactive?, isDefault? }]. name is required.' } },
+          { name: 'autoCreateOnWon', in: 'body', type: 'boolean', required: false, desc: { he: 'true = ליד שמגיע לשלב "נסגר" הופך ללקוח אוטומטית.', en: 'true = a lead that reaches a "won" stage becomes a customer automatically.' } },
+        ],
+        request: `{ "statuses": [ { "id": "active", "name": "פעיל" }, { "id": "inactive", "name": "לא פעיל", "isInactive": true }, { "name": "לקוח VIP", "color": "#f59e0b" } ], "autoCreateOnWon": true }`,
+        curl: curl('PATCH', '/customers/settings', `{ "autoCreateOnWon": false }`),
+        response: `{ "success": true, "message": "Customer settings updated.", "data": { "statuses": [ ... ], "customFields": [ ... ], "autoCreateOnWon": false } }`,
+        examples: [
+          {
+            label: { he: 'סטטוס בשימוש — 409', en: 'Status in use — 409' },
+            code: `{ "success": false, "error": "status_in_use", "code": "STATUS_IN_USE", "message": "Some statuses you removed are still used by customers. ...", "data": { "statusesInUse": [ { "id": "st_ab12cd34", "customers": 3 } ] } }`,
+          },
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_update_customer_settings({ autoCreateOnWon: false })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/notes',
+        scope: 'customers:write',
+        summary: {
+          he: 'הוספת הערה לציר הפעילות של הלקוח (כמו תיבת "הערות" בעמוד הלקוח). ההערה מופיעה ב-activity של GET /customers/{customerId}. לעדכון שדה ההערות של הלקוח עצמו השתמשו ב-PATCH /customers/{customerId} עם notes.',
+          en: 'Add a note to the customer\'s activity timeline (like the "Notes" box on the customer page). It appears in the activity of GET /customers/{customerId}. To change the customer\'s own notes field use PATCH /customers/{customerId} with notes.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'note', in: 'body', type: 'string', required: true, desc: { he: 'טקסט ההערה (עד 5000 תווים).', en: 'The note text (max 5000 characters).' } },
+        ],
+        request: `{ "note": "Called the customer, will sign next week" }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/notes', `{ "note": "Called the customer, will sign next week" }`),
+        response: `{ "success": true, "message": "Note added to the customer's timeline.", "data": { "customerId": "CUSTOMER_ID", "entry": { "type": "note", "note": "Called the customer, will sign next week", "userName": "API", "timestamp": "2026-12-20T18:00:00Z" } } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_add_customer_note({ customerId: "CUSTOMER_ID", note: "Called the customer" })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/tasks',
+        scope: 'customers:write',
+        summary: {
+          he: 'יצירת משימה מקושרת ללקוח (מופיעה במשימות הלקוח — tasks ב-overview — וברשימת המשימות של הארגון). נדרשות ההרשאות customers:write ו-tasks:write.',
+          en: 'Create a task linked to the customer (it shows in the customer\'s tasks — tasks in the overview — and in the organization\'s task list). Needs the customers:write and tasks:write scopes.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'title', in: 'body', type: 'string', required: true, desc: { he: 'כותרת המשימה.', en: 'Task title.' } },
+          { name: 'description', in: 'body', type: 'string', required: false, desc: { he: 'תיאור.', en: 'Description.' } },
+          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'ברירת מחדל open.', en: 'Default open.' } },
+          { name: 'priority', in: 'body', type: 'string', required: false, desc: { he: 'low | medium (ברירת מחדל) | high.', en: 'low | medium (default) | high.' } },
+          { name: 'taskType', in: 'body', type: 'string', required: false, desc: { he: 'ברירת מחדל general.', en: 'Default general.' } },
+          { name: 'dueDate', in: 'body', type: 'string', required: false, desc: { he: 'תאריך/שעה ISO.', en: 'ISO date/time.' } },
+          { name: 'assignedToId', in: 'body', type: 'string', required: false, desc: { he: 'מזהה המשתמש שמבצע.', en: 'Assignee user id.' } },
+          { name: 'assignedToName', in: 'body', type: 'string', required: false, desc: { he: 'שם המבצע.', en: 'Assignee name.' } },
+        ],
+        request: `{ "title": "Send the contract", "priority": "high", "dueDate": "2026-12-25T09:00:00Z" }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/tasks', `{ "title": "Send the contract", "priority": "high", "dueDate": "2026-12-25T09:00:00Z" }`),
+        response: `{ "success": true, "message": "Task created and linked to the customer.", "data": { "customerId": "CUSTOMER_ID", "taskId": "TASK_ID" } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_create_customer_task({ customerId: "CUSTOMER_ID", title: "Send the contract", dueDate: "2026-12-25T09:00:00Z" })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/records',
+        scope: 'customers:write',
+        summary: {
+          he: 'שיוך רשומה אחת — ליד / הצעת מחיר / פנייה / חשבונית / הזמנה — ללקוח (רשומה ששייכת ללקוח אחר מועברת). הרשומה חייבת להתקיים. לשיוך כל מה שיש לאיש קשר בבת אחת השתמשו ב-POST /customers/{customerId}/contacts.',
+          en: 'Put ONE record — a lead / quote / case / invoice / order — under the customer (a record that belonged to another customer is moved). The record must exist. To attach everything a contact has at once use POST /customers/{customerId}/contacts.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'recordType', in: 'body', type: 'string', required: true, desc: { he: 'lead | quote | case | invoice | order.', en: 'lead | quote | case | invoice | order.' } },
+          { name: 'recordId', in: 'body', type: 'string', required: true, desc: { he: 'מזהה הרשומה.', en: 'The record id.' } },
+        ],
+        request: `{ "recordType": "invoice", "recordId": "INVOICE_ID" }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/records', `{ "recordType": "invoice", "recordId": "INVOICE_ID" }`),
+        response: `{ "success": true, "message": "Record linked to the customer.", "data": { "customerId": "CUSTOMER_ID", "customerName": "Acme Ltd", "recordType": "invoice", "recordId": "INVOICE_ID", "previousCustomerId": null } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_link_customer_record({ customerId: "CUSTOMER_ID", recordType: "invoice", recordId: "INVOICE_ID" })` },
+        ],
+      },
+      {
+        method: 'DELETE',
+        path: '/customers/{customerId}/records/{recordType}/{recordId}',
+        scope: 'customers:write',
+        summary: {
+          he: 'הוצאת רשומה אחת (ליד / הצעת מחיר / פנייה / חשבונית / הזמנה) מהלקוח. הרשומה נשמרת — רק הקישור ללקוח מתנקה; אם היא לא שייכת ללקוח הזה — לא קורה דבר.',
+          en: 'Take one record (lead / quote / case / invoice / order) out of the customer. The record is kept — only the customer link is cleared; nothing changes when it does not belong to this customer.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'recordType', in: 'path', type: 'string', required: true, desc: { he: 'lead | quote | case | invoice | order.', en: 'lead | quote | case | invoice | order.' } },
+          { name: 'recordId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הרשומה.', en: 'The record id.' } },
+        ],
+        request: null,
+        curl: `curl -X DELETE "${API_BASE}/customers/CUSTOMER_ID/records/invoice/INVOICE_ID" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "message": "Record removed from the customer.", "data": { "customerId": "CUSTOMER_ID", "recordType": "invoice", "recordId": "INVOICE_ID" } }`,
+      },
+      {
+        method: 'GET',
+        path: '/customers/{customerId}/linked-items',
+        scope: 'customers:read',
+        summary: {
+          he: 'מה עוד קשור ללקוח מלבד הרשומות שלו: מסמכים לחתימה (documents), מסמכים שנוצרו מתבנית (generated), הגשות טפסי אתר (webForms), טפסי WhatsApp Flow (flows), פגישות (meetings), תשלומים (payments) ורשומות בטבלאות מותאמות (records). כל מקטע עד 100 שורות.',
+          en: 'What else is tied to the customer besides its records: e-signature documents (documents), documents generated from a template (generated), web-form submissions (webForms), WhatsApp-flow forms (flows), meetings, payments and custom-table records (records). Each section holds up to 100 rows.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'section', in: 'query', type: 'string', required: false, desc: { he: 'רק מקטע אחד: documents | generated | webForms | flows | meetings | payments | records (ברירת מחדל: כולם).', en: 'Only one section: documents | generated | webForms | flows | meetings | payments | records (default: all).' } },
+          { name: 'limit', in: 'query', type: 'int', required: false, desc: { he: 'שורות לכל מקטע, 1-100 (ברירת מחדל 25).', en: 'Rows per section, 1-100 (default 25).' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/customers/CUSTOMER_ID/linked-items?section=meetings&limit=10" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "customerId": "CUSTOMER_ID", "sections": { "meetings": { "total": 2, "count": 2, "items": [ { "id": "MEETING_ID", "title": "Kick-off", "start": "2026-12-22T10:00:00Z" } ] } }, "errors": [] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_customer_linked_items({ customerId: "CUSTOMER_ID", section: "meetings" })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/import',
+        scope: 'customers:write',
+        summary: {
+          he: 'ייבוא / עדכון המוני של לקוחות (אותו ייבוא של מסך "ייבוא לקוחות"), עד 200 שורות בבקשה — קובץ גדול יותר מפצלים לקבוצות. שורה מותאמת ללקוח קיים לפי taxId, אחר כך טלפון, אחר כך אימייל. הייבוא לא מפעיל אוטומציות של לקוחות. התשובה כוללת תוצאה לכל שורה.',
+          en: 'Bulk create / update customers (the same import as the "Import customers" screen), up to 200 rows per request — split a bigger file into batches. A row matches an existing customer by taxId, then phone, then email. The import does not fire customer automations. The response has a result for every row.',
+        },
+        params: [
+          { name: 'rows', in: 'body', type: 'array', required: true, desc: { he: 'הלקוחות (עד 200). כל שורה: name (חובה), type, taxId, phone, email, website, address, city, country, industry, notes, status (id או שם), ownerName, tags (מערך), customerSince, contactPhone (טלפונים של אנשי קשר קיימים לשיוך, מופרדים בפסיק; איש קשר ששייך ללקוח אחר לא נוגעים בו), customFields { id: ערך }, row (מספר שורה שיוחזר בתוצאה).', en: 'The customers (max 200). Each row: name (required), type, taxId, phone, email, website, address, city, country, industry, notes, status (id or name), ownerName, tags (array), customerSince, contactPhone (phones of EXISTING contacts to link, comma separated; a contact that belongs to another customer is left alone), customFields { id: value }, row (a row number echoed back in the result).' } },
+          { name: 'duplicateStrategy', in: 'body', type: 'string', required: false, desc: { he: 'skip (ברירת מחדל — לא נוגעים בלקוח הקיים) | update (תאים לא ריקים דורסים את הלקוח הקיים) | create_new (תמיד יוצר חדש).', en: 'skip (default — the existing customer is left alone) | update (non-empty cells overwrite the existing customer) | create_new (always create).' } },
+        ],
+        request: `{ "duplicateStrategy": "update", "rows": [ { "name": "Acme Ltd", "taxId": "514000000", "email": "office@acme.co.il", "tags": ["vip"] }, { "name": "Dana Levi", "type": "private", "phone": "0501234567" } ] }`,
+        curl: curl('POST', '/customers/import', `{ "duplicateStrategy": "skip", "rows": [ { "name": "Acme Ltd", "taxId": "514000000" } ] }`),
+        response: `{ "success": true, "data": { "created": 1, "updated": 1, "skipped": 0, "failed": 0, "contactsLinked": 0, "contactsNotFound": 0, "contactsTaken": 0, "rows": [ { "row": 1, "name": "Acme Ltd", "result": "updated", "customerId": "CUSTOMER_ID", "reason": "duplicate:taxId" }, { "row": 2, "name": "Dana Levi", "result": "created", "customerId": "CUSTOMER_ID_2" } ] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_import_customers({\n  duplicateStrategy: "update",\n  rows: [ { name: "Acme Ltd", taxId: "514000000", tags: ["vip"] } ]\n})` },
+        ],
+      },
+      {
+        method: 'GET',
+        path: '/customers/{customerId}/media',
+        scope: 'customers:read',
+        summary: {
+          he: 'הקבצים והתיקיות של הלקוח (לשונית "מדיה" בעמוד הלקוח). תמיד מחזיר תיקיות (folders) וקבצים שהועלו ללקוח (customerFiles); כל url הוא קישור קבוע. include=contacts מוסיף את קבצי אנשי הקשר (contactFiles), include=chat את המדיה משיחות ה-WhatsApp שלהם (לקריאה בלבד).',
+          en: 'The customer\'s files and folders (the "Media" tab on the customer page). Always returns folders and the files uploaded to the customer (customerFiles); every url is a permanent link. include=contacts adds the files of its contacts (contactFiles), include=chat the media from their WhatsApp conversations (read-only).',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'include', in: 'query', type: 'string', required: false, desc: { he: 'contacts | chat | contacts,chat.', en: 'contacts | chat | contacts,chat.' } },
+          { name: 'limit', in: 'query', type: 'int', required: false, desc: { he: 'מקסימום שורות לכל רשימה, 1-400 (ברירת מחדל 100); counts מציג את הסכומים האמיתיים.', en: 'Max rows per list, 1-400 (default 100); counts shows the real totals.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/customers/CUSTOMER_ID/media?include=contacts" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "customerId": "CUSTOMER_ID", "counts": { "customerFiles": 1, "contactFiles": 0, "chat": 0 }, "folders": [ { "id": "FOLDER_ID", "name": "Contracts", "color": "#6366f1" } ], "customerFiles": [ { "id": "FILE_ID", "name": "contract.pdf", "url": "https://api.gambot.co.il/api/media/share?t=...", "fileType": "document", "mimeType": "application/pdf", "size": 48213, "folderId": "FOLDER_ID" } ], "contactFiles": [] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_list_customer_files({ customerId: "CUSTOMER_ID", include: "contacts" })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/media',
+        scope: 'customers:write',
+        summary: {
+          he: 'העלאת קובץ אחד ללקוח (עד 50MB). JSON עם url (קישור ציבורי ש-Gambot מוריד; מומלץ) / contentBase64 / text, או multipart/form-data עם חלק בשם file. כתובות פנימיות/פרטיות נדחות.',
+          en: 'Upload ONE file to the customer (max 50MB). JSON with url (a public link Gambot downloads; preferred) / contentBase64 / text, or multipart/form-data with a part named file. Internal / private addresses are rejected.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'url', in: 'body', type: 'string', required: false, desc: { he: 'קישור ציבורי (http/https) לקובץ.', en: 'Public http(s) link to the file.' } },
+          { name: 'contentBase64', in: 'body', type: 'string', required: false, desc: { he: 'תוכן הקובץ ב-base64 (גם data: URI).', en: 'The file bytes in base64 (a data: URI is accepted).' } },
+          { name: 'text', in: 'body', type: 'string', required: false, desc: { he: 'תוכן טקסט, לקובץ טקסט קטן.', en: 'Text content, for a small text file.' } },
+          { name: 'fileName', in: 'body', type: 'string', required: false, desc: { he: 'שם הקובץ כולל סיומת.', en: 'File name including the extension.' } },
+          { name: 'contentType', in: 'body', type: 'string', required: false, desc: { he: 'סוג MIME (מזוהה אוטומטית אם לא נשלח).', en: 'MIME type (detected when omitted).' } },
+          { name: 'folderId', in: 'body', type: 'string', required: false, desc: { he: 'תיקיה של הלקוח שאליה לשים את הקובץ.', en: 'One of the customer\'s folders to put the file in.' } },
+        ],
+        request: `{ "url": "https://example.com/contract.pdf", "fileName": "contract.pdf", "folderId": "FOLDER_ID" }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/media', `{ "url": "https://example.com/contract.pdf", "fileName": "contract.pdf" }`),
+        response: `{ "success": true, "message": "File uploaded to the customer.", "data": { "customerId": "CUSTOMER_ID", "file": { "id": "FILE_ID", "name": "contract.pdf", "url": "https://api.gambot.co.il/api/media/share?t=...", "fileType": "document", "mimeType": "application/pdf", "size": 48213, "folderId": "FOLDER_ID" } } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_upload_customer_file({ customerId: "CUSTOMER_ID", url: "https://example.com/contract.pdf", fileName: "contract.pdf" })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/media/folders',
+        scope: 'customers:write',
+        summary: {
+          he: 'יצירת תיקיה לקבצי הלקוח (עד 100 ללקוח; השם ייחודי ללקוח, בלי הבדל אותיות — אחרת 409 FOLDER_EXISTS).',
+          en: 'Create a folder for the customer\'s files (max 100 per customer; the name is unique per customer, case-insensitive — otherwise 409 FOLDER_EXISTS).',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם התיקיה (עד 80 תווים).', en: 'Folder name (max 80 characters).' } },
+          { name: 'color', in: 'body', type: 'string', required: false, desc: { he: 'צבע hex, למשל #6366f1.', en: 'Hex color, e.g. #6366f1.' } },
+        ],
+        request: `{ "name": "Contracts", "color": "#6366f1" }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/media/folders', `{ "name": "Contracts" }`),
+        response: `{ "success": true, "message": "Folder created.", "data": { "customerId": "CUSTOMER_ID", "folder": { "id": "FOLDER_ID", "name": "Contracts", "color": "#6366f1" } } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_create_customer_folder({ customerId: "CUSTOMER_ID", name: "Contracts" })` },
+        ],
+      },
+      {
+        method: 'PATCH',
+        path: '/customers/{customerId}/media/folders/{folderId}',
+        scope: 'customers:write',
+        summary: { he: 'שינוי שם ו/או צבע של תיקיית לקוח. מקבל גם POST.', en: 'Rename and/or recolor a customer folder. POST also accepted.' },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'folderId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה התיקיה.', en: 'Folder id.' } },
+          { name: 'name', in: 'body', type: 'string', required: false, desc: { he: 'שם חדש.', en: 'New name.' } },
+          { name: 'color', in: 'body', type: 'string', required: false, desc: { he: 'צבע hex.', en: 'Hex color.' } },
+        ],
+        request: `{ "name": "Signed contracts" }`,
+        curl: curl('PATCH', '/customers/CUSTOMER_ID/media/folders/FOLDER_ID', `{ "name": "Signed contracts" }`),
+        response: `{ "success": true, "message": "Folder updated.", "data": { "customerId": "CUSTOMER_ID", "folder": { "id": "FOLDER_ID", "name": "Signed contracts", "color": "#6366f1" } } }`,
+      },
+      {
+        method: 'DELETE',
+        path: '/customers/{customerId}/media/folders/{folderId}',
+        scope: 'customers:write',
+        summary: {
+          he: 'מחיקת תיקיית לקוח. תיקיה שעדיין יש בה קבצים נדחית (409 FOLDER_NOT_EMPTY) אלא אם keepFiles=true — אז הקבצים נשארים אצל הלקוח, בלי תיקיה. בשום מקרה לא נמחק קובץ.',
+          en: 'Delete a customer folder. A folder that still holds files is refused (409 FOLDER_NOT_EMPTY) unless keepFiles=true — then the files stay with the customer, without a folder. No file is ever deleted here.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'folderId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה התיקיה.', en: 'Folder id.' } },
+          { name: 'keepFiles', in: 'query', type: 'boolean', required: false, desc: { he: 'true = למחוק גם תיקיה לא ריקה; הקבצים נשארים בלי תיקיה.', en: 'true = delete a non-empty folder too; its files stay without a folder.' } },
+        ],
+        request: null,
+        curl: `curl -X DELETE "${API_BASE}/customers/CUSTOMER_ID/media/folders/FOLDER_ID?keepFiles=true" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "message": "Folder deleted.", "data": { "customerId": "CUSTOMER_ID", "folderId": "FOLDER_ID" } }`,
+        examples: [
+          { label: { he: 'תיקיה לא ריקה — 409', en: 'Folder not empty — 409' }, code: `{ "success": false, "error": "folder_not_empty", "code": "FOLDER_NOT_EMPTY", "message": "The folder still holds files. Move them out first, or send keepFiles=true ..." }` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/media/move',
+        scope: 'customers:write',
+        summary: {
+          he: 'הכנסת קבצים לתיקיה — או הוצאתם מהתיקיה (folderId ריק). שום דבר לא מועתק ולא נמחק. עד 200 קבצים בקריאה.',
+          en: 'Put files in a folder — or take them out of their folder (empty folderId). Nothing is copied or deleted. Up to 200 files per call.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'folderId', in: 'body', type: 'string', required: true, desc: { he: 'תיקיית היעד; מחרוזת ריקה = להוציא מהתיקיה.', en: 'Target folder; an empty string = take out of the folder.' } },
+          { name: 'fileIds', in: 'body', type: 'array', required: false, desc: { he: 'מזהי הקבצים של הלקוח עצמו.', en: 'Ids of the customer\'s own files.' } },
+          { name: 'items', in: 'body', type: 'array', required: false, desc: { he: 'קבצים מכל מקור: [{ id, source: customer | contact | chat }].', en: 'Files of any source: [{ id, source: customer | contact | chat }].' } },
+        ],
+        request: `{ "folderId": "FOLDER_ID", "fileIds": ["FILE_ID_1", "FILE_ID_2"] }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/media/move', `{ "folderId": "FOLDER_ID", "fileIds": ["FILE_ID_1"] }`),
+        response: `{ "success": true, "message": "1 file(s) moved.", "data": { "customerId": "CUSTOMER_ID", "folderId": "FOLDER_ID", "moved": 1 } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_move_customer_files({ customerId: "CUSTOMER_ID", folderId: "FOLDER_ID", fileIds: ["FILE_ID_1"] })` },
+        ],
+      },
+      {
+        method: 'POST',
+        path: '/customers/{customerId}/media/delete',
+        scope: 'customers:write',
+        summary: {
+          he: 'מחיקה <strong>לצמיתות</strong> של קבצים שהועלו ללקוח (גם הקובץ עצמו נמחק מהאחסון; אי אפשר לשחזר). עד 200 בקריאה. קבצי אנשי הקשר ומדיית הצ\'אט לא נוגעים בהם.',
+          en: '<strong>Permanently</strong> delete files that were uploaded to the customer (the stored file goes too; cannot be undone). Up to 200 per call. Contact files and chat media are never touched.',
+        },
+        params: [
+          { name: 'customerId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הלקוח.', en: 'Customer id.' } },
+          { name: 'fileIds', in: 'body', type: 'array', required: true, desc: { he: 'מזהי הקבצים למחיקה (מתוך customerFiles).', en: 'Ids of the files to delete (from customerFiles).' } },
+        ],
+        request: `{ "fileIds": ["FILE_ID_1"] }`,
+        curl: curl('POST', '/customers/CUSTOMER_ID/media/delete', `{ "fileIds": ["FILE_ID_1"] }`),
+        response: `{ "success": true, "message": "1 file(s) deleted.", "data": { "customerId": "CUSTOMER_ID", "requested": 1, "deleted": 1 } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_delete_customer_files({ customerId: "CUSTOMER_ID", fileIds: ["FILE_ID_1"] })` },
         ],
       },
     ],
@@ -2183,6 +2617,80 @@ export const API_SECTIONS = [
         request: `{ "status": "sent" }`,
         curl: curl('PATCH', '/quotes/QUOTE_ID', `{ "status": "sent" }`),
         response: `{ "success": true, "message": "Quote updated" }`,
+      },
+      {
+        method: 'GET', path: '/quotes/settings', scope: 'quotes:read',
+        summary: {
+          he: 'כל הגדרות הצעות המחיר של הארגון (הגדרות &gt; הצעות מחיר): <strong>מסמך</strong> (לוגו, שם החברה, ח.פ, פרטי קשר, מספור, מע"מ/מטבע/תנאים/הערות ברירת מחדל, סעיפים כולל איש מכירות, עמודות) ו<strong>אוטומציה</strong> עם <strong>הערך האפקטיבי</strong> (ברירות המחדל כבר מחושבות — גם ארגון שלא פתח את המסך): <code>automation.markQuoteSentOnSend</code> (שליחת טיוטה מעבירה את ההצעה לשלב "נשלחה") ו-<code>automation.moveLeadWhenQuoteSent</code> (הליד עובר לשלב "נשלחה הצעת מחיר"). <strong>שניהם ברירת מחדל בכל הארגונים.</strong> מחזיר גם את שלבי ההצעה (quoteStages) ואת שלבי הליד האפשריים (leadStages). מבצעים, קובצי PDF מצורפים ופריטי קטלוג מנוהלים באפליקציה / בקטלוג בלבד.',
+          en: 'All the quote settings of the organization (Settings &gt; Quotes): the <strong>document</strong> (logo, company name, tax id, contact details, numbering, default VAT / currency / terms / notes, sections including the salesperson, columns) and the <strong>automation</strong> with its <strong>effective value</strong> (defaults already applied - also for an organization that never opened the screen): <code>automation.markQuoteSentOnSend</code> (sending a draft moves the quote to the "sent" stage) and <code>automation.moveLeadWhenQuoteSent</code> (the lead moves to the "quote sent" lead stage). <strong>Both are the default in every organization.</strong> Also returns the quote stages (quoteStages) and the lead stages you can point a move at (leadStages). Promotions, attached PDFs and catalog items are managed in the app / the catalog only.',
+        },
+        params: [
+          { name: 'includeLogo', in: 'query', type: 'boolean', required: false, desc: { he: 'true = להחזיר גם את תמונת הלוגו עצמה (data URL, עד ~500KB). ברירת מחדל false: רק האם יש לוגו וכתובתו.', en: 'true = also return the logo image itself (a data URL, up to ~500 KB). Default false: only whether a logo is set and its URL.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/quotes/settings" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "saved": true,
+    "settings": {
+      "logoSet": true, "logoKind": "dataUrl", "primaryColor": "#2e6155",
+      "companyName": "חברה בע\\"מ", "taxId": "515000000", "companyAddress": "", "companyPhone": "", "companyEmail": "",
+      "quotePrefix": "Q-", "nextQuoteNumber": 42, "nextQuoteNumberPreview": "Q-042",
+      "defaultTax": 18, "defaultCurrency": "ILS", "defaultTerms": "...", "defaultNotes": "", "footerText": "",
+      "sections": { "notes": { "enabled": true, "showByDefault": true }, "salesperson": { "enabled": true, "showByDefault": true }, "...": "..." },
+      "autoMarkSentOnSend": true, "autoMoveLeadOnPaid": true
+    },
+    "automation": {
+      "markQuoteSentOnSend": true,
+      "moveLeadWhenQuoteSent": { "enabled": true, "leadStageId": "quote_sent", "leadStageName": "נשלחה הצעת מחיר", "source": "default", "appliedByServer": true },
+      "moveLeadWhenSentForSignature": { "enabled": false, "leadStageId": "", "leadStageName": "" },
+      "moveLeadWhenCustomerApproves": { "enabled": false, "leadStageId": "", "leadStageName": "" }
+    },
+    "quoteStages": [ { "id": "sent", "label": "נשלחה", "color": "#2563eb", "visible": true, "moveLead": { "enabled": true, "leadStageId": "quote_sent", "leadStageName": "נשלחה הצעת מחיר", "source": "default" } }, "..." ],
+    "leadStages": [ { "pipelineId": "default", "id": "quote_sent", "name": "נשלחה הצעת מחיר", "isWon": false, "isLost": false }, "..." ]
+  }
+}`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_quote_settings({})` },
+        ],
+      },
+      {
+        method: 'PATCH', path: '/quotes/settings', scope: 'quotes:write',
+        summary: {
+          he: 'עדכון <strong>חלקי</strong> של הגדרות הצעות המחיר: רק מה ששלחתם משתנה (מבצעים, PDF מצורפים וקטלוג שנשמרים באותו מסמך לא נוגעים). בדיקת תקינות קפדנית — שדה לא מוכר, מזהה שלב ליד לא קיים, צבע שגוי או לוגו גדול מדי נדחים עם 400 ושום דבר לא נשמר. הלוגו: כתובת https ציבורית של תמונת PNG / JPEG / GIF / WEBP (עד 400KB) או מחרוזת ריקה להסרה. אוטומציה: <code>autoMarkSentOnSend</code> ו-<code>stageMoveLead</code> (למשל <code>{ "sent": { "enabled": true, "stageId": "quote_sent" } }</code>) — <strong>ברירת המחדל בכל הארגון כבר דלוקה</strong>, שולחים רק כדי לשנות או לכבות. ליד שכבר "נסגר" / "לא רלוונטי" או כבר בשלב היעד לא יועבר. מקבל גם PUT ו-POST.',
+          en: '<strong>Partial</strong> update of the quote settings: only what you send changes (promotions, attached PDFs and the catalog stored in the same document are not touched). Strict validation - an unknown field, a lead stage id that does not exist, a bad color or an oversized logo is rejected with 400 and nothing is saved. Logo: a public https URL of a PNG / JPEG / GIF / WEBP image (max 400 KB) or an empty string to remove it. Automation: <code>autoMarkSentOnSend</code> and <code>stageMoveLead</code> (for example <code>{ "sent": { "enabled": true, "stageId": "quote_sent" } }</code>) - <strong>the default is already ON in every organization</strong>; send them only to change or switch them off. A lead that is already won / lost or already in the target stage is not moved. PUT and POST are also accepted.',
+        },
+        params: [
+          { name: 'logo', in: 'body', type: 'string', required: false, desc: { he: 'כתובת https של תמונה ציבורית (PNG/JPEG/GIF/WEBP, עד 400KB), או "" להסרה.', en: 'https URL of a public image (PNG/JPEG/GIF/WEBP, max 400 KB), or "" to remove.' } },
+          { name: 'companyName', in: 'body', type: 'string', required: false, desc: { he: 'שם החברה על ההצעה (למשל "חברה בע"מ").', en: 'Company name printed on the quote.' } },
+          { name: 'taxId', in: 'body', type: 'string', required: false, desc: { he: 'ח.פ / עוסק מורשה.', en: 'Company tax / VAT id.' } },
+          { name: 'companyAddress / companyPhone / companyEmail', in: 'body', type: 'string', required: false, desc: { he: 'פרטי החברה בכותרת ההצעה.', en: 'Company details in the quote header.' } },
+          { name: 'primaryColor', in: 'body', type: 'string', required: false, desc: { he: 'צבע ראשי #rrggbb.', en: 'Accent color #rrggbb.' } },
+          { name: 'sections', in: 'body', type: 'object', required: false, desc: { he: 'מה מוצג בהצעה: notes / terms / shipping / bankDetails / signatureLine / salesperson (איש מכירות). לכל אחד { enabled?, showByDefault? } — enabled = הסעיף קיים בעורך, showByDefault = דלוק בהצעה חדשה.', en: 'What a quote shows: notes / terms / shipping / bankDetails / signatureLine / salesperson. Each { enabled?, showByDefault? } - enabled = the section exists in the editor, showByDefault = on for a new quote.' } },
+          { name: 'autoMarkSentOnSend', in: 'body', type: 'boolean', required: false, desc: { he: 'הצעה בטיוטה שנשלחה עוברת לשלב "נשלחה". ברירת מחדל true בכל הארגונים.', en: 'A sent draft quote moves to the "sent" stage. Default true in every organization.' } },
+          { name: 'stageMoveLead', in: 'body', type: 'object', required: false, desc: { he: 'לפי מזהה שלב הצעה (sent, accepted, awaiting_payment, paid, rejected, expired…): { enabled, stageId } — כשההצעה מגיעה לשלב, הליד המשויך עובר לשלב הליד stageId. ברירת מחדל ל-sent: שלב "נשלחה הצעת מחיר" (quote_sent).', en: 'By quote stage id (sent, accepted, awaiting_payment, paid, rejected, expired…): { enabled, stageId } - when a quote reaches the stage its linked lead moves to the lead stage stageId. Default for sent: the "quote sent" lead stage (quote_sent).' } },
+          { name: 'quotePrefix / nextQuoteNumber', in: 'body', type: 'string / int', required: false, desc: { he: 'מספור: קידומת כולל מפריד ("Q-") ומונה ההצעה הבאה.', en: 'Numbering: the prefix including its separator ("Q-") and the next quote counter.' } },
+          { name: 'defaultTax / defaultCurrency / defaultTerms / defaultNotes / footerText', in: 'body', type: 'mixed', required: false, desc: { he: 'ברירות מחדל להצעה חדשה.', en: 'Defaults of a new quote.' } },
+          { name: 'autoMoveLeadOnSignature / autoMoveLeadOnApproved / autoMoveLeadOnPaid (+ StageId)', in: 'body', type: 'boolean / string', required: false, desc: { he: 'העברת ליד בשליחה לחתימה / באישור לקוח / בתשלום (שולם: ברירת מחדל דלוק → "הצטרף").', en: 'Lead move when sent for signature / approved by the customer / paid (paid: default ON -> the won stage).' } },
+        ],
+        request: `{
+  "companyName": "חברה בע\\"מ",
+  "taxId": "515000000",
+  "logo": "https://example.com/logo.png",
+  "sections": { "salesperson": { "enabled": true, "showByDefault": true } },
+  "autoMarkSentOnSend": true,
+  "stageMoveLead": { "sent": { "enabled": true, "stageId": "quote_sent" } }
+}`,
+        curl: curl('PATCH', '/quotes/settings', `{ "sections": { "salesperson": { "enabled": true, "showByDefault": true } } }`),
+        response: `{ "success": true, "message": "Quote settings updated", "data": { "changed": [ "sections" ], "warnings": [], "settings": { "saved": true, "settings": { ... }, "automation": { ... }, "quoteStages": [ ... ], "leadStages": [ ... ] } } }`,
+        examples: [
+          {
+            label: { he: 'שלב ליד שלא קיים — 400', en: 'Unknown lead stage - 400' },
+            code: `{ "success": false, "error": "invalid_field", "message": "'nope' is not a lead stage of this organization. Valid ids: new, quote_sent, won, lost (GET quotes/settings → leadStages).", "data": { "field": "moveLead(sent).stageId" } }`,
+          },
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_update_quote_settings({ sections: { salesperson: { enabled: true, showByDefault: true } }, stageMoveLead: { sent: { enabled: true, stageId: "quote_sent" } } })` },
+        ],
       },
     ],
   },
@@ -2785,8 +3293,8 @@ export const API_SECTIONS = [
   "simInfo": { "simNumberEntered": "+12015550199" }
 }`,
         curl: `curl -X POST "${API_BASE}/onboarding/create-trial-self-serve" \\\n  -H "Content-Type: application/json" \\\n  -d '{ "companyInfo": { "companyName": "Acme Inc", "companyIdNumber": "123456789", "country": "US" }, "contactInfo": { "contactFullName": "John Doe", "contactEmail": "john@acme.com", "contactPhoneNumber": "12015550100" }, "useCoexisting": true, "simInfo": { "simNumberEntered": "+12015550199" } }'`,
-        response: `{ "success": true, "message": "Trial account created successfully.", "data": { "organizationName": "acme-inc-123456789", "billing": "trial", "wabaConnectUrl": "https://gambot.co.il/complete-waba/acme-inc-123456789?lang=en", "paymentUrl": "https://gambot.co.il/addpayment?organizationName=acme-inc-123456789", "statusUrl": "https://api.gambot.co.il/api/v1/onboarding/status?organization=acme-inc-123456789" } }`,
-        notes: { he: 'השתמשו ב-organizationName וב-wabaConnectUrl שחזרו — לעולם אל תמציאו שם ארגון. אחרי היצירה: פתחו את wabaConnectUrl בדפדפן ובדקו התקדמות עם GET /onboarding/status.', en: 'Use the organizationName and wabaConnectUrl that come back — never invent an organization name. After creating: open wabaConnectUrl in a browser and poll GET /onboarding/status.' },
+        response: `{ "success": true, "message": "Trial account created successfully.", "data": { "organizationName": "acme-inc-123456789", "billing": "trial", "wabaConnectUrl": "https://gambot.co.il/complete-waba/acme-inc-123456789?lang=en", "paymentUrl": "https://gambot.co.il/addpayment?organizationName=acme-inc-123456789", "statusUrl": "https://api.gambot.co.il/api/v1/onboarding/status?organization=acme-inc-123456789", "trialLimits": { "trialDays": 30, "limits": [ "..." ], "summary": { "en": "...", "he": "..." } } } }`,
+        notes: { he: 'השתמשו ב-organizationName וב-wabaConnectUrl שחזרו — לעולם אל תמציאו שם ארגון. אחרי היצירה: פתחו את wabaConnectUrl בדפדפן ובדקו התקדמות עם GET /onboarding/status. trialLimits (אותו אובייקט כמו GET /trial-limits) — מה כוללת תקופת הניסיון; מסרו ללקוח את trialLimits.summary.', en: 'Use the organizationName and wabaConnectUrl that come back — never invent an organization name. After creating: open wabaConnectUrl in a browser and poll GET /onboarding/status. trialLimits (the same object as GET /trial-limits) says what the trial includes; tell the customer trialLimits.summary.' },
       },
       {
         method: 'POST', path: '/onboarding/create-trial', scope: 'onboarding:write',
@@ -2878,6 +3386,24 @@ export const API_SECTIONS = [
         curl: `curl "${API_BASE}/onboarding/status?organization=YOUR_ORGANIZATION_NAME"`,
         response: `{ "success": true, "data": { "organization": "acme-inc-123456789", "accountCreated": true, "cardOnFile": false, "wabaConnected": false, "status": "account_created", "wabaConnectUrl": "https://gambot.co.il/complete-waba/acme-inc-123456789?lang=en", "nextStep": "Account created. The customer must finish connecting WhatsApp in the browser via wabaConnectUrl." } }`,
         notes: { he: 'status: not_found | account_created | connected.', en: 'status: not_found | account_created | connected.' },
+      },
+      {
+        method: 'GET', path: '/trial-limits', scope: 'public (no key)',
+        summary: { he: 'מה כוללת תקופת הניסיון החינמית — במקום אחד: אורך הניסיון, כל המגבלות לכל התקופה (תשובות AI, שיחות בוט, דיוור בוואטסאפ ובמייל, קרדיטי API/MCP), איך נספרים קרדיטי ה-API, מה קורה בהגעה למגבלה ומה מסיר אותן. אותו אובייקט חוזר ב-trialLimits בתשובת יצירת הניסיון.', en: 'What the free trial includes, in one place: the trial length, every limit for the whole trial (AI replies, bot conversations, WhatsApp and e-mail broadcast, API/MCP credits), how API credits are counted, what happens at a limit and what lifts them. The same object comes back as trialLimits in the create-trial response.' },
+        params: [],
+        request: null,
+        curl: `curl "${API_BASE}/trial-limits"`,
+        response: `{ "success": true, "data": { "trialDays": 30, "cardRequired": false, "limits": [ { "key": "aiReplies", "limit": 100, "scope": "whole trial (lifetime, not monthly)", "unit": { "en": "AI bot replies to your customers" }, "atLimit": { "en": "..." } } ], "apiCredits": { "limit": 300, "perMessageSent": 1, "perIncomingMessageForwardedToWebhook": 0.25, "perCampaignRecipient": 1, "errorCode": "TRIAL_API_CREDITS_EXHAUSTED" }, "liftedBy": { "en": "..." }, "summary": { "en": "...", "he": "..." }, "agentGuidance": "..." } }`,
+        notes: { he: 'הקרדיטים נספרים לפי הודעות בלבד: הודעה שנשלחה דרך ה-API/MCP = 1, הודעה נכנסת שמועברת לוובהוק = 0.25, נמען בקמפיין API = 1; קריאת נתונים ושינוי הגדרות לא נספרים. המספרים נקראים תמיד מהנקודה הזו, לא מזיכרון.', en: 'Credits are counted by messages only: a message sent through the API/MCP = 1, an incoming message forwarded to a webhook = 0.25, an API campaign recipient = 1; reading data and changing settings are free. Always read the numbers from this endpoint, never from memory.' },
+      },
+      {
+        method: 'GET', path: '/onboarding/payment-methods', scope: 'public (no key)',
+        summary: { he: 'התשובה המדויקת והקצרה ל"איפה מזינים אמצעי תשלום": יש שניים נפרדים — של גמבוט (מנוי; לא חובה בתחילת תקופת הניסיון) ושל מטא (חשבון ה-WhatsApp; חובה מההתחלה כדי לשלוח תבניות). כולל איפה מזינים כל אחד וסרטון הדרכה. אותו מידע חוזר בקצרה ב-paymentMethods בתשובת יצירת החשבון והסטטוס.', en: 'The exact, short answer to "where do I add a payment method": there are two separate ones — Gambot (the subscription; not required at the start of the trial) and Meta (the WhatsApp account; required from the start to send templates). Includes where to add each and a walkthrough video. A short version comes back as paymentMethods in the create-account and status responses.' },
+        params: [],
+        request: null,
+        curl: `curl "${API_BASE}/onboarding/payment-methods"`,
+        response: `{ "success": true, "data": { "summary": { "en": "...", "he": "..." }, "gambot": { "requiredAtStart": false, "canBeAddedViaApi": true, "viaApiMcp": ["..."] }, "meta": { "requiredAtStart": true, "canBeAddedViaApi": false, "videoUrl": "https://www.youtube.com/watch?v=sP9cAPu3ZT0" }, "agentGuidance": "..." } }`,
+        notes: { he: 'את כרטיס גמבוט אפשר להזין ב-API (POST /onboarding/add-payment-method, או קישור מאובטח ב-POST /onboarding/payment-link). את אמצעי התשלום של מטא אי אפשר להזין ב-API — מטא דורשת אימות בעל הכרטיס — ולכן רק הלקוח מזין אותו ב-Meta Business Settings ▸ Billing & Payments. אין לבקש פרטי כרטיס עבור מטא.', en: 'The Gambot card can be added through the API (POST /onboarding/add-payment-method, or the hosted link from POST /onboarding/payment-link). The Meta payment method cannot be added through any API — Meta requires cardholder verification — so only the customer adds it in Meta Business Settings ▸ Billing & Payments. Never ask for card details for Meta.' },
       },
       {
         method: 'POST', path: '/onboarding/waba/exchange-token', scope: 'waba:write',
@@ -2985,6 +3511,7 @@ export const API_SECTIONS = [
           { name: 'url', in: 'body', type: 'string', required: false, desc: { he: 'כתובת לבדיקה במקום הרשומה (מאפשר לבדוק לפני רישום).', en: 'Override URL to test instead of the registered one (lets you test before registering).' } },
           { name: 'authHeader', in: 'body', type: 'string', required: false, desc: { he: 'כותרת Authorization לשליחה בבדיקת ה-URL החלופי.', en: 'Authorization header to send with the override URL test.' } },
           { name: 'event', in: 'body', type: 'string', required: false, desc: { he: 'שם אירוע עסקי (למשל signature.signed) — שולח דוגמה במבנה האמיתי של אותו אירוע.', en: 'A business event name (e.g. signature.signed) — sends a sample in that event\'s real shape.' } },
+          { name: 'channel', in: 'body', type: 'string', required: false, desc: { he: 'instagram או messenger — שולח דוגמה של הודעה ישירה נכנסת מהערוץ הזה (עם channel ו-message) במקום דוגמת WhatsApp.', en: 'instagram or messenger — sends a sample incoming direct message of that channel (with channel and message) instead of the WhatsApp sample.' } },
         ],
         request: `{ "url": "https://your-server.com/webhook" }`,
         curl: curl('POST', '/webhooks/test', `{ "url": "https://your-server.com/webhook" }`),
@@ -3219,6 +3746,85 @@ export const API_SECTIONS = [
       },
     ],
   },
+  {
+    id: 'metaads',
+    title: { he: 'Meta Ads — קמפיינים, עלות ליד ו-ROAS', en: 'Meta Ads — campaigns, cost per lead & ROAS' },
+    description: {
+      he: 'קריאה בלבד (scope <code>ads:read</code>) של נתוני הפרסום הממומן ב-Meta (פייסבוק ואינסטגרם) של ארגון שחיבר <strong>Facebook Lead Ads</strong> עם הרשאת מודעות, וניתוח ROI. הזרימה: (1) <code>GET /leadforms/connections</code> ← ה-<code>connectionId</code>, (2) <code>/ads/meta/accounts</code> לחשבונות המודעות, (3) <code>/ads/meta/campaigns</code> או <code>/ads/meta/insights</code> להוצאה, חשיפות, קליקים, לידים ועלות ליד, (4) <code>/ads/roi</code> לצד ה-CRM — כמה מהלידים קיבלו הצעה, נסגרו, ההכנסה ו-ROAS (הכנסה ÷ הוצאה). נקראים רק חשבונות המודעות ששמורים על החיבור; הטוקן לא חשוף. אלה קמפיינים <strong>ממומנים ב-Meta</strong> — לא קמפייני הדיוור של וואטסאפ (<code>/campaigns</code>). בלי חיבור/הרשאה: <code>NO_FACEBOOK_CONNECTION</code> / <code>FACEBOOK_REAUTH_REQUIRED</code> — אדם מחבר באפליקציה (חיבורים ← Facebook Lead Ads).',
+      en: 'Read-only (scope <code>ads:read</code>) access to the Meta (Facebook / Instagram) paid-ads data of an organization that connected <strong>Facebook Lead Ads</strong> with ads access, plus ROI analysis. Flow: (1) <code>GET /leadforms/connections</code> → the <code>connectionId</code>, (2) <code>/ads/meta/accounts</code> for the ad accounts, (3) <code>/ads/meta/campaigns</code> or <code>/ads/meta/insights</code> for spend, impressions, clicks, leads and cost per lead, (4) <code>/ads/roi</code> for the CRM side — how many leads got a quote, were won, the revenue and ROAS (revenue ÷ spend). Only the ad accounts saved on the connection are read; the token is never exposed. These are <strong>Meta paid</strong> campaigns — not the WhatsApp broadcast campaigns (<code>/campaigns</code>). Without a connection / permission: <code>NO_FACEBOOK_CONNECTION</code> / <code>FACEBOOK_REAUTH_REQUIRED</code> — a person connects it in the app (Connections → Facebook Lead Ads).',
+    },
+    endpoints: [
+      {
+        method: 'GET', path: '/ads/meta/accounts', scope: 'ads:read',
+        summary: { he: 'חשבונות המודעות של חיבור Facebook Lead Ads עם סטטוס חי (active / unsettled = בעיית תשלום / disabled), מטבע ואזור זמן. ?connectionId ריק ⇒ החיבור הראשון שיש בו חשבון מודעות.', en: 'The ad accounts behind a Facebook Lead Ads connection with live status (active / unsettled = payment problem / disabled), currency and time zone. ?connectionId blank ⇒ the first connection that has an ad account.' },
+        params: [
+          { name: 'connectionId', in: 'query', type: 'string', required: false, desc: { he: 'מזהה חיבור Facebook Lead Ads (מ-GET /leadforms/connections). ריק ⇒ הראשון עם חשבון מודעות.', en: 'Facebook Lead Ads connection id (from GET /leadforms/connections). Blank ⇒ the first with an ad account.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/ads/meta/accounts?connectionId=conn_fb1" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "connectionId": "conn_fb1", "pageId": "123", "pageName": "My Page", "needsReauth": false, "count": 1, "accounts": [ { "adAccountId": "987654321", "name": "My Business Ads", "status": "active", "currency": "ILS", "timezone": "Asia/Jerusalem" } ] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_list_meta_ad_accounts({ connectionId: "conn_fb1" })` },
+        ],
+      },
+      {
+        method: 'GET', path: '/ads/meta/campaigns', scope: 'ads:read',
+        summary: { he: 'קמפיינים ממומנים ב-Meta עם סטטוס, מטרה, תקציב וביצועי התקופה (הוצאה, חשיפות, קליקים, CTR, CPC, לידים, עלות ליד), מהיקר לזול. תקופה: from/to או days (ברירת מחדל 30, מקס׳ 400).', en: 'Meta paid campaigns with status, objective, budget and the period\'s performance (spend, impressions, clicks, CTR, CPC, leads, cost per lead), biggest spend first. Period: from/to or days (default 30, max 400).' },
+        params: [
+          { name: 'connectionId', in: 'query', type: 'string', required: false, desc: { he: 'מזהה חיבור. ריק ⇒ הראשון עם חשבון מודעות.', en: 'Connection id. Blank ⇒ the first with an ad account.' } },
+          { name: 'adAccountId', in: 'query', type: 'string', required: false, desc: { he: 'חשבון מודעות אחד מתוך GET /ads/meta/accounts. ריק ⇒ כל חשבונות החיבור (עד 5).', en: 'One ad account from GET /ads/meta/accounts. Blank ⇒ all of the connection\'s accounts (up to 5).' } },
+          { name: 'from', in: 'query', type: 'string', required: false, desc: { he: 'תחילת תקופה YYYY-MM-DD (שעון ישראל). גובר על days.', en: 'Period start YYYY-MM-DD (Israel time). Overrides days.' } },
+          { name: 'to', in: 'query', type: 'string', required: false, desc: { he: 'סוף תקופה YYYY-MM-DD. ברירת מחדל היום.', en: 'Period end YYYY-MM-DD. Default today.' } },
+          { name: 'days', in: 'query', type: 'integer', required: false, desc: { he: 'כמה ימים אחורה (ברירת מחדל 30).', en: 'How many days back (default 30).' } },
+          { name: 'status', in: 'query', type: 'string', required: false, desc: { he: 'active | paused | archived | all (ברירת מחדל all).', en: 'active | paused | archived | all (default all).' } },
+          { name: 'limit', in: 'query', type: 'integer', required: false, desc: { he: '1–200 (ברירת מחדל 50).', en: '1–200 (default 50).' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/ads/meta/campaigns?connectionId=conn_fb1&days=30&status=active" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "connectionId": "conn_fb1", "period": { "from": "2026-11-22", "to": "2026-12-21" }, "adAccounts": ["987654321"], "currency": "ILS", "totals": { "spend": 4210.5, "impressions": 312000, "clicks": 6100, "ctr": 1.95, "cpc": 0.69, "leads": 138, "costPerLead": 30.51 }, "total": 6, "count": 6, "campaigns": [ { "adAccountId": "987654321", "campaignId": "120210000000001", "name": "Summer leads", "status": "active", "objective": "OUTCOME_LEADS", "dailyBudget": 150, "spend": 1980.4, "impressions": 140000, "clicks": 2900, "ctr": 2.07, "cpc": 0.68, "leads": 71, "costPerLead": 27.89, "currency": "ILS" } ] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_list_meta_campaigns({ connectionId: "conn_fb1", days: 30, status: "active" })` },
+        ],
+      },
+      {
+        method: 'GET', path: '/ads/meta/insights', scope: 'ads:read',
+        summary: { he: 'שורות ביצועים ברמת account | campaign | adset | ad. daily=true — שורה ליום (מגמה); breakdown — publisher_platform (פייסבוק מול אינסטגרם) / platform_position / device_platform / age / gender / country. campaignId / adSetId מצמצמים.', en: 'Performance rows at account | campaign | adset | ad level. daily=true — one row per day (trend); breakdown — publisher_platform (Facebook vs Instagram) / platform_position / device_platform / age / gender / country. campaignId / adSetId narrow it.' },
+        params: [
+          { name: 'connectionId', in: 'query', type: 'string', required: false, desc: { he: 'מזהה חיבור. ריק ⇒ הראשון עם חשבון מודעות.', en: 'Connection id. Blank ⇒ the first with an ad account.' } },
+          { name: 'adAccountId', in: 'query', type: 'string', required: false, desc: { he: 'חשבון מודעות אחד. ריק ⇒ כל חשבונות החיבור.', en: 'One ad account. Blank ⇒ all of the connection\'s accounts.' } },
+          { name: 'level', in: 'query', type: 'string', required: false, desc: { he: 'account | campaign | adset | ad (ברירת מחדל campaign).', en: 'account | campaign | adset | ad (default campaign).' } },
+          { name: 'campaignId', in: 'query', type: 'string', required: false, desc: { he: 'מזהה קמפיין ב-Meta (ספרות) לצמצום.', en: 'Meta campaign id (digits) to narrow to.' } },
+          { name: 'adSetId', in: 'query', type: 'string', required: false, desc: { he: 'מזהה ad set ב-Meta (ספרות) לצמצום.', en: 'Meta ad set id (digits) to narrow to.' } },
+          { name: 'from', in: 'query', type: 'string', required: false, desc: { he: 'תחילת תקופה YYYY-MM-DD. גובר על days.', en: 'Period start YYYY-MM-DD. Overrides days.' } },
+          { name: 'to', in: 'query', type: 'string', required: false, desc: { he: 'סוף תקופה YYYY-MM-DD. ברירת מחדל היום.', en: 'Period end YYYY-MM-DD. Default today.' } },
+          { name: 'days', in: 'query', type: 'integer', required: false, desc: { he: 'כמה ימים אחורה (ברירת מחדל 30).', en: 'How many days back (default 30).' } },
+          { name: 'daily', in: 'query', type: 'boolean', required: false, desc: { he: 'true ⇒ שורה לכל יום (שדה date).', en: 'true ⇒ one row per day (a date field).' } },
+          { name: 'breakdown', in: 'query', type: 'string', required: false, desc: { he: 'publisher_platform | platform_position | device_platform | age | gender | country.', en: 'publisher_platform | platform_position | device_platform | age | gender | country.' } },
+          { name: 'limit', in: 'query', type: 'integer', required: false, desc: { he: '1–500 (ברירת מחדל 100).', en: '1–500 (default 100).' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/ads/meta/insights?level=ad&days=14&breakdown=publisher_platform" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "connectionId": "conn_fb1", "period": { "from": "2026-12-08", "to": "2026-12-21" }, "adAccounts": ["987654321"], "currency": "ILS", "level": "ad", "breakdown": "publisher_platform", "totals": { "spend": 910.2, "leads": 31, "costPerLead": 29.36 }, "total": 2, "count": 2, "rows": [ { "adAccountId": "987654321", "campaignId": "120210000000001", "campaignName": "Summer leads", "adSetId": "120210000000002", "adSetName": "Israel 25-55", "adId": "120210000000003", "adName": "Video 1", "publisher_platform": "facebook", "spend": 640.1, "impressions": 52000, "clicks": 980, "leads": 22, "costPerLead": 29.1, "currency": "ILS" } ] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_meta_ad_insights({ level: "campaign", daily: true, days: 14 })` },
+        ],
+      },
+      {
+        method: 'GET', path: '/ads/roi', scope: 'ads:read',
+        summary: { he: 'ROI שיווקי מה-CRM: לידים שנוצרו ב-N הימים האחרונים, כמה קיבלו הצעה / נסגרו / אבדו, הכנסה, ולשורות שהלידים שלהן נושאים מזהה מודעה של Meta — גם הוצאה, עלות ליד (cpl) ו-ROAS (הכנסה ÷ הוצאה), לפי ערוץ / קמפיין / מודעה / טופס. אותם מספרים כמו דוחות ← שיווק. בלי נתונים אישיים.', en: 'Marketing ROI from the CRM: leads created in the last N days, how many got a quote / were won / lost, revenue, and — for rows whose leads carry a Meta ad id — spend, cost per lead (cpl) and ROAS (revenue ÷ spend), by channel / campaign / ad / form. Same numbers as Reports → marketing. No personal data.' },
+        params: [
+          { name: 'days', in: 'query', type: 'integer', required: false, desc: { he: 'כמה ימים אחורה, 1–365 (ברירת מחדל 30).', en: 'How many days back, 1–365 (default 30).' } },
+          { name: 'top', in: 'query', type: 'integer', required: false, desc: { he: 'כמה שורות בכל רשימה, 1–50 (ברירת מחדל 15).', en: 'Rows per list, 1–50 (default 15).' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/ads/roi?days=30&top=10" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{ "success": true, "data": { "period": { "from": "2026-11-21", "to": "2026-12-21", "days": 30 }, "totals": { "leads": 212, "quoted": 64, "won": 23, "lost": 31, "untouched": 12, "revenue": 58400, "conv": 10.8, "attributed": 140, "hasSpend": true, "spend": 4210, "cpl": 30.1, "roas": 13.87, "currency": "ILS" }, "channels": [ { "label": "פייסבוק", "leads": 140, "quoted": 45, "won": 17, "lost": 20, "untouched": 6, "conv": 12.1, "revenue": 41200, "hasSpend": true, "spend": 4210, "cpl": 30.1, "roas": 9.79 } ], "campaigns": [], "ads": [], "forms": [], "notes": ["..."] } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_ads_roi({ days: 30 })` },
+        ],
+      },
+    ],
+  },
 ];
 
 // Flat scope list for the "permissions" reference.
@@ -3238,8 +3844,8 @@ export const API_SCOPES = [
   { scope: 'tasks:read', he: 'קריאת משימות', en: 'Read tasks' },
   { scope: 'tasks:write', he: 'יצירה/עדכון משימות', en: 'Create/update tasks' },
   { scope: 'notes:read', he: 'קריאת הערות', en: 'Read notes' },
-  { scope: 'customers:read', he: 'קריאת לקוחות, אנשי הקשר שלהם ותצוגת 360°', en: 'Read customers, their contacts and the 360° view' },
-  { scope: 'customers:write', he: 'יצירה/עדכון/מחיקת לקוחות, שיוך אנשי קשר והמרת איש קשר/ליד ללקוח', en: 'Create/update/delete customers, link contacts, convert a contact/lead to a customer' },
+  { scope: 'customers:read', he: 'קריאת לקוחות, אנשי הקשר שלהם, תצוגת 360°, סיכום והגדרות לקוחות, מסמכים/פגישות/תשלומים וקבצים של לקוח', en: 'Read customers, their contacts, the 360° view, the summary and customer settings, and a customer\'s documents / meetings / payments / files' },
+  { scope: 'customers:write', he: 'יצירה/עדכון/מחיקת לקוחות, שיוך אנשי קשר ורשומות, המרת איש קשר/ליד ללקוח, הערות, ייבוא, סטטוסים וקבצים/תיקיות של לקוח (משימה ללקוח דורשת גם tasks:write)', en: 'Create/update/delete customers, link contacts and records, convert a contact/lead to a customer, notes, import, statuses and a customer\'s files/folders (a task for a customer also needs tasks:write)' },
   { scope: 'quotes:read', he: 'קריאת הצעות מחיר', en: 'Read quotes' },
   { scope: 'quotes:write', he: 'יצירה/עדכון הצעות מחיר', en: 'Create/update quotes' },
   { scope: 'catalog:read', he: 'קריאת קטלוג והגדרות סריקת אתר', en: 'Read catalog and website-scan settings' },
@@ -3274,6 +3880,7 @@ export const API_SCOPES = [
   { scope: 'email:run', he: 'הרצת קמפייני מייל', en: 'Run email campaigns' },
   { scope: 'calendar:read', he: 'קריאת אירועי יומן', en: 'Read calendar events' },
   { scope: 'leadforms:read', he: 'קריאת דפים וטפסי ליד של פייסבוק', en: 'Read Facebook pages and lead forms' },
+  { scope: 'ads:read', he: 'קריאת נתוני Meta Ads (הוצאה, קמפיינים, עלות ליד) ו-ROI/ROAS שיווקי — דורש חיבור Facebook Lead Ads עם הרשאת מודעות', en: 'Read Meta Ads data (spend, campaigns, cost per lead) and marketing ROI / ROAS — needs a Facebook Lead Ads connection with ads access' },
 ];
 
 // Inbound message forwarding (webhook-out) — configurable in the Gambot UI OR via the API/MCP
@@ -3301,6 +3908,7 @@ export const API_INBOUND = {
   },
   events: [
     { type: 'incoming_message', toggle: 'incomingMessage', he: 'הודעה נכנסת מלקוח — <code>value.messages[]</code>. הודעות עם מדיה מקבלות גם <code>media[]</code> בשורש המעטפת.', en: 'Message received from a customer — <code>value.messages[]</code>. Media messages also get a <code>media[]</code> list at the envelope root.' },
+    { type: 'incoming_message (channel: instagram | messenger)', toggle: 'incomingMessage', he: '<strong>הודעה ישירה נכנסת מ-Instagram או Messenger</strong> (אותו מתג כמו הודעה נכנסת). בשורש המעטפת יש <code>channel</code> (<code>instagram</code> / <code>messenger</code>) ו-<code>message</code> מנורמל: <code>chatKey</code> (המזהה לשליחת תשובה ב-<code>POST /social/messages/send-text</code>), <code>text</code>, <code>messageId</code>, <code>messageType</code> (<code>regular</code> / <code>buttonClick</code>), <code>attachments[]</code>. נתוני Meta המקוריים ב-<code>meta_obj.entry[].messaging[]</code> — אין שם <code>changes</code>, לכן בדקו קודם את <code>channel</code>. אירועי WhatsApp אינם נושאים <code>channel</code>. סטטוס מסירה / קריאה / הד של הודעות יוצאות לא מועברים — קראו אותם ב-<code>GET /social/conversations/{chatKey}/messages</code>.', en: '<strong>An incoming Instagram or Messenger direct message</strong> (same switch as an incoming message). The envelope root carries <code>channel</code> (<code>instagram</code> / <code>messenger</code>) and a normalized <code>message</code>: <code>chatKey</code> (the id you answer with via <code>POST /social/messages/send-text</code>), <code>text</code>, <code>messageId</code>, <code>messageType</code> (<code>regular</code> / <code>buttonClick</code>), <code>attachments[]</code>. Meta\'s original data is under <code>meta_obj.entry[].messaging[]</code> — there is no <code>changes</code> there, so check <code>channel</code> first. WhatsApp events carry no <code>channel</code>. Delivery / read receipts and echoes of outgoing messages are not forwarded — read them from <code>GET /social/conversations/{chatKey}/messages</code>.' },
     { type: 'message_status', toggle: 'messageStatus', he: 'סטטוס הודעה שנשלחה: נשלח / נמסר / נקרא / נכשל — <code>value.statuses[]</code>.', en: 'Status of a sent message: sent / delivered / read / failed — <code>value.statuses[]</code>.' },
     { type: 'template_status_update', toggle: 'templateStatus', he: 'שינוי או אישור של תבנית (APPROVED / REJECTED / PAUSED…).', en: 'Template change or approval (APPROVED / REJECTED / PAUSED…).' },
     { type: 'template_category_update', toggle: 'templateStatus', he: 'שינוי קטגוריה של תבנית (למשל UTILITY ← MARKETING).', en: 'Template category change (e.g. UTILITY → MARKETING).' },
@@ -3311,6 +3919,45 @@ export const API_INBOUND = {
     { type: '<Meta field>', toggle: 'other', he: 'כל אירוע אחר של Meta (למשל <code>account_update</code>) — ה-<code>type</code> הוא שם ה-<code>field</code> של Meta.', en: 'Any other Meta event (e.g. <code>account_update</code>) — the <code>type</code> is Meta\'s <code>field</code> name.' },
   ],
   examples: [
+    {
+      title: { he: 'דוגמה: הודעה ישירה נכנסת מאינסטגרם / מסנג׳ר (incoming_message עם channel)', en: 'Example: an incoming Instagram / Messenger direct message (incoming_message with channel)' },
+      code: `{
+  "type": "incoming_message",
+  "types": ["incoming_message"],
+  "event": "incoming_message",
+  "channel": "instagram",
+  "organization": "your-org",
+  "receivedAt": "2026-12-21T09:15:00.000Z",
+  "message": {
+    "chatKey": "ms_ig_1234567890123456",
+    "senderId": "1234567890123456",
+    "name": "דנה כהן",
+    "text": "שלום, יש מקום ביום שלישי?",
+    "messageId": "mid.$cAAB...",
+    "messageType": "regular",
+    "buttonId": "",
+    "buttonTitle": "",
+    "attachments": [],
+    "pageId": "100000000000000",
+    "pageName": "My Business",
+    "igUserId": "17841400000000000",
+    "igUsername": "my_business"
+  },
+  "meta_obj": {
+    "object": "instagram",
+    "entry": [{
+      "id": "17841400000000000",
+      "time": 1766308500000,
+      "messaging": [{
+        "sender": { "id": "1234567890123456" },
+        "recipient": { "id": "17841400000000000" },
+        "timestamp": 1766308500000,
+        "message": { "mid": "mid.$cAAB...", "text": "שלום, יש מקום ביום שלישי?" }
+      }]
+    }]
+  }
+}`,
+    },
     {
       title: { he: 'דוגמה: הודעה שנשלחה מאפליקציית WhatsApp Business (smb_message_echoes)', en: 'Example: a message sent from the WhatsApp Business app (smb_message_echoes)' },
       code: `{

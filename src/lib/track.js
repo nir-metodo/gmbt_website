@@ -27,7 +27,7 @@ const SOURCE_ALIASES = [
   [/^(gemini|gemini[-_]?cli|bard)$/, 'gemini'],
   [/^(copilot|vscode|vs[-_]?code)$/, 'copilot'],
   [/^(windsurf|codeium)$/, 'windsurf'],
-  [/^(replit|lovable|base44)$/, null], // keep the platform name itself
+  [/^(replit|lovable|base44|muse|instinct|poke|town|manus|openclaw|n8n|make|zapier|grok|copilot[-_]?studio)$/, null], // keep the platform name itself
   [/^perplexity$/, 'perplexity'],
   [/^github$/, 'github'],
   [/^npm$/, 'npm'],
@@ -41,6 +41,10 @@ const REFERRER_HOSTS = [
   [/(^|\.)cursor\.com$|(^|\.)cursor\.sh$/, 'cursor'],
   [/(^|\.)gemini\.google\.com$|(^|\.)aistudio\.google\.com$/, 'gemini'],
   [/(^|\.)perplexity\.ai$/, 'perplexity'],
+  [/(^|\.)grok\.com$/, 'grok'],
+  [/(^|\.)manus\.im$/, 'manus'],
+  [/(^|\.)poke\.com$/, 'poke'],
+  [/(^|\.)town\.com$/, 'town'],
   [/(^|\.)copilot\.microsoft\.com$/, 'copilot'],
   [/(^|\.)github\.com$/, 'github'],
   [/(^|\.)npmjs\.com$/, 'npm'],

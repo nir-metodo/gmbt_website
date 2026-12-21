@@ -140,8 +140,8 @@ export const data = {
       {
         title: '\u05d3\u05e8\u05d9\u05e9\u05d5\u05ea',
         bullets: [
-          '????? ??? ?????? ????? ?? ???? ??? ????: ????? ???? ????? ?????? ????? ??? ????? ?????? ??????? (????? ????, ??? ???? ?????). ??????? ?????? <a href="' + SIGNUP + '" style="color:#25D366">??? ?????</a>.',
-          '???? ???????? ?????, ?????? <code>GAMBOT_TOKEN</code> (<code>gmbt_\u2026</code> ???? <strong style="color:#e9edef">?????? ? ????</strong>) ??? ????? ?? ?? ?? ?????.',
+          '\u05e2\u05d3\u05d9\u05d9\u05df \u05d0\u05d9\u05df \u05d7\u05e9\u05d1\u05d5\u05df? \u05d4\u05e8\u05d9\u05e6\u05d5 \u05d0\u05ea \u05d4\u05e9\u05e8\u05ea \u05d1\u05dc\u05d9 \u05d8\u05d5\u05e7\u05df: \u05d4\u05e1\u05d5\u05db\u05df \u05d9\u05d5\u05e6\u05e8 \u05d7\u05e9\u05d1\u05d5\u05df \u05e0\u05d9\u05e1\u05d9\u05d5\u05df \u05d7\u05d9\u05e0\u05dd \u05d5\u05e0\u05d5\u05ea\u05df \u05dc\u05db\u05dd \u05e7\u05d9\u05e9\u05d5\u05e8 \u05dc\u05d7\u05d9\u05d1\u05d5\u05e8 WhatsApp (\u05e9\u05d9\u05e8\u05d5\u05ea \u05e2\u05e6\u05de\u05d9, \u05d1\u05dc\u05d9 \u05e9\u05d9\u05d7\u05ea \u05de\u05db\u05d9\u05e8\u05d4). \u05de\u05e2\u05d3\u05d9\u05e4\u05d9\u05dd \u05d1\u05d3\u05e4\u05d3\u05e4\u05df? <a href="' + SIGNUP + '" style="color:#25D366">\u05e6\u05e8\u05d5 \u05d7\u05e9\u05d1\u05d5\u05df</a>.',
+          '\u05d0\u05d7\u05e8\u05d9 \u05e9\u05d4-WhatsApp \u05de\u05d7\u05d5\u05d1\u05e8, \u05d4\u05d2\u05d3\u05d9\u05e8\u05d5 <code>GAMBOT_TOKEN</code> (<code>gmbt_\u2026</code> \u05de\u05ea\u05d5\u05da <strong style="color:#e9edef">\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u2190 \u05db\u05dc\u05dc\u05d9</strong>) \u05db\u05d3\u05d9 \u05dc\u05e4\u05ea\u05d5\u05d7 \u05d0\u05ea \u05db\u05dc \u05d4\u05db\u05dc\u05d9\u05dd.',
           '\u05d4\u2011Gemini CLI (\u05d0\u05d5 \u05dc\u05e7\u05d5\u05d7 Gemini \u05e9\u05ea\u05d5\u05de\u05da \u05d1\u05e9\u05e8\u05ea\u05d9 MCP) \u05d5\u2011Node.js 18+.',
         ],
       },

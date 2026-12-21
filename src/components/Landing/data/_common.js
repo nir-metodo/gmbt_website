@@ -8,6 +8,8 @@ export const GITHUB = 'https://github.com/gambot-ai/gambot-mcp';
 export const NPM = 'https://www.npmjs.com/package/gambot-mcp';
 export const API_BASE = 'https://api.gambot.co.il/api/v1';
 export const HOSTED_MCP = 'https://mcp.gambot.co.il/mcp';
+/** No-auth hosted endpoint for an agent whose user has no Gambot account yet (account -> Meta link -> status). */
+export const ONBOARDING_MCP = 'https://mcp.gambot.co.il/mcp/onboarding';
 
 export const ctaCreate = { label: 'Create free account →', href: SIGNUP, event: 'create_account_click' };
 export const ctaDocs = { label: 'Read the API docs', href: DOCS, event: 'developer_docs_click' };

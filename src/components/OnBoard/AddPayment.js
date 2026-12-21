@@ -50,6 +50,9 @@ const AddPaymentInner = () => {
   const discountByPercentageSim = parseFloat(queryParams.get("discount_by_percentage_sim")) || 0;
   const urlCurrency = queryParams.get("currency") || "ILS"; // Get currency from URL (default to ILS for backward compatibility)
   const nextChargeDate = queryParams.get("nextChargeDate"); // Next charge date from reminder URL
+  // 🎟️→💳 Trial→paid conversion flow (the trial e-mails / WhatsApp "start paid plan" link carries conversion=1). Echoed to TranzilaWebhookCallback,
+  // which then activates the account and moves the first charge to tomorrow - only after the card is saved. Same as the app copy of this page.
+  const isTrialConversion = queryParams.get("conversion") === "1";
 
   // Bare link (e.g. from the login "trial ended" popup) carries only the organization - no plan/price/cycle.
   // Without them the page shows an empty summary and the card is charged against nothing. Resolve the
@@ -305,6 +308,7 @@ const AddPaymentInner = () => {
       remarks: `Plan: ${plan}, Cycle: ${paymentCycle}`,
       // ✅ Pass organization in remarks instead of myid to avoid showing in form
       organization: organizationName, // Backend will use this
+      trial_conversion: isTrialConversion ? "1" : "0",
       pdesc: `${plan} Plan - ${paymentCycle}`,
       buttonLabel: effectiveLanguage === "he" ? "אימות כרטיס" : "Verify Card",
       // ✅ Tranzila webhook URLs

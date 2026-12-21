@@ -18,6 +18,7 @@ import { trackEvent } from '@/lib/track';
 import TrackedLink from '@/components/Landing/TrackedLink';
 import PageViewTracker from '@/components/Landing/PageViewTracker';
 import { MCP_FAQ_EN, MCP_INSTALL_CMD } from '@/lib/mcpHub';
+import { HOSTED_MCP, ONBOARDING_MCP } from '@/components/Landing/data/_common';
 
 const GREEN = '#25D366';
 const DARK = '#0b141a';
@@ -73,6 +74,9 @@ const CONTENT = {
     copyLabel: 'Copy',
     copiedLabel: 'Copied',
     installHint: 'Run it in any MCP client — no account or token needed to start.',
+    remoteHint: 'Prefer a remote MCP server? Nothing to install — add one of these URLs (Streamable HTTP):',
+    remoteOnboardingLabel: 'New to Gambot — no account yet, no sign-in needed:',
+    remoteHostedLabel: 'Existing account — OAuth or token, full tool set:',
     answersH2: 'The short version',
     answers: [
       {
@@ -160,6 +164,18 @@ const CONTENT = {
       { t: 'WhatsApp API for Replit', d: 'Agent MCP for setup, REST + Secrets in the app.', href: 'https://gambot.co.il/whatsapp-mcp/replit/' },
       { t: 'WhatsApp API for Lovable', d: 'Custom MCP connector + backend function.', href: 'https://gambot.co.il/whatsapp-mcp/lovable/' },
       { t: 'WhatsApp API for Base44', d: 'MCP connection + backend function with secrets.', href: 'https://gambot.co.il/whatsapp-mcp/base44/' },
+      { t: 'WhatsApp MCP for Meta Muse', d: 'Agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
+      { t: 'WhatsApp MCP for Instinct', d: 'Personal agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
+      { t: 'WhatsApp MCP for Poke', d: 'Custom integration by URL, CLI or prefilled link.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
+      { t: 'WhatsApp MCP for Town', d: 'Custom MCP integration over Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },
+      { t: 'WhatsApp MCP for Grok', d: 'App connector, grok mcp add, or the API.', href: 'https://gambot.co.il/whatsapp-mcp/grok/' },
+      { t: 'WhatsApp MCP for Manus', d: 'Connectors \u2192 Add MCP by URL.', href: 'https://gambot.co.il/whatsapp-mcp/manus/' },
+      { t: 'WhatsApp MCP for Perplexity', d: 'Custom remote MCP connector.', href: 'https://gambot.co.il/whatsapp-mcp/perplexity/' },
+      { t: 'WhatsApp MCP for OpenClaw', d: 'One openclaw mcp add command.', href: 'https://gambot.co.il/whatsapp-mcp/openclaw/' },
+      { t: 'WhatsApp MCP for n8n', d: 'MCP Client Tool node or HTTP Request.', href: 'https://gambot.co.il/whatsapp-mcp/n8n/' },
+      { t: 'WhatsApp MCP for Make', d: 'MCP Client app or the HTTP module.', href: 'https://gambot.co.il/whatsapp-mcp/make/' },
+      { t: 'WhatsApp API for Zapier', d: 'Webhooks by Zapier + the REST API.', href: 'https://gambot.co.il/whatsapp-mcp/zapier/' },
+      { t: 'WhatsApp MCP for Copilot Studio', d: 'MCP onboarding wizard on the agent Tools page.', href: 'https://gambot.co.il/whatsapp-mcp/copilot-studio/' },
       { t: 'Gambot Agent Skill', d: 'Teach any compatible agent the whole integration.', href: 'https://gambot.co.il/whatsapp-mcp/agent-skill/' },
       { t: 'WhatsApp Business API explained', d: 'The official API vs the app vs Web automation.', href: 'https://gambot.co.il/whatsapp-business-api/' },
       { t: 'WhatsApp Cloud API explained', d: 'Building blocks and where Gambot fits.', href: 'https://gambot.co.il/whatsapp-cloud-api/' },
@@ -192,6 +208,9 @@ const CONTENT = {
     copyLabel: 'העתק',
     copiedLabel: 'הועתק',
     installHint: 'הריצו בכל לקוח MCP — אין צורך בחשבון או בטוקן כדי להתחיל.',
+    remoteHint: 'מעדיפים שרת MCP מרוחק? אין מה להתקין — הוסיפו אחת מהכתובות (Streamable HTTP):',
+    remoteOnboardingLabel: 'חדשים בגמבוט — עדיין אין חשבון, בלי התחברות:',
+    remoteHostedLabel: 'חשבון קיים — OAuth או טוקן, כל הכלים:',
     answersH2: 'בקצרה',
     answers: [
       {
@@ -272,6 +291,18 @@ const CONTENT = {
       { t: 'WhatsApp MCP ל־Claude', d: 'Claude Desktop (npx) או מחבר מרוחק.', href: 'https://gambot.co.il/whatsapp-mcp/claude/' },
       { t: 'WhatsApp MCP ל־Cursor', d: 'התקנה בלחיצה אחת או .cursor/mcp.json.', href: 'https://gambot.co.il/whatsapp-mcp/cursor/' },
       { t: 'WhatsApp MCP ל־Gemini', d: 'רישום בהגדרות ה־Gemini CLI.', href: 'https://gambot.co.il/whatsapp-mcp/gemini/' },
+      { t: 'WhatsApp MCP ל־Meta Muse', d: 'הסוכן מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
+      { t: 'WhatsApp MCP ל־Instinct', d: 'הסוכן האישי מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
+      { t: 'WhatsApp MCP ל־Poke', d: 'אינטגרציה מותאמת לפי כתובת, CLI או קישור ממולא.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
+      { t: 'WhatsApp MCP ל־Town', d: 'אינטגרציית MCP מותאמת ב־Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },
+      { t: 'WhatsApp MCP ל־Grok', d: 'מחבר באפליקציה, grok mcp add או ה־API.', href: 'https://gambot.co.il/whatsapp-mcp/grok/' },
+      { t: 'WhatsApp MCP ל־Manus', d: 'Connectors ← Add MCP by URL.', href: 'https://gambot.co.il/whatsapp-mcp/manus/' },
+      { t: 'WhatsApp MCP ל־Perplexity', d: 'מחבר MCP מרוחק מותאם.', href: 'https://gambot.co.il/whatsapp-mcp/perplexity/' },
+      { t: 'WhatsApp MCP ל־OpenClaw', d: 'פקודת openclaw mcp add אחת.', href: 'https://gambot.co.il/whatsapp-mcp/openclaw/' },
+      { t: 'WhatsApp MCP ל־n8n', d: 'צומת MCP Client Tool או HTTP Request.', href: 'https://gambot.co.il/whatsapp-mcp/n8n/' },
+      { t: 'WhatsApp MCP ל־Make', d: 'אפליקציית MCP Client או מודול HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/make/' },
+      { t: 'WhatsApp API ל־Zapier', d: 'Webhooks by Zapier + ה־REST API.', href: 'https://gambot.co.il/whatsapp-mcp/zapier/' },
+      { t: 'WhatsApp MCP ל־Copilot Studio', d: 'אשף ה־MCP בדף Tools של הסוכן.', href: 'https://gambot.co.il/whatsapp-mcp/copilot-studio/' },
       { t: 'WhatsApp API לסוכני AI', d: 'שליחה, קבלה, תזמון, אוטומציה וניתוח.', href: 'https://gambot.co.il/whatsapp-api-for-ai-agents/' },
       { t: 'WhatsApp API למפתחים', d: 'REST API על ה־WhatsApp Business API הרשמי.', href: 'https://gambot.co.il/whatsapp-api-for-developers/' },
       { t: 'MCP מול WhatsApp Web', d: 'Business API מול אוטומציית Web, בהשוואה.', href: 'https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/' },
@@ -294,12 +325,12 @@ const CONTENT = {
   },
 };
 
-function InstallCommand({ location, copyLabel, copiedLabel }) {
+function InstallCommand({ location, copyLabel, copiedLabel, command = MCP_INSTALL_CMD, small = false }) {
   const [copied, setCopied] = useState(false);
   const onCopy = async () => {
     trackEvent('mcp_install_copy', { location });
     try {
-      await navigator.clipboard.writeText(MCP_INSTALL_CMD);
+      await navigator.clipboard.writeText(command);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
@@ -307,9 +338,9 @@ function InstallCommand({ location, copyLabel, copiedLabel }) {
     }
   };
   return (
-    <div className="wm-cmd" dir="ltr">
-      <code>{MCP_INSTALL_CMD}</code>
-      <button type="button" onClick={onCopy} aria-label={`${copyLabel} ${MCP_INSTALL_CMD}`}>
+    <div className={small ? 'wm-cmd wm-cmd-sm' : 'wm-cmd'} dir="ltr">
+      <code>{command}</code>
+      <button type="button" onClick={onCopy} aria-label={`${copyLabel} ${command}`}>
         {copied ? copiedLabel : copyLabel}
       </button>
     </div>
@@ -344,7 +375,10 @@ export default function WhatsAppMcpContent() {
         .wm-table { width:100%; border-collapse:collapse; background:${CARD}; border:1px solid ${BORDER}; border-radius:14px; overflow:hidden; }
         .wm-table th { color:${MUTED}; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
         .wm-scroll { overflow-x:auto; }
-        @media (max-width:600px){ .wm-h1{ font-size:32px !important; } .wm-h2{ font-size:24px !important; } .wm-cmd{ font-size:16px; } }
+        .wm-cmd.wm-cmd-sm { font-size:15px; border-color:${BORDER}; }
+        .wm-remote { margin-top:26px; display:grid; gap:10px; justify-items:center; }
+        .wm-remote small { color:${MUTED}; font-size:13.5px; }
+        @media (max-width:600px){ .wm-h1{ font-size:32px !important; } .wm-h2{ font-size:24px !important; } .wm-cmd{ font-size:16px; } .wm-cmd.wm-cmd-sm{ font-size:13px; } }
       `}</style>
 
       {/* Hero: positioning + the four answers' headline + primary CTA + the install command */}
@@ -365,6 +399,14 @@ export default function WhatsAppMcpContent() {
           <div style={{ marginTop: 28 }}>
             <InstallCommand location="hero" copyLabel={c.copyLabel} copiedLabel={c.copiedLabel} />
             <div style={{ color: MUTED, fontSize: 14, marginTop: 10 }}>{c.installHint}</div>
+          </div>
+          {/* Hosted (remote) MCP endpoints: onboarding (no auth) for new users, main endpoint for existing accounts. */}
+          <div className="wm-remote">
+            <div style={{ color: MUTED, fontSize: 14 }}>{c.remoteHint}</div>
+            <small>{c.remoteOnboardingLabel}</small>
+            <InstallCommand location="hero_remote_onboarding" command={ONBOARDING_MCP} small copyLabel={c.copyLabel} copiedLabel={c.copiedLabel} />
+            <small>{c.remoteHostedLabel}</small>
+            <InstallCommand location="hero_remote_hosted" command={HOSTED_MCP} small copyLabel={c.copyLabel} copiedLabel={c.copiedLabel} />
           </div>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginTop: 26 }}>
             <TrackedLink className="wm-btn" href="#connect" event="mcp_connect_agent_click" eventParams={{ location: 'hero' }} style={{ background: GREEN, color: '#04220f' }}>{c.heroPrimary}</TrackedLink>

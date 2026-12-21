@@ -54,6 +54,9 @@ const POST_CARDS = {
   52: { gradient: 'linear-gradient(135deg,#0f766e,#0d9488)', icon: '📲', labelHe: 'הפניית שיחות למרכזייה', labelEn: 'Call Forwarding to the PBX' },
   53: { gradient: 'linear-gradient(135deg,#1d4ed8,#4338ca)', icon: '📞', labelHe: 'חיוג מהאפליקציה', labelEn: 'Dialing from the App' },
   54: { gradient: 'linear-gradient(135deg,#0e7490,#1e3a8a)', icon: '☎️', labelHe: 'מרכזייה וירטואלית', labelEn: 'Virtual PBX' },
+  // AI agents + WhatsApp MCP
+  56: { gradient: 'linear-gradient(135deg,#075E54,#128C7E)', icon: '🤖', labelHe: 'Meta Muse + וואטסאפ', labelEn: 'Meta Muse + WhatsApp' },
+  57: { gradient: 'linear-gradient(135deg,#4f46e5,#0891b2)', icon: '🔌', labelHe: 'וואטסאפ לכל סוכן AI', labelEn: 'WhatsApp for Every AI Agent' },
 };
 const FALLBACK_CARD = { gradient: 'linear-gradient(135deg,#1565C0,#0288D1)', icon: '💬', labelHe: 'WhatsApp', labelEn: 'WhatsApp' };
 

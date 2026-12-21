@@ -15,7 +15,8 @@ import styles from '@/components/Compliance/Compliance.module.css';
 // rewritten to /{org}/form/{id}/{token} and /{org}/esignature/{id}/{token}.
 // The embeddable chat-widget iframe (/wabaChatWidgetIframe) is bare too: it is loaded inside customers'
 // sites, so it must never render our navbar/footer, cookie banner or accessibility button.
-const BARE_ROUTE = /(?:^|\/)(form|esig|esignature|wabaChatWidgetIframe)(?:\/|$)/i;
+// /connection-help and /work-session (the paid personal-session booking pages) bring their own header and are a focused two-step flow.
+const BARE_ROUTE = /(?:^|\/)(form|esig|esignature|wabaChatWidgetIframe|connection-help|work-session)(?:\/|$)/i;
 
 export default function SiteChrome({ children }) {
   const pathname = usePathname() || '';
