@@ -8,18 +8,20 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import './ConnectionHelp.css';
 
 // A paid one-to-one session with the Gambot team - two pages, one flow (the `variant` prop):
-//   connect : "connection and initial setup"            gambot.co.il/connection-help/<org>   (product `connect`, 60 min)
-//   session : "a working session with the team" - for an account that has not built a bot / sent a broadcast yet:
-//             one hour or two hours (recommended), the visitor picks the package         gambot.co.il/work-session/<org>   (products `work1` / `work2`)
+//   connect : for an account that has not connected its Facebook / WhatsApp yet: personal help with the connection, the settings and a proper start
+//             (a bot, a walkthrough of broadcasts, chats and the CRM). One hour or two hours (recommended), the visitor picks the package
+//             gambot.co.il/connection-help/<org>   (products `connect` / `connect2`)
+//   session : for an account that IS connected but does not work in the system (no bot, no broadcast): the same offer with its own wording
+//             gambot.co.il/work-session/<org>   (products `work1` / `work2`)
 // Step 1: pick a day and time (Sun-Thu 10:00-17:00 Israel time - the backend returns only the FREE slots for the product, read from the team calendar).
 // Step 2: details + payment (hosted payment page in an iframe). A booking is confirmed by the payment provider's callback on the server;
 // this page only shows what the server reports (polling /status). The price and the length always come from the server.
-// Link: gambot.co.il/<connection-help|work-session>/<org>?name=&phone=&email=
+// Link: gambot.co.il/<connection-help|work-session>/<org>?name=&phone=&email=&lang=he|en
 const API = (process.env.NEXT_PUBLIC_CONNECT_HELP_API || 'https://gambot.azurewebsites.net').replace(/\/$/, '');
 const BASE = `${API}/api/public/connect-help`;
 const SUPPORT_EMAIL = 'info@gambot.co.il';
 const VARIANTS = {
-  connect: { path: 'connection-help', storeKey: 'gambot_connect_help_booking_v1', products: ['connect'], defaultProduct: 'connect' },
+  connect: { path: 'connection-help', storeKey: 'gambot_connect_help_booking_v1', products: ['connect', 'connect2'], defaultProduct: 'connect2' },
   session: { path: 'work-session', storeKey: 'gambot_work_session_booking_v1', products: ['work1', 'work2'], defaultProduct: 'work2' },
 };
 
@@ -27,15 +29,22 @@ const VARIANTS = {
 const V = {
   he: {
     connect: {
-      title: 'ליווי אישי: חיבור והגדרות ראשוניות',
-      subtitle: 'פגישה אישית עם צוות גמבוט. נחבר יחד את החשבון העסקי שלכם לוואטסאפ ונבצע את ההגדרות הראשוניות, צעד אחר צעד, כדי שתוכלו להתחיל לעבוד.',
-      perks: ['פגישת וידאו אישית של {min} דקות', 'נעבור יחד על כל שלב בחיבור ועל ההגדרות הראשוניות, עד שהכול מוכן לעבודה', 'מקבלים אישור והזמנה ליומן במייל'],
-      sumSession: 'ליווי אישי: חיבור והגדרות ראשוניות',
+      title: 'ליווי אישי: מחיבור ועד שהמערכת עובדת בשבילכם',
+      subtitle: 'עוד לא חיברתם את החשבון לפייסבוק? בואו נעשה את זה יחד, ונעזור לכם להתחיל לעבוד נכון מהיום הראשון.',
+      perks: ['פגישת וידאו אישית עם איש צוות של גמבוט', 'חיבור החשבון והגדרות ראשוניות, ובהמשך הפגישה: בניית בוט והדרכה על הדיוורים, הצ׳אטים וה-CRM', 'שעה אחת או שעתיים, לבחירתכם. מקבלים אישור והזמנה ליומן במייל'],
+      sumSession: 'ליווי אישי: חיבור, הגדרות והתחלה ({dur})',
+      pkgTitle: 'כמה זמן אתם צריכים?',
+      pkgs: {
+        connect: { name: 'שעה אחת', desc: 'חיבור והגדרות ראשוניות, ובדרך כלל גם התחלה של בוט' },
+        connect2: { name: 'שעתיים', desc: 'חיבור והגדרות, בניית בוט והדרכה על הדיוורים, הצ׳אטים וה-CRM' },
+      },
+      pkgSave: 'חיסכון של ₪{save} לעומת שתי שעות בנפרד',
+      recommended: 'מומלץ',
     },
     session: {
       title: 'שעת עבודה אישית עם צוות גמבוט',
-      subtitle: 'עוד לא התחלתם לעבוד עם הבוט או הדיוור? בואו נשב יחד. נבנה איתכם בוט, נעשה הדרכה על המערכת, או נטפל במה שחשוב לכם.',
-      perks: ['פגישת וידאו אישית עם איש צוות של גמבוט', 'אתם בוחרים על מה עובדים: בניית בוט, הגדרת דיוור, הדרכה או כל דבר אחר', 'שעה אחת או שעתיים, לבחירתכם. מקבלים אישור והזמנה ליומן במייל'],
+      subtitle: 'החשבון כבר מחובר, אבל עוד לא התחלתם לעבוד עם המערכת? בואו נשב יחד ונעזור לכם להתחיל לעבוד כמו שצריך.',
+      perks: ['פגישת וידאו אישית עם איש צוות של גמבוט', 'אתם בוחרים על מה עובדים: בניית בוט, הגדרת דיוור, הדרכה על הצ׳אטים וה-CRM או כל דבר אחר', 'שעה אחת או שעתיים, לבחירתכם. מקבלים אישור והזמנה ליומן במייל'],
       sumSession: 'עבודה אישית עם צוות גמבוט ({dur})',
       pkgTitle: 'כמה זמן אתם צריכים?',
       pkgs: {
@@ -48,15 +57,22 @@ const V = {
   },
   en: {
     connect: {
-      title: 'Personal help: connection and initial setup',
-      subtitle: 'A one-to-one session with the Gambot team. We will connect your business account to WhatsApp and do the initial setup together, step by step, so you can start working.',
-      perks: ['A personal {min}-minute video session', 'We go through every step of the connection and the initial setup until everything is ready to work', 'You get a confirmation and a calendar invitation by e-mail'],
-      sumSession: 'Personal help: connection and initial setup',
+      title: 'Personal help: from the connection to a system that works for you',
+      subtitle: 'Have not connected your account to Facebook yet? Let us do it together, and help you start working the right way from day one.',
+      perks: ['A personal video session with a member of the Gambot team', 'Connecting the account and the initial settings, and later in the session: building a bot and a walkthrough of broadcasts, chats and the CRM', 'One hour or two hours, your choice. You get a confirmation and a calendar invitation by e-mail'],
+      sumSession: 'Personal help: connection, settings and a good start ({dur})',
+      pkgTitle: 'How much time do you need?',
+      pkgs: {
+        connect: { name: 'One hour', desc: 'The connection and the initial settings, and usually the start of a bot too' },
+        connect2: { name: 'Two hours', desc: 'The connection and settings, building a bot and a walkthrough of broadcasts, chats and the CRM' },
+      },
+      pkgSave: 'Save ₪{save} compared with two separate hours',
+      recommended: 'Recommended',
     },
     session: {
       title: 'A personal working session with the Gambot team',
-      subtitle: 'Have not started with the bot or broadcasts yet? Let us sit down together. We can build a bot with you, walk you through the system, or work on whatever matters to you.',
-      perks: ['A personal video session with a member of the Gambot team', 'You choose what we work on: building a bot, setting up a broadcast, a walkthrough, or anything else', 'One hour or two hours, your choice. You get a confirmation and a calendar invitation by e-mail'],
+      subtitle: 'Your account is connected, but you have not started working in the system yet? Let us sit down together and help you start working properly.',
+      perks: ['A personal video session with a member of the Gambot team', 'You choose what we work on: building a bot, setting up a broadcast, a walkthrough of chats and the CRM, or anything else', 'One hour or two hours, your choice. You get a confirmation and a calendar invitation by e-mail'],
       sumSession: 'Personal work with the Gambot team ({dur})',
       pkgTitle: 'How much time do you need?',
       pkgs: {
@@ -207,7 +223,7 @@ export default function ConnectionHelp({ variant = 'connect' }) {
   const dir = lang === 'en' ? 'ltr' : 'rtl';
 
   const [org, setOrg] = useState('');
-  const [product, setProduct] = useState(vc.defaultProduct);   // connect | work1 | work2 (the server decides the length and the price)
+  const [product, setProduct] = useState(vc.defaultProduct);   // connect | connect2 | work1 | work2 (the server decides the length and the price)
   const [data, setData] = useState(null);            // { product, slots, pricing, slotMinutes, products }
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -276,6 +292,9 @@ export default function ConnectionHelp({ variant = 'connect' }) {
     const qs = new URLSearchParams(window.location.search);
     const fromPath = i >= 0 && parts[i + 1] ? decodeURIComponent(parts[i + 1]) : '';
     setOrg((fromPath || qs.get('org') || '').trim());
+    // the link of an English message / e-mail opens the page in English (the visitor can still switch with the button)
+    const wantedLang = (qs.get('lang') || '').toLowerCase();
+    if (wantedLang === 'en' || wantedLang === 'he') setCurrentLanguage(wantedLang);
     setForm({ name: (qs.get('name') || '').slice(0, 80), phone: (qs.get('phone') || '').slice(0, 30), email: (qs.get('email') || '').slice(0, 200) });
 
     // an open booking decides the package (its length and price are what the payment step shows)
@@ -344,10 +363,12 @@ export default function ConnectionHelp({ variant = 'connect' }) {
   const minutes = data?.slotMinutes || 60;
   const pricing = data?.pricing;
   const durText = t.durs[minutes] || fill(t.durs.other, { n: minutes });
-  // the packages of the work-session page, with the length and the price the server reports
-  const packages = isSession ? vc.products.map((id) => (data?.products || []).find((p) => p.id === id)).filter(Boolean) : [];
+  // the packages of the page (one hour / two hours), with the length and the price the server reports
+  const oneHourId = vc.products[0];
+  const twoHoursId = vc.products[1];
+  const packages = vc.products.map((id) => (data?.products || []).find((p) => p.id === id)).filter(Boolean);
   const priceOf = (id) => packages.find((p) => p.id === id)?.pricing?.beforeVat;
-  const saving = priceOf('work1') && priceOf('work2') ? Math.round(2 * priceOf('work1') - priceOf('work2')) : 0;
+  const saving = priceOf(oneHourId) && priceOf(twoHoursId) ? Math.round(2 * priceOf(oneHourId) - priceOf(twoHoursId)) : 0;
   const remaining = booking ? Math.max(0, Math.floor((new Date(booking.holdExpiresAt).getTime() - now) / 1000)) : 0;
   const timeLeft = `${pad(Math.floor(remaining / 60))}:${pad(remaining % 60)}`;
   const slotDate = slot ? splitKey(slot) : null;
@@ -363,7 +384,7 @@ export default function ConnectionHelp({ variant = 'connect' }) {
     loadSlots(); scrollTop();
   };
 
-  // work-session page: the visitor picks the one-hour or the two-hour package; the free times are those of that length
+  // the visitor picks the one-hour or the two-hour package; the free times are those of that length
   const choosePackage = (id) => {
     if (id === product || loading) return;
     setProduct(id); setSlot(''); setNotice('');
@@ -423,13 +444,6 @@ export default function ConnectionHelp({ variant = 'connect' }) {
           <ul className="ch-perks">
             {v.perks.map((p) => (<li key={p}><FaCircleCheck aria-hidden="true" /><span>{fill(p, { min: minutes })}</span></li>))}
           </ul>
-          {/* the connection page has one price; the work-session page shows the price of each package in the packages below */}
-          {!isSession && pricing && step !== 'done' && (
-            <div className="ch-price" aria-label={`${t.sumTotal}: ${money(pricing.total)}`}>
-              <span className="ch-price-main"><bdi dir="ltr">₪{money(pricing.beforeVat)}</bdi></span>
-              <span className="ch-price-vat">{lang === 'en' ? '+ VAT' : '+ מע״מ'}</span>
-            </div>
-          )}
         </section>
 
         {step !== 'done' && (
@@ -448,7 +462,7 @@ export default function ConnectionHelp({ variant = 'connect' }) {
         {/* ── STEP 1: choose a time ── */}
         {step === 'slots' && (
           <section className="ch-card" aria-labelledby="ch-s1">
-            {isSession && packages.length > 0 && (
+            {packages.length > 0 && (
               <div className="ch-pkgs" role="radiogroup" aria-label={v.pkgTitle}>
                 <h2 className="ch-pkgs-title">{v.pkgTitle}</h2>
                 <div className="ch-pkg-list">
@@ -457,15 +471,15 @@ export default function ConnectionHelp({ variant = 'connect' }) {
                     const on = p.id === product;
                     return (
                       <button key={p.id} type="button" role="radio" aria-checked={on} disabled={loading && !on}
-                        className={`ch-pkg${on ? ' is-on' : ''}${p.id === 'work2' ? ' is-rec' : ''}`} onClick={() => choosePackage(p.id)}>
-                        {p.id === 'work2' && <span className="ch-pkg-badge">{v.recommended}</span>}
+                        className={`ch-pkg${on ? ' is-on' : ''}${p.id === twoHoursId ? ' is-rec' : ''}`} onClick={() => choosePackage(p.id)}>
+                        {p.id === twoHoursId && <span className="ch-pkg-badge">{v.recommended}</span>}
                         <span className="ch-pkg-name">{info.name}</span>
                         <span className="ch-pkg-price">
                           <bdi dir="ltr">₪{money(p.pricing.beforeVat)}</bdi>
                           <small>{lang === 'en' ? '+ VAT' : '+ מע״מ'}</small>
                         </span>
                         <span className="ch-pkg-desc">{info.desc}</span>
-                        {p.id === 'work2' && saving > 0 && <span className="ch-pkg-save">{fill(v.pkgSave, { save: saving })}</span>}
+                        {p.id === twoHoursId && saving > 0 && <span className="ch-pkg-save">{fill(v.pkgSave, { save: saving })}</span>}
                       </button>
                     );
                   })}

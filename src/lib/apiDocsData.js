@@ -2697,7 +2697,7 @@ export const API_SECTIONS = [
   {
     id: 'invoices',
     title: { he: 'חשבוניות', en: 'Invoices' },
-    description: { he: 'יצירה, הצגה, שליפה, עדכון והפקה (issue) של חשבוניות.', en: 'Create, list, fetch, update and issue invoices.' },
+    description: { he: 'יצירה, הצגה, שליפה, עדכון והפקה (issue) של חשבוניות, והגדרות החשבוניות של הארגון (מסמך, מספור, אוטומציה).', en: 'Create, list, fetch, update and issue invoices, and the organization\'s invoice settings (document, numbering, automation).' },
     endpoints: [
       {
         method: 'GET', path: '/invoices', scope: 'invoices:read',
@@ -2754,6 +2754,70 @@ export const API_SECTIONS = [
         request: null,
         curl: curl('POST', '/invoices/INVOICE_ID/issue', null),
         response: `{ "success": true, "message": "Invoice issued", "data": { "documentNumber": "2026-0001" } }`,
+      },
+      {
+        method: 'GET', path: '/invoices/settings', scope: 'invoices:read',
+        summary: {
+          he: 'כל הגדרות החשבוניות של הארגון (הגדרות &gt; חשבוניות): <strong>מסמך</strong> (שם עסק, ח.פ, כתובת, לוגו, צבע, תבנית, חתימה, כותרת תחתונה, פרטי בנק, מע"מ, תנאים והערות ברירת מחדל), <strong>מספור</strong> לכל סוג מסמך (מה יהיה המספר הבא), <strong>עותקים פנימיים</strong>, רואה חשבון ודוח חודשי — יחד עם <strong>מוכנות</strong> (<code>readiness</code>: האם אפשר להפיק, חיבור לרשות המסים, אזהרות) ו<strong>האוטומציה האפקטיבית</strong> (<code>automation</code>: מה קורה בהפקה, אילו מקורות מפיקים מסמכים אוטומטית, מה פועל ומה רק נשמר). שדות הקריאה הישנים נשמרו. סף מספר ההקצאה קבוע בחוק ומחושב ע"י המערכת.',
+          en: 'All the invoice settings of the organization (Settings &gt; Invoices): the <strong>document</strong> (business name, tax id, address, logo, color, template, signature, footer, bank details, VAT, default terms / notes), <strong>numbering</strong> per document type (what the next number will be), <strong>internal copies</strong>, accountant and monthly report - together with <strong>readiness</strong> (<code>readiness</code>: can it issue, Tax Authority connection, warnings) and the <strong>effective automation</strong> (<code>automation</code>: what happens on issue, which sources issue documents automatically, what is active and what is only stored). The older read fields are kept. The allocation-number threshold is fixed by law and computed by the system.',
+        },
+        params: [
+          { name: 'includeImages', in: 'query', type: 'boolean', required: false, desc: { he: 'true = להחזיר גם את הלוגו והחתימה עצמם (data URL, עשויים להיות גדולים). ברירת מחדל false.', en: 'true = also return the logo and the signature images themselves (data URLs, can be large). Default false.' } },
+        ],
+        request: null,
+        curl: `curl "${API_BASE}/invoices/settings" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
+        response: `{
+  "success": true,
+  "data": {
+    "saved": true,
+    "businessDetailsConfigured": true, "companyName": "חברה בע\\"מ", "taxId": "515000000", "vatRate": 18,
+    "allocationThreshold": 5000, "taxAuthorityConnected": true,
+    "nextDocumentNumbers": { "tax_invoice": "INV-00057", "receipt": "REC-00008", "...": "..." },
+    "settings": { "template": "classic", "primaryColor": "#2e6155", "logoSet": true, "signatureSet": false, "showSignature": true, "orgContactEmail": "boss@acme.co", "docCopyEmails": [], "monthlyReportEnabled": false, "...": "..." },
+    "numbering": { "docTypes": [ { "docType": "tax_invoice", "prefix": "INV", "digits": 5, "next": 57, "nextNumber": "INV-00057", "source": "saved" }, "..." ] },
+    "readiness": { "canIssueDocuments": true, "canIssueAllocationRequiredDocuments": true, "blocking": [], "recommended": [], "warnings": [] },
+    "automation": { "internalCopies": { "enabled": true, "recipients": [ "boss@acme.co" ] }, "autoIssueSources": { "fromQuoteStage": { "stages": [ { "quoteStageId": "paid", "docType": "combined", "enabled": true, "source": "default" } ] }, "...": "..." }, "monthlyReport": { "...": "..." }, "crmLinks": [ "..." ] }
+  }
+}`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_get_invoice_settings({})` },
+        ],
+      },
+      {
+        method: 'PATCH', path: '/invoices/settings', scope: 'invoices:write',
+        summary: {
+          he: 'עדכון <strong>חלקי</strong> של הגדרות החשבוניות: רק מה ששלחתם משתנה, כל שאר השדות במסמך נשארים. בדיקת תקינות קפדנית — שדה לא מוכר, מייל/צבע/תבנית שגויים או לוגו גדול מדי נדחים עם 400 ושום דבר לא נשמר. לוגו וחתימה: כתובת https ציבורית של תמונה (PNG / JPEG / GIF / WEBP, עד 400KB) או data URL, או מחרוזת ריקה להסרה. מספור: <code>counters</code> לפי סוג מסמך ({ prefix?, digits?, next? }); <strong>הורדת המספר הבא</strong> (שימוש חוזר במספרים) נדחית אלא אם נשלח <code>confirmLowerNumbering: true</code>. לא ניתן לשנות: החיבור לרשות המסים, סף מספר ההקצאה (קבוע בחוק) והקטלוג. מקבל גם PUT ו-POST.',
+          en: '<strong>Partial</strong> update of the invoice settings: only what you send changes, every other field of the document stays. Strict validation - an unknown field, a bad e-mail / color / template or an oversized logo is rejected with 400 and nothing is saved. Logo and signature: a public https image URL (PNG / JPEG / GIF / WEBP, max 400 KB) or a data URL, or an empty string to remove. Numbering: <code>counters</code> per document type ({ prefix?, digits?, next? }); <strong>lowering the next number</strong> (re-using numbers) is rejected unless <code>confirmLowerNumbering: true</code> is sent. Not editable: the Tax Authority connection, the allocation threshold (fixed by law) and the catalog. PUT and POST are also accepted.',
+        },
+        params: [
+          { name: 'companyName / taxId / companyAddress / companyPhone / companyEmail', in: 'body', type: 'string', required: false, desc: { he: 'פרטי העסק המודפסים על המסמך.', en: 'Business details printed on the document.' } },
+          { name: 'logo / signature', in: 'body', type: 'string', required: false, desc: { he: 'כתובת https של תמונה ציבורית או data URL (עד 400KB), או "" להסרה.', en: 'Public https image URL or a data URL (max 400 KB), or "" to remove.' } },
+          { name: 'template / primaryColor / slogan / signatureName / showSignature / footerText', in: 'body', type: 'mixed', required: false, desc: { he: 'עיצוב המסמך. template: classic | modern | minimal.', en: 'Document design. template: classic | modern | minimal.' } },
+          { name: 'bankName / bankBranch / bankAccount / bankAccountHolder', in: 'body', type: 'string', required: false, desc: { he: 'פרטי בנק להעברה.', en: 'Bank transfer details.' } },
+          { name: 'vatRate / defaultTerms / defaultNotes', in: 'body', type: 'number / string', required: false, desc: { he: 'מע"מ (0-100) ותנאים/הערות ברירת מחדל.', en: 'VAT (0-100) and default terms / notes.' } },
+          { name: 'counters', in: 'body', type: 'object', required: false, desc: { he: 'מספור לפי סוג מסמך: { "tax_invoice": { "prefix": "INV", "digits": 5, "next": 120 } }. קידומת 1-6 תווים A-Z/0-9, ספרות 1-8.', en: 'Numbering per document type: { "tax_invoice": { "prefix": "INV", "digits": 5, "next": 120 } }. Prefix 1-6 chars A-Z/0-9, digits 1-8.' } },
+          { name: 'confirmLowerNumbering', in: 'body', type: 'boolean', required: false, desc: { he: 'נדרש כדי להוריד מספר הבא של מסמך (שימוש חוזר במספרים).', en: 'Required to lower a next document number (re-using numbers).' } },
+          { name: 'orgContactName / orgContactEmail / docCopyEmails', in: 'body', type: 'string / string[]', required: false, desc: { he: 'נמענים שמקבלים עותק פנימי של כל מסמך (הלקוח לא רואה אותם).', en: 'Recipients of an internal copy of every document (the customer never sees them).' } },
+          { name: 'accountantName / accountantEmail', in: 'body', type: 'string', required: false, desc: { he: 'רואה החשבון (מקבל את הדוח החודשי).', en: 'The accountant (receives the monthly report).' } },
+          { name: 'monthlyReportEnabled / monthlyReportDocTypes / monthlyReportExtraEmails', in: 'body', type: 'boolean / string[]', required: false, desc: { he: 'הדוח החודשי האוטומטי (נשלח ב-26 לחודש).', en: 'The automatic monthly report (sent on the 26th).' } },
+        ],
+        request: `{
+  "companyName": "חברה בע\\"מ",
+  "taxId": "515000000",
+  "logo": "https://example.com/logo.png",
+  "template": "modern",
+  "counters": { "credit_invoice": { "prefix": "CRI", "digits": 5, "next": 1 } },
+  "docCopyEmails": [ "books@example.com" ]
+}`,
+        curl: curl('PATCH', '/invoices/settings', `{ "template": "modern", "docCopyEmails": ["books@example.com"] }`),
+        response: `{ "success": true, "message": "Invoice settings updated", "data": { "changed": [ "docCopyEmails", "template" ], "warnings": [], "settings": { "saved": true, "settings": { ... }, "numbering": { ... }, "readiness": { ... }, "automation": { ... } } } }`,
+        examples: [
+          {
+            label: { he: 'הורדת מספר ללא אישור — 400', en: 'Lowering a number without confirmation - 400' },
+            code: `{ "success": false, "error": "invalid_field", "message": "Lowering the next tax_invoice number from 57 to 10 would re-use numbers that were already issued - Israeli tax documents must be numbered sequentially without repeats. If you are sure ..., send confirmLowerNumbering=true as well.", "data": { "field": "counters.tax_invoice.next" } }`,
+          },
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_update_invoice_settings({ template: "modern", docCopyEmails: ["books@example.com"], counters: { credit_invoice: { prefix: "CRI", digits: 5, next: 1 } } })` },
+        ],
       },
     ],
   },

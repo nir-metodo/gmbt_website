@@ -38,9 +38,6 @@
 .ch-perks { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .ch-perks li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.45; }
 .ch-perks svg { flex: 0 0 auto; margin-top: 2px; color: var(--ch-brand); }
-.ch-price { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 16px; padding: 8px 16px; border-radius: 14px; background: var(--ch-brand-soft); color: var(--ch-brand-dark); }
-.ch-price-main { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
-.ch-price-vat { font-size: 14px; font-weight: 700; }
 
 /* ── Steps ─────────────────────────────────────────────────────────────── */
 .ch-steps { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; padding: 0 4px; }
