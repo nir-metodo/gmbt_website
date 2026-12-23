@@ -7,6 +7,7 @@ import "./AddPayment.css";
 import { IoIosCheckmarkCircleOutline } from "react-icons/io";
 import { MdOutlinePayment } from "react-icons/md";
 import LoadingOverlay from './LoadingOverlay'; // Adjust the path if needed
+import { newPlanOfferRef, rememberPlanOfferSession } from './planOffer';
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from '@/contexts/LanguageContext'; // Import language context
 
@@ -285,8 +286,8 @@ const AddPaymentInner = () => {
   const handleModalOpen = () => setShowModal(true);
   */
   
-  // ✅ Build Tranzila iframe URL
-  const buildTranzilaIframeUrl = () => {
+  // ✅ Build Tranzila iframe URL (offerRef = this card session's plan-offer reference, see handleShowIframe)
+  const buildTranzilaIframeUrl = (offerRef) => {
     const terminalName = "gambot1"; // Your Tranzila terminal name
     //const terminalName = "fxpgambot"; // OLD terminal 
     const baseUrl = `https://direct.tranzila.com/${terminalName}/iframenew.php`;
@@ -309,6 +310,8 @@ const AddPaymentInner = () => {
       // ✅ Pass organization in remarks instead of myid to avoid showing in form
       organization: organizationName, // Backend will use this
       trial_conversion: isTrialConversion ? "1" : "0",
+      // 🆙 Echoed to TranzilaWebhookCallback: tells the server this card session completed, so the thank-you page can offer a better-fitting plan (planOffer.js)
+      ...(offerRef ? { offerref: offerRef } : {}),
       pdesc: `${plan} Plan - ${paymentCycle}`,
       buttonLabel: effectiveLanguage === "he" ? "אימות כרטיס" : "Verify Card",
       // ✅ Tranzila webhook URLs
@@ -322,7 +325,10 @@ const AddPaymentInner = () => {
 
   // ✅ NEW: Handle opening iframe
   const handleShowIframe = () => {
-    const url = buildTranzilaIframeUrl();
+    // 🆙 One random reference per card session: Tranzila echoes it to our webhook (offerref) and the thank-you page asks the server for the plan offer with it (planOffer.js).
+    const offerRef = newPlanOfferRef();
+    if (offerRef) rememberPlanOfferSession({ organization: organizationName, ref: offerRef, currency: urlCurrency });
+    const url = buildTranzilaIframeUrl(offerRef);
     setIframeUrl(url);
     setShowIframe(true);
   };

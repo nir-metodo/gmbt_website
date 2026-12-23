@@ -85,7 +85,7 @@ const LoginErrorModal = ({ isOpen, onClose, errorType, organizationName, email }
 
   const config = errorConfigs[errorType] || errorConfigs.general_error;
   const whatsappNumber = '+972 3-376-8997';
-  const whatsappLink = `https://wa.me/972337368997`;
+  const whatsappLink = `https://wa.me/97233768997`;
 
   return (
     <div className="login-error-modal-overlay" onClick={onClose}>

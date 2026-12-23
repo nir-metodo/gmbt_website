@@ -756,10 +756,8 @@ const posts = [
             <li>✅ עדכונים אוטומטיים לפיצ'רים חדשים</li>
           </ul>
           
-          <h5>💰 החזר השקעה מובטח:</h5>
+          <h5>💰 הגינות ושקיפות:</h5>
           <ul style="list-style: none; padding: 0;">
-            <li>✅ החזר כספי מלא אם לא תראו תוצאות תוך 60 יום</li>
-            <li>✅ ביטוח הצלחה מלא</li>
             <li>✅ אין חוזה התקשרות - רק תוצאות</li>
             <li>✅ מחיר נעול לשנה שלמה</li>
           </ul>
@@ -774,7 +772,7 @@ const posts = [
         <a href="/OnboardingProcess/" style="background: white; color: #00b894; padding: 20px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">🎯 התחל עם השימושים המתקדמים היום!</a>
         <a href="/demo" style="background: transparent; border: 3px solid white; color: white; padding: 17px 37px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px;">📞 הזמן הדגמה של הפיצ'רים המתקדמים</a>
       </div>
-      <p style="font-size: 16px; margin: 20px 0; opacity: 0.9;">💥 הקמה תוך 48 שעות | 🎁 חודש ניסיון בחינם | 💰 החזר מובטח תוך 60 יום</p>
+      <p style="font-size: 16px; margin: 20px 0; opacity: 0.9;">💥 הקמה תוך 48 שעות | 🎁 חודש ניסיון בחינם</p>
     </div>`,
       en: `
     <h2>🚀 Advanced WhatsApp-API Uses That Multiply Sales by 5x!</h2>
@@ -930,10 +928,8 @@ const posts = [
             <li>✅ Automatic updates to new features</li>
           </ul>
           
-          <h5>💰 Guaranteed ROI:</h5>
+          <h5>💰 Fair and Transparent:</h5>
           <ul style="list-style: none; padding: 0;">
-            <li>✅ Full refund if you don't see results within 60 days</li>
-            <li>✅ Complete success insurance</li>
             <li>✅ No commitment contract - just results</li>
             <li>✅ Price locked for a full year</li>
           </ul>
@@ -948,7 +944,7 @@ const posts = [
         <a href="/OnboardingProcess/" style="background: white; color: #00b894; padding: 20px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.3);">🎯 Start with Advanced Uses Today!</a>
         <a href="/demo" style="background: transparent; border: 3px solid white; color: white; padding: 17px 37px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 20px; display: inline-block; margin: 10px;">📞 Book Demo of Advanced Features</a>
       </div>
-      <p style="font-size: 16px; margin: 20px 0; opacity: 0.9;">💥 Setup within 48 hours | 🎁 Free trial month | 💰 Guaranteed refund within 60 days</p>
+      <p style="font-size: 16px; margin: 20px 0; opacity: 0.9;">💥 Setup within 48 hours | 🎁 Free trial month</p>
     </div>`
     },
     date: "2025-03-15",

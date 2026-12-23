@@ -67,7 +67,10 @@ export default function LoginPage() {
     setEmailError(''); setPasswordError('');
 
     if (!isValidEmail(email.trim())) { setEmailError(t('login.invalidEmail')); return; }
-    if (!password) { setPasswordError(t('login.passwordRequired')); return; }
+    // Same as the in-app login: a pasted/typed password never has leading/trailing spaces (the policy forbids whitespace),
+    // but copying it from WhatsApp / e-mail on a phone often adds one - the website used to send it untrimmed and fail.
+    const passwordTrimmed = password.trim();
+    if (!passwordTrimmed) { setPasswordError(t('login.passwordRequired')); return; }
     if (isGambotAdmin && adminMode === 'org' && !organization) {
       setEmailError(t('login.organizationRequired')); return;
     }
@@ -81,8 +84,8 @@ export default function LoginPage() {
         : '/api/Webhooks/authenticate';
 
       const payload = useOrgEndpoint
-        ? { username: email.trim().toLowerCase(), password, organization }
-        : { username: email.trim().toLowerCase(), password };
+        ? { username: email.trim().toLowerCase(), password: passwordTrimmed, organization }
+        : { username: email.trim().toLowerCase(), password: passwordTrimmed };
 
       const res = await fetch(`${API_URL}${endpoint}`, {
         method: 'POST',

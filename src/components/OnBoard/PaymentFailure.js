@@ -3,6 +3,7 @@
 import React, { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { cardErrorReason } from './cardErrors';
 import './PaymentFailure.css';
 
 const PaymentFailureInner = () => {
@@ -14,6 +15,8 @@ const PaymentFailureInner = () => {
   // Extract error message from URL if available
   const errorCode = searchParams.get('code');
   const errorMessage = searchParams.get('error');
+  // The code in plain words (447 = wrong card number ...); the raw text Tranzila sends is English and only shown for a code without one.
+  const errorReason = cardErrorReason(errorCode, isRTL);
 
   const handleRetry = () => {
     router.back();
@@ -56,10 +59,13 @@ const PaymentFailureInner = () => {
 
           {errorCode && (
             <div className="payment-failure-error-box">
+              {errorReason && (
+                <div className="error-reason">{errorReason}</div>
+              )}
               <div className="error-code">
                 {isRTL ? 'קוד שגיאה' : 'Error Code'}: <strong>{errorCode}</strong>
               </div>
-              {errorMessage && (
+              {errorMessage && !errorReason && (
                 <div className="error-description">
                   {errorMessage}
                 </div>

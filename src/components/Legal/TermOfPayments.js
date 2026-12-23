@@ -69,6 +69,25 @@ const CONTENT = {
         yearlyExample: 'לדוגמה: אם שילמת לשנה ב-1.1.2025 וביטלת ב-1.6.2025, תמשיך להשתמש במערכת עד 1.1.2026 ללא חיובים נוספים.',
         afterCancelLabel: 'לאחר הביטול:',
         afterCancel: 'בתום תקופת המנוי המשולמת החשבון מנותק: לא יישלחו עוד הודעות מהחשבון (בוטים, אוטומציות, קמפיינים ותשובות AI), ה-API וה-MCP יפסיקו לעבוד, והגישה לחשבון תיחסם. נתוני החשבון יישמרו למשך 30 יום נוספים. לאחר 30 יום, כל המידע והנתונים הקשורים לחשבון עלולים להימחק ולא יהיו נגישים יותר. מומלץ לגבות את הנתונים החשובים לפני סיום המנוי.',
+        refundHeading: 'אי-החזר כספי:',
+        refundGeneral: (
+            <>
+                כל תשלום שחויב בגמבוט - דמי מנוי חודשיים או שנתיים, תוספים ושימוש מעבר למכסה, וכן מספר טלפון או SIM - הוא סופי <strong>ואינו ניתן להחזר</strong>.
+                לא יינתן החזר, מלא או חלקי, בגין תקופה ששולמה ולא נוצלה (במלואה או בחלקה), שימוש חלקי או אי-שימוש בשירות, ביטול מנוי באמצע תקופה או שינוי מסלול.
+                ביטול מנוי מפסיק חיובים עתידיים בלבד, כמפורט לעיל.
+            </>
+        ),
+        refundTrialLabel: 'מעבר מתקופת ניסיון לתשלום:',
+        refundTrial: (
+            <>
+                תקופת הניסיון ניתנת ללא עלות וללא כרטיס אשראי. משתמש שהזין אמצעי תשלום במהלך תקופת הניסיון או לאחריה מאשר כי אמצעי התשלום יחויב <strong>אוטומטית</strong> במועד החיוב הראשון המוצג במערכת
+                (בדרך כלל בתום תקופת הניסיון, או למחרת התחלת מסלול בתשלום, לרבות מעבר אוטומטי למסלול בתשלום עם ניצול מכסת הניסיון).
+                מי שאינו מעוניין להמשיך חייב לבטל את המנוי באזור האישי <strong>לפני מועד החיוב הראשון</strong>.
+                <strong> חיוב שבוצע, לרבות החיוב הראשון לאחר תקופת הניסיון, אינו ניתן להחזר</strong> - גם אם המשתמש לא השתמש בשירות לאחר תקופת הניסיון או שכח לבטל.
+            </>
+        ),
+        refundExceptionsLabel: 'חריגים:',
+        refundExceptions: 'האמור לעיל כפוף להוראות דין שאינן ניתנות להתנאה. חיוב שבוצע בטעות או בכפילות על ידי גמבוט יתוקן. מעבר לכך, זיכוי או החזר יינתנו רק במקרים חריגים, לפי שיקול דעתה הבלעדי של גמבוט, ומתן אחד מהם אינו יוצר זכות במקרה אחר.',
         nonPaymentHeading: 'היעדר תשלום:',
         nonPayment: 'היה וחלפו 3 נסיונות תשלום כושלים - ניסיון אחד בכל חודש , ייחסם החשבון ונתוני הארגון ייאבדו ומאותו רגע אנו רואים בחשבון זה בטל ומבוטל זאת כנ"ל לגבי הסים במידה ונרכש מאיתנו. היה ומבסגרת ה-3 חודשים חיובים כושלים שלאחר מכן צלחו , יחוייב החשבון במעמד החיוב המצליח כמספר הפעמים שכשלו כולל החודש הנוכחי על מנת ליישר קו ולסגור את החשבון הפתוח',
     },
@@ -135,6 +154,25 @@ const CONTENT = {
         yearlyExample: 'Example: if you paid for a year on 1/1/2025 and cancelled on 1/6/2025, you will keep using the system until 1/1/2026 with no additional charges.',
         afterCancelLabel: 'After cancellation:',
         afterCancel: 'At the end of the paid subscription period the account is disconnected: no more messages are sent from it (bots, automations, campaigns and AI replies), API and MCP access stops, and access to the account is blocked. The account data will be retained for an additional 30 days. After 30 days, all information and data related to the account may be deleted and will no longer be accessible. We recommend backing up important data before your subscription ends.',
+        refundHeading: 'No Refunds:',
+        refundGeneral: (
+            <>
+                Every amount charged by Gambot - monthly or annual subscription fees, add-ons and usage above the plan quota, and a phone number or SIM - is final and <strong>non-refundable</strong>.
+                No refund, in whole or in part, is given for a paid period that was not used (in full or in part), for partial use or no use of the service, for cancelling a subscription in the middle of a period, or for changing plans.
+                Cancelling a subscription stops future charges only, as described above.
+            </>
+        ),
+        refundTrialLabel: 'From trial to paid:',
+        refundTrial: (
+            <>
+                The free trial requires no credit card. A user who enters a payment method during the trial or after it agrees that the payment method will be charged <strong>automatically</strong> on the first charge date shown in the system
+                (usually at the end of the trial period, or the day after starting a paid plan, including an automatic move to a paid plan once the trial quota is used up).
+                Anyone who does not want to continue must cancel the subscription in the personal area <strong>before the first charge date</strong>.
+                <strong> A charge that was made, including the first charge after the trial, is non-refundable</strong> - even if the user did not use the service after the trial or forgot to cancel.
+            </>
+        ),
+        refundExceptionsLabel: 'Exceptions:',
+        refundExceptions: "The above is subject to provisions of law that cannot be waived. A charge made by mistake or twice by Gambot will be corrected. Beyond that, a credit or refund is given only in exceptional cases, at Gambot's sole discretion, and granting one does not create a right in any other case.",
         nonPaymentHeading: 'Non-Payment:',
         nonPayment: 'If 3 payment attempts fail - one attempt per month - the account will be blocked and the organization\'s data will be lost, and from that point we consider the account null and void; the same applies to a SIM, if one was purchased from us. If, within those 3 months of failed charges, a later charge succeeds, the account will be charged at the moment of the successful charge for the number of times it failed, including the current month, in order to settle the balance and close the open account.',
     },
@@ -206,6 +244,19 @@ const TermOfPayments = () => {
             <p>
                 <strong>{c.afterCancelLabel}</strong><br />
                 {c.afterCancel}
+            </p>
+
+            <h2>{c.refundHeading}</h2>
+            <p>{c.refundGeneral}</p>
+
+            <p>
+                <strong>{c.refundTrialLabel}</strong><br />
+                {c.refundTrial}
+            </p>
+
+            <p>
+                <strong>{c.refundExceptionsLabel}</strong><br />
+                {c.refundExceptions}
             </p>
 
             <h2>{c.nonPaymentHeading}</h2>

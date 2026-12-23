@@ -148,6 +148,8 @@ MCP tool errors are JSON with `error_code`, `reason`, `can_recover`, `recommende
 | INVALID_PHONE_NUMBER | ask for the full international number |
 | AUTHENTICATION_REQUIRED (401) / API_DISABLED / INSUFFICIENT_PERMISSION | human fixes credentials, enables API, or grants scope |
 | PAYMENT_METHOD_REQUIRED (402) | human adds a payment method in Meta Business Settings > Billing |
+| ACCOUNT_NOT_ACTIVE (402) | the organization is blocked (`data.accountStatus`: trial_expired / suspended / cancelled); do not retry; trial_expired / suspended: give `data.paymentUrl` (the personal add-payment page; for trial_expired saving the card starts the paid plan, first charge tomorrow); cancelled: no link, send the user to Gambot support (`data.supportWhatsApp`) |
+| TRIAL_API_CREDITS_EXHAUSTED / TRIAL_EMAIL_LIMIT (402) | the free-trial allowance is used up; do not retry; give `data.paymentUrl` and say first that saving the card starts the paid plan (first charge tomorrow) |
 | RATE_LIMITED (429) / MESSAGING_LIMIT_EXCEEDED | back off; split across days; do not loop |
 | ORGANIZATION_NOT_FOUND | create the account first; never invent a name |
 

@@ -1,9 +1,15 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
+import PlanOfferModal from './PlanOfferModal';
+import { readPlanOfferSession, clearPlanOfferSession, fetchPlanOffer, answerPlanOffer } from './planOffer';
 import './PaymentSuccess.css';
+
+// The card notification from Tranzila reaches our server within a second or two of this page opening; wait for it that long (8 x 1.5s) before giving up on the plan offer.
+const OFFER_POLL_MS = 1500;
+const OFFER_MAX_POLLS = 8;
 
 const PaymentSuccess = () => {
   const router = useRouter();
@@ -11,11 +17,22 @@ const PaymentSuccess = () => {
   const [countdown, setCountdown] = useState(5);
   const isRTL = language === 'he';
 
+  // Plan offer (planOffer.js): after the card was entered, a trial customer whose pace of use makes a bigger plan cheaper is asked ONCE whether to upgrade.
+  // idle | checking | offer | saving | accepted - while it is anything but idle the countdown must not take the customer away to the login page.
+  const [offerPhase, setOfferPhase] = useState('idle');
+  const [offer, setOffer] = useState(null);
+  const [offerError, setOfferError] = useState(false);
+  const [acceptedPlan, setAcceptedPlan] = useState('');
+  const offerSessionRef = useRef(null);
+  const holdRef = useRef(false);
+
   useEffect(() => {
     // Countdown timer
     const countdownInterval = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {
+          // Looking up / answering the plan offer: stay on this page - the timer keeps ticking and leaves as soon as the offer is done.
+          if (holdRef.current) return 1;
           clearInterval(countdownInterval);
           router.push('/login');
           return 0;
@@ -26,6 +43,86 @@ const PaymentSuccess = () => {
 
     return () => clearInterval(countdownInterval);
   }, [router]);
+
+  useEffect(() => {
+    const session = readPlanOfferSession();
+    if (!session) return undefined;
+    offerSessionRef.current = session;
+    holdRef.current = true;
+    setOfferPhase('checking');
+
+    let cancelled = false;
+    let timer = null;
+    let polls = 0;
+    const poll = async () => {
+      polls += 1;
+      const res = await fetchPlanOffer(session);
+      if (cancelled) return;
+      if (res.status === 'offer' && res.offer) {
+        setOffer(res.offer);
+        setOfferPhase('offer');
+        return;
+      }
+      if (res.status === 'pending' && polls < OFFER_MAX_POLLS) {
+        timer = setTimeout(poll, OFFER_POLL_MS);
+        return;
+      }
+      // none / already answered / the notification never came: no offer - carry on as before.
+      clearPlanOfferSession();
+      holdRef.current = false;
+      setOfferPhase('idle');
+    };
+    poll();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
+  const leaveOffer = () => {
+    clearPlanOfferSession();
+    holdRef.current = false;
+    setOfferPhase('idle');
+    setCountdown(2);
+  };
+
+  const acceptOffer = async () => {
+    const session = offerSessionRef.current;
+    if (!session) return;
+    setOfferError(false);
+    setOfferPhase('saving');
+    const res = await answerPlanOffer(session, true);
+    if (res.status === 'accepted') {
+      setAcceptedPlan(res.plan || (offer && offer.bestPlan) || '');
+      setOfferPhase('accepted');
+    } else if (res.status === 'error') {
+      setOfferError(true);
+      setOfferPhase('offer');
+    } else {
+      leaveOffer(); // the offer is no longer valid (the account changed meanwhile) - carry on
+    }
+  };
+
+  const declineOffer = () => {
+    const session = offerSessionRef.current;
+    if (session) answerPlanOffer(session, false);
+    leaveOffer();
+  };
+
+  const continueToLogin = useCallback(() => {
+    clearPlanOfferSession();
+    holdRef.current = false;
+    router.push('/login');
+  }, [router]);
+
+  // After the "plan updated" confirmation: on to the login page by itself.
+  useEffect(() => {
+    if (offerPhase !== 'accepted') return undefined;
+    const t = setTimeout(continueToLogin, 5000);
+    return () => clearTimeout(t);
+  }, [offerPhase, continueToLogin]);
+
+  const waitingForOffer = offerPhase === 'checking' || offerPhase === 'offer' || offerPhase === 'saving' || offerPhase === 'accepted';
 
   return (
     <div className="payment-success-overlay">
@@ -81,9 +178,11 @@ const PaymentSuccess = () => {
           <div className="payment-success-redirect">
             <div className="redirect-spinner"></div>
             <p>
-              {isRTL 
-                ? `מעביר אותך לדף ההתחברות בעוד ${countdown} שניות...` 
-                : `Redirecting to login in ${countdown} seconds...`}
+              {waitingForOffer && countdown <= 1
+                ? (isRTL ? 'עוד רגע...' : 'One moment...')
+                : (isRTL 
+                  ? `מעביר אותך לדף ההתחברות בעוד ${countdown} שניות...` 
+                  : `Redirecting to login in ${countdown} seconds...`)}
             </p>
             <button 
               className="redirect-now-btn"
@@ -94,9 +193,23 @@ const PaymentSuccess = () => {
           </div>
         </div>
       </div>
+
+      {/* Plan offer: shown only when the pace of use of the trial makes a bigger plan cheaper (the server decides - see planOffer.js) */}
+      {offer && (offerPhase === 'offer' || offerPhase === 'saving' || offerPhase === 'accepted') && (
+        <PlanOfferModal
+          offer={offer}
+          isRTL={isRTL}
+          currency={offerSessionRef.current ? offerSessionRef.current.currency : 'ILS'}
+          phase={offerPhase}
+          error={offerError}
+          acceptedPlan={acceptedPlan}
+          onAccept={acceptOffer}
+          onDecline={declineOffer}
+          onContinue={continueToLogin}
+        />
+      )}
     </div>
   );
 };
 
 export default PaymentSuccess;
-

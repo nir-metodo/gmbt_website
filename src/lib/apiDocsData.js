@@ -73,6 +73,7 @@ export const API_INTRO = {
       { code: '403', machineCode: 'API_DISABLED', key: 'api_disabled', he: 'ה-API מושבת עבור ארגון זה', en: 'API is disabled for this organization' },
       { code: '403', machineCode: 'INSUFFICIENT_PERMISSION', key: 'insufficient_scope', he: 'לטוקן חסרה ההרשאה הנדרשת', en: 'The token lacks the required scope' },
       { code: '400', machineCode: 'VALIDATION_ERROR', key: 'missing_fields', he: 'חסרים שדות חובה', en: 'Required fields are missing' },
+      { code: '400', machineCode: 'VALIDATION_ERROR', key: 'missing_examples', he: 'יצירת תבנית: משתנה ({{n}}) בגוף ההודעה או בכתובת כפתור קישור ללא ערך דוגמה (example) — Meta דוחה תבנית כזו תוך שניות. הוסיפו example לכל משתנה', en: 'Creating a template: a variable ({{n}}) in the body or in a URL button has no sample value (example) — Meta rejects such a template within seconds. Add an example for every variable' },
       { code: '400', machineCode: 'INVALID_PHONE_NUMBER', key: 'invalid_phone', he: 'מספר טלפון לא תקין (E.164)', en: 'Invalid phone number (E.164)' },
       { code: '404', machineCode: 'RESOURCE_NOT_FOUND', key: 'not_found', he: 'המשאב לא נמצא', en: 'Resource not found' },
       { code: '409', machineCode: 'CONVERSATION_WINDOW_CLOSED', key: 'conversation_closed', he: 'חלון 24 השעות סגור — שלחו תבנית מאושרת', en: '24-hour window closed — send an approved template' },
@@ -87,6 +88,11 @@ export const API_INTRO = {
       { code: '502', machineCode: 'TEMPLATE_NOT_APPROVED', key: 'send_failed', he: 'התבנית אינה מאושרת ע"י Meta', en: 'Template not approved by Meta' },
       { code: '502', machineCode: 'SEND_FAILED', key: 'send_failed', he: 'השליחה נכשלה (בעיה בצד WhatsApp)', en: 'Send failed (WhatsApp-side issue)' },
       { code: '402', machineCode: 'PAYMENT_METHOD_REQUIRED', key: 'no_api_payment_method', he: 'אין אמצעי תשלום לחשבון ה-WhatsApp ב-Meta', en: 'No payment method on the Meta WhatsApp account' },
+      { code: '402', machineCode: 'ACCOUNT_NOT_ACTIVE', key: 'account_blocked', he: 'הטוקן תקין אבל הארגון חסום, ולכן כל קריאה נדחית. data.accountStatus: trial_expired (תקופת הניסיון הסתיימה בלי אמצעי תשלום) או suspended (חיוב נכשל) — ב-data.paymentUrl הקישור האישי של הארגון להוספת אמצעי תשלום (ב-trial_expired שמירת הכרטיס מתחילה את המסלול בתשלום, החיוב הראשון מחר); cancelled (הארגון בוטל ונותק) — אין קישור, כרטיס לא מחזיר חשבון מבוטל: פנו לתמיכה של Gambot (data.supportWhatsApp / data.supportEmail)', en: 'The token is valid but the organization is blocked, so every call is refused. data.accountStatus: trial_expired (the free trial ended without a payment method) or suspended (a payment failed) — data.paymentUrl is the personal add-payment link of the organization (for trial_expired, saving the card starts the paid plan, first charge tomorrow); cancelled (the organization was cancelled and disconnected) — no link, a card does not bring a cancelled account back: contact Gambot support (data.supportWhatsApp / data.supportEmail)' },
+      { code: '402', machineCode: 'TRIAL_API_CREDITS_EXHAUSTED', key: 'api_credits_limit', he: 'מכסת קרדיטי ה-API/MCP של תקופת הניסיון (300 לכל התקופה) נוצלה: שליחת הודעות וקמפיינים נעצרת, קריאת נתונים ושינוי הגדרות ממשיכים. data.paymentUrl = הקישור האישי של הארגון להוספת אמצעי תשלום; שמירת הכרטיס מתחילה את המסלול בתשלום (החיוב הראשון מחר) ומסירה את כל מגבלות הניסיון', en: 'The API/MCP credit allowance of the free trial (300 for the whole trial) is used up: sending messages and campaigns stops, reading data and changing settings keep working. data.paymentUrl is the personal add-payment link of the organization; saving the card starts the paid plan (first charge tomorrow) and lifts every trial limit' },
+      { code: '402', machineCode: 'API_CREDITS_LIMIT_REACHED', key: 'api_credits_limit', he: 'מסלול בתשלום: קרדיטי החודש נוצלו וגם תקרת החריגה החודשית — שליחה נעצרת עד החודש הבא. אמצעי תשלום לא מסיר את זה: שדרגו מסלול או פנו לתמיכה (data.supportWhatsApp / data.supportEmail)', en: 'Paid plan: the included credits of the month and the monthly overage limit are used — sending stops until next month. A payment method does not lift it: upgrade the plan or contact support (data.supportWhatsApp / data.supportEmail)' },
+      { code: '402', machineCode: 'TRIAL_EMAIL_LIMIT', key: 'trial_email_limit', he: 'מכסת הדיוור במייל של תקופת הניסיון (300) נוצלה ולא נשלח דבר (email/campaigns/{id}/run). data.paymentUrl = הקישור האישי להוספת אמצעי תשלום (מתחיל את המסלול בתשלום, החיוב הראשון מחר)', en: 'The marketing e-mail allowance of the free trial (300) is used up and nothing was sent (email/campaigns/{id}/run). data.paymentUrl is the personal add-payment link (it starts the paid plan, first charge tomorrow)' },
+      { code: '409', machineCode: 'BROADCAST_ALLOWANCE_EXCEEDED', key: 'broadcast_allowance_exceeded', he: 'מכסת הדיוור (300 בתקופת ניסיון, או מכסת המסלול) קטנה מהקהל, או שכבר נוצלה ולא נשלח דבר (גם ב-campaigns/{id}/run וב-campaigns/test). צמצמו את הקהל ל-data.broadcastAllowance.available, או שדרגו / רכשו בנק דיוור; בתקופת ניסיון מוחזר גם data.paymentUrl', en: 'The broadcast allowance (300 on the free trial, or the plan allowance) is smaller than the audience, or already used up and nothing was sent (also on campaigns/{id}/run and campaigns/test). Reduce the audience to data.broadcastAllowance.available, or upgrade / buy a broadcast bank; on a free trial data.paymentUrl is returned too' },
     ],
   },
   agents: {
@@ -101,10 +107,12 @@ export const API_INTRO = {
       { code: 'NO_FACEBOOK_CONNECTION / NO_AD_ACCOUNTS / FACEBOOK_REAUTH_REQUIRED / ADS_NOT_AUTHORIZED', he: 'נתוני Meta Ads: אין חיבור, אין חשבון מודעות, או שההרשאה פגה — אי אפשר לתקן מה-API. הסבירו למשתמש שאדם צריך להתחבר / "חיבור מחדש" במסך חיבורים ← Facebook Lead Ads ולסמן את חשבון המודעות. אל תנסו שוב. נתוני ה-CRM ב-GET /ads/roi עדיין עובדים.', en: 'Meta Ads data: no connection, no ad account, or the access expired — the API cannot fix it. Tell the user a person must connect / "reconnect" in Connections → Facebook Lead Ads and tick the ad account. Do not retry. The CRM side, GET /ads/roi, still works.' },
       { code: 'META_RATE_LIMITED', he: 'Meta מגבילה קריאות מודעות — המתינו כמה דקות. התשובות נשמרות במטמון ~2 דקות, אז אל תשאלו את אותה שאלה שוב ושוב.', en: 'Meta is limiting ad reads — wait a few minutes. Answers are cached for ~2 minutes, so do not repeat the same question.' },
       { code: 'MISSING_TEMPLATE_VARIABLES', he: 'שלפו את משתני התבנית (GET /templates/{id}/variables), בקשו מהמשתמש ערכים חסרים, ושלחו שוב עם כולם.', en: 'Fetch the template variables (GET /templates/{id}/variables), ask the user for missing values, and resend with all of them.' },
+      { code: 'missing_examples / template REJECTED', he: 'יצירת תבנית: לכל משתנה {{n}} (בגוף ההודעה ובכתובת של כפתור קישור) חובה example, אחרת Meta דוחה אותה תוך שניות (INVALID_FORMAT) והקריאה נכשלת ב-400. אחרי יצירה בדקו GET /templates/{id}: בסטטוס REJECTED קראו reason, rejectionDetail ו-rejectionRecommendation (ההסבר של Meta מה לתקן), תקנו וצרו תבנית חדשה בשם חדש. כל כללי Meta: GET /templates/category-guide ← metaTemplateRules.', en: 'Creating a template: every {{n}} variable (in the body and in a URL button) needs an example, or Meta rejects it within seconds (INVALID_FORMAT) and the call fails with 400. After creating, check GET /templates/{id}: for REJECTED read reason, rejectionDetail and rejectionRecommendation (Meta\'s own explanation of what to fix), correct it and create a new template under a new name. All of Meta\'s rules: GET /templates/category-guide → metaTemplateRules.' },
       { code: 'CONFIRMATION_REQUIRED', he: 'דיוור טקסט חופשי ידלג על נמענים בחלון סגור — הציגו את הכמות (data.closedWindowCount) והעדיפו תבנית, או אשרו במפורש.', en: 'A regular broadcast will skip closed-window recipients — show the count (data.closedWindowCount) and prefer a template, or confirm explicitly.' },
       { code: 'RESOURCE_NOT_FOUND / contact', he: 'אל תנחשו נמען — חפשו איש קשר (GET /contacts) או צרו אחד לפני שליחה.', en: 'Do not guess a recipient — search contacts (GET /contacts) or create one before sending.' },
       { code: 'RATE_LIMITED / messaging limits', he: 'אל תנסו שוב בלולאה — פצלו לימים/בלוקים והמתינו. השתמשו בקמפיינים לדיוור המוני.', en: 'Do not loop retries — split into daily blocks and back off. Use campaigns for bulk sends.' },
       { code: 'scheduled / accepted', he: 'תגובות מציינות אם הפעולה בוצעה, התקבלה או תוזמנה — קִראו את data.status ו-scheduledAt.', en: 'Responses indicate whether the operation completed, was accepted or scheduled — read data.status and scheduledAt.' },
+      { code: 'ACCOUNT_NOT_ACTIVE / TRIAL_API_CREDITS_EXHAUSTED / TRIAL_EMAIL_LIMIT (402)', he: 'הארגון חסום או שמכסת הניסיון נוצלה: אל תנסו שוב. הסבירו למשתמש מה עצר (data.accountStatus / data.creditsUsed) ותנו לו את data.paymentUrl — דף הוספת אמצעי תשלום האישי של הארגון (הכרטיס מוקלד שם, אף פעם לא בצ׳אט). אמרו קודם שהוספת כרטיס מתחילה את המסלול בתשלום (החיוב הראשון מחר). ארגון שבוטל (cancelled) — בלי קישור: הפנו לתמיכה של Gambot (data.supportWhatsApp).', en: 'The organization is blocked or the trial allowance is used up: do not retry. Tell the user what stopped (data.accountStatus / data.creditsUsed) and give them data.paymentUrl — the personal add-payment page of the organization (the card is typed there, never in the chat). Say first that adding a card starts the paid plan (first charge tomorrow). A cancelled organization gets no link: send the user to Gambot support (data.supportWhatsApp).' },
     ],
   },
 };
@@ -756,8 +764,8 @@ export const API_SECTIONS = [
         path: '/templates/category-guide',
         scope: 'templates:read',
         summary: {
-          he: 'מדריך שירות (UTILITY) מול שיווק (MARKETING): איך Meta מחליטה, למה תבנית שירות זולה ופחות נחסמת (שגיאות 131049 / 130472), דפוסי כתיבה שאושרו כשירות ודוגמאות מוכנות לתבניות שירות. קראו אותו לפני יצירת תבנית שירות, ובכל כשל שיווק ב-GET /messages/{id}/status.',
-          en: 'Service (UTILITY) vs MARKETING guide: how Meta decides, why service templates are cheaper and less likely to be blocked (errors 131049 / 130472), writing patterns that get approved as service, and ready-made service-template examples. Read it before creating a service template and after any marketing failure in GET /messages/{id}/status.',
+          he: 'מדריך שירות (UTILITY) מול שיווק (MARKETING): איך Meta מחליטה, למה תבנית שירות זולה ופחות נחסמת (שגיאות 131049 / 130472), דפוסי כתיבה שאושרו כשירות ודוגמאות מוכנות לתבניות שירות. כולל גם metaTemplateRules — כללי הפורמט והמגבלות של Meta (ערך דוגמה לכל משתנה, מגבלות אורך וכמות, ופענוח סיבות דחייה). קראו אותו לפני יצירת תבנית שירות, ובכל כשל שיווק ב-GET /messages/{id}/status.',
+          en: 'Service (UTILITY) vs MARKETING guide: how Meta decides, why service templates are cheaper and less likely to be blocked (errors 131049 / 130472), writing patterns that get approved as service, and ready-made service-template examples. It also carries metaTemplateRules — Meta\'s format rules and limits (a sample value for every variable, length and count limits, and what each rejection reason means). Read it before creating a service template and after any marketing failure in GET /messages/{id}/status.',
         },
         params: [],
         request: null,
@@ -771,7 +779,10 @@ export const API_SECTIONS = [
         method: 'GET',
         path: '/templates/{templateId}',
         scope: 'templates:read',
-        summary: { he: 'תבנית בודדת כולל סטטוס האישור של Meta.', en: 'A single template incl. Meta approval status.' },
+        summary: {
+          he: 'תבנית בודדת כולל סטטוס האישור של Meta (APPROVED / PENDING / REJECTED). בתבנית שנדחתה: reason וגם, כש-Meta מסרה, rejectionDetail ו-rejectionRecommendation — ההסבר של Meta מה לתקן.',
+          en: 'A single template incl. Meta approval status (APPROVED / PENDING / REJECTED). For a rejected template: reason and, when Meta gave one, rejectionDetail and rejectionRecommendation — Meta\'s own explanation of what to fix.',
+        },
         params: [
           { name: 'templateId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה התבנית.', en: 'Template id.' } },
         ],
@@ -780,6 +791,16 @@ export const API_SECTIONS = [
         response: `{
   "success": true,
   "data": { "id": "?", "name": "welcome_0626", "status": "APPROVED", "components": [ ? ] }
+}
+
+// REJECTED:
+{
+  "success": true,
+  "data": {
+    "id": "?", "name": "pump_schedule_0626", "status": "REJECTED", "reason": "INVALID_FORMAT",
+    "rejectionDetail": "The template is missing text samples in the header, the body or the buttons.",
+    "rejectionRecommendation": "You need to either remove the variables or add samples. ..."
+  }
 }`,
       },
       {
@@ -802,14 +823,14 @@ export const API_SECTIONS = [
         path: '/templates',
         scope: 'templates:write',
         summary: {
-          he: 'יצירת תבנית חדשה (נשלחת ל-Meta לאישור). תומכת ב-Header טקסט/מדיה, Body עם משתנים, Footer וכפתורים. שמות חייבים להיות באנגלית, lowercase_with_underscores. ברירת המחדל לכל תבנית: להגיש קודם כשירות (UTILITY) - אי אפשר לדעת מראש איך Meta תסווג, ואם היא תסווג מחדש התבנית פשוט ממשיכה כשיווק. רק הודעה קידומית בבירור נוצרת מיד כשיווק. ההמלצה חוזרת בתשובה ב-categoryGuidance.recommendation; בדקו את הקטגוריה האמיתית ב-GET /templates/{id}.',
-          en: 'Create a new template (submitted to Meta for approval). Supports text/media Header, Body with variables, Footer and Buttons. Names must be English, lowercase_with_underscores. Default for every template: submit it as service (UTILITY) first - nobody can know in advance how Meta will classify it, and if Meta re-labels it, it simply continues as marketing. Only a clearly promotional message is created as MARKETING right away. The advice comes back in the response as categoryGuidance.recommendation; check the real category with GET /templates/{id}.',
+          he: 'יצירת תבנית חדשה (נשלחת ל-Meta לאישור). תומכת ב-Header טקסט/מדיה, Body עם משתנים, Footer וכפתורים. שמות חייבים להיות באנגלית, lowercase_with_underscores. ברירת המחדל לכל תבנית: להגיש קודם כשירות (UTILITY) - אי אפשר לדעת מראש איך Meta תסווג, ואם היא תסווג מחדש התבנית פשוט ממשיכה כשיווק. רק הודעה קידומית בבירור נוצרת מיד כשיווק. ההמלצה חוזרת בתשובה ב-categoryGuidance.recommendation; בדקו את הקטגוריה האמיתית ב-GET /templates/{id}. חשוב: לכל משתנה ({{1}}, {{2}}...) בגוף ההודעה, ובכתובת של כפתור קישור, חובה ערך דוגמה (example) — בלי זה Meta דוחה את התבנית תוך שניות (INVALID_FORMAT, "missing text samples") והקריאה נדחית ב-400 missing_examples. היצירה רק מגישה את התבנית (PENDING): את ההכרעה של Meta בודקים ב-GET /templates/{id} — ובדחייה מופיעים reason, rejectionDetail ו-rejectionRecommendation. שאר כללי הפורמט של Meta: GET /templates/category-guide ← metaTemplateRules.',
+          en: 'Create a new template (submitted to Meta for approval). Supports text/media Header, Body with variables, Footer and Buttons. Names must be English, lowercase_with_underscores. Default for every template: submit it as service (UTILITY) first - nobody can know in advance how Meta will classify it, and if Meta re-labels it, it simply continues as marketing. Only a clearly promotional message is created as MARKETING right away. The advice comes back in the response as categoryGuidance.recommendation; check the real category with GET /templates/{id}. Important: every variable ({{1}}, {{2}}...) in the body, and in a URL button\'s url, needs a sample value (example) — without it Meta rejects the template within seconds (INVALID_FORMAT, "missing text samples") and the call is refused with 400 missing_examples. Creating only submits the template (PENDING): check Meta\'s verdict with GET /templates/{id} — a rejection carries reason, rejectionDetail and rejectionRecommendation. The other Meta format rules: GET /templates/category-guide → metaTemplateRules.',
         },
         params: [
           { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם התבנית (אנגלית, קווים תחתונים).', en: 'Template name (English, underscores).' } },
           { name: 'language', in: 'body', type: 'string', required: true, desc: { he: 'קוד שפה, למשל he / en.', en: 'Language code, e.g. he / en.' } },
           { name: 'category', in: 'body', type: 'string', required: true, desc: { he: 'MARKETING / UTILITY / AUTHENTICATION.', en: 'MARKETING / UTILITY / AUTHENTICATION.' } },
-          { name: 'components', in: 'body', type: 'object[]', required: true, desc: { he: 'רכיבי התבנית: HEADER (TEXT או IMAGE/VIDEO/DOCUMENT), BODY, FOOTER, BUTTONS (QUICK_REPLY / URL / PHONE_NUMBER). לדיוור (MARKETING) יש לכלול Footer להסרה — אם לא נכלל, Gambot יוסיף אוטומטית "להסרה השב הסר". ראו דוגמאות למטה.', en: 'Template components: HEADER (TEXT or IMAGE/VIDEO/DOCUMENT), BODY, FOOTER, BUTTONS (QUICK_REPLY / URL / PHONE_NUMBER). For MARKETING (broadcast), include an unsubscribe Footer — if omitted, Gambot auto-adds "Reply STOP to unsubscribe". See examples below.' } },
+          { name: 'components', in: 'body', type: 'object[]', required: true, desc: { he: 'רכיבי התבנית: HEADER (TEXT או IMAGE/VIDEO/DOCUMENT), BODY, FOOTER, BUTTONS (QUICK_REPLY / URL / PHONE_NUMBER). לדיוור (MARKETING) יש לכלול Footer להסרה — אם לא נכלל, Gambot יוסיף אוטומטית "להסרה השב הסר". לכל משתנה {{n}} חובה example (בגוף: example.body_text, בכתובת כפתור קישור: example). ראו דוגמאות למטה.', en: 'Template components: HEADER (TEXT or IMAGE/VIDEO/DOCUMENT), BODY, FOOTER, BUTTONS (QUICK_REPLY / URL / PHONE_NUMBER). For MARKETING (broadcast), include an unsubscribe Footer — if omitted, Gambot auto-adds "Reply STOP to unsubscribe". Every {{n}} variable needs an example (body: example.body_text, URL button: example). See examples below.' } },
           { name: 'headerMediaUrl', in: 'body', type: 'string', required: false, desc: { he: 'קיצור: כתובת URL ציבורית של מדיה. Gambot מעלה אותה ל-Meta ומזריק את ה-header_handle לרכיב ה-HEADER אוטומטית.', en: 'Shortcut: a public media URL. Gambot uploads it to Meta and injects the header_handle into the HEADER component automatically.' } },
           { name: 'headerFormat', in: 'body', type: 'string', required: false, desc: { he: 'פורמט ל-headerMediaUrl: IMAGE / VIDEO / DOCUMENT (ברירת מחדל IMAGE).', en: 'Format for headerMediaUrl: IMAGE / VIDEO / DOCUMENT (default IMAGE).' } },
           { name: 'gmbtMediaId', in: 'body', type: 'string', required: false, desc: { he: 'מזהה מדיה של Gambot (לתצוגה מקדימה). לרוב מיותר בעת שימוש ב-headerMediaUrl.', en: 'Gambot media id (for preview). Usually unnecessary when using headerMediaUrl.' } },
@@ -829,7 +850,7 @@ export const API_SECTIONS = [
     ] }
   ]
 }`,
-        curl: curl('POST', '/templates', `{ "name": "order_confirmation_0626", "language": "he", "category": "UTILITY", "components": [ { "type": "BODY", "text": "שלום {{1}}" } ] }`),
+        curl: curl('POST', '/templates', `{ "name": "order_confirmation_0626", "language": "he", "category": "UTILITY", "components": [ { "type": "BODY", "text": "שלום {{1}}, הזמנה {{2}} התקבלה.", "example": { "body_text": [["דנה", "1234"]] } } ] }`),
         response: `{
   "success": true,
   "message": "Template created",
@@ -842,7 +863,8 @@ export const API_SECTIONS = [
     "estimate": { "verdict": "...", "utilityScore": 40, "issues": ["..."], "tips": ["..."] },
     "likelyMetaCategory": "MARKETING",
     "warning": "..."
-  }
+  },
+  "formatWarnings": [ { "code": "...", "blocking": false, "component": "BODY", "message": "..." } ]
 }`,
         examples: [
           {

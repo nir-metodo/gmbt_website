@@ -469,7 +469,7 @@ function SecureAreaWidget({ isHe }) {
       const res = await fetch(`${API_URL}/api/Webhooks/authenticate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: email, password }),
+        body: JSON.stringify({ username: email.trim(), password: password.trim() }), // same normalisation as the in-app login
       });
       const data = await res.json();
       if (!data?.Success) throw new Error(data?.Message || 'Login failed');
