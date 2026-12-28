@@ -153,15 +153,15 @@ export default function AiVolumePricing({ onSignup, collapsible = false, default
               <span>{rec.enterprise ? L('חבילה', 'Plan') : L('חבילה מתאימה', 'Best-fit plan')}</span>
               <strong>
                 {rec.enterprise
-                  ? <>Enterprise · {L('מותאם אישית', 'custom')}</>
+                  ? <>{L('חבילה מותאמת אישית', 'Custom package')}</>
                   : <><bdi>{rec.plan.name}</bdi> · <bdi>{money(rec.plan.price)}</bdi> ({L(`${num(rec.plan.credits)} קרדיטים כלולים`, `${num(rec.plan.credits)} credits included`)})</>}
               </strong>
             </div>
             {rec.enterprise && (
               <p className="pl-ai-notice">
                 {L(
-                  'הכמות גבוהה מהתקרה העצמית של חבילת Business, ולכן נבנית לכם חבילת Enterprise מותאמת. המחיר המשוער כאן לפי אותן מדרגות.',
-                  'This volume is above the self-serve limit of the Business plan, so we build you a tailored Enterprise package. The price below is indicative, at the same tiers.'
+                  'הכמות גבוהה מהתקרה העצמית של חבילת Business, ולכן נבנית לכם חבילה מותאמת אישית. המחיר המשוער כאן לפי אותן מדרגות.',
+                  'This volume is above the self-serve limit of the Business plan, so we build you a custom package. The price below is indicative, at the same tiers.'
                 )}
               </p>
             )}
@@ -200,7 +200,7 @@ export default function AiVolumePricing({ onSignup, collapsible = false, default
               </p>
             )}
             {rec.enterprise && (
-              <a className="pl-ai-wa" href={`${WHATSAPP}?text=${encodeURIComponent(L(`אני מעוניין בחבילת Enterprise עם נפח AI של ${num(calc.msgs)} הודעות בחודש`, `I'm interested in an Enterprise package with ${num(calc.msgs)} AI messages a month`))}`} target="_blank" rel="noopener noreferrer">
+              <a className="pl-ai-wa" href={`${WHATSAPP}?text=${encodeURIComponent(L(`אני מעוניין בחבילה מותאמת אישית עם נפח AI של ${num(calc.msgs)} הודעות בחודש`, `I'm interested in a custom package with ${num(calc.msgs)} AI messages a month`))}`} target="_blank" rel="noopener noreferrer">
                 {L('קבלו הצעת מחיר בוואטסאפ', 'Get a quote on WhatsApp')} <Arrow aria-hidden="true" />
               </a>
             )}
@@ -232,7 +232,7 @@ export default function AiVolumePricing({ onSignup, collapsible = false, default
                 <tr key={ex.msgs} className={Number(messages) === ex.msgs ? 'is-active' : ''} onClick={() => setMessages(ex.msgs)}>
                   <td><strong>{num(ex.msgs)}</strong></td>
                   <td>{num(ex.credits)}</td>
-                  <td>{ex.rec.enterprise ? 'Enterprise' : ex.rec.plan.name}</td>
+                  <td>{ex.rec.enterprise ? L('מותאמת', 'Custom') : ex.rec.plan.name}</td>
                   <td>{ex.rec.extra > 0 ? num(ex.rec.extra) : '—'}</td>
                   <td><strong>{ex.rec.enterprise ? <bdi>≈ {money(ex.rec.cost)}</bdi> : money(ex.rec.cost)}</strong></td>
                   <td>{money(ex.perMessage, 2)}</td>
@@ -243,8 +243,8 @@ export default function AiVolumePricing({ onSignup, collapsible = false, default
         </div>
         <p className="pl-ai-note">
           {L(
-            'לחיצה על שורה טוענת אותה למחשבון. שורות Enterprise הן מחיר משוער לחבילה מותאמת לפי אותן מדרגות. המחירים לפני מע״מ, ללא דמי הודעות של Meta.',
-            'Click a row to load it into the calculator. Enterprise rows are an indicative price for a tailored package at the same tiers. Prices exclude VAT and Meta message fees.'
+            'לחיצה על שורה טוענת אותה למחשבון. שורות "מותאמת" הן מחיר משוער לחבילה מותאמת לפי אותן מדרגות. המחירים לפני מע״מ, ללא דמי הודעות של Meta.',
+            'Click a row to load it into the calculator. Custom rows are an indicative price for a custom package at the same tiers. Prices exclude VAT and Meta message fees.'
           )}
         </p>
       </div>

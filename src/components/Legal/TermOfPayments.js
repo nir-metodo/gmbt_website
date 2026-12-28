@@ -1,8 +1,10 @@
 'use client';
 
-import './TermOfPayments.css';
 import { useLanguage } from '@/contexts/LanguageContext';
+import LegalPage from './LegalPage';
 
+// The terms of payment in both languages. The website (gmbt_website/src/components/Legal) and the app
+// (gmbt_frontend/src/components/Website/Agreements_N_Terms) each have this file - change both together.
 const CONTENT = {
     he: {
         title: 'תנאי תשלום',
@@ -15,11 +17,11 @@ const CONTENT = {
                 כל שינוי במסלול יתבצע על פי התנאים המעודכנים, והמשתמש יקבל עדכון בנוגע לתשלום או להטבות תחת המסלול החדש.
             </>
         ),
-        addOnsHeading: 'תשלום עבור שירותים נוספים (Add-ons):',
+        addOnsHeading: <>תשלום עבור שירותים נוספים (<span className="lg-nobreak">Add-ons</span>):</>,
         addOns: (
             <>
                 המשתמש מסכים כי יחויב בתשלום אוטומטי עבור שירותים או שימושים נוספים מחוץ למסלול הנבחר,
-                במידה והוא עבר את המגבלה הכלולה במסלול שבחר. לדוגמה, אם החבילה הבסיסית כוללת <strong>1000 שיחות</strong>,
+                במידה והוא עבר את המגבלה הכלולה במסלול שבחר. לדוגמה, אם החבילה כוללת <strong>1000 שיחות</strong>,
                 כל שימוש נוסף מעבר לכך יחויב בתוספת תשלום בהתאם לתעריף הנוכחי המוצג במערכת.
                 המשתמש אחראי לעקוב ולוודא אם הוא עדיין במסגרת המסלול שבחר, ואם עבר את המגבלה, הוא יחויב אוטומטית על השירותים הנוספים.
                 המשתמש יכול לבחור להוסיף שירותים נוספים כגון שיחות נוספות, העברת נתונים ושירותים ייחודיים נוספים,
@@ -81,7 +83,7 @@ const CONTENT = {
         refundTrial: (
             <>
                 תקופת הניסיון ניתנת ללא עלות וללא כרטיס אשראי. משתמש שהזין אמצעי תשלום במהלך תקופת הניסיון או לאחריה מאשר כי אמצעי התשלום יחויב <strong>אוטומטית</strong> במועד החיוב הראשון המוצג במערכת
-                (בדרך כלל בתום תקופת הניסיון, או למחרת התחלת מסלול בתשלום, לרבות מעבר אוטומטי למסלול בתשלום עם ניצול מכסת הניסיון).
+                (בדרך כלל בתום תקופת הניסיון, למחרת התחלת מסלול בתשלום, או באותו רגע שבו מכסת הניסיון נוצלה ואמצעי התשלום כבר שמור - מעבר אוטומטי למסלול בתשלום).
                 מי שאינו מעוניין להמשיך חייב לבטל את המנוי באזור האישי <strong>לפני מועד החיוב הראשון</strong>.
                 <strong> חיוב שבוצע, לרבות החיוב הראשון לאחר תקופת הניסיון, אינו ניתן להחזר</strong> - גם אם המשתמש לא השתמש בשירות לאחר תקופת הניסיון או שכח לבטל.
             </>
@@ -102,7 +104,7 @@ const CONTENT = {
                 Any plan change takes effect under the updated terms, and you will be notified regarding the payment or benefits under the new plan.
             </>
         ),
-        addOnsHeading: 'Payment for Additional Services (Add-ons):',
+        addOnsHeading: <>Payment for Additional Services (<span className="lg-nobreak">Add-ons</span>):</>,
         addOns: (
             <>
                 You agree to be automatically charged for services or usage beyond your selected plan whenever you exceed the limit included in that plan.
@@ -166,7 +168,7 @@ const CONTENT = {
         refundTrial: (
             <>
                 The free trial requires no credit card. A user who enters a payment method during the trial or after it agrees that the payment method will be charged <strong>automatically</strong> on the first charge date shown in the system
-                (usually at the end of the trial period, or the day after starting a paid plan, including an automatic move to a paid plan once the trial quota is used up).
+                (usually at the end of the trial period, the day after starting a paid plan, or at the very moment the trial quota is used up while a payment method is already saved - an automatic move to a paid plan).
                 Anyone who does not want to continue must cancel the subscription in the personal area <strong>before the first charge date</strong>.
                 <strong> A charge that was made, including the first charge after the trial, is non-refundable</strong> - even if the user did not use the service after the trial or forgot to cancel.
             </>
@@ -178,90 +180,98 @@ const CONTENT = {
     },
 };
 
-const TermOfPayments = () => {
+// Hebrew for a Hebrew site, English for every other language. `lang` pins the language (the forced-English address /TermOfPayments/en/);
+// without it the page follows the language of the site.
+const TermOfPayments = ({ lang }) => {
     const { currentLanguage } = useLanguage();
-    const isHe = currentLanguage !== 'en';
+    const isHe = (lang || currentLanguage) === 'he';
     const c = isHe ? CONTENT.he : CONTENT.en;
 
     return (
-        <div className={`terms-of-payments${isHe ? '' : ' ltr'}`} dir={isHe ? 'rtl' : 'ltr'}>
-            <h1>{c.title}</h1>
+        <LegalPage lang={isHe ? 'he' : 'en'} doc="payments" title={c.title}>
+            <section>
+                <h2>{c.subscriptionHeading}</h2>
+                <p>{c.subscription}</p>
+            </section>
 
-            <h2>{c.subscriptionHeading}</h2>
-            <p>{c.subscription}</p>
-
-            <h2>{c.addOnsHeading}</h2>
-            <p>
-                {c.addOns}
-
-                {c.addOnsListLabel}
-                <ul className="term-of-payment-add-on-rtl-list">
+            <section>
+                <h2>{c.addOnsHeading}</h2>
+                <p>{c.addOns}</p>
+                <p>{c.addOnsListLabel}</p>
+                <ul>
                     {c.addOnsList.map((item, i) => (
                         <li key={i}>{item}</li>
                     ))}
                 </ul>
-            </p>
+            </section>
 
-            <h2>{c.metaHeading}</h2>
-            <p>{c.meta1}</p>
-            <p>
-                {c.metaLinkPrefix}{' '}
-                <a href="https://business.whatsapp.com/products/platform-pricing" target="_blank" rel="noopener noreferrer" className="link-meta">
-                    {c.metaLinkText}
-                </a>
-            </p>
+            <section>
+                <h2>{c.metaHeading}</h2>
+                <p>{c.meta1}</p>
+                <p>
+                    {c.metaLinkPrefix}{' '}
+                    <a href="https://business.whatsapp.com/products/platform-pricing" target="_blank" rel="noopener noreferrer" className="link-meta">
+                        {c.metaLinkText}
+                    </a>
+                </p>
+            </section>
 
-            <h2>{c.clearingHeading}</h2>
-            <p>{c.clearing}</p>
+            <section>
+                <h2>{c.clearingHeading}</h2>
+                <p>{c.clearing}</p>
+            </section>
 
-            <h2>{c.invoicesHeading}</h2>
-            <p>{c.invoices}</p>
-            <p>{c.invoicesSelfService}</p>
+            <section>
+                <h2>{c.invoicesHeading}</h2>
+                <p>{c.invoices}</p>
+                <p>{c.invoicesSelfService}</p>
+            </section>
 
-            <h2>{c.vatHeading}</h2>
-            <p>{c.vat}</p>
+            <section>
+                <h2>{c.vatHeading}</h2>
+                <p>{c.vat}</p>
+            </section>
 
-            <h2>{c.cancelHeading}</h2>
-            <p>
-                <strong>{c.cancelHowLabel}</strong><br />
-                {c.cancelHow}
-            </p>
+            <section>
+                <h2>{c.cancelHeading}</h2>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.cancelHowLabel}</h3>
+                    <p>{c.cancelHow}</p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.monthlyLabel}</h3>
+                    <p>{c.monthly}</p>
+                    <p><em>{c.monthlyExample}</em></p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.yearlyLabel}</h3>
+                    <p>{c.yearly}</p>
+                    <p><em>{c.yearlyExample}</em></p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.afterCancelLabel}</h3>
+                    <p>{c.afterCancel}</p>
+                </div>
+            </section>
 
-            <p>
-                <strong>{c.monthlyLabel}</strong><br />
-                {c.monthly}
-                <br />
-                <em>{c.monthlyExample}</em>
-            </p>
+            <section>
+                <h2>{c.refundHeading}</h2>
+                <p>{c.refundGeneral}</p>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.refundTrialLabel}</h3>
+                    <p>{c.refundTrial}</p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.refundExceptionsLabel}</h3>
+                    <p>{c.refundExceptions}</p>
+                </div>
+            </section>
 
-            <p>
-                <strong>{c.yearlyLabel}</strong><br />
-                {c.yearly}
-                <br />
-                <em>{c.yearlyExample}</em>
-            </p>
-
-            <p>
-                <strong>{c.afterCancelLabel}</strong><br />
-                {c.afterCancel}
-            </p>
-
-            <h2>{c.refundHeading}</h2>
-            <p>{c.refundGeneral}</p>
-
-            <p>
-                <strong>{c.refundTrialLabel}</strong><br />
-                {c.refundTrial}
-            </p>
-
-            <p>
-                <strong>{c.refundExceptionsLabel}</strong><br />
-                {c.refundExceptions}
-            </p>
-
-            <h2>{c.nonPaymentHeading}</h2>
-            <p>{c.nonPayment}</p>
-        </div>
+            <section>
+                <h2>{c.nonPaymentHeading}</h2>
+                <p>{c.nonPayment}</p>
+            </section>
+        </LegalPage>
     );
 }
 

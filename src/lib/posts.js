@@ -12289,7 +12289,7 @@ const posts = [
   featured: true,
   faq: {
     he: [
-      { q: 'מה זה קרדיט בגמבוט?', a: 'קרדיט הוא יחידת המדידה של שימוש ב‑AI במערכת. כל תשובת AI צורכת קרדיטים לפי המודל שנבחר ולפי כמות המידע שהמודל קרא וכתב. כל חבילה כוללת מכסת קרדיטים חודשית שמתאפסת בתחילת כל חודש.' },
+      { q: 'מה זה קרדיט בגמבוט?', a: 'קרדיט הוא יחידת המדידה של שימוש ב‑AI במערכת. כל תשובת AI צורכת קרדיטים לפי המודל שנבחר ולפי כמות המידע שהמודל קרא וכתב. כל חבילה כוללת מכסת קרדיטים לכל מחזור חיוב — מיום החיוב של הארגון ועד יום החיוב הבא (למשל מה‑25 עד ה‑25) — והיא מתאפסת בתחילת כל מחזור.' },
       { q: 'כמה הודעות AI יש בכל חבילה?', a: 'במודל המומלץ (GPT‑6 Luna): Growth (2,500 קרדיטים) כ‑300 הודעות, Pro (8,000) כ‑950, Business (15,000) כ‑1,800. במודל יקר יותר (Claude Sonnet / Opus) מקבלים פחות. הטבלה בכתבה מראה את המספרים לכל מודל.' },
       { q: 'האם המודל שבחרתי משפיע על כמות ההודעות?', a: 'כן. מודל יקר יותר צורך יותר קרדיטים בכל הודעה. GPT‑6 Luna, GPT‑5 mini ו‑Claude Haiku 5.5 הם הזולים ביותר, ומודלים חזקים כמו GPT‑6.1 Terra, Sonnet ו‑Opus צורכים כמה פעמים יותר.' },
       { q: 'אילו פעולות צורכות קרדיטים?', a: 'תשובות הבוט, תמלול הודעות קוליות ומדיה, החלטות AI בתוך בוטומציות, דוחות AI, פגישות של Paprika (הבוט המצטרף, תמלול וסיכום), הקופיילוט (שאלות עזרה חינמיות) ויצירת מדיה AI.' },
@@ -12298,7 +12298,7 @@ const posts = [
       { q: 'מה קורה אם נגמרו הקרדיטים?', a: 'אפשר להוסיף חבילות של 500 קרדיטים, החל מ‑₪39 לחבילה, או לעבור לחבילה גבוהה יותר. המחיר יורד ככל שמוסיפים יותר: ₪39 לכל 500 עד 5,000 קרדיטים נוספים בחודש, ₪25 עד 20,000, ₪15 עד 60,000 ו‑₪10 מעל זה. ניתן להגדיר תקרת הוצאה חודשית כדי לשלוט בעלות.' }
     ],
     en: [
-      { q: 'What is a credit in Gambot?', a: 'A credit is the unit that measures AI usage in the system. Every AI reply uses credits according to the chosen model and how much information the model read and wrote. Each plan includes a monthly credit allowance that resets at the start of every month.' },
+      { q: 'What is a credit in Gambot?', a: 'A credit is the unit that measures AI usage in the system. Every AI reply uses credits according to the chosen model and how much information the model read and wrote. Each plan includes a credit allowance per billing cycle — from your organization\'s charge day to the next charge day (for example, the 25th to the 25th) — that resets when a new cycle starts.' },
       { q: 'How many AI messages are in each plan?', a: 'On the recommended model (GPT‑6 Luna): Growth (2,500 credits) about 300 messages, Pro (8,000) about 950, Business (15,000) about 1,800. A more expensive model (Claude Sonnet / Opus) gives fewer. The table in the article shows the numbers for every model.' },
       { q: 'Does the model I choose affect the number of messages?', a: 'Yes. A more expensive model uses more credits per message. GPT‑6 Luna, GPT‑5 mini and Claude Haiku 5.5 are the cheapest, and strong models like GPT‑6.1 Terra, Sonnet and Opus use several times more.' },
       { q: 'Which actions consume credits?', a: 'Bot replies, voice-note and media transcription, AI decisions inside botomations, AI reports, Paprika meetings (joining bot, transcription and summary), the Copilot (help questions are free) and AI media generation.' },
@@ -12316,7 +12316,7 @@ const posts = [
 </div>
 
 <h2>⚖️ הכלל הפשוט: מודל יקר יותר = יותר קרדיטים להודעה</h2>
-<p>הקרדיטים נמדדים לפי השימוש האמיתי במודל (כמה מידע הבוט קרא וכתב), ולכן לכל מודל יש עלות שונה להודעה. המודלים הזולים (GPT‑6 Luna, GPT‑5 mini, Claude Haiku 5.5) נותנים הכי הרבה הודעות, ומודלים חזקים (GPT‑6.1 Terra, Sonnet, Opus) עולים כמה פעמים יותר. הקרדיטים מתאפסים בתחילת כל חודש קלנדרי.</p>
+<p>הקרדיטים נמדדים לפי השימוש האמיתי במודל (כמה מידע הבוט קרא וכתב), ולכן לכל מודל יש עלות שונה להודעה. המודלים הזולים (GPT‑6 Luna, GPT‑5 mini, Claude Haiku 5.5) נותנים הכי הרבה הודעות, ומודלים חזקים (GPT‑6.1 Terra, Sonnet, Opus) עולים כמה פעמים יותר. הקרדיטים נמדדים במחזור החיוב של הארגון — מיום החיוב ועד יום החיוב הבא (למשל מה‑25 עד ה‑25) — ומתאפסים בתחילת כל מחזור; בחיוב שנתי המדידה לפי חודש קלנדרי.</p>
 
 <h2>📦 כמה הודעות יש בכל חבילה?</h2>
 <div style="overflow-x:auto;margin:20px 0;">
@@ -12446,7 +12446,7 @@ const posts = [
 </div>
 
 <h2>⚖️ The Simple Rule: A More Expensive Model = More Credits per Message</h2>
-<p>Credits are measured by actual model usage (how much information the bot read and wrote), so every model has a different cost per message. The cheap models (GPT‑6 Luna, GPT‑5 mini, Claude Haiku 5.5) give the most messages, and strong models (GPT‑6.1 Terra, Sonnet, Opus) cost several times more. Credits reset at the start of each calendar month.</p>
+<p>Credits are measured by actual model usage (how much information the bot read and wrote), so every model has a different cost per message. The cheap models (GPT‑6 Luna, GPT‑5 mini, Claude Haiku 5.5) give the most messages, and strong models (GPT‑6.1 Terra, Sonnet, Opus) cost several times more. Credits are measured in your billing cycle — from your charge day to the next charge day (for example, the 25th to the 25th) — and reset when a new cycle starts; with yearly billing, they are measured by calendar month.</p>
 
 <h2>📦 How Many Messages Are in Each Plan?</h2>
 <div style="overflow-x:auto;margin:20px 0;">
@@ -12922,8 +12922,8 @@ const posts = [
     en: 'Gambot API & MCP Credits — How Interface Usage Is Counted and What It Costs 2026 | Gambot'
   },
   metaDescription: {
-    he: 'מדריך לקרדיטי הממשק (API/MCP) בגמבוט: קרדיט = הודעה שעוברת דרך האינטגרציה. הודעה יוצאת קרדיט אחד, הודעה נכנסת שהועברה אליכם רבע קרדיט (4 הודעות = קרדיט), עדכוני סטטוס וקריאות ניהול חינם. מכסות כלולות 1,500 / 5,000 / 20,000 וחריגה ב-₪0.08 / ₪0.04 / ₪0.02 לקרדיט לפי החבילה — עם דוגמאות חישוב.',
-    en: 'A guide to Gambot interface credits (API/MCP): a credit = a message passing through the integration. An outgoing message is 1 credit, an incoming message forwarded to you is a quarter of a credit (4 messages = 1 credit), status updates and management calls are free. Included quotas 1,500 / 5,000 / 20,000 and overage at ₪0.08 / ₪0.04 / ₪0.02 per credit by plan — with worked examples.'
+    he: 'מדריך לקרדיטי הממשק (API/MCP) בגמבוט: קרדיט = הודעה שעוברת דרך האינטגרציה. הודעה יוצאת קרדיט אחד, הודעה שהועברה אליכם (נכנסת או שנשלחה מאפליקציית WhatsApp Business) רבע קרדיט (4 הודעות = קרדיט), עדכוני סטטוס, קריאות קריאה (GET) והגדרות כמו יצירת תבנית או הגדרת בוט — חינם. מכסות כלולות 1,500 / 5,000 / 20,000 לכל מחזור חיוב וחריגה ב-₪0.08 / ₪0.04 / ₪0.02 לקרדיט לפי החבילה — עם דוגמאות חישוב.',
+    en: 'A guide to Gambot interface credits (API/MCP): a credit = a message passing through the integration. An outgoing message is 1 credit, a message forwarded to you (an incoming one, or one sent from the WhatsApp Business app) is a quarter of a credit (4 messages = 1 credit), status updates, read calls (GET) and settings such as creating a template or setting up a bot are free. Included quotas 1,500 / 5,000 / 20,000 per billing cycle and overage at ₪0.08 / ₪0.04 / ₪0.02 per credit by plan — with worked examples.'
   },
   keywords: {
     he: ['קרדיטים API', 'קרדיטים MCP', 'תמחור API וואטסאפ', 'WhatsApp API מחיר', 'MCP גמבוט', 'קרדיטים גמבוט', 'עלות API', 'מכסת API', 'webhook וואטסאפ'],
@@ -12934,8 +12934,8 @@ const posts = [
     en: 'API & MCP Credits: How Gambot Counts Interface Usage and What It Costs'
   },
   description: {
-    he: 'משלמים על הודעות, לא על כל קריאה: הודעה יוצאת = קרדיט אחד, הודעה נכנסת שהועברה אליכם = רבע קרדיט, וכל השאר חינם. הסבר על המכסות, החריגה ודוגמאות חישוב.',
-    en: 'You pay for messages, not for every call: an outgoing message = 1 credit, an incoming message forwarded to you = a quarter of a credit, everything else is free. Quotas, overage and worked examples explained.'
+    he: 'משלמים על הודעות, לא על כל קריאה: הודעה יוצאת = קרדיט אחד, הודעה שהועברה אליכם (נכנסת או שנשלחה מאפליקציית WhatsApp Business) = רבע קרדיט, וכל השאר חינם — קריאות קריאה (GET) והגדרות כמו יצירת תבנית או הגדרת בוט לא נספרות. הסבר על המכסות, החריגה ודוגמאות חישוב.',
+    en: 'You pay for messages, not for every call: an outgoing message = 1 credit, a message forwarded to you (incoming, or sent from the WhatsApp Business app) = a quarter of a credit, everything else is free — read calls (GET) and settings such as creating a template or setting up a bot are not counted. Quotas, overage and worked examples explained.'
   },
   category: 'API',
   author: 'ניר סגס',
@@ -12945,24 +12945,28 @@ const posts = [
   featured: true,
   faq: {
     he: [
-      { q: 'מה זה קרדיט ממשק (API/MCP)?', a: 'קרדיט הוא יחידת המדידה של הודעות שעוברות דרך האינטגרציה עם גמבוט (REST API, שרת ה‑MCP ו‑Webhook). הודעה יוצאת ששלחתם דרך ה‑API או ה‑MCP עולה קרדיט אחד, והודעה נכנסת שגמבוט העבירה ל‑URL שלכם עולה רבע קרדיט (4 הודעות = קרדיט). עדכוני סטטוס וקריאות ניהול (CRM, שליפת נתונים, הגדרות) אינם נספרים.' },
-      { q: 'האם מקבלים חיוב על הודעות שאני שולח מהאפליקציה של גמבוט?', a: 'לא. הודעות שנשלחות מהאפליקציה, מבוטים או מקמפיינים שמופעלים מהממשק לא נספרות בקרדיטי הממשק — הן כלולות במכסת השיחות של החבילה שלכם. קרדיטי ממשק נספרים רק על הודעות שעוברות דרך האינטגרציה (API, MCP או Webhook).' },
+      { q: 'מה זה קרדיט ממשק (API/MCP)?', a: 'קרדיט הוא יחידת המדידה של הודעות שעוברות דרך האינטגרציה עם גמבוט (REST API, שרת ה‑MCP ו‑Webhook). הודעה יוצאת ששלחתם דרך ה‑API או ה‑MCP עולה קרדיט אחד, והודעה נכנסת שגמבוט העבירה ל‑URL שלכם עולה רבע קרדיט (4 הודעות = קרדיט). כך גם הודעה שנשלחה מאפליקציית WhatsApp Business וגמבוט העבירה ל‑URL שלכם — רבע קרדיט. עדכוני סטטוס וקריאות ניהול — קריאות קריאה (GET), CRM, שליפת נתונים והגדרות כמו יצירת תבנית או הגדרת בוט — אינם נספרים.' },
+      { q: 'אילו קריאות ל‑API/MCP נספרות כקרדיט ואילו חינם? האם יצירת תבנית או הגדרת בוט נספרות?', a: 'נספרת רק שליחה של הודעה שהצליחה, בכל הסוגים: טקסט, תבנית, כפתורים ורשימות, מדיה (תמונה, וידאו, הקלטה, מסמך), מיקום, איש קשר ו‑Flow, וגם הודעת Messenger או Instagram שנשלחת דרך ה‑API — קרדיט אחד להודעה. דיוור (שליחת קמפיין או הרצתו) עולה קרדיט אחד לכל נמען, וכך גם קישור לחתימה, למסמך או לטופס שנמסר בוואטסאפ — קרדיט אחד לכל קישור שנמסר. הודעה נכנסת או הודעה מאפליקציית WhatsApp Business שהועברה ל‑Webhook שלכם — רבע קרדיט. כל השאר חינם: קריאות קריאה (GET), יצירת תבניות (רק שליחה של תבנית נספרת, לא יצירתה), הגדרות של בוטים ושל ה‑AI, שדות מותאמים, Webhook, משתמשים, ספריית מדיה, קטלוג, עדכוני CRM ואנשי קשר, חשבוניות והצעות מחיר, תגובת אימוג׳י, סימון כנקרא וחיווי הקלדה, בדיקות ותצוגות מקדימות, וכל קריאה שנכשלה.' },
+      { q: 'האם מקבלים חיוב על הודעות שאני שולח מהאפליקציה של גמבוט?', a: 'לא. הודעות שנשלחות מהאפליקציה של גמבוט, מבוטים או מקמפיינים שמופעלים מהממשק לא נספרות בקרדיטי הממשק — הן כלולות במכסת השיחות של החבילה שלכם. קרדיטי ממשק נספרים רק על הודעות שעוברות דרך האינטגרציה (API, MCP או Webhook). הודעה שנשלחה מאפליקציית WhatsApp Business בטלפון (Coexistence) היא עניין אחר: אם היא מועברת ל‑Webhook שלכם, היא נספרת רבע קרדיט.' },
       { q: 'אני רק מקבל הודעות נכנסות למערכת שלי. האם אני משלם?', a: 'כן — רבע קרדיט (4 הודעות = קרדיט אחד) על כל הודעה נכנסת שגמבוט מעבירה ל‑URL שלכם בהצלחה. אם ה‑endpoint שלכם לא ענה בהצלחה, לא תחויבו. הודעה נספרת פעם אחת בלבד גם אם נדרשו ניסיונות חוזרים.' },
+      { q: 'המספר שלי מחובר גם לאפליקציית WhatsApp Business. האם הודעות שאני כותב מהטלפון נספרות?', a: 'רק אם הן מועברות ל‑Webhook שלכם. כשהאירוע "אירועים נוספים ממטא" מופעל בהגדרות העברת ההודעות (הגדרות ← כללי), כל הודעה שנשלחה מהאפליקציה וגמבוט העבירה ל‑URL שלכם בהצלחה עולה רבע קרדיט, פעם אחת לכל הודעה — כמו הודעה נכנסת. עריכה ומחיקה של הודעה, ועדכוני אנשי קשר והיסטוריה, אינם נספרים. אם אינכם צריכים את ההודעות האלה במערכת שלכם, כבו את המתג ולא יחויבו עליהן קרדיטים.' },
       { q: 'למה הודעה יוצאת עולה יותר מהודעה נכנסת?', a: 'הודעה יוצאת עוברת אצלנו את כל תהליך השליחה: אימות, שליחה ל‑Meta, שמירה וניסיונות חוזרים. הודעה נכנסת רק נשמרת ומועברת אליכם, ולכן היא עולה חצי.' },
-      { q: 'כמה קרדיטים כלולים בכל חבילה ומה העלות בחריגה?', a: 'Growth כוללת 1,500 קרדיטים בחודש, Pro כוללת 5,000 ו‑Business כוללת 20,000. המכסה מתאפסת בכל חודש. אין חסימה בחריגה — מחויבים לפי החבילה: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 לכל קרדיט נוסף (כלומר באותו מחיר להודעה יוצאת, ורבע ממנו להודעה נכנסת).' },
+      { q: 'כמה קרדיטים כלולים בכל חבילה ומה העלות בחריגה?', a: 'Growth כוללת 1,500 קרדיטים בכל מחזור חיוב, Pro כוללת 5,000 ו‑Business כוללת 20,000. מחזור החיוב הוא מיום החיוב של הארגון ועד יום החיוב הבא (למשל אם החיוב ב‑25 בחודש — מה‑25 עד ה‑25 הבא), והמכסה מתאפסת בתחילת כל מחזור. קרדיט שלם נספר כקרדיט שלם ורבע קרדיט כרבע. מה שמעבר למכסה מחויב בחיוב שסוגר את המחזור, לפי החבילה: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 לכל קרדיט נוסף (כלומר באותו מחיר להודעה יוצאת, ורבע ממנו להודעה שהועברה אליכם). לשמירה על שליטה בעלות יש תקרת חריגה של ₪400 למחזור; בהגעה אליה שליחת הודעות דרך הממשק נעצרת עד תחילת המחזור הבא (אפשר לשדרג חבילה או לפנות לתמיכה). בחיוב שנתי החריגה נמדדת ומחויבת לפי חודש קלנדרי.' },
       { q: 'האם עמלות WhatsApp של Meta כלולות בקרדיטים?', a: 'לא. עמלות Meta על שיחות והודעות תבנית מחויבות בנפרד לפי סוג השיחה והמדינה, ואינן חלק מקרדיטי הממשק.' },
       { q: 'מה לגבי פעולות AI?', a: 'פעולות AI מחויבות ממאגר קרדיטי ה‑AI של החבילה (כל 500 קרדיטי AI נוספים מ‑₪39, ובכמויות גדולות פחות), ולא מקרדיטי הממשק.' },
-      { q: 'איפה רואים כמה קרדיטים ניצלתי?', a: 'בהגדרות ← כללי מוצגים לוג הפעילות של ה‑API/MCP ומד צריכה חודשי: כמה קרדיטים נוצלו מתוך המכסה, בפירוט לפי הודעות יוצאות ונכנסות.' }
+      { q: 'איפה רואים כמה קרדיטים ניצלתי?', a: 'בהגדרות ← כללי מוצגים לוג הפעילות של ה‑API/MCP ומד צריכה של מחזור החיוב: כמה קרדיטים נוצלו מתוך המכסה, בפירוט לפי הודעות יוצאות, הודעות נכנסות והודעות מאפליקציית WhatsApp Business שהועברו אליכם.' }
     ],
     en: [
-      { q: 'What is an interface credit (API/MCP)?', a: 'A credit measures messages passing through your integration with Gambot (REST API, the MCP server and webhooks). An outgoing message you send via the API or MCP costs 1 credit, and an incoming message Gambot forwards to your URL costs a quarter of a credit (4 messages = 1 credit). Status updates and management calls (CRM, fetching data, settings) are not counted.' },
-      { q: 'Am I charged for messages I send from the Gambot app?', a: 'No. Messages sent from the app, from bots, or from campaigns launched in the interface are not counted as interface credits — they are covered by your plan\'s conversation quota. Interface credits only count messages that pass through the integration (API, MCP or webhook).' },
+      { q: 'What is an interface credit (API/MCP)?', a: 'A credit measures messages passing through your integration with Gambot (REST API, the MCP server and webhooks). An outgoing message you send via the API or MCP costs 1 credit, and an incoming message Gambot forwards to your URL costs a quarter of a credit (4 messages = 1 credit). So does a message sent from the WhatsApp Business app that Gambot forwards to your URL — a quarter of a credit. Status updates and management calls — read calls (GET), CRM, fetching data and settings such as creating a template or setting up a bot — are not counted.' },
+      { q: 'Which API/MCP calls count as credits and which are free? Do creating a template or setting up a bot count?', a: 'Only a successful message send is counted, of every type: text, template, buttons and lists, media (image, video, voice note, document), location, contact card and Flow, plus a Messenger or Instagram message sent through the API — 1 credit per message. A broadcast (sending or running a campaign) costs 1 credit per recipient, and so does a signature, document or form link delivered on WhatsApp — 1 credit per delivered link. An incoming message, or a WhatsApp Business app message, forwarded to your webhook costs a quarter of a credit. Everything else is free: read calls (GET), creating templates (only sending a template is counted, not creating it), bot and AI settings, custom fields, webhooks, users, the media library, the catalog, CRM and contact updates, invoices and quotes, emoji reactions, mark-as-read and typing indicators, tests and previews, and any call that failed.' },
+      { q: 'Am I charged for messages I send from the Gambot app?', a: 'No. Messages sent from the Gambot app, from bots, or from campaigns launched in the interface are not counted as interface credits — they are covered by your plan\'s conversation quota. Interface credits only count messages that pass through the integration (API, MCP or webhook). A message sent from the WhatsApp Business app on your phone (Coexistence) is a different case: if it is forwarded to your webhook, it counts a quarter of a credit.' },
       { q: 'I only receive incoming messages into my own system. Do I pay?', a: 'Yes — a quarter of a credit (4 messages = 1 credit) for every incoming message Gambot successfully forwards to your URL. If your endpoint did not answer successfully you are not charged. A message is counted once even if retries were needed.' },
+      { q: 'My number is also connected to the WhatsApp Business app. Are messages I type on my phone counted?', a: 'Only if they are forwarded to your webhook. When the "Other Meta events" event is on in the message-forwarding settings (Settings → General), every message sent from the app that Gambot successfully forwards to your URL costs a quarter of a credit, once per message — like an incoming message. Edits and deletions of a message, contact updates and history import are not counted. If you do not need these messages in your own system, turn the switch off and they will not use credits.' },
       { q: 'Why does an outgoing message cost more than an incoming one?', a: 'An outgoing message goes through our whole sending pipeline: authentication, delivery to Meta, storage and retries. An incoming message is only stored and forwarded to you, so it costs half.' },
-      { q: 'How many credits does each plan include and what does overage cost?', a: 'Growth includes 1,500 credits per month, Pro 5,000 and Business 20,000. The quota resets every month. Nothing is blocked on overage — you pay by plan: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 per extra credit (the same per outgoing message, a quarter of it per incoming message).' },
+      { q: 'How many credits does each plan include and what does overage cost?', a: 'Growth includes 1,500 credits per billing cycle, Pro 5,000 and Business 20,000. The billing cycle runs from your organization\'s charge day to the next charge day (for example, if you are charged on the 25th: from the 25th to the next 25th), and the quota resets when a new cycle starts. A whole credit counts as a whole credit and a quarter credit as a quarter. Whatever is beyond the quota is billed on the charge that closes the cycle, by plan: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 per extra credit (the same per outgoing message, a quarter of it per message forwarded to you). To keep the cost under control there is an overage limit of ₪400 per cycle; once it is reached, sending messages through the interface stops until the next cycle starts (you can upgrade the plan or contact support). With yearly billing, overage is measured and billed per calendar month.' },
       { q: 'Are Meta\'s WhatsApp fees included in the credits?', a: 'No. Meta\'s conversation and template fees are billed separately by conversation type and country, and are not part of interface credits.' },
       { q: 'What about AI actions?', a: 'AI actions are charged from your plan\'s AI credits pool (each additional 500 AI credits costs from ₪39, less at higher volumes), not from interface credits.' },
-      { q: 'Where do I see how many credits I used?', a: 'Settings → General shows the API/MCP activity log and a monthly usage meter: how many credits you used out of your quota, broken down into outgoing and incoming messages.' }
+      { q: 'Where do I see how many credits I used?', a: 'Settings → General shows the API/MCP activity log and a usage meter for your billing cycle: how many credits you used out of your quota, broken down into outgoing messages, incoming messages and WhatsApp Business app messages forwarded to you.' }
     ]
   },
   content: {
@@ -12970,7 +12974,7 @@ const posts = [
 <div style="background:linear-gradient(135deg,#0891b2 0%,#0369a1 100%);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:32px;">
   <div style="font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;">🔌 קרדיטי ממשק · API / MCP</div>
   <div style="font-size:1.5rem;font-weight:800;line-height:1.35;">משלמים על הודעות — לא על כל קריאה</div>
-  <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">כל חבילה כוללת מכסת קרדיטים חודשית לשימוש באינטגרציה. הכתבה מסבירה בדיוק מה נספר, כמה זה עולה, ומה קורה כשחורגים — כדי שתוכלו להעריך מראש כמה תצרכו.</p>
+  <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">כל חבילה כוללת מכסת קרדיטים לכל מחזור חיוב לשימוש באינטגרציה. הכתבה מסבירה בדיוק מה נספר, כמה זה עולה, ומה קורה כשחורגים — כדי שתוכלו להעריך מראש כמה תצרכו.</p>
 </div>
 
 <div style="background:#f0f9ff;border-inline-start:4px solid #0891b2;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#0c4a6e;">
@@ -12978,7 +12982,7 @@ const posts = [
 </div>
 
 <h2>⚖️ העיקרון: קרדיט = הודעה שעוברת דרך האינטגרציה</h2>
-<p>במקום לספור כל קריאה טכנית, אנחנו סופרים את מה שבאמת שווה כסף — <strong>הודעות</strong>. הודעה יוצאת עולה יותר מהודעה נכנסת, כי היא עוברת אצלנו את כל תהליך השליחה: אימות, שליחה ל‑Meta, שמירה וניסיונות חוזרים. הודעה נכנסת רק נשמרת ומועברת אליכם.</p>
+<p>במקום לספור כל קריאה טכנית, אנחנו סופרים את מה שבאמת שווה כסף — <strong>הודעות</strong>. הודעה יוצאת עולה יותר מהודעה שהועברה אליכם (נכנסת, או כזו שנשלחה מאפליקציית WhatsApp Business), כי היא עוברת אצלנו את כל תהליך השליחה: אימות, שליחה ל‑Meta, שמירה וניסיונות חוזרים. הודעה שמועברת אליכם רק נשמרת ומועברת.</p>
 <div style="overflow-x:auto;margin:20px 0;">
   <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
     <thead>
@@ -12992,7 +12996,7 @@ const posts = [
       <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">הודעה יוצאת דרך ה‑API או ה‑MCP</td>
         <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1</td>
-        <td style="padding:12px;border:1px solid #e5e7eb;">טקסט או תבנית. נספרת רק אם השליחה התקבלה בהצלחה</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">כל סוגי ההודעות: טקסט, תבנית, כפתורים ורשימות, תמונה / וידאו / הקלטה / מסמך, מיקום, איש קשר ו‑Flow — וגם הודעת Messenger או Instagram שנשלחת דרך ה‑API. נספרת רק אם השליחה התקבלה בהצלחה</td>
       </tr>
       <tr style="background:#f9fafb;">
         <td style="padding:12px;border:1px solid #e5e7eb;">הודעה נכנסת שהועברה ל‑URL שלכם</td>
@@ -13000,21 +13004,36 @@ const posts = [
         <td style="padding:12px;border:1px solid #e5e7eb;">רבע קרדיט להודעה (4 הודעות = קרדיט). נספרת רק אם ה‑endpoint שלכם ענה בהצלחה, ופעם אחת לכל הודעה</td>
       </tr>
       <tr>
-        <td style="padding:12px;border:1px solid #e5e7eb;">דיוור דרך ה‑API</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1 לנמען</td>
-        <td style="padding:12px;border:1px solid #e5e7eb;">קמפיין ל‑1,000 נמענים = 1,000 קרדיטים</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">הודעה שנשלחה מאפליקציית WhatsApp Business והועברה ל‑URL שלכם</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">¼</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">במספר שמחובר גם לאפליקציה (Coexistence), ורק כשהאירוע "אירועים נוספים ממטא" מופעל בהעברת ההודעות. רבע קרדיט להודעה, רק אם ה‑endpoint שלכם ענה בהצלחה, ופעם אחת לכל הודעה. עריכה ומחיקה של הודעה אינן נספרות</td>
       </tr>
       <tr style="background:#f9fafb;">
+        <td style="padding:12px;border:1px solid #e5e7eb;">דיוור דרך ה‑API</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1 לנמען</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">שליחת קמפיין או הרצתו. קמפיין ל‑1,000 נמענים = 1,000 קרדיטים</td>
+      </tr>
+      <tr>
+        <td style="padding:12px;border:1px solid #e5e7eb;">קישור לחתימה, למסמך או לטופס שנשלח בוואטסאפ</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1 לקישור</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">קרדיט אחד לכל קישור שנמסר בהצלחה. יצירת המסמך או הקישור בלי לשלוח אותם — חינם</td>
+      </tr>
+      <tr style="background:#f9fafb;">
+        <td style="padding:12px;border:1px solid #e5e7eb;">תגובת אימוג׳י להודעה, סימון כנקרא וחיווי הקלדה</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">חינם</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">לא נשלחת הודעה, ולכן אין קרדיט</td>
+      </tr>
+      <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">עדכוני סטטוס (נשלח, נמסר, נקרא)</td>
         <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">חינם</td>
         <td style="padding:12px;border:1px solid #e5e7eb;">כלולים במחיר ההודעה היוצאת</td>
       </tr>
-      <tr>
-        <td style="padding:12px;border:1px solid #e5e7eb;">קריאות ניהול: CRM, שליפת שיחות, הגדרות, כלי MCP שאינם שולחים הודעה</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">חינם</td>
-        <td style="padding:12px;border:1px solid #e5e7eb;">בכפוף לשימוש הוגן</td>
-      </tr>
       <tr style="background:#f9fafb;">
+        <td style="padding:12px;border:1px solid #e5e7eb;">קריאות קריאה (GET), CRM, הגדרות ופעולות ניהול: תבניות, בוטים, בוט AI, שדות מותאמים, Webhook, משתמשים, ספריית מדיה, קטלוג, חשבוניות והצעות מחיר, וכלי MCP שאינם שולחים הודעה</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">חינם</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">יצירת תבנית אינה שליחת הודעה — רק שליחה של תבנית שאושרה נספרת, כהודעה יוצאת. בכפוף לשימוש הוגן</td>
+      </tr>
+      <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">פעולות AI</td>
         <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">ממאגר קרדיטי ה‑AI</td>
         <td style="padding:12px;border:1px solid #e5e7eb;">לא מקרדיטי הממשק</td>
@@ -13025,10 +13044,12 @@ const posts = [
 
 <h2>🚫 מה לא נספר</h2>
 <ul>
-  <li><strong>הודעות מהאפליקציה של גמבוט</strong> — שיחות, בוטים וקמפיינים שמופעלים מהממשק כלולים במכסת השיחות של החבילה.</li>
+  <li><strong>הודעות מהאפליקציה של גמבוט</strong> — שיחות, בוטים וקמפיינים שמופעלים מהממשק כלולים במכסת השיחות של החבילה. (הודעה שנשלחה מאפליקציית WhatsApp Business בטלפון והועברה ל‑Webhook שלכם היא עניין אחר — היא נספרת רבע קרדיט, כמפורט בטבלה.)</li>
   <li><strong>הודעות ותגובות Facebook / Instagram ושיחות טלפון</strong> — כשהן מטופלות בתוך גמבוט (תיבת הצ׳אט, בוט, מענה אוטומטי) הן אינן קרדיטי API/MCP. בהן יורד רק מענה ה‑AI, מקרדיטי ה‑AI, ושיחות הטלפון מחויבות לפי מחירון הטלפוניה.</li>
+  <li><strong>קריאות קריאה והגדרות</strong> — שליפת שיחות, אנשי קשר ודוחות (GET), יצירת תבניות, הגדרת בוטים ובוט ה‑AI, שדות מותאמים, Webhook, משתמשים, ספריית מדיה, קטלוג ועדכוני CRM. הן חינם גם כשהן נעשות דרך ה‑API או ה‑MCP. רק שליחת הודעה (או דיוור) נספרת, וכשמפעילים תבנית שיצרתם — השליחה שלה היא ההודעה שנספרת, לא היצירה.</li>
   <li><strong>בקשות שנכשלו</strong> — מפתח לא תקין, שגיאת ולידציה או שגיאת שרת. משלמים רק על מה שהצליח.</li>
   <li><strong>ניסיונות חוזרים</strong> — הודעה שהועברה אליכם פעם אחת נספרת פעם אחת, גם אם ה‑endpoint שלכם היה למטה והיינו צריכים לנסות שוב.</li>
+  <li><strong>אירועים שאינם הודעות</strong> — עדכוני אנשי קשר, ייבוא היסטוריית שיחות, ועריכה או מחיקה של הודעה שנשלחה מהאפליקציה. הם מועברים אליכם בלי לצרוך קרדיטים.</li>
   <li><strong>עמלות Meta</strong> — עמלות WhatsApp על שיחות והודעות תבנית מחויבות בנפרד, לפי סוג השיחה והמדינה, ואינן חלק מהקרדיטים.</li>
 </ul>
 
@@ -13038,44 +13059,51 @@ const posts = [
     <thead>
       <tr style="background:#0369a1;color:#fff;">
         <th style="padding:12px;text-align:right;border:1px solid #e5e7eb;">חבילה</th>
-        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">קרדיטים כלולים בחודש</th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">קרדיטים כלולים בכל מחזור חיוב</th>
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">חריגה</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">Growth</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">1,500</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.08 לכל קרדיט נוסף<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.08 להודעה יוצאת · ₪0.02 להודעה נכנסת</span></td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">1,500</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.08 לכל קרדיט נוסף<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.08 להודעה יוצאת · ₪0.02 להודעה שהועברה אליכם</span></td>
       </tr>
       <tr style="background:#f9fafb;">
         <td style="padding:12px;border:1px solid #e5e7eb;">Pro</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">5,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.04 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.04 per outgoing message · ₪0.01 per incoming message</span></td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">5,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.04 לכל קרדיט נוסף<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.04 להודעה יוצאת · ₪0.01 להודעה שהועברה אליכם</span></td>
       </tr>
       <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">Business</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">20,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.02 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.02 per outgoing message · ₪0.005 per incoming message</span></td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">20,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.02 לכל קרדיט נוסף<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.02 להודעה יוצאת · ₪0.005 להודעה שהועברה אליכם</span></td>
       </tr>
     </tbody>
   </table>
 </div>
 <div style="background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:18px 20px;margin:20px 0;">
   <strong style="color:#0e7490;">בלי הפתעות:</strong>
-  <p style="margin:8px 0 0;color:#374151;">המכסה מתאפסת בכל חודש, ואין חסימה בחריגה — אתם ממשיכים לעבוד ומשלמים רק על מה שמעבר למכסה.</p>
+  <p style="margin:8px 0 0;color:#374151;">המכסה נמדדת במחזור החיוב שלכם — מיום החיוב ועד יום החיוב הבא (למשל, אם החיוב ב‑25 בחודש: מה‑25 ועד ה‑25 הבא) — ומתאפסת בתחילת כל מחזור. אם חרגתם, משלמים רק על מה שמעבר למכסה, לפי מחיר החבילה: קרדיט שלם נספר כקרדיט שלם, ורבע קרדיט כרבע. החריגה מחויבת בחיוב שסוגר את המחזור. לשליטה בעלות יש תקרת חריגה של ₪400 למחזור; בהגעה אליה שליחת הודעות דרך הממשק נעצרת עד תחילת המחזור הבא.</p>
 </div>
 
 <h2>🧮 דוגמאות חישוב</h2>
-<p><strong>עסק שמחבר CRM וסוכן AI.</strong> בחודש נתון, דרך האינטגרציה:</p>
+<p><strong>עסק שמחבר CRM וסוכן AI.</strong> במחזור חיוב נתון, דרך האינטגרציה:</p>
 <ul>
   <li>2,000 הודעות יוצאות שנשלחו דרך ה‑API → 2,000 קרדיטים</li>
   <li>3,000 הודעות נכנסות שהועברו ל‑CRM → 750 קרדיטים</li>
   <li>דיוור דרך ה‑API ל‑1,500 נמענים → 1,500 קרדיטים</li>
-  <li>6,000 עדכוני סטטוס ו‑10,000 קריאות CRM ושליפה → 0 קרדיטים</li>
+  <li>6,000 עדכוני סטטוס, 10,000 קריאות CRM ושליפה, ויצירת תבניות והגדרות בוטים → 0 קרדיטים</li>
 </ul>
-<p><strong>סה״כ 4,250 קרדיטים.</strong> בחבילת Pro (5,000 כלולים) — הכל בתוך המכסה. בחבילת Growth (1,500 כלולים) החריגה היא 2,750 קרדיטים × ₪0.08 = <strong>₪220 בערך</strong> באותו חודש.</p>
+<p><strong>סה״כ 4,250 קרדיטים.</strong> בחבילת Pro (5,000 כלולים) — הכל בתוך המכסה. בחבילת Growth (1,500 כלולים) החריגה היא 2,750 קרדיטים × ₪0.08 = <strong>₪220 בערך</strong> באותו מחזור חיוב.</p>
 <p><strong>ארגון שרק מקבל הודעות למערכת שלו.</strong> 4,000 הודעות נכנסות שהועברו ל‑URL → 1,000 קרדיטים. בחבילת Growth (1,500 כלולים) וגם בחבילת Pro — הכל בתוך המכסה, בלי חריגה.</p>
+<p><strong>עסק שמחובר גם לאפליקציית WhatsApp Business, עם חיוב ב‑25 בחודש.</strong> במחזור שמה‑25 לחודש ועד ה‑25 הבא, דרך האינטגרציה:</p>
+<ul>
+  <li>1,200 הודעות יוצאות שנשלחו דרך ה‑API → 1,200 קרדיטים</li>
+  <li>2,000 הודעות נכנסות שהועברו ל‑CRM → 500 קרדיטים</li>
+  <li>1,600 הודעות שהצוות כתב מהטלפון באפליקציית WhatsApp Business והועברו ל‑CRM → 400 קרדיטים</li>
+</ul>
+<p><strong>סה״כ 2,100 קרדיטים.</strong> בחבילת Pro (5,000 כלולים) — הכל בתוך המכסה. בחבילת Growth (1,500 כלולים) החריגה היא 600 קרדיטים × ₪0.08 = <strong>₪48</strong>, והם מתווספים לחיוב שסוגר את המחזור, ב‑25 לחודש.</p>
 
 <h2>👀 איפה רואים את הצריכה</h2>
-<p>בתוך המערכת, תחת <strong>הגדרות ← כללי</strong>, מוצג לוג פעילות ה‑API/MCP ומד צריכה חודשי: כמה קרדיטים נוצלו מתוך המכסה, בפירוט לפי הודעות יוצאות ונכנסות. כך אפשר לעקוב בזמן אמת ולזהות מה צורך הכי הרבה. המכסה הכלולה והחריגה מוצגות גם במחירון ובתהליך ההצטרפות, ליד שם החבילה.</p>
+<p>בתוך המערכת, תחת <strong>הגדרות ← כללי</strong>, מוצג לוג פעילות ה‑API/MCP ומד צריכה של מחזור החיוב: כמה קרדיטים נוצלו מתוך המכסה, בפירוט לפי הודעות יוצאות, הודעות נכנסות והודעות מאפליקציית WhatsApp Business שהועברו אליכם. כך אפשר לעקוב בזמן אמת ולזהות מה צורך הכי הרבה. המכסה הכלולה והחריגה מוצגות גם במחירון ובתהליך ההצטרפות, ליד שם החבילה.</p>
 
 <div style="background:linear-gradient(135deg,#0891b2,#0369a1);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">רוצים לחבר את גמבוט למערכת או ל‑AI שלכם?</h3>
@@ -13087,7 +13115,7 @@ const posts = [
 <div style="background:linear-gradient(135deg,#0891b2 0%,#0369a1 100%);color:#fff;border-radius:16px;padding:28px 32px;margin-bottom:32px;">
   <div style="font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;">🔌 INTERFACE CREDITS · API / MCP</div>
   <div style="font-size:1.5rem;font-weight:800;line-height:1.35;">You pay for messages — not for every call</div>
-  <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">Every plan includes a monthly credit quota for using the integration. This article explains exactly what is counted, what it costs, and what happens on overage — so you can estimate your usage up front.</p>
+  <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">Every plan includes a credit quota for each billing cycle for using the integration. This article explains exactly what is counted, what it costs, and what happens on overage — so you can estimate your usage up front.</p>
 </div>
 
 <div style="background:#f0f9ff;border-inline-start:4px solid #0891b2;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#0c4a6e;">
@@ -13095,7 +13123,7 @@ const posts = [
 </div>
 
 <h2>⚖️ The principle: a credit = a message passing through the integration</h2>
-<p>Instead of counting every technical call, we count what actually matters — <strong>messages</strong>. An outgoing message costs more than an incoming one because it goes through our whole sending pipeline: authentication, delivery to Meta, storage and retries. An incoming message is only stored and forwarded to you.</p>
+<p>Instead of counting every technical call, we count what actually matters — <strong>messages</strong>. An outgoing message costs more than a message forwarded to you (an incoming one, or one sent from the WhatsApp Business app) because it goes through our whole sending pipeline: authentication, delivery to Meta, storage and retries. A message forwarded to you is only stored and passed on.</p>
 <div style="overflow-x:auto;margin:20px 0;">
   <table style="width:100%;border-collapse:collapse;font-size:0.95rem;">
     <thead>
@@ -13109,7 +13137,7 @@ const posts = [
       <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">Outgoing message via the API or MCP</td>
         <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1</td>
-        <td style="padding:12px;border:1px solid #e5e7eb;">Text or template. Counted only if the send was accepted</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">Every message type: text, template, buttons and lists, image / video / voice note / document, location, contact card and Flow — plus a Messenger or Instagram message sent through the API. Counted only if the send was accepted</td>
       </tr>
       <tr style="background:#f9fafb;">
         <td style="padding:12px;border:1px solid #e5e7eb;">Incoming message forwarded to your URL</td>
@@ -13117,21 +13145,36 @@ const posts = [
         <td style="padding:12px;border:1px solid #e5e7eb;">A quarter of a credit per message (4 messages = 1 credit). Counted only if your endpoint answered successfully, once per message</td>
       </tr>
       <tr>
-        <td style="padding:12px;border:1px solid #e5e7eb;">Broadcast via the API</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1 per recipient</td>
-        <td style="padding:12px;border:1px solid #e5e7eb;">A campaign to 1,000 recipients = 1,000 credits</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">Message sent from the WhatsApp Business app and forwarded to your URL</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">¼</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">On a number that is also connected to the app (Coexistence), and only when the "Other Meta events" event is on in the message-forwarding settings. A quarter of a credit per message, only if your endpoint answered successfully, once per message. Edits and deletions of a message are not counted</td>
       </tr>
       <tr style="background:#f9fafb;">
+        <td style="padding:12px;border:1px solid #e5e7eb;">Broadcast via the API</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1 per recipient</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">Sending or running a campaign. A campaign to 1,000 recipients = 1,000 credits</td>
+      </tr>
+      <tr>
+        <td style="padding:12px;border:1px solid #e5e7eb;">A signature, document or form link sent on WhatsApp</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#0369a1;">1 per link</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">One credit for every link that was delivered successfully. Creating the document or link without sending it is free</td>
+      </tr>
+      <tr style="background:#f9fafb;">
+        <td style="padding:12px;border:1px solid #e5e7eb;">An emoji reaction to a message, mark as read and typing indicator</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">Free</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">No message is sent, so there is no credit</td>
+      </tr>
+      <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">Status updates (sent, delivered, read)</td>
         <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">Free</td>
         <td style="padding:12px;border:1px solid #e5e7eb;">Included in the outgoing message price</td>
       </tr>
-      <tr>
-        <td style="padding:12px;border:1px solid #e5e7eb;">Management calls: CRM, reading conversations, settings, MCP tools that don't send a message</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">Free</td>
-        <td style="padding:12px;border:1px solid #e5e7eb;">Subject to fair use</td>
-      </tr>
       <tr style="background:#f9fafb;">
+        <td style="padding:12px;border:1px solid #e5e7eb;">Read calls (GET), CRM, settings and management: templates, bots, the AI bot, custom fields, webhooks, users, the media library, the catalog, invoices and quotes, and MCP tools that don't send a message</td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;color:#15803d;">Free</td>
+        <td style="padding:12px;border:1px solid #e5e7eb;">Creating a template is not sending a message — only sending an approved template is counted, as an outgoing message. Subject to fair use</td>
+      </tr>
+      <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">AI actions</td>
         <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">From the AI credits pool</td>
         <td style="padding:12px;border:1px solid #e5e7eb;">Not from interface credits</td>
@@ -13142,10 +13185,12 @@ const posts = [
 
 <h2>🚫 What is not counted</h2>
 <ul>
-  <li><strong>Messages from the Gambot app</strong> — conversations, bots and campaigns launched from the interface are covered by your plan's conversation quota.</li>
+  <li><strong>Messages from the Gambot app</strong> — conversations, bots and campaigns launched from the interface are covered by your plan's conversation quota. (A message sent from the WhatsApp Business app on your phone and forwarded to your webhook is a different case — it counts a quarter of a credit, as listed in the table.)</li>
   <li><strong>Facebook / Instagram messages and comments, and phone calls</strong> — when handled inside Gambot (inbox, bot, auto-reply) they are not API/MCP credits. Only the AI reply is deducted, from your AI credits, and phone calls are billed by the telephony price list.</li>
+  <li><strong>Read calls and settings</strong> — reading conversations, contacts and reports (GET), creating templates, setting up bots and the AI bot, custom fields, webhooks, users, the media library, the catalog and CRM updates. They are free even when done through the API or MCP. Only sending a message (or a broadcast) is counted, and for a template you created, sending it is the message that is counted — not creating it.</li>
   <li><strong>Failed requests</strong> — an invalid key, a validation error or a server error. You only pay for what succeeded.</li>
   <li><strong>Retries</strong> — a message forwarded to you once is counted once, even if your endpoint was down and we had to try again.</li>
+  <li><strong>Events that are not messages</strong> — contact updates, chat-history import, and edits or deletions of a message sent from the app. They are forwarded to you without using credits.</li>
   <li><strong>Meta fees</strong> — WhatsApp conversation and template fees are billed separately by conversation type and country, and are not part of the credits.</li>
 </ul>
 
@@ -13155,44 +13200,51 @@ const posts = [
     <thead>
       <tr style="background:#0369a1;color:#fff;">
         <th style="padding:12px;text-align:left;border:1px solid #e5e7eb;">Plan</th>
-        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Included credits/month</th>
+        <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Included credits per billing cycle</th>
         <th style="padding:12px;text-align:center;border:1px solid #e5e7eb;">Overage</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">Growth</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">1,500</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.08 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.08 per outgoing message · ₪0.02 per incoming message</span></td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">1,500</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.08 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.08 per outgoing message · ₪0.02 per message forwarded to you</span></td>
       </tr>
       <tr style="background:#f9fafb;">
         <td style="padding:12px;border:1px solid #e5e7eb;">Pro</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">5,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.04 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.04 per outgoing message · ₪0.01 per incoming message</span></td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">5,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.04 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.04 per outgoing message · ₪0.01 per message forwarded to you</span></td>
       </tr>
       <tr>
         <td style="padding:12px;border:1px solid #e5e7eb;">Business</td>
-        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">20,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.02 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.02 per outgoing message · ₪0.005 per incoming message</span></td>
+        <td style="padding:12px;text-align:center;border:1px solid #e5e7eb;font-weight:700;">20,000</td><td style="padding:12px;text-align:center;border:1px solid #e5e7eb;">₪0.02 per extra credit<br/><span style="font-size:0.85rem;color:#6b7280;">₪0.02 per outgoing message · ₪0.005 per message forwarded to you</span></td>
       </tr>
     </tbody>
   </table>
 </div>
 <div style="background:#ecfeff;border:2px solid #a5f3fc;border-radius:14px;padding:18px 20px;margin:20px 0;">
   <strong style="color:#0e7490;">No surprises:</strong>
-  <p style="margin:8px 0 0;color:#374151;">The quota resets every month and there's no hard block on overage — you keep working and pay only for what's beyond the quota.</p>
+  <p style="margin:8px 0 0;color:#374151;">The quota is measured in your billing cycle — from your charge day to the next charge day (for example, if you are charged on the 25th: from the 25th to the next 25th) — and resets when a new cycle starts. If you go over, you pay only for what is beyond the quota, at your plan's price: a whole credit counts as a whole credit and a quarter credit as a quarter. The overage is billed on the charge that closes the cycle. To keep the cost under control there is an overage limit of ₪400 per cycle; once it is reached, sending messages through the interface stops until the next cycle starts.</p>
 </div>
 
 <h2>🧮 Worked examples</h2>
-<p><strong>A business connecting a CRM and an AI agent.</strong> In a given month, through the integration:</p>
+<p><strong>A business connecting a CRM and an AI agent.</strong> In a given billing cycle, through the integration:</p>
 <ul>
   <li>2,000 outgoing messages sent via the API → 2,000 credits</li>
   <li>3,000 incoming messages forwarded to the CRM → 750 credits</li>
   <li>An API broadcast to 1,500 recipients → 1,500 credits</li>
-  <li>6,000 status updates and 10,000 CRM and read calls → 0 credits</li>
+  <li>6,000 status updates, 10,000 CRM and read calls, and creating templates and setting up bots → 0 credits</li>
 </ul>
-<p><strong>Total 4,250 credits.</strong> On the Pro plan (5,000 included) — all within quota. On the Growth plan (1,500 included) the overage is 2,750 credits × ₪0.08 = <strong>≈ ₪220</strong> that month.</p>
+<p><strong>Total 4,250 credits.</strong> On the Pro plan (5,000 included) — all within quota. On the Growth plan (1,500 included) the overage is 2,750 credits × ₪0.08 = <strong>≈ ₪220</strong> in that billing cycle.</p>
 <p><strong>An organization that only receives messages into its own system.</strong> 4,000 incoming messages forwarded to its URL → 1,000 credits. On Growth (1,500 included) and on Pro — all within quota, no overage.</p>
+<p><strong>A business that is also connected to the WhatsApp Business app, charged on the 25th.</strong> In the cycle from the 25th to the next 25th, through the integration:</p>
+<ul>
+  <li>1,200 outgoing messages sent via the API → 1,200 credits</li>
+  <li>2,000 incoming messages forwarded to the CRM → 500 credits</li>
+  <li>1,600 messages the team typed on the phone in the WhatsApp Business app and forwarded to the CRM → 400 credits</li>
+</ul>
+<p><strong>Total 2,100 credits.</strong> On the Pro plan (5,000 included) — all within quota. On the Growth plan (1,500 included) the overage is 600 credits × ₪0.08 = <strong>₪48</strong>, added to the charge that closes the cycle, on the 25th.</p>
 
 <h2>👀 Where to see your usage</h2>
-<p>Inside the system, under <strong>Settings → General</strong>, you'll find the API/MCP activity log and a monthly usage meter: how many credits you used out of your quota, broken down into outgoing and incoming messages. That lets you monitor in real time and spot what consumes the most. The included quota and overage are also shown on the pricing page and during onboarding, next to the plan name.</p>
+<p>Inside the system, under <strong>Settings → General</strong>, you'll find the API/MCP activity log and a usage meter for your billing cycle: how many credits you used out of your quota, broken down into outgoing messages, incoming messages and WhatsApp Business app messages forwarded to you. That lets you monitor in real time and spot what consumes the most. The included quota and overage are also shown on the pricing page and during onboarding, next to the plan name.</p>
 
 <div style="background:linear-gradient(135deg,#0891b2,#0369a1);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">Want to connect Gambot to your system or your AI?</h3>

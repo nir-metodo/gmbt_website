@@ -15,7 +15,7 @@ const PRESETS = MINUTE_BUNDLES.map((b) => b.minutes);
 
 // Price list section: telephony = an extension per user + a flexible monthly minute bundle, with a monthly cost calculator.
 // Prices come from @/lib/telephonyPricing.
-export default function TelephonyPricing({ onSignup }) {
+export default function TelephonyPricing({ onSignup, collapsible = false, defaultOpen = true, level = 2 }) {
   const { currentLanguage, isRTL } = useLanguage();
   const en = currentLanguage === 'en';
   const L = (he, enText) => (en ? enText : he);
@@ -78,9 +78,17 @@ export default function TelephonyPricing({ onSignup }) {
   return (
     <CollapsibleSection
       id="telephony-pricing"
-      ariaLabel={L('עלות טלפונית', 'Telephony costs')}
-      title={L('עלות טלפונית', 'Telephony costs')}
-      description={L('אחיד לכל החבילות — שלוחה לכל משתמש, וחבילת דקות שמתאימים לצריכה', 'Same for every plan — an extension per user, and a minute bundle that fits your usage')}
+      ariaLabel={L('עלות טלפונית לנציגים', 'Telephony costs for agents')}
+      title={L('עלות טלפונית לנציגים', 'Telephony costs for agents')}
+      description={L(
+        `אחיד לכל החבילות — שלוחה לכל משתמש (${money(EXTENSION_PRICE)} לחודש), וחבילת דקות שמתאימים לצריכה (החל מ-${money(cheapest.price)} לחודש)`,
+        `Same for every plan — an extension per user (${money(EXTENSION_PRICE)} a month), and a minute bundle that fits your usage (from ${money(cheapest.price)} a month)`
+      )}
+      collapsible={collapsible}
+      defaultOpen={defaultOpen}
+      showLabel={L('הצג מחירים ומחשבון', 'Show pricing and calculator')}
+      hideLabel={L('הסתר', 'Hide')}
+      level={level}
     >
       <div className="pl-tel-grid">
         {cards.map((item) => {
@@ -232,6 +240,14 @@ export default function TelephonyPricing({ onSignup }) {
           </button>
         </div>
       </div>
+
+      <p className="pl-tel-xlink">
+        {L(
+          'מחפשים מענה אוטומטי לשיחות טלפון? דקות של סוכן AI קולי מתומחרות בנפרד ואינן נספרות בחבילת הדקות.',
+          'Looking for automatic phone answering? Voice AI agent minutes are priced separately and do not count against the minute bundle.'
+        )}{' '}
+        <a href="#voice-ai-pricing">{L('לסוכן AI קולי', 'See the voice AI agent')} <Arrow aria-hidden="true" /></a>
+      </p>
     </CollapsibleSection>
   );
 }

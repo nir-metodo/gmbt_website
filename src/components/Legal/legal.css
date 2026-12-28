@@ -1,0 +1,705 @@
+/* ══════════════════════════════════════════════════════════════════════════════════════════════
+   Legal pages: terms of use, privacy policy, payment terms, data deletion, one-time broadcast terms.
+   The same language as the price list (components/Pricing/PriceListPage.css): green-tinted ink, a soft mint
+   hero, a segmented switch, white cards with a 1px #dbe5e1 border and a faint green shadow.
+
+   The documents themselves are plain JSX that keeps its historical TermOfUse-* class names (and bare
+   h2 / p / ul in the payment terms). They are styled below, only inside .lg-article - everything here is
+   scoped to .lg-page, because a global stylesheet that a component imports stays loaded while the visitor
+   moves to another page. Logical properties (inline-start, inset-inline-start...) make one rule serve both
+   the Hebrew (rtl) and the English (ltr) documents.
+   gmbt_frontend has a copy of this file (the only difference: --lg-top, the height of the fixed header above the page).
+   ══════════════════════════════════════════════════════════════════════════════════════════════ */
+
+.lg-page {
+  --lg-ink: #1b2a26;
+  --lg-text: #33443e;
+  --lg-muted: #6b7d76;
+  --lg-line: #dbe5e1;
+  --lg-line-soft: #e8efec;
+  --lg-soft: #f4f8f6;
+  --lg-brand: #2e6155;
+  --lg-brand-dark: #1f4a40;
+  --lg-green: #10b981;
+  --lg-top: 68px; /* height of the fixed site navbar (gmbt_frontend: 81px) */
+
+  min-height: 100vh;
+  padding-top: var(--lg-top);
+  background: #f8fafc;
+  color: var(--lg-text);
+  font-family: var(--font-main, 'Rubik', 'Open Sans', Arial, sans-serif);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lg-page *,
+.lg-page *::before,
+.lg-page *::after {
+  box-sizing: border-box;
+}
+
+/* A reset for what the document uses, so a global stylesheet of the host app cannot leak in. It is as weak as a single class
+   (the :where() adds nothing), so every rule below that is as strong and comes later wins over it. */
+.lg-page :where(h1, h2, h3, p, ul, ol, li, table, th, td, em, strong, span) {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+}
+
+.lg-page a {
+  text-decoration: none;
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────────────────────────── */
+
+.lg-hero {
+  padding: 46px 20px 76px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 110% at 50% 0%, rgba(16, 185, 129, 0.13), transparent 70%),
+    linear-gradient(180deg, #eef6f3 0%, #f8fafc 100%);
+}
+
+.lg-hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.lg-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid var(--lg-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lg-brand);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lg-eyebrow svg {
+  color: var(--lg-green);
+}
+
+.lg-title {
+  margin: 18px 0 0;
+  color: var(--lg-ink);
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.lg-subtitle {
+  max-width: 600px;
+  margin: 12px auto 0;
+  color: var(--lg-muted);
+  font-size: clamp(15px, 1.9vw, 17px);
+  line-height: 1.65;
+}
+
+.lg-updated {
+  margin: 12px 0 0;
+  color: var(--lg-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* The tab row of the other legal documents - the same segmented switch as the billing toggle of the price list */
+.lg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 26px auto 0;
+  padding: 5px;
+  border: 1px solid var(--lg-line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.lg-tab {
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--lg-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.lg-tab:hover {
+  background: var(--lg-soft);
+  color: var(--lg-brand);
+}
+
+.lg-tab.is-active {
+  background: var(--lg-brand);
+  color: #fff;
+  cursor: default;
+}
+
+/* ── Frame: contents + document ─────────────────────────────────────────────────────────────── */
+
+.lg-main {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1120px;
+  margin: -40px auto 0;
+  padding: 0 20px 84px;
+}
+
+.lg-main.no-toc {
+  display: block;
+  max-width: 860px;
+}
+
+/* ── Table of contents ──────────────────────────────────────────────────────────────────────── */
+
+.lg-toc {
+  position: sticky;
+  top: calc(var(--lg-top) + 20px);
+  /* stops above the floating WhatsApp button, which sits over the corner on a narrower desktop window */
+  max-height: calc(100vh - var(--lg-top) - 110px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--lg-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(46, 97, 85, 0.06);
+  /* reserve the room before the headings are collected, so the page does not jump */
+  visibility: hidden;
+}
+
+.lg-toc.has-items {
+  visibility: visible;
+}
+
+.lg-toc-toggle {
+  display: none;
+}
+
+.lg-toc-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 20px 14px 14px;
+}
+
+.lg-toc-title {
+  margin: 0;
+  padding: 0 10px;
+  color: var(--lg-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* a long list scrolls on its own (the highlighted entry is kept in view by LegalToc.js); no scrollbar, a soft fade at the edges instead */
+.lg-toc nav {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%);
+}
+
+.lg-toc nav::-webkit-scrollbar {
+  display: none;
+}
+
+.lg-toc-list {
+  list-style: none;
+  padding: 12px 0 22px; /* clear of the fade at both ends of the list */
+}
+
+.lg-toc-link {
+  display: block;
+  padding: 7px 10px;
+  border-inline-start: 2px solid transparent;
+  border-radius: 8px;
+  color: var(--lg-muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lg-toc-link:hover {
+  background: var(--lg-soft);
+  color: var(--lg-brand);
+}
+
+.lg-toc-link.is-active {
+  border-inline-start-color: var(--lg-green);
+  background: var(--lg-soft);
+  color: var(--lg-brand-dark);
+  font-weight: 700;
+}
+
+/* A word with a hyphen inside Hebrew text ("Add-ons") must not be cut after the hyphen: the line would end with "Add-" and the
+   bidi rules print that hyphen on the wrong side of the cut - "(-Add" / "ons)". */
+.lg-page .lg-nobreak {
+  white-space: nowrap;
+}
+
+/* ── The document ───────────────────────────────────────────────────────────────────────────── */
+
+.lg-article {
+  min-width: 0;
+  padding: 44px 52px 52px;
+  border: 1px solid var(--lg-line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 6px 32px rgba(46, 97, 85, 0.07);
+  color: var(--lg-text);
+  font-size: 16px;
+  line-height: 1.85;
+  overflow-wrap: break-word; /* a long address never pushes the card wider; unlike "anywhere" it keeps table columns from collapsing */
+}
+
+.lg-article section {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lg-article section + section {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--lg-line-soft);
+}
+
+.lg-article h2 {
+  position: relative;
+  margin: 0 0 16px;
+  padding-inline-start: 16px;
+  color: var(--lg-ink);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.2px;
+  scroll-margin-top: calc(var(--lg-top) + 24px);
+}
+
+.lg-article h2::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--lg-green);
+}
+
+.lg-article h3 {
+  margin: 0 0 10px;
+  color: var(--lg-brand-dark);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* h3 headings that sit directly in a section or in a block of the privacy part of the terms: air above them */
+.lg-article section > h3,
+.lg-article .TermOfUse-privacy-subsection > h3 {
+  margin-top: 24px;
+}
+
+.lg-article h2 + h3 {
+  margin-top: 0;
+}
+
+.lg-article p {
+  margin: 0 0 14px;
+}
+
+.lg-article strong {
+  color: var(--lg-ink);
+  font-weight: 700;
+}
+
+/* "for example ..." notes of the payment terms: set apart, not slanted (italic hurts Hebrew) */
+.lg-article em {
+  display: block;
+  margin-top: 6px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--lg-line);
+  color: var(--lg-muted);
+  font-size: 15px;
+  font-style: normal;
+}
+
+.lg-article a {
+  color: var(--lg-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(46, 97, 85, 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.lg-article a:hover {
+  color: var(--lg-brand-dark);
+  text-decoration-color: currentColor;
+}
+
+.lg-article code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #eef3f1;
+  color: var(--lg-brand-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.lg-article hr {
+  margin: 44px 0;
+  border: 0;
+  border-top: 1px solid var(--lg-line-soft);
+}
+
+/* Lists: a small green dot instead of the browser bullet */
+.lg-article ul {
+  margin: 0 0 14px;
+  list-style: none;
+}
+
+.lg-article li {
+  position: relative;
+  margin: 0 0 10px;
+  padding-inline-start: 22px;
+}
+
+.lg-article li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 4px;
+  top: 0.74em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lg-green);
+}
+
+.lg-article li > ul {
+  margin: 8px 0 0;
+}
+
+.lg-article li:last-child,
+.lg-article ul:last-child,
+.lg-article p:last-child {
+  margin-bottom: 0;
+}
+
+/* A block inside a section (a policy that has its own parts) */
+.lg-article .TermOfUse-subsection {
+  margin: 20px 0 0;
+  padding: 22px 26px;
+  border: 1px solid #e3ece8;
+  border-radius: 14px;
+  background: var(--lg-soft);
+}
+
+.lg-article .TermOfUse-subsection > :last-child {
+  margin-bottom: 0;
+}
+
+/* a block that opens the document (the "in short" summary of the broadcast terms) */
+.lg-article > .TermOfUse-subsection:first-child {
+  margin-top: 0;
+}
+
+.lg-article > .TermOfUse-subsection + section {
+  margin-top: 40px;
+}
+
+.lg-article .TermOfUse-subsection > h3:first-child {
+  margin-top: 0;
+}
+
+.lg-article .TermOfUse-privacy-subsection {
+  margin: 22px 0 0;
+}
+
+/* a wide table scrolls sideways inside its wrapper instead of squeezing the columns on a phone */
+.lg-table-scroll {
+  margin: 18px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lg-article .lg-table-scroll table {
+  min-width: 520px;
+  margin: 0;
+}
+
+/* Tables (the service-credit table of the terms, the processors table of the policy) */
+.lg-article table {
+  width: 100%;
+  margin: 18px 0;
+  border: 1px solid var(--lg-line);
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.lg-article th,
+.lg-article td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--lg-line-soft);
+  text-align: start;
+  vertical-align: top;
+}
+
+.lg-article th {
+  background: var(--lg-soft);
+  color: var(--lg-ink);
+  font-weight: 700;
+}
+
+.lg-article th:not(:last-child),
+.lg-article td:not(:last-child) {
+  border-inline-end: 1px solid var(--lg-line-soft);
+}
+
+.lg-article tbody tr:nth-child(even) td {
+  background: #fafcfb;
+}
+
+.lg-article tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* The Google API compliance section of the privacy policy: a quiet highlighted panel, not a blue box */
+.lg-article section.TermOfUse-callout {
+  margin-top: 44px;
+  padding: 26px 28px;
+  border: 1px solid #cfe7dd;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f1faf6 0%, #f8fcfa 100%);
+}
+
+.lg-article section.TermOfUse-callout h2 {
+  font-size: 19px;
+}
+
+/* Two-language blocks (the data deletion page) */
+.lg-lang-badge {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 3px 12px;
+  border: 1px solid var(--lg-line);
+  border-radius: 999px;
+  background: var(--lg-soft);
+  color: var(--lg-brand);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+.lg-article h2.lg-block-title {
+  margin: 0 0 6px;
+  padding-inline-start: 0;
+  font-size: 26px;
+}
+
+.lg-article h2.lg-block-title::before {
+  display: none;
+}
+
+.lg-article .lg-block-date {
+  margin: 0 0 26px;
+  color: var(--lg-muted);
+  font-size: 14px;
+}
+
+/* ── Smaller screens ────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  .lg-main {
+    display: block;
+    max-width: 860px;
+  }
+
+  /* the contents become a collapsible card above the document */
+  .lg-toc {
+    position: static;
+    max-height: none;
+    margin-bottom: 16px;
+    border-radius: 16px;
+  }
+
+  .lg-toc-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: var(--lg-ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .lg-toc-toggle svg {
+    color: var(--lg-muted);
+    transition: transform 0.2s ease;
+  }
+
+  .lg-toc.is-open .lg-toc-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .lg-toc-body {
+    display: none;
+    padding: 0 10px 12px;
+    border-top: 1px solid var(--lg-line-soft);
+  }
+
+  .lg-toc.is-open .lg-toc-body {
+    display: flex;
+    padding-top: 10px;
+  }
+
+  .lg-toc-title {
+    display: none;
+  }
+
+  .lg-toc nav {
+    max-height: 56vh;
+  }
+
+  /* roomier touch targets */
+  .lg-toc-link {
+    padding: 10px 12px;
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lg-hero {
+    padding: 32px 16px 64px;
+  }
+
+  /* the four tabs as a tidy 2 x 2 block instead of a ragged wrapped row */
+  .lg-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 380px;
+    border-radius: 22px;
+  }
+
+  .lg-tab {
+    padding: 8px 10px;
+    font-size: 13px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .lg-main {
+    margin-top: -32px;
+    padding: 0 12px 56px;
+  }
+
+  .lg-article {
+    padding: 26px 18px 30px;
+    border-radius: 18px;
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .lg-article h2 {
+    font-size: 19px;
+  }
+
+  .lg-article h3 {
+    font-size: 16px;
+  }
+
+  .lg-article section + section {
+    margin-top: 32px;
+    padding-top: 32px;
+  }
+
+  .lg-article .TermOfUse-subsection {
+    padding: 16px 14px;
+  }
+
+  .lg-article section.TermOfUse-callout {
+    padding: 20px 16px;
+  }
+
+  .lg-article th,
+  .lg-article td {
+    padding: 10px 12px;
+  }
+}
+
+/* ── Print: the document alone, on white ────────────────────────────────────────────────────── */
+
+@media print {
+  .lg-page {
+    padding-top: 0;
+    background: #fff;
+  }
+
+  .lg-hero {
+    padding: 0 0 18px;
+    background: none;
+  }
+
+  .lg-eyebrow,
+  .lg-tabs,
+  .lg-toc {
+    display: none !important;
+  }
+
+  .lg-main {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lg-article {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .lg-article a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .lg-article h2,
+  .lg-article h3 {
+    break-after: avoid;
+  }
+}

@@ -7,6 +7,7 @@ import TutorialVideoButton from './TutorialVideoButton';
 import { FaWhatsapp, FaEnvelope, FaClock, FaArrowRight, FaArrowLeft, FaCheckCircle, FaExclamationTriangle, FaSync } from "react-icons/fa";
 import { MdVerified } from "react-icons/md";
 import { useLanguage } from '@/contexts/LanguageContext';
+import { getCanonicalPlanName } from '@/lib/planNames';
 import Swal from 'sweetalert2';
 const Verification = ({
     companyInfo,
@@ -75,7 +76,7 @@ const Verification = ({
     // Get currency-aware pricing from LanguageContext
     const currency = getCurrency(); // 'ILS' or 'USD'
     const currencySymbol = getCurrencySymbol(); // '₪' or '$'
-    const planPricesData = getPlanPrices(); // { Basic: 179/51, Premium: 359/103, Enterprise: 645/184, sim: 35/10 }
+    const planPricesData = getPlanPrices(); // { Growth: 179/51, Pro: 359/103, Business: 645/184, sim: 35/10 }
   
     const sendVerificationCode = React.useCallback(async () => {
       try {
@@ -185,14 +186,8 @@ const Verification = ({
       return () => clearInterval(interval);
     }, [codeExpiresAt]);
   
-    const translatePlanName = (planName) => {
-      switch (planName) {
-        case 'בסיס': return 'Basic';
-        case 'פרימיום': return 'Premium';
-        case 'ארגונים': return 'Enterprise';
-        default: return planName;
-      }
-    };
+    // The plan's one name - Growth / Pro / Business - whatever the step before handed over (a page opened before the rename may still carry the old Hebrew or English names).
+    const translatePlanName = (planName) => getCanonicalPlanName(planName);
   
     const formatTime = (seconds) => {
       const min = Math.floor(seconds / 60);

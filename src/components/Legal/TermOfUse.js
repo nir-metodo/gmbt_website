@@ -1,10 +1,16 @@
-import './TermOfUse.css';
+'use client';
 
-const TermOfUse = () => {
+import { useLanguage } from '@/contexts/LanguageContext';
+import LegalPage from './LegalPage';
+import TermOfUseEN from './TermOfUseEN';
+import { TERMS_LAST_UPDATED } from './termsVersion';
+
+// The Hebrew Terms of Use - the binding document. TermOfUseEN.js is its English translation: the same sections in the same order,
+// so when a clause changes here it changes there too. TermOfUse (the default export, at the bottom) shows the one that matches the
+// language of the site.
+const TermOfUseHe = () => {
   return (
-    <div className="TermOfUse-container">
-      <h1 className="TermOfUse-header">תנאי שימוש</h1>
-
+    <LegalPage lang="he" doc="terms" title="תנאי שימוש" updated={TERMS_LAST_UPDATED.he}>
       <section className="TermOfUse-section">
         <h2 className="TermOfUse-subheader">הסכם רישיון משתמש קצה:</h2>
         <p className="TermOfUse-paragraph">
@@ -286,6 +292,62 @@ const TermOfUse = () => {
           </p>
         </div>
 
+        {/* Mirrors gmbt_frontend/src/components/Website/Agreements_N_Terms/TermOfUse.js - change both together. */}
+        <div className="TermOfUse-subsection">
+          <h3 className="TermOfUse-small-header">חיבור לפלטפורמות צד שלישי, חסימות והגבלות חשבונות</h3>
+          <p className="TermOfUse-paragraph">
+            גמבוט מספקת תשתית טכנולוגית המאפשרת חיבור ושימוש בשירותי Meta, WhatsApp ופלטפורמות צד שלישי נוספות. שירותים אלו מנוהלים על ידי ספקי הפלטפורמות וכפופים לתנאיהם, למדיניותם ולמנגנוני האכיפה שלהם.
+          </p>
+          <p className="TermOfUse-paragraph">
+            המשתמש מודע ומסכים כי:
+          </p>
+          <ul className="TermOfUse-list">
+            <li className="TermOfUse-list-item">
+              חיבור מספר טלפון חדש או קיים, לרבות חיבור בשיטת Coexistence, מעבר בין ספקים, רישום מספר או שינוי הגדרות בחשבון העסקי, עשויים להיות מלווים בבדיקות, הגבלות, השעיות או חסימות מצד Meta.
+            </li>
+            <li className="TermOfUse-list-item">
+              חסימות והגבלות עשויות להתרחש גם במהלך תהליך החיבור, מיד לאחריו, בטרם נשלחה הודעה ראשונה באמצעות גמבוט, ואף כאשר המשתמש סבור כי פעל בהתאם למדיניות Meta.
+            </li>
+            <li className="TermOfUse-list-item">
+              גמבוט אינה שולטת בהחלטות Meta ואינה מתחייבת לאישור חשבון עסקי, אימות עסק, אישור מספר טלפון, אישור תבניות, הסרת חסימות או המשך זמינותו של חשבון WhatsApp.
+            </li>
+            <li className="TermOfUse-list-item">
+              מעמדה של גמבוט כשותפה טכנולוגית של Meta אינו מקנה למשתמש זכות לטיפול מועדף, לפתיחת קריאות שירות, להסלמת פניות או לשינוי החלטות Meta.
+            </li>
+            <li className="TermOfUse-list-item">
+              גמבוט אינה מתחייבת להגיש בקשות אימות, ערעורים, פניות תמיכה או בקשות להסרת חסימות בשם המשתמש.
+            </li>
+            <li className="TermOfUse-list-item">
+              במידה המרבית המותרת על פי דין, גמבוט לא תישא באחריות לנזק הנובע מחסימה, הגבלה, השעיה או ניתוק שבוצעו על ידי Meta או ספק צד שלישי ושאינם נובעים מהפרת חובה של גמבוט, לרבות אובדן הכנסות, אובדן לקוחות, אובדן מידע, פגיעה במוניטין, השבתת פעילות עסקית, אובדן גישה למספר הטלפון או עלויות מעבר לפתרון חלופי.
+            </li>
+            <li className="TermOfUse-list-item">
+              באחריות המשתמש לבחון את הסיכונים הכרוכים בחיבור חשבונותיו העסקיים, לשמור גיבויים מתאימים ולהחזיק באמצעי תקשורת חלופיים בהתאם לצורכי העסק.
+            </li>
+          </ul>
+          <p className="TermOfUse-paragraph">
+            הוראות סעיף זה חלות על כלל המשתמשים, לרבות משתמשים בתקופת ניסיון, משתמשים המתחברים באופן עצמאי ומשתמשים הרוכשים שירותי ליווי והטמעה.
+          </p>
+          <p className="TermOfUse-paragraph">
+            אין באמור כדי לגרוע מאחריות שלא ניתן להגביל או לשלול על פי דין.
+          </p>
+        </div>
+
+        <div className="TermOfUse-subsection">
+          <h3 className="TermOfUse-small-header">היקף שירותי התמיכה</h3>
+          <p className="TermOfUse-paragraph">
+            שירותי התמיכה של גמבוט מתייחסים לשימוש במערכת גמבוט ולתקלות טכניות הקשורות לפעילותה, בהתאם למסלול השירות שרכש המשתמש.
+          </p>
+          <p className="TermOfUse-paragraph">
+            שירותי התמיכה אינם כוללים טיפול שוטף בחשבונות Meta של המשתמש, הגשת בקשות לאימות עסקים, טיפול בחסימות, הגשת ערעורים, שחזור חשבונות או ניהול התכתבויות מול ספקי צד שלישי.
+          </p>
+          <p className="TermOfUse-paragraph">
+            גמבוט רשאית, לפי שיקול דעתה ובהתאם ליכולותיה, לספק הכוונה כללית או להציע שירותי ליווי בתשלום, ללא התחייבות לקבלת מענה או להשגת תוצאה מצד ספקי צד שלישי.
+          </p>
+          <p className="TermOfUse-paragraph">
+            גם רכישת מסלול הכולל תמיכה או שירותי הטמעה אינה מקנה למשתמש זכות להסלמת פניות מול Meta או התחייבות לטיפול בהחלטותיה.
+          </p>
+        </div>
+
         <div className="TermOfUse-subsection">
           <h3 className="TermOfUse-small-header">תקופת ניסיון ללא עלות</h3>
           <p className="TermOfUse-paragraph">
@@ -301,17 +363,17 @@ const TermOfUse = () => {
             <li className="TermOfUse-list-item">עד 300 הודעות דיוור (קמפיין) בוואטסאפ.</li>
             <li className="TermOfUse-list-item">עד 300 הודעות דיוור שיווקי במייל.</li>
             <li className="TermOfUse-list-item">
-              עד 300 קרדיטי API / MCP (חיבור מערכות חיצוניות וסוכני AI). הקרדיטים נספרים לפי הודעות בלבד: הודעה שנשלחת דרך ה-API או ה-MCP (טקסט, תבנית, או קישור לחתימה / טופס / מסמך שנשלח בוואטסאפ) – קרדיט אחד; הודעה נכנסת שגמבוט מעבירה לכתובת ה-Webhook של הלקוח – רבע קרדיט; כל נמען בקמפיין שהופעל דרך ה-API – קרדיט אחד. קריאת נתונים ושינוי הגדרות (לרבות הגדרות AI, בוטים ותבניות) אינם נספרים.
+              עד 300 קרדיטי API / MCP (חיבור מערכות חיצוניות וסוכני AI). הקרדיטים נספרים לפי הודעות בלבד: הודעה שנשלחת דרך ה-API או ה-MCP (טקסט, תבנית, או קישור לחתימה / טופס / מסמך שנשלח בוואטסאפ) – קרדיט אחד; הודעה נכנסת שגמבוט מעבירה לכתובת ה-Webhook של הלקוח – רבע קרדיט; הודעה שנשלחה מאפליקציית WhatsApp Business וגמבוט מעבירה לכתובת ה-Webhook של הלקוח (בהתאם לאירועים שהלקוח בחר לקבל) – רבע קרדיט; כל נמען בקמפיין שהופעל דרך ה-API – קרדיט אחד. קריאת נתונים ושינוי הגדרות (לרבות הגדרות AI, בוטים ותבניות) אינם נספרים.
             </li>
           </ul>
           <p className="TermOfUse-paragraph">
             <strong>הגעה למגבלה:</strong> עם ניצול מגבלה, התכונה הרלוונטית נעצרת עד להוספת אמצעי תשלום והתחלת מסלול בתשלום. בפרט, עם ניצול 100 תשובות ה-AI בוט ה-AI מפסיק לענות ללקוחות הקצה של הלקוח (ללא הודעה ללקוחות הקצה), ועם ניצול 150 שיחות הבוט לא תתחיל שיחת בוט חדשה (שיחות פתוחות ממשיכות); קמפיין דיוור ייחתך לכמות שנותרה ולאחר מכן ייחסם; וקריאות API / MCP הצורכות קרדיטים יידחו עד להסדרת אמצעי תשלום. התראות שנשלחות למנהלי החשבון במייל ו/או בוואטסאפ (לדוגמה בחצי ממכסת תשובות ה-AI ובסיומה) ניתנות כשירות נוסף, ואי-קבלתן אינה פוטרת מהמגבלות.
           </p>
           <p className="TermOfUse-paragraph">
-            <strong>הסרת המגבלות:</strong> הוספת אמצעי תשלום והתחלת מסלול בתשלום מסירה את כל מגבלות הניסיון בבת אחת, והחיוב הראשון יתבצע למחרת. אם כבר נשמר אמצעי תשלום בחשבון, ניצול מכסת תשובות ה-AI או שיחות הבוט יעביר את החשבון אוטומטית למסלול בתשלום, והחיוב הראשון יתבצע למחרת.
+            <strong>הסרת המגבלות:</strong> הוספת אמצעי תשלום והתחלת מסלול בתשלום מסירה את כל מגבלות הניסיון בבת אחת, והחיוב הראשון יתבצע למחרת. אם כבר נשמר אמצעי תשלום בחשבון, ניצול מכסת תשובות ה-AI, שיחות הבוט או קרדיטי ה-API / MCP יעביר את החשבון אוטומטית למסלול בתשלום, ואמצעי התשלום יחויב באותו רגע; מועד החיוב הבא יהיה באותו יום בחודש שלאחר מכן. כך גם כשמוסיפים אמצעי תשלום לאחר שהמכסה כבר נוצלה - הוא יחויב מיד והחשבון יופעל. אם חברת האשראי דחתה את החיוב, המגבלה נשארת בתוקף עד להוספת אמצעי תשלום תקין.
           </p>
           <p className="TermOfUse-paragraph">
-            <strong>חיוב ראשון ואי-החזר:</strong> משתמש שהזין אמצעי תשלום במהלך תקופת הניסיון יחויב אוטומטית במועד החיוב הראשון המוצג במערכת (בדרך כלל בתום תקופת הניסיון, או כאמור לעיל למחרת התחלת מסלול בתשלום). מי שאינו מעוניין להמשיך חייב לבטל את המנוי באזור האישי לפני אותו מועד. חיוב שבוצע, לרבות החיוב הראשון לאחר תקופת הניסיון, אינו ניתן להחזר - לפרטים ראו את
+            <strong>חיוב ראשון ואי-החזר:</strong> משתמש שהזין אמצעי תשלום במהלך תקופת הניסיון יחויב אוטומטית במועד החיוב הראשון המוצג במערכת (בדרך כלל בתום תקופת הניסיון, או כאמור לעיל למחרת התחלת מסלול בתשלום או ברגע ניצול מכסת הניסיון). מי שאינו מעוניין להמשיך חייב לבטל את המנוי באזור האישי לפני אותו מועד. חיוב שבוצע, לרבות החיוב הראשון לאחר תקופת הניסיון, אינו ניתן להחזר - לפרטים ראו את
             <a href="/TermOfPayments" target="_blank" rel="noopener noreferrer" className="TermOfUse-link"> תנאי התשלום</a>.
           </p>
           <p className="TermOfUse-paragraph">
@@ -347,33 +409,33 @@ const TermOfUse = () => {
             <strong>זכאות לזיכוי:</strong> במקרה של תקלה משמעותית שעומדת בהגדרה לעיל, וכתוצאה ישירה מתקלה באחריות גמבוט בלבד (ולא מכוח עליון, תקלת צד שלישי, או פעולת המשתמש), המשתמש יהיה זכאי לזיכוי יחסי בהתאם לטבלה הבאה:
           </p>
           
-          <table className="TermOfUse-table" style={{width: '100%', borderCollapse: 'collapse', marginTop: '16px', marginBottom: '16px'}}>
+          <table className="TermOfUse-table">
             <thead>
-              <tr style={{backgroundColor: '#f0f0f0'}}>
-                <th style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>משך זמן התקלה (שעות רצופות)</th>
-                <th style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>אחוז זיכוי מדמי המנוי החודשי</th>
+              <tr>
+                <th>משך זמן התקלה (שעות רצופות)</th>
+                <th>אחוז זיכוי מדמי המנוי החודשי</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>עד 24 שעות</td>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>0% (ללא זיכוי)</td>
-              </tr>
-              <tr style={{backgroundColor: '#f9f9f9'}}>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>24.01 - 48 שעות</td>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>10%</td>
+                <td>עד 24 שעות</td>
+                <td>0% (ללא זיכוי)</td>
               </tr>
               <tr>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>48.01 - 72 שעות</td>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>25%</td>
-              </tr>
-              <tr style={{backgroundColor: '#f9f9f9'}}>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>72.01 - 96 שעות</td>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>50%</td>
+                <td>24.01 - 48 שעות</td>
+                <td>10%</td>
               </tr>
               <tr>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>96.01 שעות ומעלה</td>
-                <td style={{border: '1px solid #ddd', padding: '12px', textAlign: 'right'}}>100% (זיכוי מלא לחודש התקלה)</td>
+                <td>48.01 - 72 שעות</td>
+                <td>25%</td>
+              </tr>
+              <tr>
+                <td>72.01 - 96 שעות</td>
+                <td>50%</td>
+              </tr>
+              <tr>
+                <td>96.01 שעות ומעלה</td>
+                <td>100% (זיכוי מלא לחודש התקלה)</td>
               </tr>
             </tbody>
           </table>
@@ -507,6 +569,26 @@ const TermOfUse = () => {
           </p>
           <p className="TermOfUse-paragraph">
             לאחר הביטול, המשתמש יהיה אחראי להוריד ולגבות את כל הנתונים שלו לפני מחיקתם. גמבוט אינה מחויבת לשמור נתונים לאחר ביטול המנוי.
+          </p>
+        </div>
+
+        {/* Mirrors gmbt_frontend/src/components/Website/Agreements_N_Terms/TermOfUse.js - change both together. */}
+        <div className="TermOfUse-subsection">
+          <h3 className="TermOfUse-small-header">בקשות למחיקת נתונים</h3>
+          <p className="TermOfUse-paragraph">
+            כל חשבון עסקי זכאי לבקשה אחת למחיקה מרוכזת של נתוני החשבון ללא עלות נוספת במהלך כל תקופת ההתקשרות עם גמבוט, ללא תלות במספר המשתמשים, המספרים המחוברים או שינויי מסלול המנוי.
+          </p>
+          <p className="TermOfUse-paragraph">
+            השירות אינו כולל מחיקה ידנית שוטפת או פרטנית של הודעות, שיחות, אנשי קשר, קבצים או רשומות לפי דרישה.
+          </p>
+          <p className="TermOfUse-paragraph">
+            בקשות נוספות למחיקה תפעולית ייבחנו בהתאם להיתכנות הטכנית ולשיקול דעתה של גמבוט, ועשויות להיות כרוכות בתשלום נוסף.
+          </p>
+          <p className="TermOfUse-paragraph">
+            מחיקת נתונים ממערכת גמבוט אינה מבטיחה את מחיקתם ממערכות Meta, ממכשירי המשתמש או ממערכות צד שלישי.
+          </p>
+          <p className="TermOfUse-paragraph">
+            אין באמור כדי להגביל זכויות מחיקה או חובות החלות על גמבוט מכוח הוראות הדין.
           </p>
         </div>
       </section>
@@ -676,8 +758,15 @@ const TermOfUse = () => {
           </p>
         </div>
       </section>
-    </div>
+    </LegalPage>
   );
+};
+
+// Hebrew for a Hebrew site, English for every other language - the same rule as the privacy policy. The forced-English address
+// (/TermOfUse/en/, for crawlers and for links shared with people abroad) renders TermOfUseEN directly.
+const TermOfUse = () => {
+  const { currentLanguage } = useLanguage();
+  return currentLanguage === 'he' ? <TermOfUseHe /> : <TermOfUseEN />;
 };
 
 export default TermOfUse;

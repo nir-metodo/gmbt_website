@@ -1,17 +1,15 @@
 // Fixed "last updated" date. Update it ONLY when the policy text actually changes (never use new Date() here:
 // a policy that always says "updated today" is misleading and is not a valid record of the version in force).
-export const POLICY_LAST_UPDATED = { he: '6 בדצמבר 2026', en: 'December 6, 2026' };
+export const POLICY_LAST_UPDATED = { he: '26 בדצמבר 2026', en: 'December 26, 2026' };
 
-const thStyle = { border: '1px solid #ddd', padding: '10px', textAlign: 'start', backgroundColor: '#f0f0f0' };
-const tdStyle = { border: '1px solid #ddd', padding: '10px', textAlign: 'start', verticalAlign: 'top' };
-
+// The table is styled by legal.css (.lg-article table); the wrapper only lets a wide table scroll sideways on a phone.
 const ProcessorsTable = ({ head, rows }) => (
-  <div style={{ overflowX: 'auto' }}>
-    <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '12px', marginBottom: '16px' }}>
+  <div className="lg-table-scroll">
+    <table>
       <thead>
         <tr>
           {head.map((h) => (
-            <th key={h} style={thStyle}>{h}</th>
+            <th key={h}>{h}</th>
           ))}
         </tr>
       </thead>
@@ -19,7 +17,7 @@ const ProcessorsTable = ({ head, rows }) => (
         {rows.map((r) => (
           <tr key={r[0]}>
             {r.map((c, i) => (
-              <td key={i} style={tdStyle}>{c}</td>
+              <td key={i}>{c}</td>
             ))}
           </tr>
         ))}
@@ -32,6 +30,7 @@ const GOOGLE_PERMISSIONS_URL = 'https://myaccount.google.com/permissions';
 const GOOGLE_API_POLICY_URL = 'https://developers.google.com/terms/api-services-user-data-policy';
 const META_TERMS_URL = 'https://developers.facebook.com/terms/';
 const DATA_DELETION_URL = 'https://gambot.co.il/data-deletion/';
+const TERMS_URL = 'https://gambot.co.il/TermOfUse/';
 
 // Hebrew Content
 export const HebrewContent = () => (
@@ -342,6 +341,9 @@ export const HebrewContent = () => (
           ניתן לבקש מחיקה של המידע האישי שלך בכל עת באימייל <a href="mailto:info@gambot.co.il">info@gambot.co.il</a> או דרך הדף <a href={DATA_DELETION_URL}>מחיקת מידע</a>, והבקשה תטופל תוך 30 יום.
         </li>
         <li className="TermOfUse-list-item">
+          לקוח של גמבוט (עסק) רשאי להגיש בקשה אחת למחיקה מרוכזת של נתוני החשבון, ללא עלות נוספת, במהלך כל תקופת ההתקשרות עם גמבוט. בקשות נוספות ייבחנו בהתאם להיתכנות הטכנית ולשיקול דעתה של גמבוט, כמפורט ב<a href={TERMS_URL}>תנאי השימוש</a>. אין בכך כדי לגרוע מזכויותיך על פי דין.
+        </li>
+        <li className="TermOfUse-list-item">
           אם פנית לעסק דרך גמבוט, ייתכן שנפנה אותך או נעביר את הבקשה לעסק, שהוא בעל המאגר.
         </li>
         <li className="TermOfUse-list-item">
@@ -408,7 +410,7 @@ export const HebrewContent = () => (
     </section>
 
     {/* Google API Compliance */}
-    <section className="TermOfUse-section" style={{ backgroundColor: '#f0f8ff', padding: '20px', borderRadius: '8px', border: '2px solid #4285f4' }}>
+    <section className="TermOfUse-section TermOfUse-callout">
       <h2 className="TermOfUse-subheader">תאימות למדיניות נתוני משתמש של Google API Services</h2>
       <p className="TermOfUse-paragraph">
         <strong>השימוש וההעברה של מידע שהתקבל מ-Google APIs על ידי Gambot עומדים ב<a href={GOOGLE_API_POLICY_URL} target="_blank" rel="noopener noreferrer">מדיניות נתוני משתמש של Google API Services</a>, כולל דרישות השימוש המוגבל.</strong>
@@ -736,6 +738,9 @@ export const EnglishContent = () => (
           You can request deletion of your personal information at any time by email to <a href="mailto:info@gambot.co.il">info@gambot.co.il</a> or through the <a href={DATA_DELETION_URL}>Data Deletion</a> page, and the request will be handled within 30 days.
         </li>
         <li className="TermOfUse-list-item">
+          A Gambot customer (a business) may submit one request for a bulk deletion of the account data, at no additional charge, during the entire period of the engagement with Gambot. Additional requests will be reviewed according to technical feasibility and Gambot's discretion, as set out in the <a href={TERMS_URL}>Terms of Use</a>. This does not limit your rights under applicable law.
+        </li>
+        <li className="TermOfUse-list-item">
           If you contacted a business through Gambot, we may refer you or forward the request to the business, which is the data controller.
         </li>
         <li className="TermOfUse-list-item">
@@ -802,7 +807,7 @@ export const EnglishContent = () => (
     </section>
 
     {/* Google API Compliance */}
-    <section className="TermOfUse-section" style={{ backgroundColor: '#f0f8ff', padding: '20px', borderRadius: '8px', border: '2px solid #4285f4' }}>
+    <section className="TermOfUse-section TermOfUse-callout">
       <h2 className="TermOfUse-subheader">Google API Services User Data Policy Compliance</h2>
       <p className="TermOfUse-paragraph">
         <strong>Gambot's use and transfer of information received from Google APIs adheres to the <a href={GOOGLE_API_POLICY_URL} target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</strong>

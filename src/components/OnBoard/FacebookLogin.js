@@ -4,12 +4,21 @@
   import { useRouter } from 'next/navigation';
   import { FaFacebookF } from 'react-icons/fa';
   import { useLanguage } from '@/contexts/LanguageContext';
+  import { TERMS_VERSION } from '@/components/Legal/termsVersion';
+  import { WABA_CONNECT_NOTICE } from './wabaConnectNotice';
 
-  const FacebookLogin = ({organization , buisnessEmail , organizationName, isCoexisting = false, coexistingPhoneNumber, onCodeReceived}) => {
+  // Evidence that the risk notice was shown and accepted before the connection started (written by Gambot-BE WabaConnectAck).
+  const RECORD_ACK_URL = 'https://gambot.azurewebsites.net/api/Webhooks/RecordWabaConnectAck';
+
+  // `flow` says which entry point this is, for the acknowledgment record: 'onboarding' | 'wa-connect' | 'admin-reconnect'.
+  const FacebookLogin = ({organization , buisnessEmail , organizationName, isCoexisting = false, coexistingPhoneNumber, onCodeReceived, flow = 'onboarding'}) => {
       const router = useRouter();
       const { currentLanguage } = useLanguage();
       const [isLoading, setIsLoading] = useState(false);
       const [isSDKLoaded, setIsSDKLoaded] = useState(false);
+      // Meta can block or restrict a WhatsApp account while it is being connected, so nobody gets to Meta's popup without ticking the notice.
+      const [ackChecked, setAckChecked] = useState(false);
+      const notice = WABA_CONNECT_NOTICE[currentLanguage === 'en' ? 'en' : 'he'];
     
     useEffect(() => {
       // Load the Facebook SDK
@@ -78,17 +87,43 @@
       }
   };
 
+    // Fire-and-forget on purpose: Meta's popup has to open straight from the click, and a failed record must never block the connection.
+    const recordAcknowledgment = () => {
+      if (!organization) return;
+      try {
+        fetch(RECORD_ACK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            organization,
+            email: buisnessEmail || '',
+            isCoexisting: !!isCoexisting,
+            flow,
+            termsVersion: TERMS_VERSION,
+            language: currentLanguage === 'en' ? 'en' : 'he',
+          }),
+        }).catch(() => {});
+      } catch (e) {
+        // never block the connection
+      }
+    };
+
     const launchWhatsAppSignup = (event) => {
       // Prevent any event bubbling or default behavior
       event.preventDefault();
       event.stopPropagation();
       
+      // The button is disabled until the notice is ticked; this is the second lock.
+      if (!ackChecked) return;
+
       // Check if SDK is loaded and not already loading
       if (!isSDKLoaded || isLoading || !window.FB) {
         console.log('Facebook SDK not ready or already processing');
         return;
       }
 
+      recordAcknowledgment();
       setIsLoading(true);
       
       window.FB.login(
@@ -149,24 +184,46 @@
     };
 
     return (
-      <button 
-        className={`fb-login-button ${isLoading ? 'loading' : ''}`}
-        onClick={launchWhatsAppSignup}
-        disabled={!isSDKLoaded || isLoading}
-        type="button"
-      >
-        {isLoading ? (
-          <>
-            <div className="loading-spinner"></div>
-            <span>{currentLanguage === 'en' ? 'Connecting to Facebook...' : 'מתחבר לפייסבוק...'}</span>
-          </>
-        ) : (
-          <>
-            <FaFacebookF className="fb-icon" />
-            <span>{currentLanguage === 'en' ? 'Connect with Facebook' : 'התחברות עם Facebook'}</span>
-          </>
-        )}
-      </button>
+      <div className="fb-login-block">
+        <div className="fb-ack" dir={currentLanguage === 'en' ? 'ltr' : 'rtl'}>
+          <h4 className="fb-ack-title">{notice.title}</h4>
+          {notice.paragraphs.map((text) => (
+            <p key={text} className="fb-ack-text">{text}</p>
+          ))}
+          <label className="fb-ack-label">
+            <input
+              type="checkbox"
+              className="fb-ack-checkbox"
+              checked={ackChecked}
+              onChange={(e) => setAckChecked(e.target.checked)}
+            />
+            <span>
+              {notice.checkboxBefore}
+              <a href="/TermOfUse/" target="_blank" rel="noopener noreferrer" className="fb-ack-link">{notice.termsLink}</a>
+              {notice.checkboxAfter}
+            </span>
+          </label>
+        </div>
+        <button 
+          className={`fb-login-button ${isLoading ? 'loading' : ''}`}
+          onClick={launchWhatsAppSignup}
+          disabled={!isSDKLoaded || isLoading || !ackChecked}
+          title={ackChecked ? undefined : notice.required}
+          type="button"
+        >
+          {isLoading ? (
+            <>
+              <div className="loading-spinner"></div>
+              <span>{currentLanguage === 'en' ? 'Connecting to Facebook...' : 'מתחבר לפייסבוק...'}</span>
+            </>
+          ) : (
+            <>
+              <FaFacebookF className="fb-icon" />
+              <span>{currentLanguage === 'en' ? 'Connect with Facebook' : 'התחברות עם Facebook'}</span>
+            </>
+          )}
+        </button>
+      </div>
     );
   };
 

@@ -29,10 +29,13 @@ const GROUPS = [
   { title: 'API & developers | API ומפתחים', paths: [
     '/whatsapp-api-for-ai-agents', '/whatsapp-api-for-developers', '/whatsapp-business-api', '/whatsapp-cloud-api', '/whatsapp-mcp-vs-whatsapp-web',
     '/whatsapp-api-vs-meta-cloud-api', '/whatsapp-api-pricing'] },
+  { title: 'AI agents & MCP | סוכני AI ו-MCP', paths: ['/muse-whatsapp', '/muse-whatsapp/en'] },
   { title: 'Industries | ענפים', paths: ['/וואטסאפ-לסוכני-ביטוח', '/וואטסאפ-לבתי-ספר', '/וואטסאפ-לחנויות-אונליין'] },
   { title: 'Pricing & onboarding | מחירים וקליטה', paths: [
     '/PriceList', '/PriceList/WhatsAppMessagingPricingBlog', '/PriceList/MetaPricing', '/PriceList/OnboardingServices', '/OnboardingProcess'] },
-  { title: 'Legal & accessibility | משפטי ונגישות', paths: ['/accessibility', '/privacy', '/privacy/en', '/TermOfUse', '/TermOfPayments', '/one-time-broadcast-terms'] },
+  { title: 'Legal & accessibility | משפטי ונגישות', paths: [
+    '/accessibility', '/privacy', '/privacy/en', '/TermOfUse', '/TermOfUse/en', '/TermOfPayments', '/TermOfPayments/en',
+    '/one-time-broadcast-terms', '/one-time-broadcast-terms/en', '/data-deletion'] },
 ];
 
 const norm = (loc) => decodeURI(loc.replace('https://gambot.co.il', '')).replace(/\/+$/, '') || '/';

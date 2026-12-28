@@ -91,7 +91,7 @@ export function chargeForExtraCredits(extraCredits) {
 
 /**
  * The cheapest plan (price + tiered extra credits) that can cover `totalCredits` within the self-serve cap.
- * `enterprise: true` when even the biggest plan in `plans` can't cover it (custom Enterprise package).
+ * `enterprise: true` when even the biggest plan in `plans` can't cover it (a custom package - the flag name is internal, the plans are Growth / Pro / Business).
  * `plans` defaults to every plan; Paprika calculators pass MEETING_PLANS (Pro and Business).
  */
 export function recommendPlan(totalCredits, plans = AI_PLANS) {
@@ -103,5 +103,5 @@ export function recommendPlan(totalCredits, plans = AI_PLANS) {
   const feasible = priced.filter((x) => x.feasible).sort((a, b) => a.cost - b.cost || a.plan.credits - b.plan.credits);
   if (feasible.length) return { enterprise: false, ...feasible[0] };
   const biggest = priced[priced.length - 1];
-  return { enterprise: true, ...biggest, plan: { ...biggest.plan, name: 'Enterprise' } };
+  return { enterprise: true, ...biggest, plan: { ...biggest.plan, name: 'Custom' } };
 }

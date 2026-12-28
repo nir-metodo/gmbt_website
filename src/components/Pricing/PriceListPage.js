@@ -9,9 +9,11 @@ import { getFeatureInfo } from '@/lib/planFeatureInfo';
 import AiVolumePricing from './AiVolumePricing';
 import MeetingAgentPricing from './MeetingAgentPricing';
 import TelephonyPricing from './TelephonyPricing';
+import VoiceAiPricing from './VoiceAiPricing';
 import './PriceListPage.css';
 
 // Same three plans (names, copy, prices) as the sign-up wizard — keep both in sync.
+// `key` is the translation key (planSelection.plans.<key>) and never shown; the plan's name on the page is Growth / Pro / Business.
 const PLANS = [
     { key: 'basic', price: 179, yearlyMonthly: 143, icon: FaLightbulb, color: '#3b82f6' },
     { key: 'premium', price: 359, yearlyMonthly: 287, icon: FaStar, color: '#10b981', recommended: true },
@@ -99,8 +101,8 @@ const PriceListPage = () => {
                         ))}
                     </ul>
                     <p className="pl-channels-note">
-                        {L('חיבור Facebook ו-Instagram (הודעות ותגובות) וסוכן ה-AI בפגישות Zoom זמינים מחבילת פרימיום ומעלה',
-                            'Facebook & Instagram (DMs and comments) and the AI agent in Zoom meetings are available from the Premium plan and up')}
+                        {L('חיבור Facebook ו-Instagram (הודעות ותגובות) וסוכן ה-AI בפגישות Zoom זמינים מחבילת Pro ומעלה',
+                            'Facebook & Instagram (DMs and comments) and the AI agent in Zoom meetings are available from the Pro plan and up')}
                     </p>
                 </div>
             </header>
@@ -225,10 +227,10 @@ const PriceListPage = () => {
                     })}
                 </section>
 
-                {/* ── Enterprise / notes ───────────────────────────── */}
+                {/* ── Custom package / notes ───────────────────────── */}
                 <a
                     className="pl-banner"
-                    href={waLink(L('אני מעוניין בחבילת Enterprise', "I'm interested in a custom Enterprise plan"))}
+                    href={waLink(L('אני מעוניין בחבילה מותאמת אישית', "I'm interested in a custom plan"))}
                     target="_blank"
                     rel="noopener noreferrer"
                 >
@@ -238,14 +240,27 @@ const PriceListPage = () => {
                     </span>
                     <span className="pl-banner-btn">{L('דברו איתנו בוואטסאפ', 'Talk to us on WhatsApp')} <Arrow aria-hidden="true" /></span>
                 </a>
+                {/* ── Open vs. closed by default: the plans and the policy sections (included / support / paths / message costs) are open;
+                     every add-on calculator is a collapsed section whose header already shows the key prices
+                     (AI credits, telephony for agents, voice AI agent, Paprika). A deep link such as /PriceList#voice-ai-pricing opens its section. ── */}
+
                 {/* ── AI credits: volume tiers + monthly cost calculator ── */}
                 <AiVolumePricing onSignup={startSignup} collapsible defaultOpen={false} />
 
-                {/* ── Paprika (AI agent in Zoom meetings): credits + storage calculator ── */}
-                <MeetingAgentPricing onSignup={startSignup} collapsible defaultOpen={false} />
-
-                {/* ── Telephony: an extension per user + flexible minute bundles (same for every plan) ── */}
-                <TelephonyPricing onSignup={startSignup} />
+                {/* ── Telephony for agents & AI: two separately priced sections - never charging the same call segment twice ── */}
+                <section className="pl-group" id="telephony" aria-label={L('טלפוניה לנציגים ול-AI', 'Telephony for agents & AI')}>
+                    <div className="pl-section-head">
+                        <h2>{L('טלפוניה לנציגים ול-AI', 'Telephony for agents & AI')}</h2>
+                        <p>{L(
+                            'שיחות של נציגים אנושיים (שלוחות וחבילת דקות) ושיחות של סוכן AI קולי (לפי דקות בפועל, מיתרה שנטענת מראש) מתומחרות בנפרד — ואין חיוב כפול על אותו מקטע שיחה.',
+                            'Calls handled by human agents (extensions and a minute bundle) and calls answered by a voice AI agent (per actual minute, from a prepaid balance) are priced separately — and the same call segment is never charged twice.'
+                        )}</p>
+                    </div>
+                    {/* ── Telephony: an extension per user + flexible minute bundles (same for every plan) ── */}
+                    <TelephonyPricing onSignup={startSignup} collapsible defaultOpen={false} level={3} />
+                    {/* ── Voice AI agent: prepaid, per call minute, by plan + calculator ── */}
+                    <VoiceAiPricing onSignup={startSignup} collapsible defaultOpen={false} level={3} />
+                </section>
 
                 {/* ── Included in all plans ────────────────────────── */}
                 <section className="pl-section">
@@ -362,6 +377,9 @@ const PriceListPage = () => {
                         </div>
                     </div>
                 </section>
+
+                {/* ── Paprika (AI agent in Zoom meetings): credits + storage calculator - last on the page ── */}
+                <MeetingAgentPricing onSignup={startSignup} collapsible defaultOpen={false} />
             </main>
         </div>
     );

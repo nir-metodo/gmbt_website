@@ -1,4 +1,4 @@
-import './TermOfUse.css';
+import LegalPage from './LegalPage';
 import { POLICY_LAST_UPDATED } from './PrivacyPolicyContent';
 
 // Public "Data deletion instructions" page. Meta requires a public URL with deletion instructions for apps that use
@@ -6,13 +6,10 @@ import { POLICY_LAST_UPDATED } from './PrivacyPolicyContent';
 // Both languages are shown on the same page on purpose (Meta / Google reviewers read English, the customers read Hebrew).
 
 const DataDeletion = () => (
-  <div className="TermOfUse-container">
+  <LegalPage lang="en" doc="deletion" title="Data Deletion Instructions" subtitle="הוראות למחיקת מידע" updated={POLICY_LAST_UPDATED.en} toc={false}>
     {/* ---------- English ---------- */}
     <div dir="ltr" lang="en">
-      <h1 className="TermOfUse-header">Data Deletion Instructions</h1>
-      <div style={{ textAlign: 'center', marginBottom: '30px', color: '#666', fontSize: '14px' }}>
-        <p style={{ margin: '5px 0' }}>Last Updated: {POLICY_LAST_UPDATED.en}</p>
-      </div>
+      <span className="lg-lang-badge">English</span>
 
       <section className="TermOfUse-section">
         <p className="TermOfUse-paragraph">
@@ -59,6 +56,9 @@ const DataDeletion = () => (
         <p className="TermOfUse-paragraph">
           We may ask you to verify your identity. We handle requests within 30 days and confirm by email when the deletion is complete.
         </p>
+        <p className="TermOfUse-paragraph">
+          Gambot customers (businesses): one request for a bulk deletion of the account data is available at no additional charge during the entire period of the engagement with Gambot. Additional requests are handled as set out in the <a href="/TermOfUse/">Terms of Use</a>. Nothing on this page limits any right you have under applicable law.
+        </p>
       </section>
 
       <section className="TermOfUse-section">
@@ -71,14 +71,13 @@ const DataDeletion = () => (
       </section>
     </div>
 
-    <hr style={{ margin: '40px 0', border: 'none', borderTop: '1px solid #ddd' }} />
+    <hr />
 
     {/* ---------- Hebrew ---------- */}
     <div dir="rtl" lang="he">
-      <h1 className="TermOfUse-header">הוראות למחיקת מידע</h1>
-      <div style={{ textAlign: 'center', marginBottom: '30px', color: '#666', fontSize: '14px' }}>
-        <p style={{ margin: '5px 0' }}>תאריך עדכון אחרון: {POLICY_LAST_UPDATED.he}</p>
-      </div>
+      <span className="lg-lang-badge">עברית</span>
+      <h2 className="lg-block-title">הוראות למחיקת מידע</h2>
+      <p className="lg-block-date">תאריך עדכון אחרון: {POLICY_LAST_UPDATED.he}</p>
 
       <section className="TermOfUse-section">
         <p className="TermOfUse-paragraph">
@@ -125,6 +124,9 @@ const DataDeletion = () => (
         <p className="TermOfUse-paragraph">
           ייתכן שנבקש לאמת את זהותכם. אנו מטפלים בבקשות תוך 30 יום ונאשר במייל כשהמחיקה הושלמה.
         </p>
+        <p className="TermOfUse-paragraph">
+          לקוחות גמבוט (עסקים): ניתן להגיש בקשה אחת למחיקה מרוכזת של נתוני החשבון, ללא עלות נוספת, במהלך כל תקופת ההתקשרות עם גמבוט. בקשות נוספות יטופלו כמפורט ב<a href="/TermOfUse/">תנאי השימוש</a>. אין בדף זה כדי לגרוע מכל זכות העומדת לכם על פי דין.
+        </p>
       </section>
 
       <section className="TermOfUse-section">
@@ -136,7 +138,7 @@ const DataDeletion = () => (
         </ul>
       </section>
     </div>
-  </div>
+  </LegalPage>
 );
 
 export default DataDeletion;

@@ -131,7 +131,7 @@ const CONTENT = {
     ],
     compareLink: 'Read the full comparison →',
     toolsH2: 'Everything your agent can do',
-    toolsIntro: '140+ tools across the full Gambot WhatsApp Business API.',
+    toolsIntro: '250+ tools across the full Gambot WhatsApp Business API.',
     toolGroups: [
       { title: 'Messaging', items: ['Send WhatsApp text', 'Send approved templates', 'List conversations & messages'] },
       { title: 'Campaigns', items: ['Create manual / scheduled / recurring', 'Mail-merge blast from a spreadsheet', 'Built-in opt-out & consent'] },
@@ -165,6 +165,7 @@ const CONTENT = {
       { t: 'WhatsApp API for Lovable', d: 'Custom MCP connector + backend function.', href: 'https://gambot.co.il/whatsapp-mcp/lovable/' },
       { t: 'WhatsApp API for Base44', d: 'MCP connection + backend function with secrets.', href: 'https://gambot.co.il/whatsapp-mcp/base44/' },
       { t: 'WhatsApp MCP for Meta Muse', d: 'Agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
+      { t: 'Meta Muse for business owners', d: 'Video, example requests and the five-step connection.', href: 'https://gambot.co.il/muse-whatsapp/' },
       { t: 'WhatsApp MCP for Instinct', d: 'Personal agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
       { t: 'WhatsApp MCP for Poke', d: 'Custom integration by URL, CLI or prefilled link.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
       { t: 'WhatsApp MCP for Town', d: 'Custom MCP integration over Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },
@@ -265,7 +266,7 @@ const CONTENT = {
     ],
     compareLink: 'להשוואה המלאה ←',
     toolsH2: 'כל מה שהסוכן שלכם יכול לעשות',
-    toolsIntro: 'מעל 140 כלים על פני כל ה־WhatsApp Business API של גמבוט.',
+    toolsIntro: 'מעל 250 כלים על פני כל ה־WhatsApp Business API של גמבוט.',
     toolGroups: [
       { title: 'מסרים', items: ['שליחת טקסט בוואטסאפ', 'שליחת תבניות מאושרות', 'הצגת שיחות והודעות'] },
       { title: 'קמפיינים', items: ['יצירה ידנית / מתוזמנת / חוזרת', 'דיוור ממוזג מגיליון נתונים', 'הסרה והסכמה מובנים'] },
@@ -292,6 +293,7 @@ const CONTENT = {
       { t: 'WhatsApp MCP ל־Cursor', d: 'התקנה בלחיצה אחת או .cursor/mcp.json.', href: 'https://gambot.co.il/whatsapp-mcp/cursor/' },
       { t: 'WhatsApp MCP ל־Gemini', d: 'רישום בהגדרות ה־Gemini CLI.', href: 'https://gambot.co.il/whatsapp-mcp/gemini/' },
       { t: 'WhatsApp MCP ל־Meta Muse', d: 'הסוכן מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
+      { t: 'Meta Muse לבעלי עסקים', d: 'סרטון, בקשות לדוגמה וחיבור בחמישה צעדים.', href: 'https://gambot.co.il/muse-whatsapp/' },
       { t: 'WhatsApp MCP ל־Instinct', d: 'הסוכן האישי מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
       { t: 'WhatsApp MCP ל־Poke', d: 'אינטגרציה מותאמת לפי כתובת, CLI או קישור ממולא.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
       { t: 'WhatsApp MCP ל־Town', d: 'אינטגרציית MCP מותאמת ב־Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },

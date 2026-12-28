@@ -41,7 +41,7 @@ const WhatsAppApiPricing = () => {
         "name": "Business Plan", 
         "price": "645",
         "priceCurrency": "ILS",
-        "description": "Enterprise WhatsApp API solution for large organizations"
+        "description": "WhatsApp API plan for large organizations"
       }
     ]
   };
@@ -96,7 +96,7 @@ const WhatsAppApiPricing = () => {
                   <span className="amount">179</span>
                   <span className="period">/חודש</span>
                 </div>
-                <p className="plan-description">חבילת הבסיס לעסק שלכם</p>
+                <p className="plan-description">חבילת Growth לעסק שלכם</p>
               </div>
               
               <div className="card-features">
@@ -131,7 +131,7 @@ const WhatsAppApiPricing = () => {
                   <span className="amount">359</span>
                   <span className="period">/חודש</span>
                 </div>
-                <p className="plan-description">חבילת הפרימיום לעסק שלכם</p>
+                <p className="plan-description">חבילת Pro לעסק שלכם</p>
               </div>
               
               <div className="card-features">

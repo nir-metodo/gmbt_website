@@ -571,6 +571,27 @@
     <changefreq>monthly</changefreq>
     <priority>0.82</priority>
   </url>
+
+  <!-- ===== AI agents & MCP | סוכני AI ו-MCP (2) ===== -->
+  <url>
+    <loc>https://gambot.co.il/muse-whatsapp/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gambot.co.il/muse-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gambot.co.il/muse-whatsapp/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gambot.co.il/muse-whatsapp/en/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://gambot.co.il/muse-whatsapp/en/</loc>
+    <xhtml:link rel="alternate" hreflang="he" href="https://gambot.co.il/muse-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gambot.co.il/muse-whatsapp/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gambot.co.il/muse-whatsapp/en/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
   <!-- ===== Industries | ענפים (3) ===== -->
   <url>
     <loc>https://gambot.co.il/%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4-%D7%9C%D7%91%D7%AA%D7%99-%D7%A1%D7%A4%D7%A8/</loc>
@@ -623,7 +644,7 @@
     <priority>0.70</priority>
   </url>
 
-  <!-- ===== Legal & accessibility | משפטי ונגישות (6) ===== -->
+  <!-- ===== Legal & accessibility | משפטי ונגישות (10) ===== -->
   <url>
     <loc>https://gambot.co.il/accessibility/</loc>
     <lastmod>2026-10-30</lastmod>
@@ -657,6 +678,24 @@
   <url>
     <loc>https://gambot.co.il/privacy/en/</loc>
     <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://gambot.co.il/TermOfUse/en/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://gambot.co.il/TermOfPayments/en/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.30</priority>
+  </url>
+  <url>
+    <loc>https://gambot.co.il/one-time-broadcast-terms/en/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.30</priority>
   </url>

@@ -132,6 +132,11 @@
     font-size: clamp(14px, 3vw, 16px);
 }
 
+/* Trial: "...or when the trial quota ends, whichever comes first" - its own line under the date, so the date never splits across lines */
+.next-charge-notice .charge-quota {
+    display: block;
+}
+
 .addpayment-error-message {
     color: red;
     font-size: clamp(14px, 3vw, 16px);

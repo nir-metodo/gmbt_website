@@ -1,12 +1,17 @@
-import './TermOfUse.css';
+'use client';
+
+import { useLanguage } from '@/contexts/LanguageContext';
+import LegalPage from './LegalPage';
 
 /*
  * Terms of use of the self-serve one-time broadcast service (gambot.co.il/one-time-broadcast).
  * Keep TERMS_VERSION in sync with OneTimeBroadcastService.TermsVersion in the backend (stored on every order as evidence of what was accepted).
+ * The Hebrew text (SECTIONS_HE) is the binding one; SECTIONS_EN is its translation - the same sections in the same order, so a clause that
+ * changes in one changes in the other (and the version above moves for both).
  */
 export const TERMS_VERSION = '2026-10-12';
 
-const SECTIONS = [
+const SECTIONS_HE = [
   {
     title: '1. מהות השירות — כלי טכנולוגי בלבד',
     items: [
@@ -92,29 +97,143 @@ const SECTIONS = [
   },
 ];
 
-const OneTimeBroadcastTerms = () => (
-  <div className="TermOfUse-container">
-    <h1 className="TermOfUse-header">תנאי שימוש — שירות דיוור חד פעמי</h1>
-    <p className="TermOfUse-paragraph">גרסה {TERMS_VERSION} · חלים על כל הזמנה שמבוצעת בעמוד הדיוור החד פעמי באתר gambot.co.il.</p>
+const SECTIONS_EN = [
+  {
+    title: '1. The Nature of the Service — a Technology Tool Only',
+    items: [
+      `Gambot's One-Time Broadcast service (the "Service") is a technology tool only, which allows the Customer to upload a list of recipients, write a message and schedule its sending through the WhatsApp Business Platform infrastructure of Meta.`,
+      `Gambot does not initiate the sending of messages, does not choose recipients, does not write, review, approve or supervise the content, and is not a party to the relationship between the Customer and the recipients. Every message is sent solely according to the data, instructions and content provided by the Customer, in the Customer's name and on its behalf.`,
+      `Messages are sent from Gambot's WhatsApp number and not from the Customer's business number. Recipients' replies are not forwarded to the Customer unless configured otherwise, and the Customer is responsible for adding to the message a website or phone button through which recipients can contact it.`,
+    ],
+  },
+  {
+    title: "2. The Customer's Declarations and Undertakings",
+    intro: 'By ticking the confirmation box and placing the order, the Customer declares, undertakes and confirms that:',
+    items: [
+      `Every single recipient on the list has given explicit, prior, written consent (including by electronic means) to receive marketing messages from the Customer, as stated in Section 30A of the Communications Law (Telecommunications and Broadcasting), 5742-1982 (the "Spam Law"), and this consent is documented in the Customer's possession and will be presented by it upon any demand. If the "existing customer" exception under the law applies to the list or to part of it, the Customer declares that all of its conditions are met.`,
+      `The recipient list was collected, and continues to be kept and processed, lawfully, in accordance with the Protection of Privacy Law and any other law applicable to the Customer or to the recipients, including the data-protection, direct-marketing and anti-spam laws of every country to which the messages are sent (including the GDPR in the European Union, the TCPA in the United States, and similar laws).`,
+      `The content of the message, the title, the buttons, the links and the media (image, video, document) are lawful, accurate, not misleading, do not infringe third-party rights (including copyright, trademark and privacy rights), and are owned by or licensed to the Customer.`,
+      `The message and the use of the Service comply with the WhatsApp Business Messaging Policy, the WhatsApp Business Terms and the Meta Commerce Policy, as updated from time to time, and do not include prohibited content (including gambling, prohibited or restricted products or services, fraud, and offensive or sexual content).`,
+      `Every removal request (including a reply of "הסר" - Hebrew for "Remove" - to the message) will be honored immediately, and the Customer will not send further messages to anyone who asked to be removed, whether through this Service or through any other channel. Gambot may keep a removal list and prevent sending to anyone who removed themselves.`,
+      `The data the Customer provided (phone numbers, personal fields and order details) is correct and accurate, and the Customer is authorized to enter into this agreement and, in the case of a corporation, to bind it.`,
+    ],
+  },
+  {
+    title: "3. The Customer's Sole Responsibility",
+    items: [
+      `The Customer bears full, sole and absolute responsibility for the recipient list, the recipients' consents, the content of the messages, the very act of sending, its timing and every result of it, and for compliance with every law, agreement and policy that applies to them.`,
+      `The Customer is aware that sending advertising material in violation of Section 30A of the Communications Law is an offense, that it may give rise to a civil cause of action, including compensation without proof of damage and a class action, and that any such liability, if it arises, will fall on the Customer alone.`,
+      `The header of the message includes the notation "נשלח על ידי גמבוט עבור [שם העסק]" ("Sent by Gambot on behalf of [business name]") (fixed, cannot be removed; the business name can be edited), and the footer of the message includes the instruction "להסרה השב הסר" ("To be removed, reply הסר"); anyone who replies in this way is removed automatically from the mailing list. The Customer is responsible for ensuring that the message itself includes all the disclosures and instructions required by law, including a statement that it is an advertisement and a clear way to be removed from the list, to the extent the law requires this.`,
+      `Gambot does not give legal advice, and the ready-made templates, recommendations, guidelines or automated checks in the Service are not to be regarded as advice or as a guarantee of the legality of the content or of the sending. Use of a ready-made template is the Customer's responsibility, and the Customer must review it and adapt it to its business.`,
+    ],
+  },
+  {
+    title: '4. Waiver of Claims and Indemnification',
+    items: [
+      `The Customer waives, finally, fully and irrevocably, any claim, demand and lawsuit of any kind against Gambot, its owner, managers, employees, agents and suppliers (including Meta and the infrastructure providers) (the "Released Parties"), in connection with the use of the Service, the sending of the messages or the failure to send them, and their results.`,
+      `The Customer undertakes to indemnify and compensate the Released Parties, immediately upon first demand, for any damage, loss, expense, fine, sanction, compensation, charge or payment (including legal costs and reasonable attorney's fees) caused to them as a result of a claim, demand or proceeding by a recipient, an authority or any third party, relating to messages sent through the Service or to the breach of any declaration, undertaking or term of this agreement.`,
+      `If a claim or demand is brought against Gambot in connection with messages sent for the Customer, Gambot may notify the Customer, and the Customer will step into its place as the litigant or bear the cost of its defense, at Gambot's choice, and will make available to it all the information and consents required for the defense.`,
+      `The Customer agrees that Gambot may disclose to a competent authority, a recipient or a court, pursuant to an order or a legal requirement, the Customer's details, the order, the list and the declarations it provided.`,
+    ],
+  },
+  {
+    title: "5. Limitation of Gambot's Liability",
+    items: [
+      `The Service is provided "AS IS" and "AS AVAILABLE", without warranty of any kind, express or implied. Gambot does not guarantee the sending, delivery, reading or answering of any message, any response rate, or any business result.`,
+      `Gambot is not responsible for delay, failure or non-delivery, including due to a number that is inactive or does not hold WhatsApp, blocking by the recipient, Meta's rate or quality limits, rejection or reclassification of a template by Meta, a change in Meta's policy, prices or terms, blocking or restriction of the sending number, communication faults, third-party providers or force majeure.`,
+      `In any event, Gambot's total liability toward the Customer, if determined, on any cause of action, will not exceed the amount the Customer actually paid for the specific order giving rise to the cause of action, and Gambot will not bear any indirect, consequential or special damage, loss of profit, damage to reputation, or loss of customers.`,
+      `Nothing in the foregoing derogates from liability that cannot be excluded by law.`,
+    ],
+  },
+  {
+    title: '6. Right to Refuse, Stop and Cancel',
+    items: [
+      `Gambot may, at its sole discretion and at any stage, refuse to accept an order, stop a sending, cancel an order, delete a template or block a customer, if it has a reasonable concern that the Service is being used contrary to the law, to this agreement or to Meta's policy, if complaints were received from recipients, if the quality of the number is harmed, or if Meta or any authority demanded it.`,
+      `Cancellation or stoppage due to a breach, or a reasonable concern of a breach, by the Customer will not entitle it to a refund or compensation. A cancellation by Gambot that does not stem from the Customer (for example, a final rejection of a template that cannot be corrected) will entitle the Customer to a refund for the part that was not performed, as the exclusive remedy.`,
+      `Rejection of a template by Meta will not be considered a breach by Gambot. Gambot will act, at its discretion, to help correct the wording and try again, at no additional charge.`,
+    ],
+  },
+  {
+    title: '7. Payment, Prices and Scheduling',
+    items: [
+      `The price is calculated according to the number of valid recipients and their destinations, and is shown before and after VAT. Payment is made in advance, through secure payment processing, and a tax invoice/receipt is sent separately.`,
+      `There is no refund for recipients to whom the message was not delivered for reasons beyond Gambot's control, including numbers that are inactive, blocked or not WhatsApp users, and the Meta charges derived from this.`,
+      `The sending time is at least 25 hours after the order, in order for Meta to approve the template. The actual sending time may vary due to infrastructure limits.`,
+      `After payment and scheduling, the recipient list cannot be changed; the wording can be edited until it is sent, subject to Meta's approval.`,
+    ],
+  },
+  {
+    title: '8. Information and Privacy',
+    items: [
+      `With respect to the recipient list, the Customer is the "database owner" and the "controller", and Gambot acts as a data processor on its behalf solely for the purpose of performing the Service. The Customer is responsible for meeting the notification, disclosure and security obligations toward the recipients.`,
+      `The list and the data are kept for the purpose of performing the Service, documentation, enforcing removals and defense against claims, and will be deleted at the end of a reasonable period after the order is performed, except for information that the law or a legal defense requires to be kept.`,
+      `The Customer agrees that Gambot will record and keep evidence of the confirmation of its declarations, including the time of confirmation, IP address, browser details, the version of these terms and the details it provided, and that these records will constitute admissible evidence between the Customer and Gambot.`,
+      `Further details are in Gambot's Privacy Policy on the website.`,
+    ],
+  },
+  {
+    title: '9. General',
+    items: [
+      `These terms apply to the One-Time Broadcast service, and in any conflict between them and Gambot's general Terms of Use with respect to this Service, these terms prevail. The rest remains in effect.`,
+      `Gambot may update these terms from time to time; the version that was in effect at the time the order was confirmed is the one that applies to that order.`,
+      `A provision found to be unenforceable, in whole or in part, will not affect the validity of the other provisions, and will be replaced by an enforceable provision that is closest to the intention of the parties.`,
+      `This agreement is governed by the laws of the State of Israel only, and the competent courts in Tel Aviv-Yafo will have exclusive and vested jurisdiction.`,
+      `Contact: info@gambot.co.il`,
+    ],
+  },
+];
 
-    <section className="TermOfUse-subsection">
-      <h3 className="TermOfUse-small-header">בקצרה</h3>
-      <p className="TermOfUse-paragraph">
-        גמבוט היא כלי טכנולוגי בלבד. אתם בוחרים את הנמענים, מנסחים את ההודעה ושולחים אותה בשמכם. אתם מצהירים שלכל הנמענים ניתנה הסכמה מפורשת לקבל ממכם
-        הודעות שיווקיות, ואתם נושאים בכל האחריות לרשימה, לתוכן ולשליחה, מוותרים על כל טענה כלפי גמבוט ומתחייבים לשפות אותה. הפרטים המלאים בהמשך.
-      </p>
-    </section>
+const CONTENT = {
+  he: {
+    title: 'תנאי שימוש — שירות דיוור חד פעמי',
+    subtitle: `גרסה ${TERMS_VERSION} · חלים על כל הזמנה שמבוצעת בעמוד הדיוור החד פעמי באתר gambot.co.il.`,
+    notice: null,
+    briefTitle: 'בקצרה',
+    brief:
+      'גמבוט היא כלי טכנולוגי בלבד. אתם בוחרים את הנמענים, מנסחים את ההודעה ושולחים אותה בשמכם. אתם מצהירים שלכל הנמענים ניתנה הסכמה מפורשת לקבל ממכם הודעות שיווקיות, ואתם נושאים בכל האחריות לרשימה, לתוכן ולשליחה, מוותרים על כל טענה כלפי גמבוט ומתחייבים לשפות אותה. הפרטים המלאים בהמשך.',
+    sections: SECTIONS_HE,
+  },
+  en: {
+    title: 'Terms of Use — One-Time Broadcast Service',
+    subtitle: `Version ${TERMS_VERSION} · Applies to every order placed on the One-Time Broadcast page of gambot.co.il.`,
+    notice: 'This is an English translation of the Hebrew terms of the One-Time Broadcast service. It is provided for convenience. If the two versions differ in any way, the Hebrew version prevails.',
+    briefTitle: 'In Short',
+    brief:
+      'Gambot is a technology tool only. You choose the recipients, write the message and send it in your own name. You declare that every recipient has given explicit consent to receive marketing messages from you, and you bear all responsibility for the list, the content and the sending, waive any claim against Gambot and undertake to indemnify it. The full details follow.',
+    sections: SECTIONS_EN,
+  },
+};
 
-    {SECTIONS.map((s) => (
-      <section key={s.title} className="TermOfUse-section">
-        <h2 className="TermOfUse-subheader">{s.title}</h2>
-        {s.intro && <p className="TermOfUse-paragraph">{s.intro}</p>}
-        <ul className="TermOfUse-list">
-          {s.items.map((t) => <li key={t} className="TermOfUse-list-item">{t}</li>)}
-        </ul>
-      </section>
-    ))}
-  </div>
-);
+// Hebrew for a Hebrew site, English for every other language. `lang` pins the language (the forced-English address
+// /one-time-broadcast-terms/en/); without it the page follows the language of the site.
+const OneTimeBroadcastTerms = ({ lang }) => {
+  const { currentLanguage } = useLanguage();
+  const language = (lang || currentLanguage) === 'he' ? 'he' : 'en';
+  const c = CONTENT[language];
+  return (
+    <LegalPage lang={language} doc="broadcast" title={c.title} subtitle={c.subtitle}>
+      {c.notice && (
+        <div className="TermOfUse-subsection">
+          <p className="TermOfUse-paragraph">{c.notice}</p>
+        </div>
+      )}
+
+      <div className="TermOfUse-subsection">
+        <h3 className="TermOfUse-small-header">{c.briefTitle}</h3>
+        <p className="TermOfUse-paragraph">{c.brief}</p>
+      </div>
+
+      {c.sections.map((s) => (
+        <section key={s.title} className="TermOfUse-section">
+          <h2 className="TermOfUse-subheader">{s.title}</h2>
+          {s.intro && <p className="TermOfUse-paragraph">{s.intro}</p>}
+          <ul className="TermOfUse-list">
+            {s.items.map((t) => <li key={t} className="TermOfUse-list-item">{t}</li>)}
+          </ul>
+        </section>
+      ))}
+    </LegalPage>
+  );
+};
 
 export default OneTimeBroadcastTerms;

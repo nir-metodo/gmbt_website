@@ -248,15 +248,15 @@ export default function MeetingAgentPricing({ onSignup, collapsible = false, def
               <span>{rec.enterprise ? L('חבילה', 'Plan') : L('חבילה מתאימה', 'Best-fit plan')}</span>
               <strong>
                 {rec.enterprise
-                  ? <>Enterprise · {L('מותאם אישית', 'custom')}</>
+                  ? <>{L('חבילה מותאמת אישית', 'Custom package')}</>
                   : <><bdi>{rec.plan.name}</bdi> · <bdi>{money(rec.plan.price)}</bdi> ({L(`${num(rec.plan.credits)} קרדיטים כלולים`, `${num(rec.plan.credits)} credits included`)})</>}
               </strong>
             </div>
             {rec.enterprise && (
               <p className="pl-ai-notice">
                 {L(
-                  'הצריכה גבוהה מהתקרה העצמית של חבילת Business, ולכן נבנית לכם חבילת Enterprise מותאמת. המחיר המשוער כאן לפי אותן מדרגות.',
-                  'This usage is above the self-serve limit of the Business plan, so we build you a tailored Enterprise package. The price below is indicative, at the same tiers.'
+                  'הצריכה גבוהה מהתקרה העצמית של חבילת Business, ולכן נבנית לכם חבילה מותאמת אישית. המחיר המשוער כאן לפי אותן מדרגות.',
+                  'This usage is above the self-serve limit of the Business plan, so we build you a custom package. The price below is indicative, at the same tiers.'
                 )}
               </p>
             )}
@@ -319,7 +319,7 @@ export default function MeetingAgentPricing({ onSignup, collapsible = false, def
               </p>
             )}
             {rec.enterprise && (
-              <a className="pl-ai-wa" href={`${WHATSAPP}?text=${encodeURIComponent(L(`אני מעוניין בחבילת Enterprise עם ${num(calc.m)} פגישות Zoom בחודש`, `I'm interested in an Enterprise package with ${num(calc.m)} Zoom meetings a month`))}`} target="_blank" rel="noopener noreferrer">
+              <a className="pl-ai-wa" href={`${WHATSAPP}?text=${encodeURIComponent(L(`אני מעוניין בחבילה מותאמת אישית עם ${num(calc.m)} פגישות Zoom בחודש`, `I'm interested in a custom package with ${num(calc.m)} Zoom meetings a month`))}`} target="_blank" rel="noopener noreferrer">
                 {L('קבלו הצעת מחיר בוואטסאפ', 'Get a quote on WhatsApp')} <Arrow aria-hidden="true" />
               </a>
             )}
@@ -350,7 +350,7 @@ export default function MeetingAgentPricing({ onSignup, collapsible = false, def
                 <tr key={ex.m} className={Number(meetings) === ex.m ? 'is-active' : ''} onClick={() => setMeetings(ex.m)}>
                   <td><strong>{num(ex.m)}</strong></td>
                   <td>{num(ex.credits)}</td>
-                  <td>{ex.rec.enterprise ? 'Enterprise' : ex.rec.plan.name}</td>
+                  <td>{ex.rec.enterprise ? L('מותאמת', 'Custom') : ex.rec.plan.name}</td>
                   <td>{ex.rec.extra > 0 ? num(ex.rec.extra) : '—'}</td>
                   <td><strong>{ex.rec.enterprise ? <bdi dir="ltr">≈ {money(ex.rec.cost)}</bdi> : money(ex.rec.cost)}</strong></td>
                 </tr>

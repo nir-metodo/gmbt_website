@@ -76,3 +76,54 @@
     min-height: 50px;
   }
 }
+
+/* Acknowledgment shown before Meta's Embedded Signup (the risks of connecting a WhatsApp account) */
+.fb-login-block {
+  width: 100%;
+}
+
+.fb-ack {
+  background: #fff8e1;
+  border: 1px solid #f5c542;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 8px 0 12px;
+  text-align: start;
+  color: #4a3a00;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.fb-ack-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #4a3a00;
+}
+
+.fb-ack-text {
+  margin: 0 0 6px;
+}
+
+.fb-ack-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fb-ack-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 1px 0 0;
+  accent-color: #1877f2;
+  cursor: pointer;
+}
+
+.fb-ack-link {
+  color: #0d5bcc;
+  text-decoration: underline;
+}

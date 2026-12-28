@@ -1,0 +1,132 @@
+{
+ "generatedAt": "2026-12-28",
+ "note": "Analytics event names emitted by gmbt_website/src (regex scan, posts.js excluded). After any change these names and call sites must remain (additions allowed).",
+ "events": {
+  "CompleteRegistration": [
+   "components/OnBoard/Verification.js"
+  ],
+  "Contact": [
+   "components/EcommerceBotPage/EcommerceBotPage.js",
+   "components/InsuranceAgentsPage/InsuranceAgentsPage.js",
+   "components/SchoolBotPage/SchoolBotPage.js"
+  ],
+  "Lead": [
+   "components/InsuranceAgentsPage/InsuranceAgentsPage.js"
+  ],
+  "PageView": [
+   "components/Compliance/CookieConsent.js"
+  ],
+  "conversion": [
+   "components/AiBotPage/AiBotPage.js",
+   "components/BotTypesPage/BotTypesPage.js",
+   "components/BotTypesPage/BotTypesPageEn.js",
+   "components/CampaignPage/CampaignPage.js",
+   "components/CampaignPage/CampaignPageEn.js",
+   "components/CrmPage/CrmPage.js",
+   "components/CrmPage/CrmPageEn.js",
+   "components/EcommerceBotPage/EcommerceBotPage.js",
+   "components/InsuranceAgentsPage/InsuranceAgentsPage.js",
+   "components/LandingPagesPage/LandingPagesPage.js",
+   "components/LeadForm/LeadForm.js",
+   "components/LeadsPage/LeadsPage.js",
+   "components/WhatsAppBusinessPage/WhatsAppBusinessPage.js",
+   "components/WhatsAppBusinessPage/WhatsAppBusinessPageEn.js",
+   "components/WhatsAppMarketingPage/WhatsAppMarketingPage.js",
+   "components/WhatsAppMarketingPage/WhatsAppMarketingPageEn.js"
+  ],
+  "create_account_click": [
+   "components/Landing/data/_common.js",
+   "components/Landing/data/mcpAgents.js",
+   "components/Landing/data/mcpPlatforms.js",
+   "components/Landing/data/officialApi.js",
+   "components/MuseWhatsApp/MuseWhatsApp.js"
+  ],
+  "developer_docs_click": [
+   "components/Landing/data/_common.js",
+   "components/Landing/data/aiAgents.js",
+   "components/Landing/data/apiAnalytics.js",
+   "components/Landing/data/apiWebhooks.js",
+   "components/Landing/data/developers.js",
+   "components/Landing/data/mcpChatgpt.js",
+   "components/Landing/data/mcpClaude.js",
+   "components/Landing/data/mcpGemini.js",
+   "components/Landing/data/mcpPlatforms.js",
+   "components/Landing/data/mcpVsWeb.js",
+   "components/Landing/data/vsMeta.js"
+  ],
+  "generate_lead": [
+   "components/BotTypesPage/BotTypesPage.js",
+   "components/BotTypesPage/BotTypesPageEn.js",
+   "components/CampaignPage/CampaignPage.js",
+   "components/CampaignPage/CampaignPageEn.js",
+   "components/CrmPage/CrmPage.js",
+   "components/CrmPage/CrmPageEn.js",
+   "components/InsuranceAgentsPage/InsuranceAgentsPage.js",
+   "components/LeadForm/LeadForm.js",
+   "components/WhatsAppBusinessPage/WhatsAppBusinessPage.js",
+   "components/WhatsAppBusinessPage/WhatsAppBusinessPageEn.js",
+   "components/WhatsAppMarketingPage/WhatsAppMarketingPage.js",
+   "components/WhatsAppMarketingPage/WhatsAppMarketingPageEn.js"
+  ],
+  "github_click": [
+   "components/Landing/data/_common.js",
+   "components/Landing/data/mcpPlatforms.js"
+  ],
+  "guide_click": [
+   "components/MuseWhatsApp/museContent.js"
+  ],
+  "mcp_cta_click": [
+   "components/Landing/data/_common.js",
+   "components/Landing/data/aiAgents.js",
+   "components/Landing/data/apiAutomation.js",
+   "components/Landing/data/apiBulk.js",
+   "components/Landing/data/apiCampaigns.js",
+   "components/Landing/data/apiScheduled.js",
+   "components/Landing/data/mcpAgents.js",
+   "components/Landing/data/mcpChatgpt.js",
+   "components/Landing/data/mcpClaude.js",
+   "components/Landing/data/mcpCursor.js",
+   "components/Landing/data/mcpGemini.js",
+   "components/Landing/data/mcpPlatforms.js",
+   "components/Landing/data/mcpVsWeb.js",
+   "components/Landing/data/officialApi.js",
+   "components/Landing/data/vsMeta.js"
+  ],
+  "mcp_install_copy": [
+   "components/Landing/LandingShell.js",
+   "components/WhatsAppMcp/WhatsAppMcpContent.js"
+  ],
+  "mcp_setup_started": [
+   "components/Landing/data/mcpCursor.js"
+  ],
+  "pricing_click": [
+   "components/MuseWhatsApp/museContent.js"
+  ],
+  "seo_page_view": [
+   "components/Landing/PageViewTracker.js"
+  ],
+  "technical_docs_click": [
+   "components/MuseWhatsApp/museContent.js"
+  ],
+  "video_open_youtube": [
+   "components/MuseWhatsApp/museContent.js"
+  ],
+  "whatsapp_click": [
+   "components/BotTypesPage/BotTypesPage.js",
+   "components/BotTypesPage/BotTypesPageEn.js",
+   "components/CampaignPage/CampaignPage.js",
+   "components/CampaignPage/CampaignPageEn.js",
+   "components/CrmPage/CrmPage.js",
+   "components/CrmPage/CrmPageEn.js",
+   "components/EcommerceBotPage/EcommerceBotPage.js",
+   "components/InsuranceAgentsPage/InsuranceAgentsPage.js",
+   "components/LandingPagesPage/LandingPagesPage.js",
+   "components/LeadsPage/LeadsPage.js",
+   "components/SchoolBotPage/SchoolBotPage.js",
+   "components/WhatsAppBusinessPage/WhatsAppBusinessPage.js",
+   "components/WhatsAppBusinessPage/WhatsAppBusinessPageEn.js",
+   "components/WhatsAppMarketingPage/WhatsAppMarketingPage.js",
+   "components/WhatsAppMarketingPage/WhatsAppMarketingPageEn.js"
+  ]
+ }
+}

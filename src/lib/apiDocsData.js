@@ -77,6 +77,12 @@ export const API_INTRO = {
       { code: '400', machineCode: 'INVALID_PHONE_NUMBER', key: 'invalid_phone', he: 'מספר טלפון לא תקין (E.164)', en: 'Invalid phone number (E.164)' },
       { code: '404', machineCode: 'RESOURCE_NOT_FOUND', key: 'not_found', he: 'המשאב לא נמצא', en: 'Resource not found' },
       { code: '409', machineCode: 'CONVERSATION_WINDOW_CLOSED', key: 'conversation_closed', he: 'חלון 24 השעות סגור — שלחו תבנית מאושרת', en: '24-hour window closed — send an approved template' },
+      { code: '400', machineCode: 'VALIDATION_ERROR', key: 'invalid_media / invalid_location / invalid_contact / invalid_flow / invalid_reply_to / invalid_emoji', he: 'send-media / send-location / send-contact / send-flow / send-reaction (או replyTo בכל שליחה חופשית): ההודעה חורגת ממגבלה של WhatsApp ושום דבר לא נשלח. message מנקב את הבעיה ו-data.limits מכיל את כל המגבלות — תקנו את השדה ושלחו שוב', en: 'send-media / send-location / send-contact / send-flow / send-reaction (or replyTo on any free-form send): the message breaks a WhatsApp limit and nothing was sent. message names the problem and data.limits holds every limit — fix that field and send again' },
+      { code: '404', machineCode: 'MEDIA_NOT_FOUND', key: 'media_not_found', he: 'send-media: ה-libraryFileId / mediaId / הקישור אינם קובץ של הארגון (או שהקובץ כבר לא קיים) — GET /library/files או העלאה ב-POST /library/files', en: 'send-media: the libraryFileId / mediaId / link is not a file of this organization (or no longer exists) — GET /library/files, or upload with POST /library/files' },
+      { code: '404', machineCode: 'FLOW_NOT_FOUND', key: 'flow_not_found', he: 'send-flow: אין Flow עם ה-flowId הזה בארגון — GET /flows', en: 'send-flow: no Flow with this flowId in the organization — GET /flows' },
+      { code: '409', machineCode: 'FLOW_NOT_PUBLISHED', key: 'flow_not_published', he: 'send-flow: ה-Flow בטיוטה / הוצא משימוש ולקוחות לא יכולים לפתוח אותו — אדם מפרסם אותו באפליקציה (Flows); לניסוי בלבד mode: "draft"', en: 'send-flow: the Flow is a draft / deprecated, so customers cannot open it — a person publishes it in the app (Flows); to try it only, mode: "draft"' },
+      { code: '404', machineCode: 'MESSAGE_NOT_FOUND', key: 'message_not_found', he: 'send-reaction / mark-read / typing: אין הודעה כזו בארגון — GET /conversations/{phone}/messages (לתגובה להודעה שגמבוט לא שמרה צרפו to)', en: 'send-reaction / mark-read / typing: no such message in the organization — GET /conversations/{phone}/messages (for a reaction to a message Gambot has not stored, add to)' },
+      { code: '400', machineCode: 'NOT_INCOMING_MESSAGE', key: 'not_incoming_message', he: 'mark-read / typing: ההודעה נשלחה מהעסק — אפשר לסמן כנקראה רק הודעה שהלקוח שלח (או לציין רק to)', en: 'mark-read / typing: the message was sent by your business — only a message the customer sent can be marked as read (or pass only to)' },
       { code: '409', machineCode: 'CONFIRMATION_REQUIRED', key: 'regular_window_confirmation_required', he: 'דיוור טקסט חופשי ידלג על נמענים בחלון סגור — נדרש אישור/תבנית', en: 'A regular broadcast would skip closed-window recipients — confirm or use a template' },
       { code: '409', machineCode: 'SOCIAL_WINDOW_CLOSED', key: 'social_window_closed', he: 'חלון 24 השעות של הודעה ישירה ב-Messenger / Instagram סגור — אין תבניות בהודעות ישירות; הלקוח צריך לכתוב שוב', en: 'The 24-hour window of a Messenger / Instagram direct message is closed — DMs have no templates; the customer has to write again' },
       { code: '409', machineCode: 'ACCOUNT_NOT_CONNECTED', key: 'account_not_connected', he: 'דף הפייסבוק / חשבון האינסטגרם של השיחה כבר לא מחובר — אדם מחבר מחדש באפליקציה', en: 'The Facebook Page / Instagram account of the chat is no longer connected — a person reconnects it in the app' },
@@ -90,7 +96,7 @@ export const API_INTRO = {
       { code: '402', machineCode: 'PAYMENT_METHOD_REQUIRED', key: 'no_api_payment_method', he: 'אין אמצעי תשלום לחשבון ה-WhatsApp ב-Meta', en: 'No payment method on the Meta WhatsApp account' },
       { code: '402', machineCode: 'ACCOUNT_NOT_ACTIVE', key: 'account_blocked', he: 'הטוקן תקין אבל הארגון חסום, ולכן כל קריאה נדחית. data.accountStatus: trial_expired (תקופת הניסיון הסתיימה בלי אמצעי תשלום) או suspended (חיוב נכשל) — ב-data.paymentUrl הקישור האישי של הארגון להוספת אמצעי תשלום (ב-trial_expired שמירת הכרטיס מתחילה את המסלול בתשלום, החיוב הראשון מחר); cancelled (הארגון בוטל ונותק) — אין קישור, כרטיס לא מחזיר חשבון מבוטל: פנו לתמיכה של Gambot (data.supportWhatsApp / data.supportEmail)', en: 'The token is valid but the organization is blocked, so every call is refused. data.accountStatus: trial_expired (the free trial ended without a payment method) or suspended (a payment failed) — data.paymentUrl is the personal add-payment link of the organization (for trial_expired, saving the card starts the paid plan, first charge tomorrow); cancelled (the organization was cancelled and disconnected) — no link, a card does not bring a cancelled account back: contact Gambot support (data.supportWhatsApp / data.supportEmail)' },
       { code: '402', machineCode: 'TRIAL_API_CREDITS_EXHAUSTED', key: 'api_credits_limit', he: 'מכסת קרדיטי ה-API/MCP של תקופת הניסיון (300 לכל התקופה) נוצלה: שליחת הודעות וקמפיינים נעצרת, קריאת נתונים ושינוי הגדרות ממשיכים. data.paymentUrl = הקישור האישי של הארגון להוספת אמצעי תשלום; שמירת הכרטיס מתחילה את המסלול בתשלום (החיוב הראשון מחר) ומסירה את כל מגבלות הניסיון', en: 'The API/MCP credit allowance of the free trial (300 for the whole trial) is used up: sending messages and campaigns stops, reading data and changing settings keep working. data.paymentUrl is the personal add-payment link of the organization; saving the card starts the paid plan (first charge tomorrow) and lifts every trial limit' },
-      { code: '402', machineCode: 'API_CREDITS_LIMIT_REACHED', key: 'api_credits_limit', he: 'מסלול בתשלום: קרדיטי החודש נוצלו וגם תקרת החריגה החודשית — שליחה נעצרת עד החודש הבא. אמצעי תשלום לא מסיר את זה: שדרגו מסלול או פנו לתמיכה (data.supportWhatsApp / data.supportEmail)', en: 'Paid plan: the included credits of the month and the monthly overage limit are used — sending stops until next month. A payment method does not lift it: upgrade the plan or contact support (data.supportWhatsApp / data.supportEmail)' },
+      { code: '402', machineCode: 'API_CREDITS_LIMIT_REACHED', key: 'api_credits_limit', he: 'מסלול בתשלום: קרדיטי מחזור החיוב נוצלו וגם תקרת החריגה של המחזור — שליחה נעצרת עד תחילת מחזור החיוב הבא. אמצעי תשלום לא מסיר את זה: שדרגו מסלול או פנו לתמיכה (data.supportWhatsApp / data.supportEmail)', en: 'Paid plan: the included credits of the billing cycle and the overage limit of the cycle are used — sending stops until the next billing cycle starts. A payment method does not lift it: upgrade the plan or contact support (data.supportWhatsApp / data.supportEmail)' },
       { code: '402', machineCode: 'TRIAL_EMAIL_LIMIT', key: 'trial_email_limit', he: 'מכסת הדיוור במייל של תקופת הניסיון (300) נוצלה ולא נשלח דבר (email/campaigns/{id}/run). data.paymentUrl = הקישור האישי להוספת אמצעי תשלום (מתחיל את המסלול בתשלום, החיוב הראשון מחר)', en: 'The marketing e-mail allowance of the free trial (300) is used up and nothing was sent (email/campaigns/{id}/run). data.paymentUrl is the personal add-payment link (it starts the paid plan, first charge tomorrow)' },
       { code: '409', machineCode: 'BROADCAST_ALLOWANCE_EXCEEDED', key: 'broadcast_allowance_exceeded', he: 'מכסת הדיוור (300 בתקופת ניסיון, או מכסת המסלול) קטנה מהקהל, או שכבר נוצלה ולא נשלח דבר (גם ב-campaigns/{id}/run וב-campaigns/test). צמצמו את הקהל ל-data.broadcastAllowance.available, או שדרגו / רכשו בנק דיוור; בתקופת ניסיון מוחזר גם data.paymentUrl', en: 'The broadcast allowance (300 on the free trial, or the plan allowance) is smaller than the audience, or already used up and nothing was sent (also on campaigns/{id}/run and campaigns/test). Reduce the audience to data.broadcastAllowance.available, or upgrade / buy a broadcast bank; on a free trial data.paymentUrl is returned too' },
     ],
@@ -126,14 +132,19 @@ const curl = (method, path, body) => {
   return s;
 };
 
+// Params shared by the free-form send endpoints (media / location / contact / flow) and the message actions.
+const P_TO = { name: 'to', in: 'body', type: 'string', required: true, desc: { he: 'הנמען בפורמט בינלאומי (9725...). מקבל גם phoneNumber.', en: 'Recipient in international format (9725...). phoneNumber also accepted.' } };
+const P_FROM = { name: 'from', in: 'body', type: 'string', required: false, desc: { he: 'ארגונים מרובי-מספרים: מאיזה מספר לשלוח — מספר תצוגה או phoneNumberId (ראו GET /numbers). ברירת מחדל: המספר הראשי.', en: 'Multi-number orgs: which number to send FROM — a display number or phoneNumberId (see GET /numbers). Defaults to the primary number.' } };
+const P_REPLY_TO = { name: 'replyTo', in: 'body', type: 'string', required: false, desc: { he: 'ציטוט של הודעה מסוימת בשיחה: ה-messageId (wamid...) של ההודעה שעונים עליה — וואטסאפ תציג את ההודעה שלכם כתגובה אליה. מקבלים אותו מ-GET /conversations/{phone}/messages או ממזהה ההודעה הנכנסת ב-Webhook (meta_obj ← entry[].changes[].value.messages[0].id; בלחיצה על לחצן — interaction.messageId). ערך שאינו מזהה הודעה מחזיר 400 invalid_reply_to.', en: 'Quote one specific message of the chat: the messageId (wamid...) of the message you answer — WhatsApp shows your message as a reply to it. Get it from GET /conversations/{phone}/messages or from the incoming message id in the webhook (meta_obj → entry[].changes[].value.messages[0].id; for a button tap — interaction.messageId). A value that is not a message id returns 400 invalid_reply_to.' } };
+
 // -- API sections (grouped by entity) ----------------------------------------------------
 export const API_SECTIONS = [
   {
     id: 'messages',
     title: { he: 'הודעות WhatsApp', en: 'WhatsApp Messages' },
     description: {
-      he: 'שליחת הודעות טקסט חופשי ותבניות ללקוחות.',
-      en: 'Send free-text messages and templates to customers.',
+      he: 'שליחת הודעות ללקוחות: טקסט חופשי, לחצנים / רשימה, קבצים (תמונה, סרטון, הודעה קולית, PDF), מיקום, אנשי קשר, טפסי WhatsApp Flow ותבניות — וגם פעולות על הודעה: ציטוט (replyTo), תגובת אימוג׳י, סימון כנקראה וחיווי הקלדה.',
+      en: 'Send messages to customers: free text, buttons / a list, files (picture, video, voice message, PDF), a location, contact cards, WhatsApp Flow forms and templates — plus message actions: quote a message (replyTo), an emoji reaction, mark as read and the typing indicator.',
     },
     endpoints: [
       {
@@ -147,6 +158,7 @@ export const API_SECTIONS = [
         params: [
           { name: 'to', in: 'body', type: 'string', required: true, desc: { he: 'הנמען בפורמט בינלאומי (9725...). מקבל גם phoneNumber.', en: 'Recipient in international format (9725...). phoneNumber also accepted.' } },
           { name: 'text', in: 'body', type: 'string', required: true, desc: { he: 'גוף ההודעה.', en: 'Message body.' } },
+          P_REPLY_TO,
           { name: 'from', in: 'body', type: 'string', required: false, desc: { he: 'ארגונים מרובי-מספרים: מאיזה מספר לשלוח — מספר תצוגה או phoneNumberId (ראו GET /numbers). ברירת מחדל: המספר הראשי.', en: 'Multi-number orgs: which number to send FROM — a display number or phoneNumberId (see GET /numbers). Defaults to the primary number.' } },
         ],
         request: `{
@@ -165,8 +177,8 @@ export const API_SECTIONS = [
         path: '/messages/send-template',
         scope: 'messages:send',
         summary: {
-          he: 'שליחת תבנית מאושרת עם משתנים. יכולה לפתוח שיחה גם מחוץ לחלון 24 השעות. תבנית מסוג AUTHENTICATION (קוד אימות): שלחו את הקוד כמשתנה היחיד — variables: ["123456"] — והוא ממלא את גוף ההודעה ואת כפתור "העתק קוד".',
-          en: 'Send an approved template with variables. Can initiate a conversation even outside the 24-hour window. AUTHENTICATION (one-time code) templates: pass the code as the single variable — variables: ["123456"] — it fills the message body and the "Copy code" button.',
+          he: 'שליחת תבנית מאושרת עם משתנים. יכולה לפתוח שיחה גם מחוץ לחלון 24 השעות — זו ההודעה שמגיעה למי שמחוץ לחלון (ליד חדש, תזכורת, מעקב, קמפיין); בתוך שיחה פתוחה העדיפו הודעה חופשית: טקסט, או לחצנים / רשימה (POST /messages/send-interactive). תבנית מסוג AUTHENTICATION (קוד אימות): שלחו את הקוד כמשתנה היחיד — variables: ["123456"] — והוא ממלא את גוף ההודעה ואת כפתור "העתק קוד".',
+          en: 'Send an approved template with variables. Can initiate a conversation even outside the 24-hour window — it is the message that reaches someone outside the window (a new lead, a reminder, a follow-up, a campaign); inside an open conversation prefer a free message: text, or buttons / a list (POST /messages/send-interactive). AUTHENTICATION (one-time code) templates: pass the code as the single variable — variables: ["123456"] — it fills the message body and the "Copy code" button.',
         },
         params: [
           { name: 'to', in: 'body', type: 'string', required: true, desc: { he: 'הנמען. מקבל גם phoneNumber.', en: 'Recipient. phoneNumber also accepted.' } },
@@ -193,12 +205,328 @@ export const API_SECTIONS = [
 }`,
       },
       {
+        method: 'POST',
+        path: '/messages/send-interactive',
+        scope: 'messages:send',
+        summary: {
+          he: 'שליחת הודעה חופשית (בלי תבנית ובלי אישור Meta) שהלקוח עונה עליה בלחיצה אחת — הדרך להציע בחירה בתוך שיחה פתוחה (תבנית נועדה להגיע למי שמחוץ לחלון): עד 3 לחצני תשובה (buttons), או רשימה של עד 10 שורות שנפתחת מכפתור אחד (rows / sections + listButton), או כפתור קישור אחד שפותח עמוד באינטרנט (link: { text, url }) — הדרך לשלוח קישור אחד בלי להדביק כתובת בטקסט. כמו טקסט חופשי — רק בתוך חלון 24 השעות (מחוצה לו 409 conversation_closed: שלחו תבנית, ותבנית יכולה לשאת כפתורי תשובה מהירה משלה). ההגדרה נבדקת בקפדנות ושום דבר לא נחתך בשקט: חריגה ממגבלה מחזירה 400 invalid_interactive עם הסיבה ו-data.limits. התשובה של הלקוח מגיעה ל-Webhook שרשמתם כ-incoming_message עם בלוק interaction (ראו "העברת אירועים"), וה-id שנתתם לכל אפשרות חוזר ב-interaction.id. ללחיצה על כפתור קישור אין אירוע — WhatsApp לא מדווח עליה. נספרת כהודעה יוצאת אחת בקרדיטי ה-API.',
+          en: 'Send a free message (no template, no Meta approval) that the customer answers with one tap — the way to offer a choice INSIDE an open conversation (a template is for reaching someone outside the window): up to 3 reply buttons (buttons), or a list of up to 10 rows opened from one button (rows / sections + listButton), or ONE link button that opens a web page (link: { text, url }) — the way to send a single link without pasting the address into the text. Like free text, only inside the 24-hour window (outside it: 409 conversation_closed — send a template, which can carry its own quick-reply buttons). The definition is validated strictly and nothing is cut silently: breaking a limit returns 400 invalid_interactive with the reason and data.limits. The customer\'s answer reaches the webhook you registered as an incoming_message with an interaction block (see "Event forwarding"), and the id you gave each option comes back as interaction.id. A link button has no tap event: WhatsApp reports nothing when the customer opens the page. Counts as one outgoing message in the API credits.',
+        },
+        params: [
+          { name: 'to', in: 'body', type: 'string', required: true, desc: { he: 'הנמען בפורמט בינלאומי (9725...). מקבל גם phoneNumber.', en: 'Recipient in international format (9725...). phoneNumber also accepted.' } },
+          { name: 'text', in: 'body', type: 'string', required: true, desc: { he: 'גוף ההודעה: עד 1,024 תווים עם לחצנים או כפתור קישור, עד 4,096 עם רשימה.', en: 'The message body: up to 1,024 characters with buttons or a link button, up to 4,096 with a list.' } },
+          { name: 'buttons', in: 'body', type: 'object[]', required: false, desc: { he: 'לחצני תשובה (1–3): [{ "id": "confirm", "title": "אישור" }] (אפשר גם מחרוזות). title — עד 20 תווים, שורה אחת, ייחודי. id — אופציונלי ושלכם (עד 150 תווים, בלי ירידות שורה, ייחודי בהודעה); הוא חוזר ב-interaction.id כשהלקוח לוחץ. ברירת מחדל: מיקום הלחצן (1, 2, 3).', en: 'Reply buttons (1–3): [{ "id": "confirm", "title": "Confirm" }] (plain strings also work). title — up to 20 characters, one line, unique. id — optional and yours (up to 150 characters, no line breaks, unique in the message); it comes back as interaction.id when the customer taps. Default: the button\'s position (1, 2, 3).' } },
+          { name: 'rows', in: 'body', type: 'object[]', required: false, desc: { he: 'רשימה פשוטה (1–10 שורות): [{ "id", "title" (עד 24 תווים, ייחודי), "description" (אופציונלי, עד 72) }]. לשורות מקובצות — sections.', en: 'A simple list (1–10 rows): [{ "id", "title" (up to 24 characters, unique), "description" (optional, up to 72) }]. For grouped rows use sections.' } },
+          { name: 'sections', in: 'body', type: 'object[]', required: false, desc: { he: 'רשימה עם קבוצות: [{ "title" (עד 24 תווים; חובה כשיש כמה קבוצות), "rows": [...] }]. סך הכול עד 10 שורות.', en: 'A list with groups: [{ "title" (up to 24 characters; required when there are several sections), "rows": [...] }]. At most 10 rows in total.' } },
+          { name: 'listButton', in: 'body', type: 'string', required: false, desc: { he: 'לרשימה: כיתוב הכפתור שפותח אותה (עד 20 תווים). ברירת מחדל: "Choose" או "בחירה" לפי שפת הטקסט.', en: 'For a list: the label of the button that opens it (up to 20 characters). Default: "Choose", or its Hebrew equivalent for a Hebrew text.' } },
+          { name: 'link', in: 'body', type: 'object', required: false, desc: { he: 'כפתור קישור אחד: { "text": "קביעת תור", "url": "https://..." }. text — הכיתוב על הכפתור, עד 20 תווים. url — כתובת https מלאה (עד 2,000 תווים, בלי רווחים). אפשר גם linkText + linkUrl. ללחיצה על כפתור קישור אין אירוע — WhatsApp לא מדווח עליה, ואין מה לחכות לה (כשצריך תשובה — לחצנים או רשימה).', en: 'ONE link button: { "text": "Book now", "url": "https://..." }. text — the label on the button, up to 20 characters. url — a full https address (up to 2,000 characters, no spaces). linkText + linkUrl also work. A tap on a link button has no event — WhatsApp reports nothing, so there is nothing to wait for (when you need an answer, use buttons or a list).' } },
+          { name: 'kind', in: 'body', type: 'string', required: false, desc: { he: 'buttons, list או cta_url. אופציונלי — נקבע לפי השדות (buttons = לחצנים; rows / sections / listButton = רשימה; link = כפתור קישור).', en: 'buttons, list or cta_url. Optional — inferred from the fields (buttons = reply buttons; rows / sections / listButton = a list; link = a link button).' } },
+          { name: 'header', in: 'body', type: 'string | object', required: false, desc: { he: 'כותרת מעל ההודעה: טקסט (עד 60 תווים), או — בלחצנים ובכפתור קישור — { "type": "image" | "video" | "document", "url": "https://...", "fileName"? }. ברשימה: טקסט בלבד.', en: 'A header above the message: a text (up to 60 characters), or — on buttons and a link button — { "type": "image" | "video" | "document", "url": "https://...", "fileName"? }. A list supports a text header only.' } },
+          { name: 'footer', in: 'body', type: 'string', required: false, desc: { he: 'טקסט קטן מתחת להודעה (עד 60 תווים).', en: 'Small text under the message (up to 60 characters).' } },
+          P_REPLY_TO,
+          { name: 'from', in: 'body', type: 'string', required: false, desc: { he: 'ארגונים מרובי-מספרים: מאיזה מספר לשלוח — מספר תצוגה או phoneNumberId (ראו GET /numbers). ברירת מחדל: המספר הראשי.', en: 'Multi-number orgs: which number to send FROM — a display number or phoneNumberId (see GET /numbers). Defaults to the primary number.' } },
+        ],
+        request: `{
+  "to": "972501234567",
+  "text": "התור שלך מחר ב-10:00. מה לעשות?",
+  "buttons": [
+    { "id": "confirm", "title": "מאשר" },
+    { "id": "reschedule", "title": "לדחות" },
+    { "id": "cancel", "title": "לבטל" }
+  ]
+}`,
+        curl: curl('POST', '/messages/send-interactive', `{ "to": "972501234567", "text": "Confirm your appointment?", "buttons": [ { "id": "yes", "title": "Confirm" }, { "id": "no", "title": "Cancel" } ] }`),
+        response: `{
+  "success": true,
+  "message": "Accepted by WhatsApp for sending - this is NOT a delivery confirmation ...",
+  "data": {
+    "messageId": "wamid.HBg?",
+    "to": "972501234567",
+    "deliveryConfirmed": false,
+    "interactive": { "kind": "buttons", "options": [ { "id": "confirm", "title": "מאשר" }, { "id": "reschedule", "title": "לדחות" }, { "id": "cancel", "title": "לבטל" } ] },
+    "tapArrivesAs": "When the customer taps an option, the webhook you registered receives an incoming_message event whose interaction block says what was chosen ..."
+  }
+}`,
+        notes: {
+          he: 'רשימה: { "to": "972501234567", "text": "איזה שירות צריך?", "listButton": "בחירה", "rows": [ { "id": "cut", "title": "תספורת", "description": "30 דק׳" }, { "id": "color", "title": "צבע", "description": "90 דק׳" } ] }. מגבלה שנחצתה מחזירה 400 עם "error": "invalid_interactive", הסיבה ב-message וכל המגבלות ב-data.limits — תקנו את השדה ושלחו שוב. תנו id משלכם לכל אפשרות: כשהלקוח לוחץ, ה-Webhook מקבל interaction.id עם אותו ערך, ו-interaction.contextMessageId = ה-messageId שחזר כאן. בתוך בוט אותה הודעה היא צעד SendMessage אינטראקטיבי (POST /bots, ראו "בוטים ואוטומציות") — לא תבנית. קישור אחד (כפתור קישור): { "to": "972501234567", "text": "אפשר לקבוע תור בשתי דקות.", "link": { "text": "קביעת תור", "url": "https://example.com/book" } } — בתשובה data.interactive הוא { "kind": "cta_url", "link": { "text", "url" } } ו-tapArrivesAs מסביר שאין אירוע לחיצה (אל תחכו לו; כשצריך תשובה — לחצנים או רשימה).',
+          en: 'A list: { "to": "972501234567", "text": "Which service do you need?", "listButton": "Choose", "rows": [ { "id": "cut", "title": "Haircut", "description": "30 min" }, { "id": "color", "title": "Colour", "description": "90 min" } ] }. Breaking a limit returns 400 with "error": "invalid_interactive", the reason in message and every limit in data.limits — fix that field and send again. Give each option your own id: when the customer taps, the webhook gets interaction.id with the same value and interaction.contextMessageId = the messageId returned here. Inside a bot the same message is an interactive SendMessage step (POST /bots, see "Bots & Automations") — not a template. One link (a link button): { "to": "972501234567", "text": "You can book in two minutes.", "link": { "text": "Book now", "url": "https://example.com/book" } } — the response data.interactive is { "kind": "cta_url", "link": { "text", "url" } } and tapArrivesAs says there is no tap event (do not wait for one; when you need an answer, use buttons or a list).',
+        },
+      },
+      {
+        method: 'POST',
+        path: '/messages/send-media',
+        scope: 'messages:send',
+        summary: {
+          he: 'שליחת קובץ כהודעה חופשית (בלי תבנית ובלי אישור Meta): תמונה, סרטון, הודעה קולית, קובץ שמע או מסמך (PDF, Word, Excel…) עם כיתוב אופציונלי — למשל מחירון, הצעת מחיר או תמונת מוצר. כמו טקסט חופשי — רק בתוך חלון 24 השעות (מחוצה לו 409 conversation_closed: שלחו תבנית, ותבנית יכולה לשאת כותרת של תמונה / סרטון / מסמך). הקובץ נמסר בדיוק באחת משלוש דרכים: url (קישור https ציבורי), libraryFileId (קובץ מספריית המדיה — GET /library/files) או mediaId. קובץ מקומי: העלו אותו קודם ל-POST /library/files ושלחו את ה-id שחזר. אפשר לשלוח רק קבצים של הארגון שלכם. מגבלות WhatsApp נבדקות לפני השליחה ושום דבר לא נחתך בשקט: חריגה מחזירה 400 invalid_media עם הסיבה ו-data.limits (WhatsApp עצמה מקבלת קישור פגום ומדווחת על הכשל רק אחרי דקות, כשגיאה 131053). נספרת כהודעה יוצאת אחת בקרדיטי ה-API.',
+          en: 'Send a file as a free message (no template, no Meta approval): a picture, video, voice message, audio file or document (PDF, Word, Excel …) with an optional caption — a price list, a quote, a product photo. Like free text, only inside the 24-hour window (outside it: 409 conversation_closed — send a template, which can carry an image / video / document header). Give the file as exactly ONE of url (a public https link), libraryFileId (a file of the media library — GET /library/files) or mediaId. A local file: upload it to POST /library/files first and send the id it returns. Only your own organization\'s files can be sent. WhatsApp\'s limits are checked BEFORE sending and nothing is cut silently: breaking one returns 400 invalid_media with the reason and data.limits (WhatsApp itself accepts a bad link and reports the failure only minutes later, as error 131053). Counts as one outgoing message in the API credits.',
+        },
+        params: [
+          P_TO,
+          { name: 'type', in: 'body', type: 'string', required: false, desc: { he: 'image | video | audio | voice | document. אופציונלי — נקבע לפי הקובץ (JPEG / PNG = תמונה, MP4 = סרטון, PDF = מסמך…); ציינו אותו כשלקישור אין סיומת. voice = הודעה קולית (הבועה עם גל הקול): חייבת להיות OGG בקידוד Opus, אחרת שלחו כ-audio. GIF / WebP / MOV / WAV אפשר לשלוח רק כ-document.', en: 'image | video | audio | voice | document. Optional — inferred from the file (JPEG / PNG = image, MP4 = video, PDF = document …); pass it when the link has no file extension. voice = a voice message (the bubble with the waveform): it must be OGG encoded with the Opus codec, otherwise send it as audio. A GIF / WebP / MOV / WAV can only go as document.' } },
+          { name: 'url', in: 'body', type: 'string (https URL)', required: false, desc: { he: 'קישור https ציבורי לקובץ (עד 2,000 תווים). WhatsApp מורידה את הקובץ בעצמה, לכן הוא חייב להיות נגיש מהאינטרנט, בלי התחברות. בדיוק אחד מבין url / libraryFileId / mediaId.', en: 'A public https link to the file (up to 2,000 characters). WhatsApp downloads the file itself, so it must be reachable from the internet, with no login. Exactly one of url / libraryFileId / mediaId.' } },
+          { name: 'libraryFileId', in: 'body', type: 'string', required: false, desc: { he: 'ה-id של קובץ בספריית המדיה (GET /library/files). קובץ מקומי — העלו אותו קודם ב-POST /library/files.', en: 'The id of a media-library file (GET /library/files). A local file — upload it first with POST /library/files.' } },
+          { name: 'mediaId', in: 'body', type: 'string', required: false, desc: { he: 'mediaId של פריט בספרייה, או של מדיה משיחה (GET /conversations/{phone}/messages) — כך מעבירים הלאה קובץ שהלקוח שלח.', en: 'The mediaId of a library item, or of media in a conversation (GET /conversations/{phone}/messages) — the way to forward a file the customer sent.' } },
+          { name: 'caption', in: 'body', type: 'string', required: false, desc: { he: 'כיתוב מתחת לתמונה / סרטון / מסמך (עד 1,024 תווים). לא באודיו / הודעה קולית.', en: 'A caption under an image / video / document (up to 1,024 characters). Not on audio / voice messages.' } },
+          { name: 'fileName', in: 'body', type: 'string', required: false, desc: { he: 'שם הקובץ שהלקוח רואה (במסמך), למשל "מחירון 2027.pdf". ברירת מחדל: סוף הקישור.', en: 'The file name the customer sees (on a document), e.g. "Price list 2027.pdf". Default: the end of the link.' } },
+          P_REPLY_TO,
+          P_FROM,
+        ],
+        request: `{
+  "to": "972501234567",
+  "type": "document",
+  "libraryFileId": "9f1c2e7a",
+  "fileName": "מחירון 2027.pdf",
+  "caption": "המחירון שלנו - תגידו לי איזו חבילה מתאימה לכם"
+}`,
+        curl: curl('POST', '/messages/send-media', `{ "to": "972501234567", "type": "document", "url": "https://example.com/price-list.pdf", "fileName": "Price list.pdf", "caption": "Our price list" }`),
+        response: `{
+  "success": true,
+  "message": "Accepted by WhatsApp for sending - this is NOT a delivery confirmation ...",
+  "data": {
+    "messageId": "wamid.HBg?",
+    "to": "972501234567",
+    "deliveryConfirmed": false,
+    "media": { "type": "document", "caption": "המחירון שלנו - תגידו לי איזו חבילה מתאימה לכם", "fileName": "מחירון 2027.pdf" }
+  }
+}`,
+        notes: {
+          he: 'מגבלות (נבדקות לפני השליחה): תמונה JPEG / PNG עד 5MB (בלי GIF / WebP); סרטון MP4 / 3GP עד 16MB (בלי MOV / AVI); אודיו AAC / AMR / MP3 / M4A / OGG עד 16MB (בלי WAV); מסמך מכל סוג עד 100MB. קובץ שאינו של הארגון (או שכבר לא קיים): 404 media_not_found. הסטטוס הסופי של ההודעה — GET /messages/{messageId}/status; קובץ ש-WhatsApp לא הצליחה להוריד נכשל שם עם 131053.',
+          en: 'Limits (checked before sending): image JPEG / PNG up to 5MB (no GIF / WebP); video MP4 / 3GP up to 16MB (no MOV / AVI); audio AAC / AMR / MP3 / M4A / OGG up to 16MB (no WAV); a document of any type up to 100MB. A file that is not your organization\'s (or no longer exists): 404 media_not_found. The final status of the message — GET /messages/{messageId}/status; a file WhatsApp could not download fails there with 131053.',
+        },
+      },
+      {
+        method: 'POST',
+        path: '/messages/send-location',
+        scope: 'messages:send',
+        summary: {
+          he: 'שליחת מיקום כהודעה חופשית: סיכה במפה שהלקוח פותח באפליקציית המפות שלו — "איפה אתם / איך מגיעים": הסניף, נקודת מפגש, אולם אירועים, כתובת למשלוח. כמו טקסט חופשי — רק בתוך חלון 24 השעות (מחוצה לו 409 conversation_closed: שלחו תבנית). ערך מחוץ לטווח מחזיר 400 invalid_location. נספרת כהודעה יוצאת אחת בקרדיטי ה-API.',
+          en: 'Send a location as a free message: a map pin the customer opens in their maps app — "where are you / how do I get there": the branch, a meeting point, an event venue, a delivery address. Like free text, only inside the 24-hour window (outside it: 409 conversation_closed — send a template). A value out of range returns 400 invalid_location. Counts as one outgoing message in the API credits.',
+        },
+        params: [
+          P_TO,
+          { name: 'latitude', in: 'body', type: 'number', required: true, desc: { he: 'קו רוחב במעלות עשרוניות, בין -90 ל-90 (למשל 32.0853). מספר, לא מחרוזת. אל תנחשו קואורדינטות מכתובת.', en: 'Latitude in decimal degrees, between -90 and 90 (e.g. 32.0853). A number, not a string. Do not guess coordinates from an address.' } },
+          { name: 'longitude', in: 'body', type: 'number', required: true, desc: { he: 'קו אורך במעלות עשרוניות, בין -180 ל-180 (למשל 34.7818).', en: 'Longitude in decimal degrees, between -180 and 180 (e.g. 34.7818).' } },
+          { name: 'name', in: 'body', type: 'string', required: false, desc: { he: 'שם המקום, מעל הסיכה (עד 256 תווים).', en: 'The place\'s name, shown above the pin (up to 256 characters).' } },
+          { name: 'address', in: 'body', type: 'string', required: false, desc: { he: 'כתובת, מתחת לשם (עד 512 תווים).', en: 'The street address, shown under the name (up to 512 characters).' } },
+          P_REPLY_TO,
+          P_FROM,
+        ],
+        request: `{
+  "to": "972501234567",
+  "latitude": 32.0853,
+  "longitude": 34.7818,
+  "name": "הסניף שלנו בתל אביב",
+  "address": "רוטשילד 1, תל אביב"
+}`,
+        curl: curl('POST', '/messages/send-location', `{ "to": "972501234567", "latitude": 32.0853, "longitude": 34.7818, "name": "Tel Aviv branch", "address": "Rothschild 1" }`),
+        response: `{
+  "success": true,
+  "message": "Accepted by WhatsApp for sending - this is NOT a delivery confirmation ...",
+  "data": {
+    "messageId": "wamid.HBg?",
+    "to": "972501234567",
+    "deliveryConfirmed": false,
+    "location": { "latitude": 32.0853, "longitude": 34.7818, "name": "הסניף שלנו בתל אביב", "address": "רוטשילד 1, תל אביב" }
+  }
+}`,
+      },
+      {
+        method: 'POST',
+        path: '/messages/send-contact',
+        scope: 'messages:send',
+        summary: {
+          he: 'שליחת כרטיס איש קשר אחד או יותר (עד 20) כהודעה חופשית: הלקוח לוחץ על הכרטיס כדי לשמור אותו באנשי הקשר או לפתוח איתו שיחה — למשל להעביר את המספר של נציג, של סניף או של עמית ("הנה דנה מהתמיכה"). אין קשר ל-CRM של גמבוט (איש קשר שם יוצרים ב-POST /contacts). כמו טקסט חופשי — רק בתוך חלון 24 השעות (מחוצה לו 409 conversation_closed: שלחו תבנית). לכל כרטיס חייבים שם ולפחות טלפון או אימייל; כרטיס פגום מחזיר 400 invalid_contact עם הסיבה. נספרת כהודעה יוצאת אחת בקרדיטי ה-API.',
+          en: 'Send one or more contact cards (up to 20) as a free message: the customer taps a card to save it to their phone book or to open a chat with it — e.g. to hand over the number of an agent, a branch or a colleague ("here is Dana from support"). Unrelated to the Gambot CRM (a contact there is created with POST /contacts). Like free text, only inside the 24-hour window (outside it: 409 conversation_closed — send a template). Every card needs a name and at least one phone or e-mail; a bad card returns 400 invalid_contact with the reason. Counts as one outgoing message in the API credits.',
+        },
+        params: [
+          P_TO,
+          { name: 'contacts', in: 'body', type: 'object[]', required: true, desc: { he: 'הכרטיסים (1–20): [{ "name": "דנה כהן", "phones": ["+972 50-123-4567"] (או [{ "phone", "type": "CELL|MAIN|IPHONE|HOME|WORK", "waId"? }]), "emails"?: [...], "urls"?: [...], "addresses"?: [{ "street", "city", "state", "zip", "country", "countryCode", "type": "HOME|WORK" }], "company"?, "department"?, "title"?, "birthday"? ("YYYY-MM-DD") }]. לכרטיס אחד אפשר גם בצורה שטוחה: name + phone (בלי מערך).', en: 'The cards (1–20): [{ "name": "Dana Cohen", "phones": ["+972 50-123-4567"] (or [{ "phone", "type": "CELL|MAIN|IPHONE|HOME|WORK", "waId"? }]), "emails"?: [...], "urls"?: [...], "addresses"?: [{ "street", "city", "state", "zip", "country", "countryCode", "type": "HOME|WORK" }], "company"?, "department"?, "title"?, "birthday"? ("YYYY-MM-DD") }]. A single card may also be given flat: name + phone (no array).' } },
+          P_REPLY_TO,
+          P_FROM,
+        ],
+        request: `{
+  "to": "972501234567",
+  "contacts": [
+    { "name": "דנה כהן", "phones": ["+972 50-123-4567"], "emails": ["dana@example.com"], "company": "גמבוט", "title": "תמיכה" }
+  ]
+}`,
+        curl: curl('POST', '/messages/send-contact', `{ "to": "972501234567", "contacts": [ { "name": "Dana Cohen", "phones": ["+972 50-123-4567"], "company": "Gambot" } ] }`),
+        response: `{
+  "success": true,
+  "message": "Accepted by WhatsApp for sending - this is NOT a delivery confirmation ...",
+  "data": {
+    "messageId": "wamid.HBg?",
+    "to": "972501234567",
+    "deliveryConfirmed": false,
+    "contacts": [ "דנה כהן" ]
+  }
+}`,
+      },
+      {
+        method: 'GET',
+        path: '/flows',
+        scope: 'messages:send',
+        summary: {
+          he: 'רשימת ה-WhatsApp Flows של הארגון — הטפסים שנפתחים בתוך וואטסאפ (טופס ליד, קביעת תור, סקר) — מהחדש לישן. לכל Flow: id (ה-flowId של POST /messages/send-flow), name, status (Draft / Published / Deprecated…), canSend (true = Published: לקוחות יכולים לפתוח אותו), category, firstScreen ו-screens[{ id, title }]. קריאה בלבד. Flow יוצרים, עורכים ומפרסמים באפליקציית גמבוט (Flows) — אין לכך API. נדרשת הרשאת messages:send או templates:read.',
+          en: 'List the organization\'s WhatsApp Flows — the forms that open inside WhatsApp (a lead form, a booking form, a survey) — newest first. Each Flow: id (the flowId of POST /messages/send-flow), name, status (Draft / Published / Deprecated …), canSend (true = Published: customers can open it), category, firstScreen and screens[{ id, title }]. Read-only. Flows are created, edited and published in the Gambot app (Flows) — there is no API for that. Needs the messages:send or templates:read scope.',
+        },
+        params: [],
+        curl: curl('GET', '/flows'),
+        response: `{
+  "success": true,
+  "data": {
+    "count": 1,
+    "flows": [
+      {
+        "id": "1234567890123456",
+        "name": "קביעת תור",
+        "status": "Published",
+        "category": "APPOINTMENT_BOOKING",
+        "canSend": true,
+        "firstScreen": "WELCOME",
+        "screens": [ { "id": "WELCOME", "title": "ברוכים הבאים" } ],
+        "createdOn": "2026-12-01T09:00:00Z",
+        "modifiedOn": "2026-12-10T09:00:00Z"
+      }
+    ],
+    "sendWith": "POST /api/v1/messages/send-flow { to, flowId, text } (MCP: gambot_send_flow)"
+  }
+}`,
+      },
+      {
+        method: 'POST',
+        path: '/messages/send-flow',
+        scope: 'messages:send',
+        summary: {
+          he: 'שליחת הודעה חופשית עם כפתור שפותח WhatsApp Flow של הארגון — טופס בתוך וואטסאפ (טופס ליד, קביעת תור, סקר). את ה-flowId לוקחים מ-GET /flows; אפשר לשלוח רק Flow מפורסם (Published) — Flow בטיוטה נפתח רק לבודקי חשבון ה-WhatsApp Business (mode: "draft" לניסוי). כמו טקסט חופשי — רק בתוך חלון 24 השעות (מחוצה לו 409 conversation_closed: שלחו תבנית עם כפתור Flow). התשובות של הלקוח לא חוזרות בקריאה הזו: כשהוא שולח את הטופס גמבוט שומרת אותן בדיוק כמו ב-Flow שנשלח מהאפליקציה (ריצת ה-Flow, ה-Webhook של תשובות הטופס אם הוגדר, טריגר "טופס הוגש" בבוטים) ומציגה בצ׳אט הודעת "הטופס הושלם". נספרת כהודעה יוצאת אחת בקרדיטי ה-API.',
+          en: 'Send a free message with a button that opens one of the organization\'s WhatsApp Flows — a form inside WhatsApp (a lead form, a booking form, a survey). Take the flowId from GET /flows; only a Published flow can be sent — a draft opens only for the people who test your WhatsApp Business account (mode: "draft" to try it). Like free text, only inside the 24-hour window (outside it: 409 conversation_closed — send a template with a Flow button). The customer\'s answers do NOT come back in this call: when they submit the form Gambot saves them exactly like for a flow sent from the app (the flow\'s run, the answers webhook when one is configured, the "form submitted" bot trigger) and shows a "form completed" message in the chat. Counts as one outgoing message in the API credits.',
+        },
+        params: [
+          P_TO,
+          { name: 'flowId', in: 'body', type: 'string', required: true, desc: { he: 'ה-id של ה-Flow (GET /flows ← id).', en: 'The Flow id (GET /flows → id).' } },
+          { name: 'text', in: 'body', type: 'string', required: true, desc: { he: 'גוף ההודעה מעל הכפתור (עד 1,024 תווים).', en: 'The message body above the button (up to 1,024 characters).' } },
+          { name: 'buttonText', in: 'body', type: 'string', required: false, desc: { he: 'כיתוב הכפתור שפותח את הטופס, שורה אחת עד 30 תווים. ברירת מחדל: "Open form" או "פתיחת הטופס" לפי שפת הטקסט.', en: 'The label of the button that opens the form, one line, up to 30 characters. Default: "Open form", or its Hebrew equivalent for a Hebrew text.' } },
+          { name: 'header', in: 'body', type: 'string', required: false, desc: { he: 'כותרת טקסט מעל ההודעה (עד 60 תווים).', en: 'A text header above the message (up to 60 characters).' } },
+          { name: 'footer', in: 'body', type: 'string', required: false, desc: { he: 'טקסט קטן מתחת להודעה (עד 60 תווים).', en: 'Small text under the message (up to 60 characters).' } },
+          { name: 'screen', in: 'body', type: 'string', required: false, desc: { he: 'המסך שנפתח ראשון (ה-id שלו ב-GET /flows ← screens). ברירת מחדל: המסך הראשון של ה-Flow. מסך שלא קיים: 400 invalid_flow.', en: 'The screen to open first (its id in GET /flows → screens). Default: the Flow\'s first screen. A screen that does not exist: 400 invalid_flow.' } },
+          { name: 'data', in: 'body', type: 'object', required: false, desc: { he: 'ערכי קלט למסך הראשון, כאובייקט ({ "name": "דנה" }) — רק מה שהמסך מצהיר עליו.', en: 'Input values for that first screen, as an object ({ "name": "Dana" }) — only what the screen declares.' } },
+          { name: 'flowToken', in: 'body', type: 'string', required: false, desc: { he: 'מזהה קורלציה משלכם (עד 200 תווים, בלי רווחים). ברירת מחדל: נוצר אוטומטית. הוא מקשר את תשובות הלקוח לריצה הזו.', en: 'Your own correlation id (up to 200 characters, no spaces). Default: generated. It ties the customer\'s answers to this run.' } },
+          { name: 'mode', in: 'body', type: 'string', required: false, desc: { he: 'published (ברירת מחדל) = ה-Flow החי; draft = ניסוי של Flow לא מפורסם (נפתח רק לבודקי חשבון ה-WhatsApp Business).', en: 'published (default) = the live Flow; draft = try an unpublished Flow (it opens only for the people who test your WhatsApp Business account).' } },
+          P_REPLY_TO,
+          P_FROM,
+        ],
+        request: `{
+  "to": "972501234567",
+  "flowId": "1234567890123456",
+  "text": "נשמח שתמלאו את הטופס הקצר ונחזור אליכם.",
+  "buttonText": "פתיחת הטופס"
+}`,
+        curl: curl('POST', '/messages/send-flow', `{ "to": "972501234567", "flowId": "1234567890123456", "text": "Please fill in the short form.", "buttonText": "Open form" }`),
+        response: `{
+  "success": true,
+  "message": "Accepted by WhatsApp for sending - this is NOT a delivery confirmation ...",
+  "data": {
+    "messageId": "wamid.HBg?",
+    "to": "972501234567",
+    "deliveryConfirmed": false,
+    "flow": { "id": "1234567890123456", "name": "קביעת תור", "status": "Published", "mode": "published", "buttonText": "פתיחת הטופס", "flowToken": "3f9c...", "answersTracked": true },
+    "answerArrivesAs": "When the customer submits the form, Gambot saves the answers on the flow's run (the same as a flow sent from the app) ..."
+  }
+}`,
+        notes: {
+          he: 'שגיאות: 409 flow_not_published (פרסמו את ה-Flow באפליקציה, או mode: "draft" לניסוי), 404 flow_not_found (GET /flows), 400 invalid_flow (הסיבה ו-data.limits).',
+          en: 'Errors: 409 flow_not_published (publish the Flow in the app, or mode: "draft" to try it), 404 flow_not_found (GET /flows), 400 invalid_flow (the reason and data.limits).',
+        },
+      },
+      {
+        method: 'POST',
+        path: '/messages/send-reaction',
+        scope: 'messages:send',
+        summary: {
+          he: 'תגובת אימוג׳י להודעה בשיחה — 👍 / ❤️ / ✅ מתחת להודעה של הלקוח, בדיוק כמו שאדם מגיב בוואטסאפ: "קיבלתי / תודה" בלי טקסט. תגובה חדשה על אותה הודעה מחליפה את הקודמת; remove: true מבטל אותה. זו לא הודעה בפני עצמה ולכן אין בה עלות בקרדיטי ה-API. WhatsApp יכולה לסרב לתגובה (למשל הודעה ישנה מדי או שלא קיימת עוד) — השגיאה נושאת את הסיבה שלה (502 send_failed).',
+          en: 'React to a message of the conversation with an emoji — a 👍 / ❤️ / ✅ under the customer\'s message, exactly like a person reacting in WhatsApp: a light "got it / thanks" with no text. A new reaction on the same message replaces the previous one; remove: true takes it back. It is not a message of its own, so it costs no API credit. WhatsApp can refuse a reaction (for example the message is too old or no longer exists) — the error then carries its reason (502 send_failed).',
+        },
+        params: [
+          { name: 'messageId', in: 'body', type: 'string', required: true, desc: { he: 'ה-messageId (wamid...) של ההודעה שמגיבים עליה — מ-GET /conversations/{phone}/messages או מה-Webhook (meta_obj ← entry[].changes[].value.messages[0].id).', en: 'The messageId (wamid...) of the message to react to — from GET /conversations/{phone}/messages or from the webhook (meta_obj → entry[].changes[].value.messages[0].id).' } },
+          { name: 'emoji', in: 'body', type: 'string', required: false, desc: { he: 'אימוג׳י אחד (למשל "👍"). חובה, אלא אם remove: true. אימוג׳י ריק מבטל את התגובה. יותר מאימוג׳י אחד: 400 invalid_emoji.', en: 'ONE emoji (e.g. "👍"). Required unless remove: true. An empty emoji takes the reaction back. More than one emoji: 400 invalid_emoji.' } },
+          { name: 'remove', in: 'body', type: 'boolean', required: false, desc: { he: 'true = ביטול התגובה (האימוג׳י מתעלמים ממנו).', en: 'true = take the reaction back (the emoji is ignored).' } },
+          { name: 'to', in: 'body', type: 'string', required: false, desc: { he: 'הטלפון של הלקוח — נדרש רק להודעה שגמבוט לא שמרה.', en: 'The customer\'s phone — only needed for a message Gambot has not stored.' } },
+          P_FROM,
+        ],
+        request: `{
+  "messageId": "wamid.HBgLOTcyNTAxMjM0NTY3FQIAEhgg...",
+  "emoji": "👍"
+}`,
+        curl: curl('POST', '/messages/send-reaction', `{ "messageId": "wamid.HBgLOTcyNTAxMjM0NTY3FQIAEhgg...", "emoji": "👍" }`),
+        response: `{
+  "success": true,
+  "message": "Reaction sent.",
+  "data": {
+    "messageId": "wamid.HBgLOTcyNTAxMjM0NTY3FQIAEhgg...",
+    "to": "972501234567",
+    "emoji": "👍",
+    "removed": false,
+    "reactionMessageId": "wamid.HBg?"
+  }
+}`,
+        notes: {
+          he: '404 message_not_found — אין הודעה כזו בארגון (להודעה שגמבוט לא שמרה צרפו to).',
+          en: '404 message_not_found — no such message in the organization (for a message Gambot has not stored, add to).',
+        },
+      },
+      {
+        method: 'POST',
+        path: '/messages/mark-read',
+        scope: 'messages:send',
+        summary: {
+          he: 'סימון הודעה של הלקוח כנקראה: הלקוח רואה את שני הוי הכחולים (וכל ההודעות הקודמות בשיחה נחשבות כנקראו). השתמשו כשהמערכת שלכם טיפלה בהודעה — בוט או נציג קלטו אותה — כדי שהלקוח ידע שהיא נראתה. מעבירים messageId, או רק את הטלפון של הלקוח (to) והודעתו האחרונה נבחרת. אפשר לסמן רק הודעה שהלקוח שלח (400 not_incoming_message להודעה של העסק; 404 message_not_found). אין הודעה ואין עלות בקרדיטי ה-API.',
+          en: 'Mark a message the customer sent as read: the customer sees the blue double ticks (every earlier message of the chat counts as read too). Use it when your system has handled the message — a bot or an agent picked it up — so the customer knows it was seen. Pass a messageId, or only the customer\'s phone (to) and their latest message is used. Only a message the customer sent can be marked (400 not_incoming_message for one your business sent; 404 message_not_found). No message is sent and no API credit is used.',
+        },
+        params: [
+          { name: 'messageId', in: 'body', type: 'string', required: false, desc: { he: 'ה-messageId (wamid...) של הודעת הלקוח. אפשר להשמיט ולציין to.', en: 'The messageId (wamid...) of the customer\'s message. May be omitted when to is given.' } },
+          { name: 'to', in: 'body', type: 'string', required: false, desc: { he: 'הטלפון של הלקוח — כשאין messageId, נבחרת ההודעה האחרונה שהוא שלח.', en: 'The customer\'s phone — without a messageId, the latest message they sent is used.' } },
+          P_FROM,
+        ],
+        request: `{
+  "messageId": "wamid.HBgLOTcyNTAxMjM0NTY3FQIAEhgg..."
+}`,
+        curl: curl('POST', '/messages/mark-read', `{ "to": "972501234567" }`),
+        response: `{
+  "success": true,
+  "message": "Marked as read.",
+  "data": { "messageId": "wamid.HBgLOTcyNTAxMjM0NTY3FQIAEhgg...", "to": "972501234567", "read": true, "typing": false }
+}`,
+      },
+      {
+        method: 'POST',
+        path: '/messages/typing',
+        scope: 'messages:send',
+        summary: {
+          he: 'חיווי הקלדה ("מקליד…") ללקוח בזמן שאתם מכינים תשובה — קריאה ל-AI, שאילתה במסד נתונים, נציג שכותב. הוא גם מסמן את ההודעה האחרונה של הלקוח כנקראה (וי כחול) ונשאר עד כ-25 שניות או עד שאתם שולחים הודעה, המוקדם מביניהם. מעבירים את הטלפון של הלקוח (to — נבחרת הודעתו האחרונה) או messageId של הודעת הלקוח. קראו לו פעם אחת, מיד לפני הצעד האיטי — קריאה חוזרת רק מאתחלת את 25 השניות. אין הודעה ואין עלות בקרדיטי ה-API.',
+          en: 'Show the typing indicator ("typing…") to the customer while you prepare an answer — an AI call, a database lookup, a person writing. It also marks the customer\'s latest message as read (blue ticks) and stays for up to about 25 seconds or until you send a message, whichever comes first. Pass the customer\'s phone (to — their latest message is used) or the messageId of the customer\'s message. Call it ONCE right before the slow step — repeating it only restarts the 25 seconds. No message is sent and no API credit is used.',
+        },
+        params: [
+          { name: 'to', in: 'body', type: 'string', required: false, desc: { he: 'הטלפון של הלקוח — נבחרת ההודעה האחרונה שהוא שלח. חובה כשאין messageId.', en: 'The customer\'s phone — their latest message is used. Required when there is no messageId.' } },
+          { name: 'messageId', in: 'body', type: 'string', required: false, desc: { he: 'ה-messageId (wamid...) של הודעת הלקוח. אופציונלי כשיש to.', en: 'The messageId (wamid...) of the customer\'s message. Optional when to is given.' } },
+          P_FROM,
+        ],
+        request: `{
+  "to": "972501234567"
+}`,
+        curl: curl('POST', '/messages/typing', `{ "to": "972501234567" }`),
+        response: `{
+  "success": true,
+  "message": "Marked as read and showing the typing indicator.",
+  "data": { "messageId": "wamid.HBgLOTcyNTAxMjM0NTY3FQIAEhgg...", "to": "972501234567", "read": true, "typing": true }
+}`,
+      },
+      {
         method: 'GET',
         path: '/messages/{messageId}/status',
         scope: 'conversations:read',
         summary: {
-          he: 'סטטוס שליחה של הודעה לפי מזהה ההודעה (ה-messageId שחוזר מ-send-text / send-template, או לכל נמען מ-campaigns/send). שימושי כשמשתמש אומר "לא רואה שההודעה הגיעה". אם הכשל הוא 131042 מתווסף בלוק paymentIssue שמסביר שאמצעי התשלום ל-API נפרד מזה של המודעות (Ads) — טעות נפוצה. כשההודעה נכשלה מוחזר גם failureInfo: הסבר מובנה על קוד השגיאה של Meta (האם היא קשורה למגבלת שיווק, האם כדאי לנסות שוב, מה לעשות) — ובכשלי שיווק (131049 / 130472 / 131050) גם serviceAlternative עם הצעה לשלוח את החלק העסקי כתבנית שירות (UTILITY) או כטקסט חופשי כשחלון 24 השעות פתוח.',
-          en: 'Delivery status of a message by its messageId (the id returned from send-text / send-template, or per-recipient from campaigns/send). Use it when a user says "I don\'t see the message arrived". If the failure is Meta 131042, a paymentIssue block is added explaining that the WhatsApp-API payment method is SEPARATE from the Meta Ads payment method — a common mistake.',
+          he: 'סטטוס שליחה של הודעה לפי מזהה ההודעה (ה-messageId שחוזר מ-send-text / send-template / send-interactive, או לכל נמען מ-campaigns/send). שימושי כשמשתמש אומר "לא רואה שההודעה הגיעה". אם הכשל הוא 131042 מתווסף בלוק paymentIssue שמסביר שאמצעי התשלום ל-API נפרד מזה של המודעות (Ads) — טעות נפוצה. כשההודעה נכשלה מוחזר גם failureInfo: הסבר מובנה על קוד השגיאה של Meta (האם היא קשורה למגבלת שיווק, האם כדאי לנסות שוב, מה לעשות) — ובכשלי שיווק (131049 / 130472 / 131050) גם serviceAlternative עם הצעה לשלוח את החלק העסקי כתבנית שירות (UTILITY) או כטקסט חופשי כשחלון 24 השעות פתוח.',
+          en: 'Delivery status of a message by its messageId (the id returned from send-text / send-template / send-interactive, or per-recipient from campaigns/send). Use it when a user says "I don\'t see the message arrived". If the failure is Meta 131042, a paymentIssue block is added explaining that the WhatsApp-API payment method is SEPARATE from the Meta Ads payment method — a common mistake.',
         },
         params: [
           { name: 'messageId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה ההודעה (wamid...) שהתקבל בשליחה.', en: 'The message id (wamid...) returned on send.' } },
@@ -365,8 +693,8 @@ export const API_SECTIONS = [
         path: '/conversations/{phone}/messages',
         scope: 'conversations:read',
         summary: {
-          he: 'היסטוריית ההודעות של שיחה אחת (עימוד לפי מזהה הודעה).',
-          en: 'Message history for a single conversation (paginated by message id).',
+          he: 'היסטוריית ההודעות של שיחה אחת (עימוד לפי מזהה הודעה). הודעה שנשלחה עם לחצנים / רשימה נושאת גם interactive { kind, options: [{ id, title }] } (כפתור קישור: { kind: "cta_url", link: { text, url } }); לחיצת הלקוח היא ההודעה הבאה שלו, וטקסטה הוא שם האפשרות שבחר.',
+          en: 'Message history for a single conversation (paginated by message id). A message sent with buttons / a list also carries interactive { kind, options: [{ id, title }] } (a link button: { kind: "cta_url", link: { text, url } }); the customer\'s tap is their next message, and its text is the title of the option they chose.',
         },
         params: [
           { name: 'phone', in: 'path', type: 'string', required: true, desc: { he: 'מספר הטלפון של הלקוח.', en: 'Customer phone number.' } },
@@ -412,8 +740,8 @@ export const API_SECTIONS = [
         path: '/social/accounts',
         scope: 'conversations:read',
         summary: {
-          he: 'דפי הפייסבוק וחשבונות האינסטגרם שמחוברים לארגון להודעות ישירות (Messenger + Instagram DMs). רשימה ריקה = לא מחובר, ורק אדם יכול לחבר באפליקציה (הגדרות ← חיבורים, חבילת פרימיום ומעלה). בלי טוקנים. ב-API זמינות הודעות ישירות בלבד — תגובות לא.',
-          en: 'The Facebook Pages and Instagram accounts connected to the organization for direct messages (Messenger + Instagram DMs). An empty list = nothing connected, and only a person can connect it in the app (Settings → Connections, Premium and above). No tokens. Only DMs are available through the API — comments are not.',
+          he: 'דפי הפייסבוק וחשבונות האינסטגרם שמחוברים לארגון להודעות ישירות (Messenger + Instagram DMs). רשימה ריקה = לא מחובר, ורק אדם יכול לחבר באפליקציה (הגדרות ← חיבורים, חבילת Pro ומעלה). בלי טוקנים. ב-API זמינות הודעות ישירות בלבד — תגובות לא.',
+          en: 'The Facebook Pages and Instagram accounts connected to the organization for direct messages (Messenger + Instagram DMs). An empty list = nothing connected, and only a person can connect it in the app (Settings → Connections, Pro plan and above). No tokens. Only DMs are available through the API — comments are not.',
         },
         params: [],
         request: null,
@@ -3172,8 +3500,8 @@ export const API_SECTIONS = [
     id: 'bots',
     title: { he: 'בוטים ואוטומציות', en: 'Bots & Automations' },
     description: {
-      he: 'יצירה וניהול של בוטים ואוטומציות צ׳אט ל-WhatsApp ("botomations") — בדיוק כמו בונה הבוטים שבמערכת (הם נשמרים לאותו runtime ומתנהגים זהה). שתי דרכים ליצור בוט: <strong>בונים ברמה גבוהה</strong> (keyword-reply, template-button-reply, menu) שמרכיבים עבורכם את סכימת הצעדים הנכונה, או <strong>POST של אובייקט הבוט המלא</strong> (name, status, steps[]) לשליטה מלאה. בוט הוא רשימת Steps — צעד 1 הוא הטריגר, השאר הם פעולות. Placeholders כמו <code>{{Step_1_PhoneNumber}}</code> ו-<code>{{Step_1_Message}}</code> נושאים את מספר הטלפון וטקסט ההודעה של איש הקשר המפעיל אל צעדים מאוחרים יותר.',
-      en: 'Create and manage WhatsApp bots & chat automations ("botomations") — exactly like the in-app Bot Builder (they save to the same runtime and behave identically). Two ways to create a bot: <strong>high-level builders</strong> (keyword-reply, template-button-reply, menu) that assemble the correct step schema for you, or <strong>POST the full bot object</strong> (name, status, steps[]) for full control. A bot is a list of Steps — step 1 is the trigger, the rest are actions. Placeholders like <code>{{Step_1_PhoneNumber}}</code> and <code>{{Step_1_Message}}</code> carry the triggering contact\'s phone number and message text into later steps.',
+      he: 'יצירה וניהול של בוטים ואוטומציות צ׳אט ל-WhatsApp ("botomations") — בדיוק כמו בונה הבוטים שבמערכת (הם נשמרים לאותו runtime ומתנהגים זהה). שתי דרכים ליצור בוט: <strong>בונים ברמה גבוהה</strong> (keyword-reply, template-button-reply, menu) שמרכיבים עבורכם את סכימת הצעדים הנכונה, או <strong>POST של אובייקט הבוט המלא</strong> (name, status, steps[]) לשליטה מלאה. בוט הוא רשימת Steps — צעד 1 הוא הטריגר, השאר הם פעולות. Placeholders כמו <code>{{Step_1_PhoneNumber}}</code> ו-<code>{{Step_1_Message}}</code> נושאים את מספר הטלפון וטקסט ההודעה של איש הקשר המפעיל אל צעדים מאוחרים יותר. <strong>עקרון עבודה (Best Practice):</strong> תבנית היא רק <em>הודעת הטירגוט</em> — זו שמגיעה לאיש קשר <strong>מחוץ לשיחה</strong> (קמפיין, ליד שעוד לא כתב, תזכורת, מעקב אחרי יותר מ-24 שעות). כל שאר ההודעות בבוט — תפריטים, תת־תפריטים ושאלות — נשלחות <strong>בתוך השיחה</strong>, ולכן הן הודעות חופשיות: טקסט, או <strong>הודעה אינטראקטיבית</strong> (עד 3 לחצני תשובה, רשימה של עד 10 שורות, או כפתור קישור אחד; <code>interactive</code> בצעד SendMessage) — בלי תבנית ובלי אישור של Meta. כלל הבחירה: בתוך שיחה ובלי צורך בכותרת או כפתור מיוחדים — 2–3 תשובות קבועות = לחצנים, 4–10 = רשימה, קישור אחד = כפתור קישור (<code>cta_url</code>), כל השאר = טקסט; תשובה או שאלה באמצע בוט היא אף פעם לא תבנית. תבנית רק כשההודעה פותחת שיחה או יוצאת מחוץ לחלון 24 השעות, או כשצריך מה שהודעה חופשית לא נושאת (כפתור חיוג / העתקת קוד, שני קישורים, Flow, קטלוג, כותרת מיקום). בוט שהלקוח מתחיל (מילת מפתח, כל הודעה, מודעה) לא צריך תבנית בכלל. בונים אותו עם <code>POST /bots</code> (ראו הדוגמה שם); הבונים ברמה גבוהה <code>/bots/menu</code> ו-<code>/bots/template-button-reply</code> מייצרים תפריט תבנית. הודעה בודדת מחוץ לבוט: <code>POST /messages/send-interactive</code>.',
+      en: 'Create and manage WhatsApp bots & chat automations ("botomations") — exactly like the in-app Bot Builder (they save to the same runtime and behave identically). Two ways to create a bot: <strong>high-level builders</strong> (keyword-reply, template-button-reply, menu) that assemble the correct step schema for you, or <strong>POST the full bot object</strong> (name, status, steps[]) for full control. A bot is a list of Steps — step 1 is the trigger, the rest are actions. Placeholders like <code>{{Step_1_PhoneNumber}}</code> and <code>{{Step_1_Message}}</code> carry the triggering contact\'s phone number and message text into later steps. <strong>Best practice:</strong> a template is only the <em>targeting</em> message — the one that reaches a contact <strong>outside the conversation</strong> (a campaign, a lead who has not written yet, a reminder, a follow-up after more than 24 hours). Every other message of the bot — menus, sub-menus, questions — goes out <strong>inside the conversation</strong>, so it is a free message: text, or an <strong>interactive message</strong> (up to 3 reply buttons, a list of up to 10 rows, or one link button; <code>interactive</code> on a SendMessage step) — no template and no Meta approval. The selection rule: inside a conversation, with no special header or button needed — 2–3 fixed answers = buttons, 4–10 = a list, one link = a link button (<code>cta_url</code>), anything else = text; a reply or question in the middle of a bot is never a template. A template only when the message opens a conversation or goes out outside the 24-hour window, or needs what a free message cannot carry (a call / copy-code button, two links, a Flow, a catalog, a location header). A bot the customer starts (a keyword, any message, an ad) needs no template at all. Build it with <code>POST /bots</code> (see the example there); the high-level builders <code>/bots/menu</code> and <code>/bots/template-button-reply</code> make a template menu. A single message outside a bot: <code>POST /messages/send-interactive</code>.',
     },
     endpoints: [
       {
@@ -3217,14 +3545,14 @@ export const API_SECTIONS = [
 }`,
         curl: curl('POST', '/bots/keyword-reply', `{ "name": "Greeting bot", "keywords": ["hi","hello"], "replyText": "Hi! How can we help?" }`),
         response: `{ "success": true, "message": "Bot created.", "data": { "botId": "abc123", "name": "Greeting bot", "status": "active" } }`,
-        notes: { he: 'ספקו replyTemplateName או replyText. מחוץ לחלון 24 השעות חובה להשיב בתבנית מאושרת.', en: 'Provide replyTemplateName or replyText. Outside the 24h window you must reply with an approved template.' },
+        notes: { he: 'ספקו replyText (מענה חופשי — מומלץ: איש הקשר בדיוק כתב, חלון 24 השעות פתוח ואין תבנית לאשר) או replyTemplateName. מענה שמציע לחצנים או רשימה הוא צעד SendMessage אינטראקטיבי — POST /bots.', en: 'Provide replyText (a free reply — recommended: the contact has just written, so the 24h window is open and there is no template to approve) or replyTemplateName. A reply that offers buttons or a list is an interactive SendMessage step — POST /bots.' },
         examples: [
           { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_create_keyword_autoreply({\n  name: "Greeting bot",\n  keywords: ["hi", "hello"],\n  replyText: "Hi! How can we help?"\n})` },
         ],
       },
       {
         method: 'POST', path: '/bots/template-button-reply', scope: 'bots:write',
-        summary: { he: 'בונה ברמה גבוהה: מענה אוטומטי כשאיש קשר לוחץ על כפתור בתבנית ששלחתם. כל כפתור מנתב למענה משלו.', en: 'High-level builder: auto-reply when a contact taps a button on a template you sent. Each button routes to its own reply.' },
+        summary: { he: 'בונה ברמה גבוהה: מענה אוטומטי כשאיש קשר לוחץ על כפתור בתבנית ששלחתם (התבנית היא הודעת הטירגוט). כל כפתור מנתב למענה משלו — העדיפו replyText חופשי: איש הקשר בדיוק לחץ, חלון 24 השעות פתוח.', en: 'High-level builder: auto-reply when a contact taps a button on a template you sent (the template is the targeting message). Each button routes to its own reply — prefer a free replyText: the contact has just tapped, so the 24h window is open.' },
         params: [
           { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם הבוט.', en: 'Bot name.' } },
           { name: 'templateName', in: 'body', type: 'string', required: true, desc: { he: 'התבנית שכפתוריה מפעילים את הבוט.', en: 'Template whose buttons trigger the bot.' } },
@@ -3244,7 +3572,7 @@ export const API_SECTIONS = [
       },
       {
         method: 'POST', path: '/bots/menu', scope: 'bots:write',
-        summary: { he: 'בונה ברמה גבוהה: בוט תפריט — תבנית פתיחה עם כפתורים שכל אחד מנתב למענה. אותו מבנה שבונה הבוטים פורס בתור "הבוט הראשי".', en: 'High-level builder: a menu bot — an opening template with buttons that each route to a reply. Same shape the Bot Builder deploys as the "main bot".' },
+        summary: { he: 'בונה ברמה גבוהה: בוט תפריט של תבנית — תבנית פתיחה עם כפתורים שכל אחד מנתב למענה (העדיפו replyText חופשי לכל אפשרות). אותו מבנה שבונה הבוטים פורס בתור "הבוט הראשי". תפריט שנפתח כשהלקוח כותב, או עם תתי־תפריטים, עדיף לבנות עם POST /bots כצעדים אינטראקטיביים — בלי תבנית.', en: 'High-level builder: a TEMPLATE menu bot — an opening template with buttons that each route to a reply (prefer a free replyText per option). Same shape the Bot Builder deploys as the "main bot". A menu that opens when the customer writes, or one with sub-menus, is better built with POST /bots as interactive steps — no template.' },
         params: [
           { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם הבוט.', en: 'Bot name.' } },
           { name: 'openingTemplateName', in: 'body', type: 'string', required: true, desc: { he: 'תבנית הפתיחה עם הכפתורים.', en: 'Opening template with the buttons.' } },
@@ -3266,28 +3594,75 @@ export const API_SECTIONS = [
         ],
       },
       {
+        method: 'POST', path: '/bots/menu-targeting', scope: 'bots:write + templates:write',
+        summary: {
+          he: 'שליחת בוט תפריט אינטראקטיבי (למשל הבוט שנבנה מסריקת האתר, שנפתח ברשימה או בלחצנים) גם למי שלא כתב לעסק — ליד מפייסבוק, קמפיין, מעקב אחרי 24 שעות. הודעה אינטראקטיבית נשלחת רק בתוך החלון; מחוצה לו אפשר לשלוח רק תבנית, ולחיצה על כפתור בתבנית היא הודעה אחרת מלחיצה על שורה ברשימה — תבנית לבדה לא הייתה מובילה לשום מקום. הקריאה יוצרת מהבוט השמור עצמו (לא מעותק נפרד של התוכן): (1) תבנית UTILITY עם אותו טקסט וכפתור מענה מהיר לכל אפשרות (מתחילה בהמתנה לאישור Meta), ו-(2) בוט קטן שמתחיל מלחיצה על אחד הכפתורים וממשיך לאותם ענפים בדיוק. לא נשלחת שום הודעה ובוט התפריט לא משתנה. אידמפוטנטי: קריאה שנייה מחזירה את בוט הכניסה הקיים. שלחו את התבנית אחרי שאושרה (POST /messages/send-template, או replyTemplateName של POST /bots/facebook-lead-reply) והשאירו את בוט התפריט האינטראקטיבי דלוק — הוא משרת את כל מי שכותב לעסק.',
+          en: 'Send an INTERACTIVE menu bot (e.g. the bot built from the website scan, which opens with a list or reply buttons) to someone who has not written to the business as well — a Facebook lead, a campaign, a follow-up after 24h. An interactive message can only be sent inside the window; outside it only a template can be sent, and a tap on a template button is a different message than a tap on a list row — a template alone would lead nowhere. The call derives from the saved bot itself (never from a separate copy of its content): (1) a UTILITY template with the same text and one quick-reply button per option (it starts pending at Meta), and (2) a small bot that starts from a tap on one of those buttons and continues into exactly the same branches. Nothing is sent and the menu bot is not changed. Idempotent: a second call returns the entry bot that already exists. Send the template once it is approved (POST /messages/send-template, or replyTemplateName of POST /bots/facebook-lead-reply) and keep the interactive menu bot on — it serves everyone who writes to the business.',
+        },
+        params: [
+          { name: 'botId', in: 'body', type: 'string', required: false, desc: { he: 'בוט התפריט האינטראקטיבי שממנו נגזר התאום. ריק = בוט סריקת האתר של החשבון. נתמך תפריט במבנה הרגיל (הודעת פתיחה אינטראקטיבית + switchCase על התשובה); אחרת חוזר unsupported_bot עם הסיבה.', en: 'The interactive menu bot to derive the twin from. Blank = the account\'s website-scan bot. Works for a menu of the canonical shape (an interactive opener + a switchCase on the answer); otherwise unsupported_bot with the reason.' } },
+          { name: 'templateName', in: 'body', type: 'string', required: false, desc: { he: 'שם התבנית ב-Meta: אותיות קטנות a-z, ספרות וקו תחתון בלבד. ברירת מחדל welcome_menu_targeting_MMYY.', en: 'Meta name of the template: lowercase a-z, 0-9 and _ only. Default welcome_menu_targeting_MMYY.' } },
+          { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active|inactive — סטטוס בוט הכניסה (ברירת מחדל active; הוא מגיב רק ללחיצה על התבנית הזו).', en: 'active|inactive — the entry bot\'s status (default active; it only reacts to taps on that template).' } },
+        ],
+        request: `{
+  "botId": "scanBot123",
+  "templateName": "welcome_menu_0626"
+}`,
+        curl: curl('POST', '/bots/menu-targeting', `{ "templateName": "welcome_menu_0626" }`),
+        response: `{ "success": true, "message": "Created the template welcome_menu_0626 (pending Meta approval) and the entry bot ...", "data": { "botId": "entry456", "name": "בוט X - כניסה מתבנית", "status": "active", "alreadyExisted": false, "menuBot": { "botId": "scanBot123", "name": "בוט X" }, "template": { "id": "1234567890", "name": "welcome_menu_0626", "buttons": ["מחירים", "קביעת תור"], "status": "PENDING" } } }`,
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_create_menu_targeting({\n  templateName: "welcome_menu_0626"\n})` },
+        ],
+      },
+      {
         method: 'POST', path: '/bots', scope: 'bots:write',
-        summary: { he: 'יצירת בוט מאובייקט botomation מלא (שליטה מלאה). העדיפו את הבונים ברמה גבוהה אלא אם דרושים צעדים מותאמים.', en: 'Create a bot from a full botomation object (full control). Prefer the high-level builders unless you need custom steps.' },
+        summary: {
+          he: 'יצירת בוט מאובייקט botomation מלא — הדרך לבנות תפריטים, תת־תפריטים ושאלות עם לחצנים / רשימה. BEST PRACTICE: תבנית היא רק הודעת הטירגוט שמגיעה לאיש קשר מחוץ לשיחה (קמפיין, ליד שלא כתב, תזכורת, מעקב אחרי 24 שעות); כל שאר ההודעות בבוט הן בתוך השיחה, ולכן חופשיות: צעד SendMessage מסוג regular עם interactive (עד 3 לחצנים / רשימה עד 10 שורות) ← IncomingMessage "Is Answer To Last Sent Message?" ← switchCase על {{Step_3_Message}}. בוט שהלקוח מתחיל (מילת מפתח, כל הודעה, מודעה) לא צריך תבנית בכלל. ראו את הדוגמה. תפריט תבנית פשוט: הבונים /bots/menu ו-/bots/template-button-reply.',
+          en: 'Create a bot from a full botomation object — the way to build menus, sub-menus and questions with interactive buttons / lists. BEST PRACTICE: a template is only the targeting message that reaches a contact OUTSIDE the conversation (a campaign, a lead who has not written, a reminder, a follow-up after 24h); every other message of the bot is inside the conversation, so it is a free message: a SendMessage step (regular) with interactive (up to 3 buttons / a list of up to 10 rows) -> IncomingMessage "Is Answer To Last Sent Message?" -> switchCase on {{Step_3_Message}}. A bot the customer starts (a keyword, any message, an ad) needs no template at all. See the example. A plain template menu: the builders /bots/menu and /bots/template-button-reply.',
+        },
         params: [
           { name: 'name', in: 'body', type: 'string', required: true, desc: { he: 'שם הבוט.', en: 'Bot name.' } },
-          { name: 'steps', in: 'body', type: 'object[]', required: true, desc: { he: 'רשימת הצעדים. צעד 1 = טריגר. כל צעד: { StepId, type: "trigger|action", action: "IncomingMessage|SendMessage|switchCase|…", config }.', en: 'Steps list. Step 1 = trigger. Each step: { StepId, type: "trigger|action", action: "IncomingMessage|SendMessage|switchCase|…", config }.' } },
+          { name: 'steps', in: 'body', type: 'object[]', required: true, desc: { he: 'רשימת הצעדים. צעד 1 = טריגר. כל צעד: { StepId, type: "trigger|action", action: "IncomingMessage|SendMessage|switchCase|…", config }. הודעה עם לחצנים / רשימה: ב-SendMessage מסוג regular הוסיפו config.interactive — { kind: "buttons", buttons: [{ title }] } (עד 3, כותרת עד 20 תווים) או { kind: "list", listButton, sections: [{ rows: [{ title, description? }] }] } (עד 10 שורות, כותרת עד 24) או { kind: "cta_url", link: { text, url } } (כפתור קישור אחד: כיתוב עד 20 תווים, כתובת https; אין לחיצה חוזרת — אל תוסיפו צעד המתנה אחריו); גוף ההודעה = messageContent. אין אימות בשמירה: הגדרה לא תקינה נשלחת כטקסט רגיל עם האפשרויות כרשימה. תשובת הלקוח חוזרת כטקסט שזהה לכותרת האפשרות — מנתבים אותה עם IncomingMessage regular (תנאי "Is Answer To Last Sent Message?" = true) ו-switchCase על {{Step_N_Message}}.', en: 'Steps list. Step 1 = trigger. Each step: { StepId, type: "trigger|action", action: "IncomingMessage|SendMessage|switchCase|…", config }. A message with buttons / a list: on a regular SendMessage add config.interactive — { kind: "buttons", buttons: [{ title }] } (up to 3, title up to 20 characters) or { kind: "list", listButton, sections: [{ rows: [{ title, description? }] }] } (up to 10 rows, title up to 24) or { kind: "cta_url", link: { text, url } } (ONE link button: label up to 20 characters, https address; there is no tap back — do not add a wait step after it); the body is messageContent. Not validated on save: an invalid definition is sent as plain text with the options as a bullet list. The customer\'s tap comes back as text equal to the option\'s title — route it with a regular IncomingMessage (condition "Is Answer To Last Sent Message?" = true) and a switchCase on {{Step_N_Message}}.' } },
           { name: 'status', in: 'body', type: 'string', required: false, desc: { he: 'active|inactive (ברירת מחדל active).', en: 'active|inactive (default active).' } },
           { name: 'isBot', in: 'body', type: 'bool', required: false, desc: { he: 'קבעו true לבוט ויזואלי.', en: 'Set true for a visual bot.' } },
         ],
         request: `{
-  "name": "Custom flow",
+  "name": "Main menu",
+  "isBot": true,
   "status": "active",
   "steps": [
     { "StepId": "Step_1", "type": "trigger", "action": "IncomingMessage",
       "config": { "messageType": "regular", "triggerMode": "conditions",
-        "conditionGroups": [ { "logicOperator": "AND", "conditions": [ { "operator": "equals", "value": "start", "field": "message" } ] } ] } },
+        "conditionGroups": [ { "logicOperator": "AND", "conditions": [ { "field": "message", "operator": "equals", "value": "menu" } ] } ] } },
     { "StepId": "Step_2", "type": "action", "action": "SendMessage",
-      "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Welcome!" } }
+      "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Hi! What do you need?",
+        "interactive": { "kind": "buttons", "buttons": [ { "title": "Events" }, { "title": "Pricing" } ] } } },
+    { "StepId": "Step_3", "type": "action", "action": "IncomingMessage",
+      "config": { "messageType": "regular", "triggerMode": "conditions",
+        "conditionGroups": [ { "logicOperator": "AND", "conditions": [ { "field": "message", "operator": "Is Answer To Last Sent Message?", "value": "true" } ] } ],
+        "groupRelations": [], "selectedTemplates": [], "selectedButtons": [] } },
+    { "StepId": "Step_4", "type": "action", "action": "switchCase",
+      "config": { "field": "{{Step_3_Message}}",
+        "defaultActions": [ { "StepId": "Step_4_0", "type": "action", "action": "SendMessage",
+          "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Please tap one of the options." } } ],
+        "cases": [
+          { "match": "Events", "actions": [ { "StepId": "Step_4_1", "type": "action", "action": "SendMessage",
+            "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Weddings, corporate events and more - what date do you have in mind?" } } ] },
+          { "match": "Pricing", "actions": [ { "StepId": "Step_4_2", "type": "action", "action": "SendMessage",
+            "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Tell us what you need and we will send you a quote." } } ] }
+        ] } }
   ]
 }`,
-        curl: curl('POST', '/bots', `{ "name": "Custom flow", "status": "active", "steps": [ { "StepId": "Step_1", "type": "trigger", "action": "IncomingMessage", "config": { "messageType": "regular" } }, { "StepId": "Step_2", "type": "action", "action": "SendMessage", "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Welcome!" } } ] }`),
-        response: `{ "success": true, "message": "Bot created.", "data": { "botId": "jkl012", "name": "Custom flow", "status": "active" } }`,
-        notes: { he: 'name ו-steps[] הם חובה. ניתן לעטוף את האובייקט תחת "bot" או "botomationData". צעדים ללא StepId מושלמים אוטומטית.', en: 'name and steps[] are required. You may wrap the object under "bot" or "botomationData". Steps missing a StepId are auto-filled.' },
+        curl: curl('POST', '/bots', `{ "name": "Main menu", "isBot": true, "status": "active", "steps": [ { "StepId": "Step_1", "type": "trigger", "action": "IncomingMessage", "config": { "messageType": "regular", "triggerMode": "conditions", "conditionGroups": [ { "logicOperator": "AND", "conditions": [ { "field": "message", "operator": "equals", "value": "menu" } ] } ] } }, { "StepId": "Step_2", "type": "action", "action": "SendMessage", "config": { "messageType": "regular", "phoneNumber": "{{Step_1_PhoneNumber}}", "messageContent": "Hi! What do you need?", "interactive": { "kind": "buttons", "buttons": [ { "title": "Events" }, { "title": "Pricing" } ] } } } ] }`),
+        response: `{ "success": true, "message": "Bot created.", "data": { "botId": "jkl012", "name": "Main menu", "status": "active" } }`,
+        notes: {
+          he: 'name ו-steps[] הם חובה. ניתן לעטוף את האובייקט תחת "bot" או "botomationData". צעדים ללא StepId מושלמים אוטומטית. הדוגמה היא בוט שהלקוח מתחיל (הוא כותב "menu"), ולכן אין בה תבנית בכלל. הודעה אינטראקטיבית = config.interactive בצעד SendMessage מסוג regular (גוף ההודעה הוא messageContent): kind "buttons" — עד 3 כפתורים, kind "list" — עד 10 שורות עם listButton ו-sections[].rows[], או kind "cta_url" — כפתור קישור אחד: link: { text (עד 20 תווים), url (https) }; WhatsApp לא מדווח על לחיצה עליו, ולכן בלי צעד המתנה אחריו. מגבלות WhatsApp: כותרת כפתור עד 20 תווים, כותרת שורה עד 24, תיאור שורה עד 72, listButton עד 20, גוף עד 1,024 (כפתורים) / 4,096 (רשימה), header ו-footer עד 60, כותרות ייחודיות. הצעד לא מאומת בשמירה — הגדרה לא תקינה לא נדחית אלא נשלחת כטקסט רגיל עם האפשרויות כרשימה; וכמו כל הודעה חופשית היא נשלחת רק בתוך חלון 24 השעות (בוט שהלקוח התחיל — תמיד בתוכו). כשהלקוח לוחץ, הבוט מקבל הודעת טקסט שזהה לכותרת האפשרות: מנתבים עם IncomingMessage מסוג regular ותנאי "Is Answer To Last Sent Message?" = true, ואז switchCase על {{Step_<path>_Message}} כש-match הוא כותרת האפשרות (לא ButtonText — הוא קיים רק בכפתורי תבנית); הוסיפו defaultActions למי שהקליד במקום ללחוץ. ה-path מיקומי: צעד המתנה ברמה העליונה בעמדה 3 → {{Step_3_Message}}; צעד המתנה בעמדה 2 בתוך case של switchCase בעמדה 4 → {{Step_4.2_Message}}. תת־תפריט = אותו מבנה (SendMessage + interactive ← IncomingMessage ← switchCase) בתוך actions של ה-case. בוט שהעסק פותח (קמפיין, ליד שעוד לא כתב, תזכורת, מעקב אחרי יותר מ-24 שעות) פותח בתבנית אחת בלבד — הטריגר שלו הוא לחיצה על כפתור התבנית — ומשם והלאה הכול אינטראקטיבי.',
+          en: 'name and steps[] are required. You may wrap the object under "bot" or "botomationData". Steps missing a StepId are auto-filled. The example is a bot the customer starts (they write "menu"), so it has no template at all. An interactive message = config.interactive on a regular SendMessage step (the body is messageContent): kind "buttons" — up to 3 buttons, kind "list" — up to 10 rows with a listButton and sections[].rows[], or kind "cta_url" — ONE link button: link: { text (up to 20 characters), url (https) }; WhatsApp reports no tap on it, so no wait step after it. WhatsApp limits: button title up to 20 characters, row title up to 24, row description up to 72, listButton up to 20, body up to 1,024 (buttons) / 4,096 (list), header and footer up to 60, titles unique. The step is not validated on save — an invalid definition is not rejected: it is sent as plain text with the options as a bullet list; and like any free message it is sent only inside the 24-hour window (a bot the customer started is always inside it). When the customer taps, the bot receives a text message equal to the option\'s title: route it with a regular IncomingMessage whose condition is "Is Answer To Last Sent Message?" = true, then a switchCase on {{Step_<path>_Message}} with match = the option title (not ButtonText — it exists only for template buttons); add defaultActions for someone who types instead of tapping. The path is positional: a top-level wait step at position 3 → {{Step_3_Message}}; a wait step at position 2 inside a case of the switchCase at position 4 → {{Step_4.2_Message}}. A sub-menu = the same shape (SendMessage + interactive -> IncomingMessage -> switchCase) inside the case\'s actions. A bot the business starts (a campaign, a lead who has not written, a reminder, a follow-up after more than 24 hours) opens with one template only — its trigger is the tap on that template\'s button — and everything after it is interactive.',
+        },
+        examples: [
+          { label: { he: 'קריאת כלי MCP', en: 'MCP tool call' }, code: `gambot_create_bot({\n  name: "Main menu",\n  isBot: true,\n  steps: [\n    { StepId: "Step_1", type: "trigger", action: "IncomingMessage", config: { messageType: "regular", triggerMode: "conditions", conditionGroups: [{ logicOperator: "AND", conditions: [{ field: "message", operator: "equals", value: "menu" }] }] } },\n    { StepId: "Step_2", type: "action", action: "SendMessage", config: { messageType: "regular", phoneNumber: "{{Step_1_PhoneNumber}}", messageContent: "Hi! What do you need?", interactive: { kind: "buttons", buttons: [{ title: "Events" }, { title: "Pricing" }] } } },\n    { StepId: "Step_3", type: "action", action: "IncomingMessage", config: { messageType: "regular", triggerMode: "conditions", conditionGroups: [{ logicOperator: "AND", conditions: [{ field: "message", operator: "Is Answer To Last Sent Message?", value: "true" }] }], groupRelations: [], selectedTemplates: [], selectedButtons: [] } },\n    { StepId: "Step_4", type: "action", action: "switchCase", config: { field: "{{Step_3_Message}}", defaultActions: [], cases: [\n      { match: "Events", actions: [ /* SendMessage ... */ ] },\n      { match: "Pricing", actions: [ /* SendMessage ... */ ] }\n    ] } }\n  ]\n})` },
+          { label: { he: 'רשימה במקום לחצנים (4–10 אפשרויות)', en: 'A list instead of buttons (4–10 options)' }, code: `"interactive": {\n  "kind": "list",\n  "listButton": "Choose",\n  "sections": [ { "rows": [\n    { "title": "Haircut", "description": "30 min" },\n    { "title": "Colour", "description": "90 min" },\n    { "title": "Styling" },\n    { "title": "Treatment" }\n  ] } ]\n}` },
+        ],
       },
       {
         method: 'POST', path: '/bots/{botId}/status', scope: 'bots:write',
@@ -3387,20 +3762,20 @@ export const API_SECTIONS = [
         summary: { he: 'יצירת ארגון בניסיון חינם + משתמש ראשון (ללא כרטיס). פרטי ההתחברות נשלחים באימייל וב-WhatsApp.', en: 'Create a FREE-TRIAL organization + first user (no card). Login credentials are emailed & WhatsApp\'d.' },
         params: [
           { name: 'useCoexisting', in: 'body', type: 'bool', required: false, desc: { he: 'מספר WhatsApp Business קיים (simInfo.simNumberEntered).', en: 'Existing WhatsApp Business number (simInfo.simNumberEntered).' } },
-          { name: 'plan', in: 'body', type: 'string', required: false, desc: { he: 'Basic/Premium/Enterprise.', en: 'Basic/Premium/Enterprise.' } },
+          { name: 'plan', in: 'body', type: 'string', required: false, desc: { he: 'Growth/Pro/Business (ברירת מחדל Growth). השמות הישנים Basic/Premium/Enterprise עדיין מתקבלים.', en: 'Growth/Pro/Business (default Growth). The older names Basic/Premium/Enterprise are still accepted.' } },
           { name: 'currency', in: 'body', type: 'string', required: false, desc: { he: 'ILS/USD/EUR/GBP.', en: 'ILS/USD/EUR/GBP.' } },
           { name: 'companyInfo', in: 'body', type: 'object', required: true, desc: { he: '{ organizationName (חובה), timezone (IANA, מומלץ; נגזר מ-country אם הושמט), country (ISO-3166), companyName, idNumber, companyUrl, companyPhoneNumber }.', en: '{ organizationName (required), timezone (IANA, recommended; derived from country if omitted), country (ISO-3166), companyName, idNumber, companyUrl, companyPhoneNumber }.' } },
           { name: 'contactInfo', in: 'body', type: 'object', required: false, desc: { he: '{ contactFullName, contactEmail, contactPhoneNumber }.', en: '{ contactFullName, contactEmail, contactPhoneNumber }.' } },
           { name: 'simInfo', in: 'body', type: 'object', required: false, desc: { he: '{ hasSim, simNumberEntered }. בניסיון משתמשים במספר שלכם או ב-coexistence. מספר מגמבוט הוא בתשלום מראש בלבד (create-paid).', en: '{ hasSim, simNumberEntered }. A trial uses your own number or coexistence. A Gambot number is prepaid-only (create-paid).' } },
         ],
         request: `{
-  "plan": "Basic",
+  "plan": "Growth",
   "currency": "USD",
   "companyInfo": { "organizationName": "acme-inc-123", "companyName": "Acme Inc", "idNumber": "123456789", "timezone": "America/New_York", "country": "US" },
   "contactInfo": { "contactFullName": "John Doe", "contactEmail": "john@acme.com", "contactPhoneNumber": "12015550100" },
   "simInfo": { "hasSim": true, "simNumberEntered": "+12015550199" }
 }`,
-        curl: curl('POST', '/onboarding/create-trial', { plan: 'Basic', currency: 'USD', companyInfo: { organizationName: 'acme-inc-123', companyName: 'Acme Inc', idNumber: '123456789', timezone: 'America/New_York', country: 'US' }, contactInfo: { contactFullName: 'John Doe', contactEmail: 'john@acme.com', contactPhoneNumber: '12015550100' }, simInfo: { hasSim: true, simNumberEntered: '+12015550199' } }),
+        curl: curl('POST', '/onboarding/create-trial', { plan: 'Growth', currency: 'USD', companyInfo: { organizationName: 'acme-inc-123', companyName: 'Acme Inc', idNumber: '123456789', timezone: 'America/New_York', country: 'US' }, contactInfo: { contactFullName: 'John Doe', contactEmail: 'john@acme.com', contactPhoneNumber: '12015550100' }, simInfo: { hasSim: true, simNumberEntered: '+12015550199' } }),
         response: `{ "success": true, "message": "Trial account created successfully.", "data": { "organizationName": "acme-inc-123", "accountType": "byo_sim", "country": "US", "timeZone": "America/New_York", "billing": "trial", "wabaConnectUrl": "https://gambot.co.il/complete-waba/acme-inc-123" } }`,
         notes: { he: 'Gambot אינה מספקת מספרי בדיקה/חינם. אפשרויות מספר: useCoexisting → מספר משלכם (simInfo.simNumberEntered) → מספר מגמבוט בתשלום מראש דרך create-paid. companyInfo.timezone (IANA) מומלץ — אם חסר נגזר מ-country.', en: 'Gambot provides NO free / test numbers. Number options: useCoexisting → your own number (simInfo.simNumberEntered) → a Gambot number, prepaid, via create-paid. companyInfo.timezone (IANA) is recommended — derived from country if missing.' },
       },
@@ -3410,11 +3785,11 @@ export const API_SECTIONS = [
         params: [
           { name: 'card', in: 'body', type: 'object', required: true, desc: { he: 'חובה. { cardNumber, expirationDate ("MM/YY"), cvv?, holderId? }. הכרטיס נשלח רק לספק הסליקה תואם-PCI ואינו נשמר.', en: 'REQUIRED. { cardNumber, expirationDate ("MM/YY"), cvv?, holderId? }. The card is sent only to the PCI clearing provider and never stored.' } },
           { name: 'companyInfo', in: 'body', type: 'object', required: true, desc: { he: '{ organizationName (חובה), timezone (IANA, מומלץ; נגזר מ-country אם הושמט), country (ISO-3166), … }.', en: '{ organizationName (required), timezone (IANA, recommended; derived from country if omitted), country (ISO-3166), … }.' } },
-          { name: 'plan', in: 'body', type: 'string', required: false, desc: { he: 'Basic/Premium/Enterprise.', en: 'Basic/Premium/Enterprise.' } },
+          { name: 'plan', in: 'body', type: 'string', required: false, desc: { he: 'Growth/Pro/Business (ברירת מחדל Growth). השמות הישנים Basic/Premium/Enterprise עדיין מתקבלים.', en: 'Growth/Pro/Business (default Growth). The older names Basic/Premium/Enterprise are still accepted.' } },
           { name: 'simInfo', in: 'body', type: 'object', required: false, desc: { he: 'כמו ב-create-trial.', en: 'Same as create-trial.' } },
         ],
         request: `{
-  "plan": "Premium",
+  "plan": "Pro",
   "currency": "USD",
   "useCoexisting": true,
   "companyInfo": { "organizationName": "acme-inc-123", "companyName": "Acme Inc", "idNumber": "123456789", "timezone": "America/New_York", "country": "US" },
@@ -3422,7 +3797,7 @@ export const API_SECTIONS = [
   "simInfo": { "hasSim": true, "simNumberEntered": "12015550100" },
   "card": { "cardNumber": "4580000000000000", "expirationDate": "05/28", "cvv": "123" }
 }`,
-        curl: curl('POST', '/onboarding/create-paid', { plan: 'Premium', currency: 'USD', useCoexisting: true, companyInfo: { organizationName: 'acme-inc-123', companyName: 'Acme Inc', idNumber: '123456789', timezone: 'America/New_York', country: 'US' }, contactInfo: { contactFullName: 'John Doe', contactEmail: 'john@acme.com', contactPhoneNumber: '12015550100' }, simInfo: { hasSim: true, simNumberEntered: '12015550100' }, card: { cardNumber: '4580000000000000', expirationDate: '05/28', cvv: '123' } }),
+        curl: curl('POST', '/onboarding/create-paid', { plan: 'Pro', currency: 'USD', useCoexisting: true, companyInfo: { organizationName: 'acme-inc-123', companyName: 'Acme Inc', idNumber: '123456789', timezone: 'America/New_York', country: 'US' }, contactInfo: { contactFullName: 'John Doe', contactEmail: 'john@acme.com', contactPhoneNumber: '12015550100' }, simInfo: { hasSim: true, simNumberEntered: '12015550100' }, card: { cardNumber: '4580000000000000', expirationDate: '05/28', cvv: '123' } }),
         response: `{ "success": true, "message": "Paid account created successfully.", "data": { "organizationName": "acme-inc-123", "accountType": "coexisting", "billing": "paid", "wabaConnectUrl": "https://gambot.co.il/complete-waba/acme-inc-123" } }`,
         notes: { he: 'אם החשבון נוצר אך שמירת הכרטיס נכשלה — נסו שוב עם /onboarding/add-payment-method.', en: 'If the account is created but the card fails to save, retry with /onboarding/add-payment-method.' },
       },
@@ -3434,8 +3809,8 @@ export const API_SECTIONS = [
           { name: 'card', in: 'body', type: 'object', required: true, desc: { he: 'חובה. { cardNumber, expirationDate ("MM/YY"), cvv?, holderId? }.', en: 'REQUIRED. { cardNumber, expirationDate ("MM/YY"), cvv?, holderId? }.' } },
           { name: 'plan', in: 'body', type: 'string', required: false, desc: { he: 'תוכנית (לקוד המוצר).', en: 'Plan (for the product code).' } },
         ],
-        request: `{ "organizationName": "acme-inc-123", "plan": "Premium", "card": { "cardNumber": "4580000000000000", "expirationDate": "05/28", "cvv": "123" } }`,
-        curl: curl('POST', '/onboarding/add-payment-method', { organizationName: 'acme-inc-123', plan: 'Premium', card: { cardNumber: '4580000000000000', expirationDate: '05/28', cvv: '123' } }),
+        request: `{ "organizationName": "acme-inc-123", "plan": "Pro", "card": { "cardNumber": "4580000000000000", "expirationDate": "05/28", "cvv": "123" } }`,
+        curl: curl('POST', '/onboarding/add-payment-method', { organizationName: 'acme-inc-123', plan: 'Pro', card: { cardNumber: '4580000000000000', expirationDate: '05/28', cvv: '123' } }),
         response: `{ "success": true, "message": "Payment method saved. The card token is on file for this organization.", "data": { "organizationName": "acme-inc-123" } }`,
         notes: { he: 'הכרטיס נשלח רק לספק הסליקה תואם-PCI; Gambot שומר טוקן בלבד (4 ספרות אחרונות + תוקף). לחלופין מתארחת השתמשו ב-/onboarding/payment-link.', en: 'The card is sent only to the PCI-compliant clearing provider; Gambot stores a token only (last 4 + expiry). For a hosted alternative use /onboarding/payment-link.' },
       },
@@ -3450,9 +3825,9 @@ export const API_SECTIONS = [
           { name: 'currency', in: 'body', type: 'string', required: false, desc: { he: 'מטבע.', en: 'Currency.' } },
           { name: 'contactEmail', in: 'body', type: 'string', required: false, desc: { he: 'אימייל ליצירת קשר.', en: 'Contact email.' } },
         ],
-        request: `{ "organizationName": "YOUR_ORGANIZATION_NAME", "plan": "Basic", "price": "179", "paymentCycle": "monthly", "currency": "ILS", "contactEmail": "dana@example.com" }`,
-        curl: curl('POST', '/onboarding/payment-link', { organizationName: 'YOUR_ORGANIZATION_NAME', plan: 'Basic', price: '179', paymentCycle: 'monthly', currency: 'ILS' }),
-        response: `{ "success": true, "message": "Secure hosted payment link.", "data": { "url": "https://gambot.co.il/addpayment?organizationName=acme-inc-123456789&plan=Basic&price=179&paymentCycle=monthly&currency=ILS" } }`,
+        request: `{ "organizationName": "YOUR_ORGANIZATION_NAME", "plan": "Growth", "price": "179", "paymentCycle": "monthly", "currency": "ILS", "contactEmail": "dana@example.com" }`,
+        curl: curl('POST', '/onboarding/payment-link', { organizationName: 'YOUR_ORGANIZATION_NAME', plan: 'Growth', price: '179', paymentCycle: 'monthly', currency: 'ILS' }),
+        response: `{ "success": true, "message": "Secure hosted payment link.", "data": { "url": "https://gambot.co.il/addpayment?organizationName=acme-inc-123456789&plan=Growth&price=179&paymentCycle=monthly&currency=ILS" } }`,
         notes: { he: 'שתפו את הקישור עם הלקוח כדי להזין כרטיס בדף המאובטח; טוקן הכרטיס נשמר אוטומטית בהצלחה.', en: 'Share the link with the customer to enter a card on the secure page; the card token is saved automatically on success.' },
       },
       {
@@ -3479,8 +3854,8 @@ export const API_SECTIONS = [
         params: [],
         request: null,
         curl: `curl "${API_BASE}/trial-limits"`,
-        response: `{ "success": true, "data": { "trialDays": 30, "cardRequired": false, "limits": [ { "key": "aiReplies", "limit": 100, "scope": "whole trial (lifetime, not monthly)", "unit": { "en": "AI bot replies to your customers" }, "atLimit": { "en": "..." } } ], "apiCredits": { "limit": 300, "perMessageSent": 1, "perIncomingMessageForwardedToWebhook": 0.25, "perCampaignRecipient": 1, "errorCode": "TRIAL_API_CREDITS_EXHAUSTED" }, "liftedBy": { "en": "..." }, "summary": { "en": "...", "he": "..." }, "agentGuidance": "..." } }`,
-        notes: { he: 'הקרדיטים נספרים לפי הודעות בלבד: הודעה שנשלחה דרך ה-API/MCP = 1, הודעה נכנסת שמועברת לוובהוק = 0.25, נמען בקמפיין API = 1; קריאת נתונים ושינוי הגדרות לא נספרים. המספרים נקראים תמיד מהנקודה הזו, לא מזיכרון.', en: 'Credits are counted by messages only: a message sent through the API/MCP = 1, an incoming message forwarded to a webhook = 0.25, an API campaign recipient = 1; reading data and changing settings are free. Always read the numbers from this endpoint, never from memory.' },
+        response: `{ "success": true, "data": { "trialDays": 30, "cardRequired": false, "limits": [ { "key": "aiReplies", "limit": 100, "scope": "whole trial (lifetime, not monthly)", "unit": { "en": "AI bot replies to your customers" }, "atLimit": { "en": "..." } } ], "apiCredits": { "limit": 300, "perMessageSent": 1, "perIncomingMessageForwardedToWebhook": 0.25, "perAppMessageForwardedToWebhook": 0.25, "perCampaignRecipient": 1, "errorCode": "TRIAL_API_CREDITS_EXHAUSTED" }, "liftedBy": { "en": "..." }, "summary": { "en": "...", "he": "..." }, "agentGuidance": "..." } }`,
+        notes: { he: 'הקרדיטים נספרים לפי הודעות בלבד: הודעה שנשלחה דרך ה-API/MCP = 1, הודעה שמועברת לוובהוק = 0.25 (הודעה נכנסת, או הודעה שהעסק שלח מאפליקציית WhatsApp Business), נמען בקמפיין API = 1; קריאת נתונים ושינוי הגדרות לא נספרים. המספרים נקראים תמיד מהנקודה הזו, לא מזיכרון.', en: 'Credits are counted by messages only: a message sent through the API/MCP = 1, a message forwarded to a webhook = 0.25 (an incoming message, or one the business sent from the WhatsApp Business app), an API campaign recipient = 1; reading data and changing settings are free. Always read the numbers from this endpoint, never from memory.' },
       },
       {
         method: 'GET', path: '/onboarding/payment-methods', scope: 'public (no key)',
@@ -3598,6 +3973,7 @@ export const API_SECTIONS = [
           { name: 'authHeader', in: 'body', type: 'string', required: false, desc: { he: 'כותרת Authorization לשליחה בבדיקת ה-URL החלופי.', en: 'Authorization header to send with the override URL test.' } },
           { name: 'event', in: 'body', type: 'string', required: false, desc: { he: 'שם אירוע עסקי (למשל signature.signed) — שולח דוגמה במבנה האמיתי של אותו אירוע.', en: 'A business event name (e.g. signature.signed) — sends a sample in that event\'s real shape.' } },
           { name: 'channel', in: 'body', type: 'string', required: false, desc: { he: 'instagram או messenger — שולח דוגמה של הודעה ישירה נכנסת מהערוץ הזה (עם channel ו-message) במקום דוגמת WhatsApp.', en: 'instagram or messenger — sends a sample incoming direct message of that channel (with channel and message) instead of the WhatsApp sample.' } },
+          { name: 'interaction', in: 'body', type: 'string', required: false, desc: { he: 'button_reply / list_reply / template_button — שולח דוגמה של לחיצת לקוח (על לחצן תשובה / שורה ברשימה / כפתור תשובה מהירה של תבנית) במבנה האמיתי, כולל בלוק interaction, במקום הודעת הטקסט הרגילה.', en: 'button_reply / list_reply / template_button — sends a sample of a customer\'s tap (on a reply button / a list row / a template quick-reply button) in its real shape, including the interaction block, instead of the default text message.' } },
         ],
         request: `{ "url": "https://your-server.com/webhook" }`,
         curl: curl('POST', '/webhooks/test', `{ "url": "https://your-server.com/webhook" }`),
@@ -3915,7 +4291,7 @@ export const API_SECTIONS = [
 
 // Flat scope list for the "permissions" reference.
 export const API_SCOPES = [
-  { scope: 'messages:send', he: 'שליחת הודעות ותבניות', en: 'Send messages and templates' },
+  { scope: 'messages:send', he: 'שליחת הודעות ותבניות (טקסט, לחצנים / רשימה, קבצים, מיקום, אנשי קשר, Flow) ופעולות על הודעה (תגובה, נקרא, הקלדה)', en: 'Send messages and templates (text, buttons / a list, files, location, contact cards, Flows) and message actions (reaction, read, typing)' },
   { scope: 'conversations:read', he: 'קריאת שיחות והודעות', en: 'Read conversations and messages' },
   { scope: 'library:read', he: 'קריאת ספריית המדיה (קבצים שאוחסנו בכוונה) וקבלת קישורים קבועים/זמניים — לא מדיה של שיחות', en: 'Read the media library (files stored on purpose) and get permanent/expiring links — not chat media' },
   { scope: 'library:write', he: 'העלאה, עדכון ומחיקה בספריית המדיה', en: 'Upload, update and delete media library files' },
@@ -3989,17 +4365,18 @@ export const API_INBOUND = {
   },
   eventsTitle: { he: 'סוגי האירועים (type)', en: 'Event types (type)' },
   eventsNote: {
-    he: 'חיבור <strong>Coexistence</strong> (מספר שפועל גם באפליקציית WhatsApp Business) מוסיף שלושה אירועים: הודעות שהעסק שלח מהאפליקציה (<code>smb_message_echoes</code>), שינויים באנשי קשר (<code>smb_app_state_sync</code>) וייבוא היסטוריית שיחות (<code>history</code>). הם, וכל אירוע אחר של Meta, מועברים לפי המתג <code>other</code> (<strong>"אירועים נוספים ממטא"</strong> בהגדרות), שפעיל כברירת מחדל — אם כיביתם אותו לא תקבלו אותם. אירוע ש-Meta שולחת ואינו ברשימה מועבר כמות שהוא, וה-<code>type</code> שלו הוא שם ה-<code>field</code>.',
-    en: '<strong>Coexistence</strong> connections (a number that also runs in the WhatsApp Business app) add three events: messages the business sent from the app (<code>smb_message_echoes</code>), contact changes (<code>smb_app_state_sync</code>) and chat-history import (<code>history</code>). They, and every other Meta event, follow the <code>other</code> switch (<strong>"Other Meta events"</strong> in Settings), which is ON by default — turn it off and you will not receive them. An event Meta sends that is not listed is forwarded as-is, and its <code>type</code> is the <code>field</code> name.',
+    he: 'חיבור <strong>Coexistence</strong> (מספר שפועל גם באפליקציית WhatsApp Business) מוסיף שלושה אירועים: הודעות שהעסק שלח מהאפליקציה (<code>smb_message_echoes</code>), שינויים באנשי קשר (<code>smb_app_state_sync</code>) וייבוא היסטוריית שיחות (<code>history</code>). הם, וכל אירוע אחר של Meta, מועברים לפי המתג <code>other</code> (<strong>"אירועים נוספים ממטא"</strong> בהגדרות), שפעיל כברירת מחדל — אם כיביתם אותו לא תקבלו אותם. אירוע ש-Meta שולחת ואינו ברשימה מועבר כמות שהוא, וה-<code>type</code> שלו הוא שם ה-<code>field</code>. <strong>עלות בקרדיטי API/MCP:</strong> כל הודעה שמועברת אליכם נספרת כרבע קרדיט (4 הודעות = קרדיט אחד) — הודעה נכנסת (<code>incoming_message</code>) והודעה שהעסק שלח מאפליקציית WhatsApp Business (<code>smb_message_echoes</code>), רק כשהכתובת שלכם ענתה 2xx ופעם אחת לכל הודעה; הודעה כזו נספרת רק אם בחרתם לקבל את האירוע שלה. סטטוסים, תבניות, שינויי אנשי קשר, היסטוריה, עריכה ומחיקה אינם נספרים. הקרדיטים נמדדים במחזור החיוב של הארגון (מיום החיוב ליום החיוב הבא).',
+    en: '<strong>Coexistence</strong> connections (a number that also runs in the WhatsApp Business app) add three events: messages the business sent from the app (<code>smb_message_echoes</code>), contact changes (<code>smb_app_state_sync</code>) and chat-history import (<code>history</code>). They, and every other Meta event, follow the <code>other</code> switch (<strong>"Other Meta events"</strong> in Settings), which is ON by default — turn it off and you will not receive them. An event Meta sends that is not listed is forwarded as-is, and its <code>type</code> is the <code>field</code> name. <strong>Cost in API/MCP credits:</strong> every message forwarded to you counts a quarter credit (4 messages = 1 credit) — an incoming message (<code>incoming_message</code>) and a message the business sent from the WhatsApp Business app (<code>smb_message_echoes</code>), only when your URL answered 2xx and once per message; such a message is counted only if you chose to receive its event. Statuses, templates, contact changes, history, edits and deletions are free. Credits are measured in the organization\'s billing cycle (charge day to charge day).',
   },
   events: [
-    { type: 'incoming_message', toggle: 'incomingMessage', he: 'הודעה נכנסת מלקוח — <code>value.messages[]</code>. הודעות עם מדיה מקבלות גם <code>media[]</code> בשורש המעטפת.', en: 'Message received from a customer — <code>value.messages[]</code>. Media messages also get a <code>media[]</code> list at the envelope root.' },
+    { type: 'incoming_message', toggle: 'incomingMessage', he: 'הודעה נכנסת מלקוח — <code>value.messages[]</code>. הודעות עם מדיה מקבלות גם <code>media[]</code> בשורש המעטפת. נספרת כרבע קרדיט API/MCP.', en: 'Message received from a customer — <code>value.messages[]</code>. Media messages also get a <code>media[]</code> list at the envelope root. Counts a quarter API/MCP credit.' },
+    { type: 'incoming_message (tap: interaction)', toggle: 'incomingMessage', he: '<strong>לחיצה של לקוח על לחצן תשובה, שורה ברשימה או כפתור תשובה מהירה של תבנית</strong> (אותו מתג כמו הודעה נכנסת, אותה עלות של רבע קרדיט). בשורש המעטפת מתווסף בלוק שטוח <code>interaction</code> — אין צורך לנתח את שלושת המבנים השונים של Meta: <code>kind</code> (<code>button_reply</code> / <code>list_reply</code> / <code>template_button</code>), <code>id</code> (ה-id שנתתם לאפשרות ב-<code>POST /messages/send-interactive</code>, או מיקומה 1, 2, 3 כשלא נתתם; בכפתור של תבנית — ה-payload שלו, ובלי payload — הטקסט שלו), <code>title</code> ו-<code>answer</code> (מה שהלקוח בחר), <code>description</code> (בשורה ברשימה), <code>contextMessageId</code> (ההודעה שעליה לחץ = ה-<code>messageId</code> שחזר כששלחתם אותה — כך יודעים על איזו שאלה ענו), <code>messageId</code>, <code>from</code> (הטלפון של הלקוח) ו-<code>phoneNumberId</code>. אם נלחצו כמה (נדיר) — כולם ב-<code>interactions[]</code>. <code>meta_obj</code> נשאר בדיוק כפי ש-Meta שלחה (מזהי האפשרויות שלנו מופיעים שם עם הקידומת <code>gbi:</code>). <strong>תשובה ללקוח שולחים בקריאה נפרדת</strong> — <code>POST /messages/send-text</code> או <code>send-interactive</code> אל <code>interaction.from</code>; תגובת ה-HTTP של ה-Webhook עצמו אינה נשלחת ללקוח. טקסט שהלקוח הקליד במקום ללחוץ מגיע כהודעה רגילה, בלי <code>interaction</code>. לבדיקה: <code>POST /webhooks/test</code> עם <code>{ "interaction": "button_reply" }</code> (או <code>list_reply</code> / <code>template_button</code>).', en: '<strong>A customer tapped a reply button, a list row or a quick-reply button of a template</strong> (same switch as an incoming message, same quarter-credit cost). The envelope root gets a flat <code>interaction</code> block — no need to parse the three different Meta shapes: <code>kind</code> (<code>button_reply</code> / <code>list_reply</code> / <code>template_button</code>), <code>id</code> (the id you gave the option in <code>POST /messages/send-interactive</code>, or its position 1, 2, 3 when you gave none; for a template button — its payload, or its text when it has no payload), <code>title</code> and <code>answer</code> (what the customer chose), <code>description</code> (on a list row), <code>contextMessageId</code> (the message that was tapped = the <code>messageId</code> returned when you sent it — that is how you know which question was answered), <code>messageId</code>, <code>from</code> (the customer\'s phone) and <code>phoneNumberId</code>. If several were tapped (rare) — all of them are in <code>interactions[]</code>. <code>meta_obj</code> stays exactly as Meta sent it (our option ids appear there with the <code>gbi:</code> prefix). <strong>Reply to the customer with a separate call</strong> — <code>POST /messages/send-text</code> or <code>send-interactive</code> to <code>interaction.from</code>; the HTTP response of your webhook itself is NOT sent to the customer. Text the customer typed instead of tapping arrives as a regular message, without <code>interaction</code>. To test: <code>POST /webhooks/test</code> with <code>{ "interaction": "button_reply" }</code> (or <code>list_reply</code> / <code>template_button</code>).' },
     { type: 'incoming_message (channel: instagram | messenger)', toggle: 'incomingMessage', he: '<strong>הודעה ישירה נכנסת מ-Instagram או Messenger</strong> (אותו מתג כמו הודעה נכנסת). בשורש המעטפת יש <code>channel</code> (<code>instagram</code> / <code>messenger</code>) ו-<code>message</code> מנורמל: <code>chatKey</code> (המזהה לשליחת תשובה ב-<code>POST /social/messages/send-text</code>), <code>text</code>, <code>messageId</code>, <code>messageType</code> (<code>regular</code> / <code>buttonClick</code>), <code>attachments[]</code>. נתוני Meta המקוריים ב-<code>meta_obj.entry[].messaging[]</code> — אין שם <code>changes</code>, לכן בדקו קודם את <code>channel</code>. אירועי WhatsApp אינם נושאים <code>channel</code>. סטטוס מסירה / קריאה / הד של הודעות יוצאות לא מועברים — קראו אותם ב-<code>GET /social/conversations/{chatKey}/messages</code>.', en: '<strong>An incoming Instagram or Messenger direct message</strong> (same switch as an incoming message). The envelope root carries <code>channel</code> (<code>instagram</code> / <code>messenger</code>) and a normalized <code>message</code>: <code>chatKey</code> (the id you answer with via <code>POST /social/messages/send-text</code>), <code>text</code>, <code>messageId</code>, <code>messageType</code> (<code>regular</code> / <code>buttonClick</code>), <code>attachments[]</code>. Meta\'s original data is under <code>meta_obj.entry[].messaging[]</code> — there is no <code>changes</code> there, so check <code>channel</code> first. WhatsApp events carry no <code>channel</code>. Delivery / read receipts and echoes of outgoing messages are not forwarded — read them from <code>GET /social/conversations/{chatKey}/messages</code>.' },
     { type: 'message_status', toggle: 'messageStatus', he: 'סטטוס הודעה שנשלחה: נשלח / נמסר / נקרא / נכשל — <code>value.statuses[]</code>.', en: 'Status of a sent message: sent / delivered / read / failed — <code>value.statuses[]</code>.' },
     { type: 'template_status_update', toggle: 'templateStatus', he: 'שינוי או אישור של תבנית (APPROVED / REJECTED / PAUSED…).', en: 'Template change or approval (APPROVED / REJECTED / PAUSED…).' },
     { type: 'template_category_update', toggle: 'templateStatus', he: 'שינוי קטגוריה של תבנית (למשל UTILITY ← MARKETING).', en: 'Template category change (e.g. UTILITY → MARKETING).' },
     { type: 'template_quality_update', toggle: 'templateStatus', he: 'שינוי באיכות / דירוג של תבנית.', en: 'Template quality rating change.' },
-    { type: 'smb_message_echoes', toggle: 'other', he: '<strong>הודעה שהעסק שלח מאפליקציית WhatsApp Business</strong> (Coexistence) — <code>value.message_echoes[]</code>: <code>from</code> = מספר העסק, <code>to</code> = הלקוח, <code>id</code>, <code>type</code>, ותוכן ההודעה. עריכה מגיעה כ-<code>type: "edit"</code> ומחיקה כ-<code>type: "revoke"</code> עם <code>original_message_id</code>. מדיה מקבלת <code>media[]</code> עם <code>direction: "outbound"</code>.', en: '<strong>A message the business sent from the WhatsApp Business app</strong> (Coexistence) — <code>value.message_echoes[]</code>: <code>from</code> = the business number, <code>to</code> = the customer, <code>id</code>, <code>type</code> and the content. An edit arrives as <code>type: "edit"</code> and a deletion as <code>type: "revoke"</code>, both with <code>original_message_id</code>. Media gets a <code>media[]</code> entry with <code>direction: "outbound"</code>.' },
+    { type: 'smb_message_echoes', toggle: 'other', he: '<strong>הודעה שהעסק שלח מאפליקציית WhatsApp Business</strong> (Coexistence) — <code>value.message_echoes[]</code>: <code>from</code> = מספר העסק, <code>to</code> = הלקוח, <code>id</code>, <code>type</code>, ותוכן ההודעה. עריכה מגיעה כ-<code>type: "edit"</code> ומחיקה כ-<code>type: "revoke"</code> עם <code>original_message_id</code>. מדיה מקבלת <code>media[]</code> עם <code>direction: "outbound"</code>. נספרת כרבע קרדיט API/MCP (עריכה, מחיקה ו-<code>media_placeholder</code> אינן נספרות).', en: '<strong>A message the business sent from the WhatsApp Business app</strong> (Coexistence) — <code>value.message_echoes[]</code>: <code>from</code> = the business number, <code>to</code> = the customer, <code>id</code>, <code>type</code> and the content. An edit arrives as <code>type: "edit"</code> and a deletion as <code>type: "revoke"</code>, both with <code>original_message_id</code>. Media gets a <code>media[]</code> entry with <code>direction: "outbound"</code>. Counts a quarter API/MCP credit (an edit, a deletion and a <code>media_placeholder</code> are free).' },
     { type: 'smb_app_state_sync', toggle: 'other', he: '<strong>שינוי באנשי קשר באפליקציית WhatsApp Business</strong> — איש קשר חדש, שם ששונה או איש קשר שהוסר. <code>value.state_sync[]</code>: <code>type: "contact"</code>, <code>action</code> (למשל add / remove), ו-<code>contact</code> = <code>{ phone_number, full_name, first_name }</code>.', en: '<strong>Contact changes in the WhatsApp Business app</strong> — a new contact, a renamed contact or a removed one. <code>value.state_sync[]</code>: <code>type: "contact"</code>, <code>action</code> (e.g. add / remove) and <code>contact</code> = <code>{ phone_number, full_name, first_name }</code>.' },
     { type: 'history', toggle: 'other', he: 'ייבוא היסטוריית שיחות לאחר חיבור Coexistence — <code>value.history[]</code>. מגיע במנות, בעיקר סמוך לחיבור המספר.', en: 'Chat-history import after a Coexistence connection — <code>value.history[]</code>. Arrives in batches, mostly right after the number is connected.' },
     { type: '<Meta field>', toggle: 'other', he: 'כל אירוע אחר של Meta (למשל <code>account_update</code>) — ה-<code>type</code> הוא שם ה-<code>field</code> של Meta.', en: 'Any other Meta event (e.g. <code>account_update</code>) — the <code>type</code> is Meta\'s <code>field</code> name.' },
@@ -4041,6 +4418,74 @@ export const API_INBOUND = {
         "message": { "mid": "mid.$cAAB...", "text": "שלום, יש מקום ביום שלישי?" }
       }]
     }]
+  }
+}`,
+    },
+    {
+      title: { he: 'דוגמה: לקוח לחץ על לחצן / שורה ברשימה / כפתור של תבנית (incoming_message עם interaction)', en: 'Example: a customer tapped a button / a list row / a template button (incoming_message with interaction)' },
+      code: `{
+  "type": "incoming_message",
+  "types": ["incoming_message"],
+  "event": "incoming_message",
+  "organization": "your-org",
+  "receivedAt": "2026-01-01T12:00:00.000Z",
+  "interaction": {
+    "kind": "button_reply",
+    "id": "confirm",
+    "title": "מאשר",
+    "answer": "מאשר",
+    "messageId": "wamid.HBg...",
+    "from": "972501234567",
+    "contextMessageId": "wamid.HBg...",
+    "phoneNumberId": "..."
+  },
+  "meta_obj": {
+    "object": "whatsapp_business_account",
+    "entry": [{
+      "id": "<WABA_ID>",
+      "changes": [{
+        "field": "messages",
+        "value": {
+          "messaging_product": "whatsapp",
+          "metadata": { "display_phone_number": "9725...", "phone_number_id": "..." },
+          "contacts": [{ "profile": { "name": "..." }, "wa_id": "972501234567" }],
+          "messages": [{
+            "from": "972501234567",
+            "id": "wamid.HBg...",
+            "timestamp": "1757600000",
+            "type": "interactive",
+            "context": { "from": "9725...", "id": "wamid.HBg..." },
+            "interactive": { "type": "button_reply", "button_reply": { "id": "gbi:confirm", "title": "מאשר" } }
+          }]
+        }
+      }]
+    }]
+  }
+}`,
+    },
+    {
+      title: { he: 'דוגמה: בלוק interaction של שורה ברשימה ושל כפתור תבנית (שאר המעטפת זהה)', en: 'Example: the interaction block of a list row and of a template button (the rest of the envelope is the same)' },
+      code: `{
+  "listRow": {
+    "kind": "list_reply",
+    "id": "cut",
+    "title": "תספורת",
+    "answer": "תספורת",
+    "description": "30 דק׳",
+    "messageId": "wamid.HBg...",
+    "from": "972501234567",
+    "contextMessageId": "wamid.HBg...",
+    "phoneNumberId": "..."
+  },
+  "templateButton": {
+    "kind": "template_button",
+    "id": "Yes",
+    "title": "Yes",
+    "answer": "Yes",
+    "messageId": "wamid.HBg...",
+    "from": "972501234567",
+    "contextMessageId": "wamid.HBg...",
+    "phoneNumberId": "..."
   }
 }`,
     },
@@ -4233,8 +4678,8 @@ npx -y gambot-mcp`,
   },
 
   toolsNote: {
-    he: 'לאחר החיבור, הסוכן יכול לקרוא לכלים כמו <code>gambot_send_text</code>, <code>gambot_create_lead</code>, <code>gambot_issue_invoice</code>, <code>gambot_create_user</code> ועוד (133 כלים). לתבניות עם מדיה, כפתורים ו-Footer: <code>gambot_create_template</code> (העבירו <code>headerMediaUrl</code>) ו-<code>gambot_upload_template_media</code>. <strong>בניית בוטים בשיחה</strong>: <code>gambot_create_keyword_autoreply</code>, <code>gambot_create_template_button_autoreply</code>, <code>gambot_create_menu_bot</code>, וכן <code>gambot_create_bot</code>/<code>gambot_list_bots</code>/<code>gambot_get_bot</code>/<code>gambot_set_bot_status</code>/<code>gambot_delete_bot</code> — ראו את סעיף <a href="#bots">בוטים ואוטומציות</a>.',
-    en: 'Once connected, the agent can call tools like <code>gambot_send_text</code>, <code>gambot_create_lead</code>, <code>gambot_issue_invoice</code>, <code>gambot_create_user</code> and more (133 tools). For templates with media, buttons and footer: <code>gambot_create_template</code> (pass <code>headerMediaUrl</code>) and <code>gambot_upload_template_media</code>. <strong>Build bots by chatting</strong>: <code>gambot_create_keyword_autoreply</code>, <code>gambot_create_template_button_autoreply</code>, <code>gambot_create_menu_bot</code>, plus <code>gambot_create_bot</code>/<code>gambot_list_bots</code>/<code>gambot_get_bot</code>/<code>gambot_set_bot_status</code>/<code>gambot_delete_bot</code> — see the <a href="#bots">Bots &amp; Automations</a> section.',
+    he: 'לאחר החיבור, הסוכן יכול לקרוא לכלים כמו <code>gambot_send_text</code>, <code>gambot_create_lead</code>, <code>gambot_issue_invoice</code>, <code>gambot_create_user</code> ועוד (133 כלים). <strong>הודעות עם לחצנים / רשימה / כפתור קישור</strong> (בלי תבנית, בתוך חלון 24 השעות): <code>gambot_send_buttons</code> / <code>gambot_send_list</code> / <code>gambot_send_link_button</code> (כפתור אחד שפותח קישור) — לחיצת הלקוח על לחצן או על שורה ברשימה מגיעה ל-Webhook (<code>gambot_register_webhook</code>) כבלוק <code>interaction</code> עם ה-id שנתתם (לחיצה על כפתור קישור רק פותחת את האתר ואינה שולחת אירוע), ולבדיקה יש <code>gambot_test_webhook</code> עם <code>interaction</code>. <strong>קבצים, מיקום, אנשי קשר וטפסים</strong> (בלי תבנית, בתוך חלון 24 השעות): <code>gambot_send_media</code> (תמונה, סרטון, הודעה קולית, אודיו או מסמך PDF עם כיתוב — הקובץ הוא <code>url</code>, <code>libraryFileId</code> או <code>mediaId</code>; קובץ מקומי מעלים קודם עם <code>gambot_library_upload_file</code>), <code>gambot_send_location</code>, <code>gambot_send_contact</code> ו-<code>gambot_list_flows</code> + <code>gambot_send_flow</code> (טופס WhatsApp Flow). לכל שליחה חופשית יש <code>replyTo</code> לציטוט הודעה מסוימת, ובלי הודעה ובלי עלות: <code>gambot_send_reaction</code> (אימוג׳י), <code>gambot_mark_message_read</code> (וי כחול) ו-<code>gambot_send_typing_indicator</code> ("מקליד…"). לתבניות עם מדיה, כפתורים ו-Footer: <code>gambot_create_template</code> (העבירו <code>headerMediaUrl</code>) ו-<code>gambot_upload_template_media</code>. <strong>בניית בוטים בשיחה</strong>: <code>gambot_create_keyword_autoreply</code>, <code>gambot_create_template_button_autoreply</code>, <code>gambot_create_menu_bot</code>, וכן <code>gambot_create_bot</code>/<code>gambot_list_bots</code>/<code>gambot_get_bot</code>/<code>gambot_set_bot_status</code>/<code>gambot_delete_bot</code> — ראו את סעיף <a href="#bots">בוטים ואוטומציות</a>.',
+    en: 'Once connected, the agent can call tools like <code>gambot_send_text</code>, <code>gambot_create_lead</code>, <code>gambot_issue_invoice</code>, <code>gambot_create_user</code> and more (133 tools). <strong>Messages with buttons / a list / a link button</strong> (no template, inside the 24-hour window): <code>gambot_send_buttons</code> / <code>gambot_send_list</code> / <code>gambot_send_link_button</code> (one button that opens a link) — the customer\'s tap on a button or a list row reaches your webhook (<code>gambot_register_webhook</code>) as an <code>interaction</code> block carrying the id you gave (a tap on a link button only opens the site and sends no event), and <code>gambot_test_webhook</code> with <code>interaction</code> tests it. <strong>Files, location, contact cards and forms</strong> (no template, inside the 24-hour window): <code>gambot_send_media</code> (a picture, video, voice message, audio or a PDF document with a caption — the file is a <code>url</code>, a <code>libraryFileId</code> or a <code>mediaId</code>; upload a local file first with <code>gambot_library_upload_file</code>), <code>gambot_send_location</code>, <code>gambot_send_contact</code> and <code>gambot_list_flows</code> + <code>gambot_send_flow</code> (a WhatsApp Flow form). Every free-form send takes <code>replyTo</code> to quote one specific message, and with no message and no credit: <code>gambot_send_reaction</code> (an emoji), <code>gambot_mark_message_read</code> (blue ticks) and <code>gambot_send_typing_indicator</code> ("typing…"). For templates with media, buttons and footer: <code>gambot_create_template</code> (pass <code>headerMediaUrl</code>) and <code>gambot_upload_template_media</code>. <strong>Build bots by chatting</strong>: <code>gambot_create_keyword_autoreply</code>, <code>gambot_create_template_button_autoreply</code>, <code>gambot_create_menu_bot</code>, plus <code>gambot_create_bot</code>/<code>gambot_list_bots</code>/<code>gambot_get_bot</code>/<code>gambot_set_bot_status</code>/<code>gambot_delete_bot</code> — see the <a href="#bots">Bots &amp; Automations</a> section.',
   },
 };
 

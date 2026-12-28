@@ -332,3 +332,80 @@
   .pl-ai-card { padding: 20px 16px; }
   .pl-ai-inputs { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ── Telephony for agents & AI: group heading + the voice AI agent section ──────────────────────────── */
+/* Section titles nested inside the group are h3 (CollapsibleSection level={3}). */
+.pl-section-head h3 { font-size: clamp(19px, 2.2vw, 25px); font-weight: 800; letter-spacing: -0.3px; color: var(--pl-ink); }
+.pl-group { margin-top: 64px; }
+.pl-group[id] { scroll-margin-top: 90px; }
+.pl-group > .pl-section-head { margin-bottom: 0; }
+.pl-group .pl-section { margin-top: 28px; }
+.pl-page .pl-tel-xlink { margin-top: 18px; text-align: center; font-size: 14px; color: var(--pl-muted); }
+.pl-tel-xlink a { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--pl-brand); text-decoration: none; }
+.pl-tel-xlink a:hover { text-decoration: underline; }
+
+.pl-page .pl-vai-caps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 0 0 26px; }
+.pl-vai-cap { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--pl-line); font-size: 13.5px; font-weight: 700; line-height: 1.35; color: #33443e; }
+.pl-vai-cap svg { flex: 0 0 auto; font-size: 15px; color: var(--pl-brand); }
+.pl-page .pl-vai-h3 { margin: 30px 0 14px; text-align: center; font-size: 18px; font-weight: 800; color: var(--pl-ink); }
+.pl-page .pl-vai-caps + .pl-vai-h3 { margin-top: 0; }
+.pl-page .pl-vai-h4 { margin: 20px 0 8px; font-size: 14px; font-weight: 800; color: var(--pl-ink); }
+.pl-tel-grid.pl-vai-rates { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pl-page .pl-vai-rates-note { margin: 12px 0 20px; text-align: center; }
+
+.pl-vai-steps { display: flex; flex-direction: column; gap: 14px; counter-reset: vai-step; }
+.pl-vai-steps li { position: relative; padding-inline-start: 40px; font-size: 14px; line-height: 1.6; color: #33443e; counter-increment: vai-step; }
+.pl-vai-steps li::before { content: counter(vai-step); position: absolute; inset-inline-start: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--pl-brand); color: #fff; font-size: 13px; font-weight: 800; }
+.pl-vai-table.pl-ai-table-examples tbody tr { cursor: default; }
+.pl-vai-table.pl-ai-table-examples tbody tr:hover { background: transparent; }
+.pl-vai-table td, .pl-vai-table th { padding-inline: 6px; }
+
+.pl-vai-field { margin-bottom: 14px; }
+.pl-vai-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: var(--pl-muted); }
+.pl-vai-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pl-vai-plan { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px; border: 1px solid var(--pl-line); border-radius: 12px; background: #fff; color: var(--pl-ink); font: inherit; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.pl-vai-plan strong { font-size: 15px; }
+.pl-vai-plan small { font-size: 12px; line-height: 1.4; color: var(--pl-muted); }
+.pl-vai-plan:hover { border-color: var(--pl-brand); }
+.pl-vai-plan.is-active { border-color: var(--pl-brand); background: #e8f1ed; box-shadow: 0 0 0 1px var(--pl-brand) inset; }
+.pl-vai-plan.is-active small { color: var(--pl-ink); }
+.pl-ai-inputs.pl-vai-regular { gap: 6px 12px; margin-bottom: 18px; }
+.pl-vai-hint { font-size: 12.5px; line-height: 1.5; color: var(--pl-muted); }
+.pl-vai-addon { padding-top: 8px; border-top: 1px dashed var(--pl-line); font-weight: 700; }
+.pl-vai-addon span { color: var(--pl-ink); }
+.pl-vai-compare { margin-top: 16px; }
+.pl-page .pl-vai-compare .pl-vai-h4 { margin-top: 0; }
+.pl-vai-rank { display: flex; flex-direction: column; gap: 6px; }
+.pl-vai-rank button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border: 1px solid var(--pl-line); border-radius: 10px; background: #fff; color: var(--pl-ink); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
+.pl-vai-rank button:hover { border-color: var(--pl-brand); }
+.pl-vai-rank button.is-active { border-color: var(--pl-brand); box-shadow: 0 0 0 1px var(--pl-brand) inset; }
+.pl-vai-rank button.is-best { background: #f0fdf9; }
+.pl-vai-rank button strong { font-size: 15px; color: var(--pl-brand); }
+.pl-vai-badge { margin-inline-start: 8px; padding: 2px 8px; border-radius: 999px; background: var(--pl-green); color: #fff; font-size: 11px; font-style: normal; font-weight: 800; white-space: nowrap; }
+.pl-vai-bp { margin-top: 10px; }
+.pl-vai-bp-title { display: block; font-size: 12.5px; line-height: 1.5; color: var(--pl-muted); }
+.pl-page .pl-vai-bp-list { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.pl-vai-bp-list li { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border: 1px solid var(--pl-line); border-radius: 999px; background: #fff; font-size: 13px; color: var(--pl-ink); }
+.pl-vai-bp-name { font-weight: 800; color: var(--pl-brand); }
+.pl-vai-cta2 { margin-top: 10px; text-decoration: none; }
+
+.pl-vai-vs { display: flex; flex-direction: column; gap: 12px; }
+.pl-vai-vs li { display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid #edf2f0; }
+.pl-vai-vs li:last-child { padding-bottom: 0; border-bottom: 0; }
+.pl-vai-vs li span { font-size: 12.5px; font-weight: 700; color: var(--pl-muted); }
+.pl-vai-vs li strong { font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--pl-ink); }
+.pl-vai-ai-card { border: 1.5px solid var(--pl-green); background: linear-gradient(180deg, #f3fbf7 0%, #fff 160px); }
+.pl-vai-know-card { margin-top: 20px; }
+.pl-vai-know { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.pl-vai-know li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.6; color: #33443e; }
+.pl-vai-know li svg { flex: 0 0 auto; margin-top: 5px; font-size: 12px; color: var(--pl-green); }
+
+@media (max-width: 960px) {
+  .pl-tel-grid.pl-vai-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .pl-vai-know { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .pl-vai-rates .pl-tel-card { padding: 18px 10px; }
+  .pl-vai-rates .pl-tel-amount { font-size: 30px; }
+  .pl-vai-plan small { font-size: 11.5px; }
+}

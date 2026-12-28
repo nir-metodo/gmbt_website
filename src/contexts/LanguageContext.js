@@ -37,11 +37,12 @@ export function LanguageProvider({ children, defaultLanguage = 'he' }) {
   const getCurrency = () => (currentLanguage === 'he' ? 'ILS' : 'USD');
   const getCurrencySymbol = () => (currentLanguage === 'he' ? '₪' : '$');
   const getExchangeRate = () => 3.5;
+  // Monthly base prices, keyed by the plan's name: Growth / Pro / Business.
   const getPlanPrices = () => {
     if (currentLanguage === 'he') {
-      return { Basic: 179, Premium: 359, Enterprise: 645, sim: 35 };
+      return { Growth: 179, Pro: 359, Business: 645, sim: 35 };
     }
-    return { Basic: 51, Premium: 103, Enterprise: 184, sim: 10 };
+    return { Growth: 51, Pro: 103, Business: 184, sim: 10 };
   };
 
   const value = {
@@ -82,7 +83,7 @@ export function useLanguage() {
       getCurrency: () => 'ILS',
       getCurrencySymbol: () => '₪',
       getExchangeRate: () => 3.5,
-      getPlanPrices: () => ({ Basic: 179, Premium: 359, Enterprise: 645, sim: 35 }),
+      getPlanPrices: () => ({ Growth: 179, Pro: 359, Business: 645, sim: 35 }),
     };
   }
   return ctx;

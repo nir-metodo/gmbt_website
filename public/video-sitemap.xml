@@ -229,5 +229,27 @@
       <video:uploader info="https://www.youtube.com/@gambot">Gambot</video:uploader>
     </video:video>
   </url>
+  
+  <!-- Muse marketing page: connect Meta Muse to WhatsApp Business with Gambot (Reel) -->
+  <url>
+    <loc>https://gambot.co.il/muse-whatsapp/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://gambot.co.il/muse/muse-reel-poster.jpg</video:thumbnail_loc>
+      <video:title>איך לחבר את Muse לוואטסאפ העסקי (WhatsApp Business) באמצעות גמבוט</video:title>
+      <video:description>סרטון אנכי קצר (24 שניות) עם דמות פרוותית וחמודה של Muse. הוא מציג את הרעיון בקצרה: מחברים את Muse לגמבוט בשני צעדים — מדביקים כתובת אחת ומעתיקים טוקן מההגדרות של גמבוט — ומשם פשוט מבקשים. בדוגמה כותבים ל-Muse לשלוח הודעה ללקוח, Muse שואל אם לשלוח ומבקש אישור, ההודעה יוצאת בוואטסאפ ומופיע סטטוס שהיא נמסרה. הכיתובים מסכמים: הכול מתוך השיחה עם Muse — הודעות, תבניות, שיחות, לידים ובוטים.</video:description>
+      <video:content_loc>https://www.youtube.com/watch?v=2jyU_qgV-dE</video:content_loc>
+      <video:player_loc allow_embed="yes" autoplay="ap=1">https://www.youtube.com/embed/2jyU_qgV-dE</video:player_loc>
+      <video:duration>24</video:duration>
+      <video:publication_date>2026-12-27T13:44:07Z</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:tag>Muse</video:tag>
+      <video:tag>Meta Muse</video:tag>
+      <video:tag>WhatsApp Business</video:tag>
+      <video:tag>MCP</video:tag>
+      <video:tag>גמבוט</video:tag>
+      <video:category>Technology</video:category>
+      <video:uploader info="https://www.youtube.com/@gambot">Gambot</video:uploader>
+    </video:video>
+  </url>
 
 </urlset>

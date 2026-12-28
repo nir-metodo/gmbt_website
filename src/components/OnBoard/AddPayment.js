@@ -10,6 +10,9 @@ import LoadingOverlay from './LoadingOverlay'; // Adjust the path if needed
 import { newPlanOfferRef, rememberPlanOfferSession } from './planOffer';
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from '@/contexts/LanguageContext'; // Import language context
+import { getCanonicalPlanName } from '@/lib/planNames'; // The plan's one name: Growth / Pro / Business
+
+const REMINDER_URL_API = "https://gambot.azurewebsites.net/api/Webhooks/GetPaymentReminderUrl";
 
 const AddPaymentInner = () => {
   // ✅ Fix malformed URLs where WhatsApp strips '?' from template button variables
@@ -38,7 +41,8 @@ const AddPaymentInner = () => {
 
   // Extract values from query parameters
   const organizationName = queryParams.get("organizationName") || queryParams.get("organization");
-  const plan = queryParams.get("plan");
+  // Growth / Pro / Business. A link sent before the rename (payment reminders already in customers' inboxes) still carries Basic / Premium / Enterprise: same plan, same price, shown and charged under the new name.
+  const plan = getCanonicalPlanName(queryParams.get("plan")) || null;
   const price = queryParams.get("price");
   const paymentCycle = queryParams.get("paymentCycle");
   const simNumber = queryParams.get("simNumber");
@@ -63,7 +67,7 @@ const AddPaymentInner = () => {
     if (!organizationName || plan) return;
     let cancelled = false;
     axios
-      .post("https://gambot.azurewebsites.net/api/Webhooks/GetPaymentReminderUrl", { organization: organizationName })
+      .post(REMINDER_URL_API, { organization: organizationName })
       .then((res) => {
         const url = (res?.data?.ReminderUrl || "").replace(/addpayment%3F/gi, "addpayment?");
         if (!cancelled && res?.data?.Success && url) window.location.replace(url);
@@ -75,6 +79,19 @@ const AddPaymentInner = () => {
       });
     return () => { cancelled = true; };
   }, [organizationName, plan]);
+
+  // 🎟️ A customer still inside the trial: the next charge is the date shown OR the moment the trial quota ends, whichever comes first (a saved card is charged when the AI replies / bot runs / API-MCP
+  // credits run out). Asked from the server for every link - also the ones already sent, which carry no such flag. A "Start paid plan" link (conversion=1) bills tomorrow, so it never says it.
+  const [trialQuotaCharge, setTrialQuotaCharge] = useState(false);
+  useEffect(() => {
+    if (!organizationName || !plan || !nextChargeDate || isTrialConversion) return;
+    let cancelled = false;
+    axios
+      .post(REMINDER_URL_API, { organization: organizationName })
+      .then((res) => { if (!cancelled) setTrialQuotaCharge(res?.data?.TrialQuotaCharge === true); })
+      .catch(() => { /* no answer = the plain billing date, as before */ });
+    return () => { cancelled = true; };
+  }, [organizationName, plan, nextChargeDate, isTrialConversion]);
   
   // Get language context and currency helpers
   const { language, setCurrentLanguage } = useLanguage();
@@ -101,14 +118,14 @@ const AddPaymentInner = () => {
       // ILS base prices (monthly vs yearly per month)
       return {
         monthly: {
-          Basic: 179,
-          Premium: 359,
-          Enterprise: 645
+          Growth: 179,
+          Pro: 359,
+          Business: 645
         },
         yearly: {
-          Basic: 179 * 0.8,      // 143.2 (20% yearly discount)
-          Premium: 359 * 0.8,    // 287.2
-          Enterprise: 645 * 0.8  // 516
+          Growth: 179 * 0.8,     // 143.2 (20% yearly discount)
+          Pro: 359 * 0.8,        // 287.2
+          Business: 645 * 0.8    // 516
         },
         sim: 35
       };
@@ -116,14 +133,14 @@ const AddPaymentInner = () => {
       // USD base prices (ILS / 3.5)
       return {
         monthly: {
-          Basic: Math.round(179 / 3.5),      // 51
-          Premium: Math.round(359 / 3.5),    // 103
-          Enterprise: Math.round(645 / 3.5)  // 184
+          Growth: Math.round(179 / 3.5),     // 51
+          Pro: Math.round(359 / 3.5),        // 103
+          Business: Math.round(645 / 3.5)    // 184
         },
         yearly: {
-          Basic: (179 * 0.8) / 3.5,              // 40.9
-          Premium: (359 * 0.8) / 3.5,            // 82.1
-          Enterprise: (645 * 0.8) / 3.5          // 147.4
+          Growth: (179 * 0.8) / 3.5,             // 40.9
+          Pro: (359 * 0.8) / 3.5,                // 82.1
+          Business: (645 * 0.8) / 3.5            // 147.4
         },
         sim: 10
       };
@@ -205,8 +222,8 @@ const AddPaymentInner = () => {
   // Calculate Total Price Correctly (using currency-aware pricing)
   useEffect(() => {
     // ✅ Get correct base price based on payment cycle
-    // If yearly → use yearly base price (e.g., 115₪ for Basic)
-    // If monthly → use monthly base price (e.g., 143₪ for Basic)
+    // If yearly → use yearly base price (e.g., 143₪ for Growth)
+    // If monthly → use monthly base price (e.g., 179₪ for Growth)
     const priceFromUrl = parseFloat(price);
     
     let baseMonthlyPrice;
@@ -241,7 +258,7 @@ const AddPaymentInner = () => {
 
     // Calculate final amount based on payment cycle
     if (paymentCycle === "yearly") {
-      // ✅ baseMonthlyPrice already uses yearly rate (e.g., 115₪ for Basic)
+      // ✅ baseMonthlyPrice already uses yearly rate (e.g., 143₪ for Growth)
       // ✅ discountedMonthlyPrice already has custom discount applied (if any)
       // Just multiply by 12 to get yearly total
       let yearlyPlanPrice = discountedMonthlyPrice * 12;
@@ -619,6 +636,11 @@ const AddPaymentInner = () => {
                         year: 'numeric', month: 'long', day: 'numeric'
                       }))}
             </span>
+            {trialQuotaCharge && !isPast && (
+              <span className="charge-quota">
+                {effectiveLanguage === 'he' ? ' או עם סיום מכסת הניסיון, המוקדם מביניהם' : ' or when your trial quota ends, whichever comes first'}
+              </span>
+            )}
           </p>
         </div>
         );

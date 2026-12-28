@@ -93,7 +93,7 @@ const ACTIONS = [
 
 // Plans (included credits + monthly price, ex-VAT) and the volume-tier add-on pricing live in @/lib/aiCreditTiers,
 // mirroring the pricing page and the backend billing. The recommendation compares the TRUE monthly cost of each
-// plan (base + tiered extra credits) and falls back to a custom Enterprise package when even Business can't cover it.
+// plan (base + tiered extra credits) and falls back to a custom package when even Business can't cover it.
 const PLANS = AI_PLANS;
 const tierTail = AI_CREDIT_TIERS.slice(1).map((x) => x.price).join(' / '); // "25 / 15 / 10"
 
@@ -221,10 +221,10 @@ export default function CreditCalculator({ lang = 'he' }) {
           </div>
           <div style={S.planBox}>
             <div style={S.resultLabel}>{t('החבילה המומלצת', 'Recommended plan')}</div>
-            <div style={S.planName}>{recommended.plan.name}</div>
+            <div style={S.planName}>{recommended.enterprise ? t('חבילה מותאמת אישית', 'Custom package') : recommended.plan.name}</div>
             {recommended.enterprise ? (
               <div style={S.planCredits}>
-                {t('מותאם אישית — דברו איתנו', 'Custom — talk to us')}
+                {t('דברו איתנו', 'Talk to us')}
               </div>
             ) : (
               <>
@@ -242,17 +242,17 @@ export default function CreditCalculator({ lang = 'he' }) {
           </div>
         </div>
 
-        {/* Enterprise: even Business + the max self-serve extra credits can't cover this volume. */}
+        {/* Custom package: even Business + the max self-serve extra credits can't cover this volume. */}
         {recommended.enterprise && (
           <div style={S.extra}>
             {t(
-              `הצריכה גבוהה מהתקרה העצמית של Business (חבילה + קרדיטים נוספים ≈ ₪${fmt(recommended.cost)}/חודש). לכמויות כאלה נבנה חבילת Enterprise מותאמת.`,
-              `Usage is above the self-serve limit of Business (plan + extra credits ≈ ₪${fmt(recommended.cost)}/mo). For volumes like this we build a tailored Enterprise package.`
+              `הצריכה גבוהה מהתקרה העצמית של Business (חבילה + קרדיטים נוספים ≈ ₪${fmt(recommended.cost)}/חודש). לכמויות כאלה נבנה חבילה מותאמת אישית.`,
+              `Usage is above the self-serve limit of Business (plan + extra credits ≈ ₪${fmt(recommended.cost)}/mo). For volumes like this we build a custom package.`
             )}
           </div>
         )}
 
-        {/* Non-enterprise overage: extra credits on the recommended plan, priced in volume tiers. */}
+        {/* Not a custom package: overage = extra credits on the recommended plan, priced in volume tiers. */}
         {!recommended.enterprise && recommended.extra > 0 && (
           <div style={S.extra}>
             {t(

@@ -106,6 +106,7 @@ function WaConnectInner() {
             isCoexisting={isCoexisting}
             coexistingPhoneNumber={coexistingPhone}
             onCodeReceived={handleCodeReceived}
+            flow="wa-connect"
           />
         )}
 

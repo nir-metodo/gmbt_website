@@ -465,6 +465,10 @@ export const muse = {
       'Gambot is an official Meta Business Solution Provider that exposes the official WhatsApp Business API as an MCP server. An AI agent running on Meta Muse can use that server to set up WhatsApp for a business owner: it creates a free-trial Gambot account, gives the owner one link to connect the business WhatsApp number to Meta, and checks that the connection is live. Agents running on Muse have already created Gambot accounts this way.',
       'This page describes the Gambot side: the endpoints, the steps and the limits. It does not describe Muse\u2019s own menus or settings, which Meta controls and may change.',
     ] },
+    { type: 'bullets', title: 'Business owner, not a developer?', bullets: [
+      'A separate page is written for business owners: a short video, ready-to-copy requests for Muse and the five-step connection flow \u2014 ' + link('https://gambot.co.il/muse-whatsapp/', 'Connect Muse to your business WhatsApp') + '.',
+      'This page stays the technical reference: the endpoints, the flow and the limits.',
+    ] },
     { type: 'bullets', title: 'What the agent can do \u2014 and what needs a person', bullets: [
       'Check whether the business already has a Gambot account, and create a free-trial account when it does not \u2014 no API key and no sales call.',
       'Give the owner one secure link to connect the WhatsApp number to Meta (Embedded Signup). ' + strong('Only a person can do this step') + ', in a browser.',
@@ -522,6 +526,13 @@ export const muse = {
         paragraphs: [
           'גמבוט היא Meta Business Solution Provider רשמית שחושפת את WhatsApp Business API הרשמי כשרת MCP. סוכן AI שרץ ב‑Meta Muse יכול להשתמש בשרת הזה כדי להגדיר וואטסאפ לבעל עסק: הוא יוצר חשבון ניסיון חינם בגמבוט, נותן לבעל העסק קישור אחד לחיבור מספר הוואטסאפ העסקי ל‑Meta, ובודק שהחיבור פעיל. סוכנים שרצים ב‑Muse כבר יצרו חשבונות גמבוט בדרך זו.',
           'הדף מתאר את צד גמבוט: הכתובות, השלבים והמגבלות. הוא לא מתאר את התפריטים וההגדרות של Muse עצמה, שבשליטת Meta ועשויים להשתנות.',
+        ],
+      },
+      {
+        title: 'בעלי עסקים, לא מפתחים?',
+        bullets: [
+          'יש דף נפרד שנכתב לבעלי עסקים: סרטון קצר, בקשות מוכנות להעתקה ל‑Muse ותהליך החיבור בחמישה צעדים — <a href="https://gambot.co.il/muse-whatsapp/" style="color:#25D366">חיבור Muse לוואטסאפ העסקי</a>.',
+          'הדף הזה נשאר ההפניה הטכנית: הכתובות, התהליך והמגבלות.',
         ],
       },
       {
