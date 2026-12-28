@@ -65,7 +65,7 @@ const FAQ = [
   { q: 'What kinds of messages can I send in a one-time broadcast?', a: 'Service messages only, meaning messages about something the recipient already did or asked for: a received attendance confirmation and reminders for those who confirmed, joining groups and channels, conference and webinar details for registrants, reminders and updates. Promotional messages and sales cannot be sent with this service. Invitations to an event (especially private ones such as a wedding, bar/bat mitzvah or a party) and requests to confirm attendance sent to people who have not confirmed yet are classified by Meta as marketing, so they cannot be sent here either. The system checks the text you write, offers a service-style rewrite in one click, and does not let you continue to the order until the message qualifies as a service message. Meta makes the final classification based on the content.' },
   { q: 'Can I send a link to join a WhatsApp group to a list of people?', a: 'Yes. It is one of the most common uses. Write a short message with a link button that leads to the group (or channel) and send it to the whole list. Recipients join in one tap. A ready template is available in the library.' },
   { q: 'Do I need a dedicated phone number or Meta business verification?', a: 'No. The broadcast is sent through Gambot\'s verified WhatsApp Business API account, so you do not have to set up a number, pass business verification or open your own account.' },
-  { q: 'How much does it cost?', a: `Graduated pricing: ${OTB_TIERS.map((t) => `${rangeLabel(t)} messages — ${fmt(t.price)} per message`).join('; ')}. Minimum order ${fmt(OTB_MIN_ORDER)}. All prices are before VAT (${Math.round(OTB_VAT * 100)}%), include WhatsApp/Meta fees and apply to recipients in Israel — for other destinations Meta's rate may be higher and the calculator shows it.` },
+  { q: 'How much does it cost?', a: `Prices are for Israel only. Graduated pricing: ${OTB_TIERS.map((t) => `${rangeLabel(t)} messages — ${fmt(t.price)} per message`).join('; ')}. Minimum order ${fmt(OTB_MIN_ORDER)}. All prices are before VAT (${Math.round(OTB_VAT * 100)}%), include WhatsApp/Meta fees and apply to recipients in Israel — for other destinations Meta's rate may be higher and the calculator shows it.` },
   { q: 'When are the messages sent — can it be immediate?', a: `Ordering takes minutes and needs no advance setup. The send itself is scheduled at least ${OTB_MIN_LEAD_HOURS} hours ahead because every message template is approved by Meta (usually within 24 hours). You receive an email as soon as the template is approved.` },
   { q: 'What happens if Meta rejects the message?', a: 'If the template is rejected we come back to you to fix it at no extra charge, and the broadcast is rescheduled.' },
   { q: 'What do recipients see, and where do replies go?', a: 'The message is sent from Gambot\'s number, and the footer “Sent by Gambot for [your business name] - Reply STOP to unsubscribe” is added automatically at the bottom of the message. Recipients\' replies do not reach you, so add a website or call button that sends people to you directly.' },
@@ -81,7 +81,7 @@ const jsonLd = [
     name: 'One-time WhatsApp broadcast — Gambot',
     alternateName: 'דיוור חד־פעמי בוואטסאפ',
     serviceType: 'WhatsApp one-time broadcast',
-    description: `A one-time WhatsApp broadcast service with no dedicated number, no Meta business verification and no subscription. Upload Excel, write a message, pay and schedule. From ${fmt(OTB_MIN_ORDER)} before VAT.`,
+    description: `A one-time WhatsApp broadcast service with no dedicated number, no Meta business verification and no subscription. Upload Excel, write a message, pay and schedule. From ${fmt(OTB_MIN_ORDER)} before VAT (Israel only).`,
     url: OTB_LANDING_URL_EN,
     areaServed: ['IL', 'Worldwide'],
     inLanguage: 'en',
@@ -89,6 +89,7 @@ const jsonLd = [
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'ILS',
+      eligibleRegion: 'IL',
       lowPrice: OTB_MIN_ORDER,
       highPrice: Math.round(priceFor(OTB_MAX_MESSAGES)),
       offerCount: OTB_TIERS.length,
@@ -130,14 +131,14 @@ export default function OneTimeBroadcastLandingEn() {
           <h1>One-Time WhatsApp Broadcast — Nothing to Set Up</h1>
           <p className="otbl-lead">
             Need to send one message to a list — a reminder for those who confirmed attendance, joining a WhatsApp group, conference or webinar details, or an update? Upload an Excel file, write the message, pay and schedule.
-            Prices start at {fmt(OTB_MIN_ORDER)} before VAT, with no dedicated number and no business verification with Meta.
+            Prices (Israel only) start at {fmt(OTB_MIN_ORDER)} before VAT, with no dedicated number and no business verification with Meta.
           </p>
           <div className="otbl-cta-row">
             <Link href="/one-time-broadcast/" className="otbl-btn primary">Order a one-time broadcast</Link>
             <a href="#pricing" className="otbl-btn ghost">Pricing</a>
           </div>
           <ul className="otbl-facts">
-            <li><b>{fmt(OTB_TIERS[0].price)}</b> per message (up to {OTB_TIERS[0].to.toLocaleString('en-US')})</li>
+            <li><b>{fmt(OTB_TIERS[0].price)}</b> per message (up to {OTB_TIERS[0].to.toLocaleString('en-US')}) — Israel only</li>
             <li><b>Up to {OTB_MAX_MESSAGES.toLocaleString('en-US')}</b> messages per order</li>
             <li><b>Results report</b> by email</li>
           </ul>
@@ -219,12 +220,12 @@ export default function OneTimeBroadcastLandingEn() {
         <div className="otbl-wrap otbl-narrow">
           <h2>How much does a one-time WhatsApp broadcast cost?</h2>
           <p className="otbl-answer">
-            Pricing is graduated by message volume, starting at {fmt(OTB_TIERS[0].price)} per message before VAT, with a minimum order of {fmt(OTB_MIN_ORDER)}. The price includes WhatsApp/Meta fees with no extra charge.
+            Pricing (Israel only) is graduated by message volume, starting at {fmt(OTB_TIERS[0].price)} per message before VAT, with a minimum order of {fmt(OTB_MIN_ORDER)}. The price includes WhatsApp/Meta fees with no extra charge.
           </p>
           <div className="otbl-table-wrap">
             <table className="otbl-table">
               <thead>
-                <tr><th scope="col">Message range</th><th scope="col">Price per message (before VAT)</th></tr>
+                <tr><th scope="col">Message range</th><th scope="col">Price per message (before VAT, Israel only)</th></tr>
               </thead>
               <tbody>
                 {OTB_TIERS.map((t) => (
@@ -233,7 +234,7 @@ export default function OneTimeBroadcastLandingEn() {
               </tbody>
             </table>
           </div>
-          <h3>Examples</h3>
+          <h3>Examples (Israel only)</h3>
           <div className="otbl-table-wrap">
             <table className="otbl-table">
               <thead>
@@ -247,7 +248,7 @@ export default function OneTimeBroadcastLandingEn() {
             </table>
           </div>
           <p className="otbl-note">
-            Each range is charged at its own rate. Prices apply to recipients in Israel; for other countries Meta&apos;s rate is higher and the calculator in the order flow shows the exact price before you pay.
+            Each range is charged at its own rate. These prices are Israel only: they apply to recipients in Israel and are charged in Israeli shekels (₪); for other countries Meta&apos;s rate is higher and the calculator in the order flow shows the exact price before you pay.
             You only send to, and pay for, valid mobile numbers.{/* DISABLED for now (managed one-time broadcast): For more than {OTB_MAX_MESSAGES.toLocaleString('en-US')} messages see the <Link href="/PriceList/ManagedBroadcast/">managed broadcast service</Link>. */}
           </p>
         </div>
@@ -295,7 +296,7 @@ export default function OneTimeBroadcastLandingEn() {
       <section className="otbl-final">
         <div className="otbl-wrap">
           <h2>Ready to send?</h2>
-          <p>Upload Excel, write a message and schedule. From {fmt(OTB_MIN_ORDER)} before VAT.</p>
+          <p>Upload Excel, write a message and schedule. From {fmt(OTB_MIN_ORDER)} before VAT (Israel only).</p>
           <Link href="/one-time-broadcast/" className="otbl-btn primary">Order a one-time broadcast</Link>
           <p className="otbl-updated">Last updated: November 12, 2026</p>
         </div>

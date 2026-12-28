@@ -78,3 +78,4 @@ Allow: /
 
 Sitemap: https://gambot.co.il/sitemap.xml
 Sitemap: https://gambot.co.il/video-sitemap.xml
+Sitemap: https://gambot.co.il/sitemap-en.xml

@@ -2,7 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 import Navbar from '@/components/Navbar/Navbar';
+import NavbarEn from '@/components/Navbar/NavbarEn';
 import Footer from '@/components/Footer/Footer';
+import FooterEn from '@/components/Footer/FooterEn';
+import { isEnglishChromePath } from '@/lib/globalEnPaths';
 import CookieConsent from '@/components/Compliance/CookieConsent';
 import AccessibilityToolbar from '@/components/Compliance/AccessibilityToolbar';
 import GambotWhatsAppWidget from '@/components/Widget/GambotWhatsAppWidget';
@@ -25,15 +28,20 @@ export default function SiteChrome({ children }) {
 
   if (bare) return <main>{children}</main>;
 
+  // English marketing site (/en/**), English alias pages and /<section>/en/ documents get the English header and footer
+  // (always English, English links only). Every other page - all Hebrew pages and the MCP/API cluster - keeps the
+  // existing Navbar / Footer exactly as before.
+  const english = isEnglishChromePath(pathname);
+
   return (
     <>
       <a href="#main-content" className={styles.skip}>
-        {currentLanguage === 'en' ? 'Skip to main content' : 'דלג לתוכן הראשי'}
+        {english || currentLanguage === 'en' ? 'Skip to main content' : 'דלג לתוכן הראשי'}
       </a>
       <CookieConsent />
-      <Navbar />
+      {english ? <NavbarEn /> : <Navbar />}
       <main id="main-content" tabIndex={-1}>{children}</main>
-      <Footer />
+      {english ? <FooterEn /> : <Footer />}
       <AccessibilityToolbar />
       <GambotWhatsAppWidget />
     </>

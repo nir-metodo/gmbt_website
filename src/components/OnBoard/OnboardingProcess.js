@@ -8,6 +8,8 @@ import Verification from './Verification';
 import SimPayment from './SimPayment';
 import './OnboardingProcess.css';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { rememberWizardEntry } from '@/lib/signupAttribution';
+import { reportWizardStep, wizardStepName } from '@/lib/intl/wizardFunnel';
 import axiosInstance from './axiosInstance';
 
 const STORAGE_KEY = 'gambot_onboarding_state';
@@ -68,6 +70,11 @@ const OnboardingProcess = () => {
         if (isFirstRender.current) { isFirstRender.current = false; return; }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, [step]);
+
+    // International funnel (CS-D1 / CS-D3): remember how this visit entered the wizard (market / lang / cta - read by the sign-up payload)
+    // and report each step once per browser session. Step names and numbers only - never anything typed into the form. Best-effort, never throws.
+    useEffect(() => { rememberWizardEntry(); }, []);
+    useEffect(() => { reportWizardStep(step, wizardStepName(step, buyingSim && !simPaid)); }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // Track EVERY visitor who lands on the onboarding page (especially paid traffic carrying UTM
     // params) into the root "CampaignLeads" collection - attribution even before they sign up.

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "origin": "https://gambot.co.il",
+  "note": "Registry of the English marketing site (/en/**). ONE place decides whether a page is linked from the English header/footer, listed in public/sitemap-en.xml, and whether /en/<path> is served by the page instead of the legacy redirect to the Hebrew-site URL (scripts/generate-legacy-en-redirects.js). live=false: the page is not linked and not in the sitemap. draft=true (with live=false): the page is built and tested but kept in the private folder src/app/en/_drafts/ (not exported) until scripts/regression/activate-en-page.js publishes it. indexable=false: the page is served with noindex. he = the equivalent Hebrew-site URL used by the language switch (not an hreflang declaration). Keep in sync with src/app/en/** (scripts/check-en-pages.js).",
+  "pages": [
+    { "path": "/en/", "title": "Home", "group": "core", "he": "/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/pricing/", "title": "Pricing", "group": "core", "he": "/PriceList/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/about/", "title": "About", "group": "company", "he": "/about/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/contact/", "title": "Contact", "group": "company", "he": "/ContactUs/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/whatsapp-coexistence/", "title": "WhatsApp Coexistence", "group": "platform", "he": "/guide/whatsapp-coexistence/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/whatsapp-message-templates/", "title": "WhatsApp message templates", "group": "platform", "he": "/guide/create-template/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/click-to-whatsapp-ads/", "title": "Click-to-WhatsApp ads", "group": "platform", "he": "/%D7%A0%D7%99%D7%94%D7%95%D7%9C-%D7%9C%D7%99%D7%93%D7%99%D7%9D/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/whatsapp-api-pricing/", "title": "WhatsApp Business API pricing", "group": "platform", "he": "/PriceList/MetaPricing/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/compare/", "title": "Compare", "group": "compare", "he": "/", "live": false, "draft": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/compare/wati-alternative/", "title": "Gambot vs WATI", "group": "compare", "he": "/", "live": false, "draft": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/compare/360dialog-alternative/", "title": "Gambot vs 360dialog", "group": "compare", "he": "/", "live": false, "draft": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/compare/respond-io-alternative/", "title": "Gambot vs respond.io", "group": "compare", "he": "/", "live": false, "draft": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/compare/interakt-alternative/", "title": "Gambot vs Interakt", "group": "compare", "he": "/", "live": false, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/compare/aisensy-alternative/", "title": "Gambot vs AiSensy", "group": "compare", "he": "/", "live": false, "draft": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/integrations/", "title": "Integrations", "group": "platform", "he": "/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" },
+    { "path": "/en/blog/", "title": "Blog", "group": "resources", "he": "/blog/", "live": true, "indexable": true, "inSitemap": true, "lastmod": "2026-12-28" }
+  ]
+}

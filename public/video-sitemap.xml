@@ -6,7 +6,7 @@
   
   <!-- Guide #1: Create Account -->
   <url>
-    <loc>https://gambot.co.il/guide/create-account</loc>
+    <loc>https://gambot.co.il/guide/create-account/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/6y8A61Z7Zv4/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>איך ליצור חשבון וואטסאפ API בעזרת גמבוט</video:title>
@@ -27,7 +27,7 @@
   
   <!-- Guide #2: Manage Contacts -->
   <url>
-    <loc>https://gambot.co.il/guide/manage-contacts</loc>
+    <loc>https://gambot.co.il/guide/manage-contacts/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/lWftFBJN3cg/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>ניהול אנשי קשר חכם ודינמי בגמבוט</video:title>
@@ -48,7 +48,7 @@
   
   <!-- Guide #3: Create Template -->
   <url>
-    <loc>https://gambot.co.il/guide/create-template</loc>
+    <loc>https://gambot.co.il/guide/create-template/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/j4KB3WOHbnE/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>יצירת טמפלטים ב־WhatsApp API</video:title>
@@ -69,7 +69,7 @@
   
   <!-- Guide #4: Real-time Chat -->
   <url>
-    <loc>https://gambot.co.il/guide/real-time-chat</loc>
+    <loc>https://gambot.co.il/guide/real-time-chat/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/ntSw7Wqfrk8/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>עבודה עם הצ׳אט</video:title>
@@ -90,7 +90,7 @@
   
   <!-- Guide #5: Create Campaigns -->
   <url>
-    <loc>https://gambot.co.il/guide/create-campaigns</loc>
+    <loc>https://gambot.co.il/guide/create-campaigns/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/nc3NtwQJj6s/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>יצירת קמפיינים ב-WhatsApp API עם גמבוט</video:title>
@@ -111,7 +111,7 @@
   
   <!-- Guide #6: Botomation -->
   <url>
-    <loc>https://gambot.co.il/guide/botomation</loc>
+    <loc>https://gambot.co.il/guide/botomation/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/FpRqTJPZXw8/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>אוטומציות (Botomation) - מדריך שלם</video:title>
@@ -132,7 +132,7 @@
   
   <!-- Guide #7: Manage Users -->
   <url>
-    <loc>https://gambot.co.il/guide/manage-users</loc>
+    <loc>https://gambot.co.il/guide/manage-users/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/0lrwmOXgT1Y/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>ניהול משתמשים במערכת גמבוט</video:title>
@@ -153,7 +153,7 @@
   
   <!-- Guide #8: Manage Tasks -->
   <url>
-    <loc>https://gambot.co.il/guide/manage-tasks</loc>
+    <loc>https://gambot.co.il/guide/manage-tasks/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/hMw9i9M1Cx4/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>ניהול משימות במערכת גמבוט</video:title>
@@ -174,7 +174,7 @@
   
   <!-- Guide #9: Digital Signature -->
   <url>
-    <loc>https://gambot.co.il/guide/digital-signature</loc>
+    <loc>https://gambot.co.il/guide/digital-signature/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/_3QbSdmKxqo/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>חתימה דיגיטלית - מדריך מלא</video:title>
@@ -199,7 +199,7 @@
 
   <!-- Blog #38: Why businesses get blocked on WhatsApp -->
   <url>
-    <loc>https://gambot.co.il/blog/38/מדיניות-הספאם-של-מטא-ציון-איכות-חשבון-חסימות-והתאוששות/</loc>
+    <loc>https://gambot.co.il/blog/38/מדיניות-הספאם-של-מטא-ציון-איכות-חסימות-ואיך-להישאר-ירוק/</loc>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/X5Q2Q8SbVHM/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>למה חוסמים עסקים ב-WhatsApp Business?</video:title>

@@ -326,7 +326,7 @@ function MusePage({ language, pinned }) {
                 ))}
               </ul>
               <p className={styles.caveat}>{t.coex.caveat}</p>
-              <SmartLink className={`${styles.btn} ${styles.btnOutline}`} href={URLS.coexistenceGuide} onLink={linkTracker('coexistence')}>
+              <SmartLink className={`${styles.btn} ${styles.btnOutline}`} href={language === 'en' ? URLS.coexistenceGuideEn : URLS.coexistenceGuide} onLink={linkTracker('coexistence')}>
                 {t.coex.guide}
               </SmartLink>
             </div>
@@ -449,7 +449,7 @@ function MusePage({ language, pinned }) {
             </SmartLink>
           </div>
           <p className={styles.note}>{t.cta.note}</p>
-          <SmartLink className={styles.priceLink} href={URLS.priceList} onLink={linkTracker('final')}>{t.cta.pricing}</SmartLink>
+          <SmartLink className={styles.priceLink} href={language === 'en' ? URLS.priceListEn : URLS.priceList} onLink={linkTracker('final')}>{t.cta.pricing}</SmartLink>
         </div>
       </section>
 

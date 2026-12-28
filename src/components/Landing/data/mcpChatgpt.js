@@ -103,7 +103,7 @@ export const data = {
     { q: 'How does ChatGPT connect to WhatsApp?', a: 'Through the hosted Gambot MCP server (Streamable HTTP). Add it as a custom connector in ChatGPT and authorize with OAuth using your Gambot token; ChatGPT then gets WhatsApp tools.' },
     { q: 'Do I need to install anything?', a: 'No. The hosted option requires no local install \u2014 just add the URL (' + HOSTED_MCP + ') and authenticate.' },
     { q: 'Which ChatGPT plans support this?', a: 'Any ChatGPT experience that supports custom MCP connectors / remote MCP servers. Check your account\u2019s connector settings.' },
-    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an official Meta Business Solution Provider running on the authorized WhatsApp Business (Cloud) API.' },
+    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an Official Meta Partner running on the authorized WhatsApp Business (Cloud) API.' },
   ],
   he: {
     hero: {

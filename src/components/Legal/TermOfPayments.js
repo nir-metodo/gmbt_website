@@ -48,6 +48,31 @@ const CONTENT = {
         invoicesSelfService: 'כל החשבוניות זמינות בכל עת בתוך המערכת, בהגדרות ← תשלומים, ושם ניתן לצפות בהן, להוריד אותן או לשלוח אותן למייל לבחירה. מי שמעוניין בחשבונית (או בעותק נוסף שלה) מפיק אותה בעצמו משם. גמבוט אינה אחראית לספק חשבוניות, או להשיב לפניות ולבקשות לשליחת חשבוניות במייל (בדוא"ל, בוואטסאפ, בטלפון או בפנייה לתמיכה).',
         vatHeading: 'מע"מ:',
         vat: 'המחירים המוצגים באתר אינם כוללים מע"מ. המע"מ יתווסף למחיר בהתאם לשיעור המע"מ הנכון ביום החיוב בישראל.',
+        annualHeading: 'מנוי שנתי וחידוש אוטומטי:',
+        annualRenewLabel: 'חידוש אוטומטי:',
+        annualRenew: (
+            <>
+                מנוי שנתי <strong>מתחדש באופן אוטומטי</strong> בתום כל שנה, לשנה נוספת, במחיר המנוי השנתי התקף במועד החידוש (לפי המסלול שבו נמצא החשבון באותו מועד), בחיוב אמצעי התשלום השמור בחשבון.
+                המחירים אינם כוללים מע&quot;מ, והמע&quot;מ יתווסף כאמור לעיל.
+                החידוש האוטומטי מאושר על ידי המשתמש בעת בחירת המנוי השנתי, בסימון התיבה &quot;חידוש אוטומטי של המנוי השנתי&quot; (בעת הוספת אמצעי התשלום, או בעת המעבר למנוי שנתי בהגדרות המסלול, שבהן מוצג אותו תנאי). האישור נרשם במערכת, כולל מועדו.
+            </>
+        ),
+        annualStopLabel: 'איך מפסיקים חידוש אוטומטי:',
+        annualStop: (
+            <>
+                מנוי שנתי שאינו מעוניין שהמנוי יתחדש ימצא בהגדרות ← הגדרת מסלול את התיבה &quot;חידוש אוטומטי של המנוי השנתי&quot;.
+                עליו <strong>להסיר בעצמו ובאופן אקטיבי את הסימון</strong> בתיבה זו ולאשר את הבקשה בחלון שיקפוץ.
+                הסרת הסימון ואישור החלון (או ביטול המנוי באזור האישי, כמפורט בפרק הביטול) הם הדרך היחידה להפסיק את החידוש; בקשה שתישלח בכל דרך אחרת (דוא&quot;ל, וואטסאפ, טלפון, פנייה לתמיכה וכדומה) אינה נחשבת להפסקת החידוש ולא תביא להפסקת החיוב.
+            </>
+        ),
+        annualAfterStopLabel: 'מה קורה כשהחידוש מופסק:',
+        annualAfterStop: (
+            <>
+                עם הפסקת החידוש המנוי השנתי ימשיך לפעול עד תום השנה ששולמה, ובתומה המנוי יסתיים ולא יבוצע חיוב נוסף, בהתאם לפרק הביטול (לרבות אי-ההחזר בגין חודשים ששולמו ולא נוצלו).
+                בחלון האישור תוצג למשתמש גם האפשרות, <strong>במקום שהמנוי יתבטל בסוף השנה, לעבור למסלול החודשי</strong>: אם המנוי השנתי כבר שולם, המעבר ייכנס לתוקף במועד החידוש והחיוב יהיה חודשי מאותו מועד; אם טרם שולם, המעבר מיידי.
+                עד תום השנה ששולמה ניתן לחזור ולסמן את התיבה ולהמשיך בחידוש האוטומטי.
+            </>
+        ),
         cancelHeading: 'ביטול מנוי ותנאי ביטול:',
         cancelHowLabel: 'איך מבטלים מנוי:',
         cancelHow: (
@@ -133,6 +158,31 @@ const CONTENT = {
         invoicesSelfService: 'All invoices are available at any time inside the system, under Settings → Payments, where you can view them, download them or send them to an e-mail address of your choice. Anyone who needs an invoice (or an additional copy of it) can produce it there on their own. Gambot is not responsible for supplying invoices, or for responding to inquiries and requests to send invoices by e-mail (by e-mail, WhatsApp, phone or a message to support).',
         vatHeading: 'VAT:',
         vat: 'Prices shown on the website do not include VAT. VAT will be added to the price according to the VAT rate in effect in Israel on the day of the charge.',
+        annualHeading: 'Annual Subscription & Automatic Renewal:',
+        annualRenewLabel: 'Automatic renewal:',
+        annualRenew: (
+            <>
+                An annual subscription <strong>renews automatically</strong> at the end of every year, for another year, at the annual subscription price in effect on the renewal date (according to the plan the account is on at that time), charged to the payment method saved on the account.
+                Prices do not include VAT, which is added as stated above.
+                You approve the automatic renewal when you choose the annual subscription, by ticking the &quot;Automatic renewal of the annual subscription&quot; box (when adding the payment method, or when switching to an annual subscription in the plan settings, where the same condition is shown). The approval is recorded in the system, including its date.
+            </>
+        ),
+        annualStopLabel: 'How to stop the automatic renewal:',
+        annualStop: (
+            <>
+                A subscriber on an annual subscription who does not want it to renew will find the &quot;Automatic renewal of the annual subscription&quot; box in Settings &rarr; Plan Settings.
+                You must <strong>actively untick the box yourself</strong> and confirm the request in the window that opens.
+                Unticking the box and confirming the window (or cancelling the subscription in the personal area, as described in the cancellation section) is the only way to stop the renewal; a request sent in any other way (e-mail, WhatsApp, phone, a message to support, etc.) does not stop the renewal and will not stop billing.
+            </>
+        ),
+        annualAfterStopLabel: 'What happens when the renewal is stopped:',
+        annualAfterStop: (
+            <>
+                When the renewal is stopped, the annual subscription continues until the end of the paid year, and at its end the subscription ends and no further charge is made, as described in the cancellation section (including the no-refund rule for months that were paid and not used).
+                The confirmation window also offers you the option, <strong>instead of the subscription being cancelled at the end of the year, to switch to the monthly plan</strong>: if the annual subscription has already been paid, the switch takes effect on the renewal date and billing is monthly from then on; if it has not been paid yet, the switch is immediate.
+                Until the end of the paid year you can tick the box again and continue with the automatic renewal.
+            </>
+        ),
         cancelHeading: 'Subscription Cancellation & Cancellation Terms:',
         cancelHowLabel: 'How to cancel a subscription:',
         cancelHow: (
@@ -230,6 +280,22 @@ const TermOfPayments = ({ lang }) => {
             <section>
                 <h2>{c.vatHeading}</h2>
                 <p>{c.vat}</p>
+            </section>
+
+            <section>
+                <h2>{c.annualHeading}</h2>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.annualRenewLabel}</h3>
+                    <p>{c.annualRenew}</p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.annualStopLabel}</h3>
+                    <p>{c.annualStop}</p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.annualAfterStopLabel}</h3>
+                    <p>{c.annualAfterStop}</p>
+                </div>
             </section>
 
             <section>

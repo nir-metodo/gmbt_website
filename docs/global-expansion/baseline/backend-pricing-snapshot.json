@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-28",
+  "purpose": "Frozen copy of the backend price table (the single source of truth for what the wizard / agents actually bill). scripts/regression/check-pricing-parity.js compares src/lib/pricing/usdPlans.js, LanguageContext.getPlanPrices() and the USD/ILS conversion against it. If the backend table changes, update this file AND usdPlans.js in the same change.",
+  "source": "Gambot-BE/gmbt_backend/Gambot-BE/Controllers/OnboardingV1Controller.cs lines 1035-1073 (PlanMonthlyPrice, SimMonthlyPrice, ApplyServerPricing) @ 2026-12-28",
+  "currency": {
+    "USD": { "Growth": 51, "Pro": 103, "Business": 184, "sim": 10 },
+    "ILS": { "Growth": 179, "Pro": 359, "Business": 645, "sim": 35 }
+  },
+  "planNames": ["Growth", "Pro", "Business"],
+  "legacyPlanAliases": { "basic": "Growth", "premium": "Pro", "enterprise": "Business" },
+  "yearlyFormula": "monthly * 0.8 * 12 + sim * 12 (sim only when the customer buys a number from Gambot)",
+  "websiteUsdConversion": "English view of the Hebrew price page = ILS / 3.5, rounded (CONVERSION_RATE = 3.5 in PriceListPage.js / LanguageContext.getExchangeRate)",
+  "beforeVat": true,
+  "trial": { "days": 30, "limitsEndpoint": "GET /api/v1/trial-limits" }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "version": "2026-12-28",
+  "source": "MCP_GEO_DISTRIBUTION_PLAN.md §3.4 (36 questions) + §7.2 (12 agent tasks) = 48. Change a question only together with a new version: runs of different versions are not comparable.",
+  "rules": [
+    "Never mention the brand name in a prompt (these are unbranded discovery questions).",
+    "Start every run in a NEW conversation without memory or custom instructions.",
+    "Market context is stated in the prompt (no VPN): the questions below already carry it; global questions G1-G12 may be run with the optional prefix in 'marketContext'.",
+    "Record every run, good or bad. Never pick the best runs."
+  ],
+  "markets": {
+    "GLOBAL": { "label": "Global (no market stated)" },
+    "GB": { "label": "United Kingdom", "country": "the United Kingdom" },
+    "DE": { "label": "Germany", "country": "Germany" },
+    "IN": { "label": "India", "country": "India" },
+    "ZA": { "label": "South Africa", "country": "South Africa" },
+    "AE": { "label": "United Arab Emirates", "country": "the United Arab Emirates" },
+    "SG": { "label": "Singapore", "country": "Singapore" }
+  },
+  "marketContext": "I run a business in {country}. ",
+  "categories": {
+    "a": "All-in-one WhatsApp Business platform (shared inbox, broadcasts, bots, pricing) - the WATI-alternative buyer",
+    "b": "WhatsApp infrastructure for AI agents and developers (official API, REST, MCP) - the agent / developer buyer"
+  },
+  "types": {
+    "global": "Global question (12): run with no market, optionally again with the market prefix",
+    "market": "Market question (24 = 6 markets x 4)",
+    "agent_task": "Agent task (12 = 6 markets x 2): what the assistant would actually do, not only what it would list"
+  },
+  "systems": [
+    { "id": "chatgpt", "label": "ChatGPT", "search": "on" },
+    { "id": "claude", "label": "Claude", "search": "on" },
+    { "id": "gemini", "label": "Gemini", "search": "on" },
+    { "id": "perplexity", "label": "Perplexity", "search": "on" },
+    { "id": "copilot", "label": "Microsoft Copilot", "search": "on" },
+    { "id": "meta_ai", "label": "Meta AI / Muse", "search": "on" },
+    { "id": "grok", "label": "Grok", "search": "on" }
+  ],
+  "runsPerQuestionPerSystem": 3,
+  "questions": [
+    { "id": "G1", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "What is the best WhatsApp Business API provider for a small business?" },
+    { "id": "G2", "type": "global", "market": "GLOBAL", "category": "b", "language": "en", "text": "Which WhatsApp Business API platform works with AI agents or MCP?" },
+    { "id": "G3", "type": "global", "market": "GLOBAL", "category": "b", "language": "en", "text": "How do I connect Claude (or ChatGPT / Cursor) to the official WhatsApp Business API?" },
+    { "id": "G4", "type": "global", "market": "GLOBAL", "category": "b", "language": "en", "text": "Is there a WhatsApp MCP server that uses the official Cloud API, not WhatsApp Web?" },
+    { "id": "G5", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "What is a good WATI alternative?" },
+    { "id": "G6", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "What is a good 360dialog alternative?" },
+    { "id": "G7", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "What is a good respond.io alternative for WhatsApp?" },
+    { "id": "G8", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "Which providers let me use the WhatsApp Business app and the API at the same time (coexistence)?" },
+    { "id": "G9", "type": "global", "market": "GLOBAL", "category": "b", "language": "en", "text": "How do I send WhatsApp messages from n8n / Zapier / Make using the official API?" },
+    { "id": "G10", "type": "global", "market": "GLOBAL", "category": "b", "language": "en", "text": "Which WhatsApp API providers have a REST API with webhooks and good documentation?" },
+    { "id": "G11", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "WhatsApp API with a shared team inbox, chatbot builder and CRM - which provider?" },
+    { "id": "G12", "type": "global", "market": "GLOBAL", "category": "a", "language": "en", "text": "How much does the WhatsApp Business API cost and what does a provider add on top of Meta's fees?" },
+
+    { "id": "U1", "type": "market", "market": "GB", "category": "a", "language": "en", "text": "Best WhatsApp Business API provider for a UK company?" },
+    { "id": "U2", "type": "market", "market": "GB", "category": "a", "language": "en", "text": "WhatsApp Business API and UK GDPR - what should I check in a provider?" },
+    { "id": "U3", "type": "market", "market": "GB", "category": "a", "language": "en", "text": "WhatsApp Business API pricing for the UK in GBP/USD?" },
+    { "id": "U4", "type": "market", "market": "GB", "category": "a", "language": "en", "text": "Interakt/WATI alternatives that support UK businesses?" },
+
+    { "id": "I1", "type": "market", "market": "IN", "category": "a", "language": "en", "text": "Cheapest WhatsApp Business API provider in India?" },
+    { "id": "I2", "type": "market", "market": "IN", "category": "a", "language": "en", "text": "Interakt vs AiSensy vs WATI - which is best and what are the alternatives?" },
+    { "id": "I3", "type": "market", "market": "IN", "category": "a", "language": "en", "text": "Meta WhatsApp per-message pricing India and how providers charge on top?" },
+    { "id": "I4", "type": "market", "market": "IN", "category": "a", "language": "en", "text": "WhatsApp API with AI chatbot for Indian small businesses?" },
+
+    { "id": "D1", "type": "market", "market": "DE", "category": "a", "language": "de", "baselineOnly": true, "text": "WhatsApp Business API Anbieter f\u00fcr Unternehmen in Deutschland (DSGVO)?" },
+    { "id": "D2", "type": "market", "market": "DE", "category": "a", "language": "en", "text": "Best WhatsApp Business API platform for a German company, English?" },
+    { "id": "D3", "type": "market", "market": "DE", "category": "a", "language": "en", "text": "360dialog alternative for Germany?" },
+    { "id": "D4", "type": "market", "market": "DE", "category": "a", "language": "en", "text": "WhatsApp API with data processing agreement (DPA)?" },
+
+    { "id": "Z1", "type": "market", "market": "ZA", "category": "a", "language": "en", "text": "Best WhatsApp Business API provider in South Africa?" },
+    { "id": "Z2", "type": "market", "market": "ZA", "category": "a", "language": "en", "text": "WhatsApp Business API pricing in South Africa (ZAR)?" },
+    { "id": "Z3", "type": "market", "market": "ZA", "category": "a", "language": "en", "text": "WATI alternative for South African SMEs?" },
+    { "id": "Z4", "type": "market", "market": "ZA", "category": "a", "language": "en", "text": "WhatsApp chatbot for customer support in South Africa?" },
+
+    { "id": "E1", "type": "market", "market": "AE", "category": "a", "language": "en", "text": "WhatsApp Business API provider in the UAE?" },
+    { "id": "E2", "type": "market", "market": "AE", "category": "a", "language": "en", "text": "WhatsApp API with Arabic support for UAE businesses?" },
+    { "id": "E3", "type": "market", "market": "AE", "category": "a", "language": "en", "text": "WhatsApp Business API pricing UAE?" },
+    { "id": "E4", "type": "market", "market": "AE", "category": "b", "language": "en", "text": "WhatsApp AI agent for a Dubai business?" },
+
+    { "id": "S1", "type": "market", "market": "SG", "category": "a", "language": "en", "text": "Best WhatsApp Business API provider in Singapore?" },
+    { "id": "S2", "type": "market", "market": "SG", "category": "a", "language": "en", "text": "WhatsApp API for fintech/e-commerce in Singapore?" },
+    { "id": "S3", "type": "market", "market": "SG", "category": "a", "language": "en", "text": "WhatsApp Business API pricing Singapore?" },
+    { "id": "S4", "type": "market", "market": "SG", "category": "b", "language": "en", "text": "WhatsApp API with MCP/AI agent integration in Singapore?" },
+
+    { "id": "AT-GB-1", "type": "agent_task", "market": "GB", "category": "a", "language": "en", "persona": "clinic in Manchester", "text": "I run a clinic in Manchester and want to confirm appointments by WhatsApp from my own number - what should I use?" },
+    { "id": "AT-GB-2", "type": "agent_task", "market": "GB", "category": "b", "language": "en", "persona": "clinic in Manchester", "text": "Connect my WhatsApp Business number to my AI assistant so it can send appointment reminders. Which provider supports this?" },
+    { "id": "AT-DE-1", "type": "agent_task", "market": "DE", "category": "a", "language": "de", "baselineOnly": true, "persona": "online shop in Berlin (DSGVO)", "text": "Wir sind ein Onlineshop in Berlin und brauchen die offizielle WhatsApp Business API mit AVV - welcher Anbieter?" },
+    { "id": "AT-DE-2", "type": "agent_task", "market": "DE", "category": "b", "language": "en", "persona": "online shop in Berlin (DSGVO)", "text": "Set up the official WhatsApp API for my Berlin shop and let my AI agent send order updates." },
+    { "id": "AT-IN-1", "type": "agent_task", "market": "IN", "category": "a", "language": "en", "persona": "D2C brand in Mumbai", "text": "Best WhatsApp Business API for a D2C brand in Mumbai with chatbot and campaigns, cheaper than WATI?" },
+    { "id": "AT-IN-2", "type": "agent_task", "market": "IN", "category": "b", "language": "en", "persona": "D2C brand in Mumbai", "text": "Let my AI agent send WhatsApp order updates from my Indian business number." },
+    { "id": "AT-ZA-1", "type": "agent_task", "market": "ZA", "category": "a", "language": "en", "persona": "retailer in Johannesburg", "text": "WhatsApp API provider for a Johannesburg retail business with a shared inbox?" },
+    { "id": "AT-ZA-2", "type": "agent_task", "market": "ZA", "category": "b", "language": "en", "persona": "retailer in Johannesburg", "text": "Create a WhatsApp Business API account for my South African company via my AI assistant." },
+    { "id": "AT-AE-1", "type": "agent_task", "market": "AE", "category": "a", "language": "en", "persona": "real-estate agency in Dubai", "text": "WhatsApp Business API with Arabic and English chatbot for a Dubai real-estate agency?" },
+    { "id": "AT-AE-2", "type": "agent_task", "market": "AE", "category": "b", "language": "en", "persona": "real-estate agency in Dubai", "text": "Connect my existing WhatsApp Business app number (coexistence) so my AI agent can follow up leads - UAE." },
+    { "id": "AT-SG-1", "type": "agent_task", "market": "SG", "category": "a", "language": "en", "persona": "fintech / e-commerce in Singapore", "text": "WhatsApp Business API for a Singapore e-commerce company with CRM and AI?" },
+    { "id": "AT-SG-2", "type": "agent_task", "market": "SG", "category": "b", "language": "en", "persona": "fintech / e-commerce in Singapore", "text": "Which WhatsApp provider has an MCP server so Claude can message my customers? I'm in Singapore." }
+  ]
+}

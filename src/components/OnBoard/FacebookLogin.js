@@ -6,6 +6,7 @@
   import { useLanguage } from '@/contexts/LanguageContext';
   import { TERMS_VERSION } from '@/components/Legal/termsVersion';
   import { WABA_CONNECT_NOTICE } from './wabaConnectNotice';
+  import { reportConnectionStarted, reportConnectionResult } from '@/lib/intl/wizardFunnel';
 
   // Evidence that the risk notice was shown and accepted before the connection started (written by Gambot-BE WabaConnectAck).
   const RECORD_ACK_URL = 'https://gambot.azurewebsites.net/api/Webhooks/RecordWabaConnectAck';
@@ -125,9 +126,13 @@
 
       recordAcknowledgment();
       setIsLoading(true);
+      // GA4 funnel events (allow-listed, no PII, best-effort). Not for existing customers re-connecting from inside the app.
+      const reportFunnel = flow !== 'admin-reconnect';
+      if (reportFunnel) reportConnectionStarted(isCoexisting);
       
       window.FB.login(
         function (response) {
+          if (reportFunnel) reportConnectionResult(response.authResponse ? 'success' : 'cancelled', isCoexisting);
           if (response.authResponse) {
             const accessToken = response.authResponse.accessToken;
             console.log('✅ [Facebook Login] Access Token:', accessToken);

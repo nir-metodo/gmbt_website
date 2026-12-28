@@ -115,7 +115,7 @@ export const data = {
     { q: 'How do I add the Gambot WhatsApp MCP server to Gemini?', a: 'Add a gambot entry to the mcpServers map in your Gemini CLI settings (settings.json), with command npx, args ["-y","gambot-mcp"], and your GAMBOT_TOKEN in env, then restart Gemini.' },
     { q: 'Where do I get my Gambot token?', a: 'In Gambot, go to Settings \u2192 General and copy your organization token (starts with gmbt_).' },
     { q: 'Does it need a build step?', a: 'No. Gemini runs the server on demand with npx -y gambot-mcp; you only need Node.js 18+.' },
-    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an official Meta Business Solution Provider running on the authorized WhatsApp Business (Cloud) API.' },
+    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an Official Meta Partner running on the authorized WhatsApp Business (Cloud) API.' },
   ],
   he: {
     hero: {

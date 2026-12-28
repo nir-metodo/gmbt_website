@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "note": "Declares EVERY difference compare-baseline.js may tolerate between the live baseline and the next build. Anything not listed here fails. Hebrew pages must never appear in 'changes' (check-chrome asserts that the list below is exactly the set of existing pages that switch to the English header/footer).",
+  "newRoutePatterns": [
+    "^/en/"
+  ],
+  "removedRoutes": [],
+  "changes": [
+    {
+      "id": "mcp-api-international-pricing-link",
+      "why": "Final approval (owner decision 2): the shared Landing template (LandingShell.js) ends every English page that does not already link the USD price list with one line - 'Outside Israel? See Gambot's international price list (US dollars).' - linking /en/pricing/. It is a pure addition at the end of the page's <main>; title, description, h1, canonical, hreflang, JSON-LD, <head> and chrome stay identical. The 15 hub / AI-agent pages that already link /en/pricing/ in their own content are not listed and stay identical. This entry precedes x3-english-wording-and-usd-price-text (first match wins), so maxWordsAdded covers the 9 added words plus the X3 sentence some of these pages also carry.",
+      "fields": [
+        "mainWords",
+        "mainTextSha"
+      ],
+      "maxWordsAdded": 20,
+      "maxWordsRemoved": 6,
+      "routes": [
+        "/whatsapp-api-for-developers/",
+        "/whatsapp-api-vs-meta-cloud-api/",
+        "/whatsapp-api/analytics/",
+        "/whatsapp-api/automation/",
+        "/whatsapp-api/bulk-messaging/",
+        "/whatsapp-api/campaigns/",
+        "/whatsapp-api/scheduled-messages/",
+        "/whatsapp-api/webhooks/",
+        "/whatsapp-cloud-api/",
+        "/whatsapp-mcp-vs-whatsapp-web/",
+        "/whatsapp-mcp/agent-skill/",
+        "/whatsapp-mcp/base44/",
+        "/whatsapp-mcp/chatgpt/",
+        "/whatsapp-mcp/claude-code/",
+        "/whatsapp-mcp/claude/",
+        "/whatsapp-mcp/codex/",
+        "/whatsapp-mcp/cursor/",
+        "/whatsapp-mcp/gemini/",
+        "/whatsapp-mcp/lovable/",
+        "/whatsapp-mcp/replit/",
+        "/whatsapp-mcp/vscode-copilot/",
+        "/whatsapp-mcp/windsurf/"
+      ]
+    },
+    {
+      "id": "israel-only-english-prices",
+      "why": "Final approval (owner decision 1): the two existing English pages that quote Gambot's shekel prices (one-time broadcast, and the recurring broadcast FAQ) now say 'Israel only' next to them - in the visible text and in the structured data of the same sentences (FAQ answer, Service description, eligibleRegion IL on the offer). The recurring page also carries the lead-form change of en-alias-lead-form-english, which this entry precedes, so its cap includes that swap. maxWordsAdded caps the growth.",
+      "fields": [
+        "mainWords",
+        "mainTextSha",
+        "ldSha"
+      ],
+      "maxWordsAdded": 60,
+      "maxWordsRemoved": 6,
+      "routes": [
+        "/one-time-whatsapp-broadcast/",
+        "/recurring-whatsapp-broadcast/"
+      ]
+    },
+    {
+      "id": "israel-only-english-meta-description",
+      "why": "Final approval (owner decision 1): the meta description of the English one-time broadcast page and of the English-slug blog posts 46, 49 and 55 quoted a shekel price; each now says '(Israel only)' after it. The same sentence is repeated in og:description / twitter:description, which sit in the <head> (headCoreSha); no other <head> tag changes (the title is covered by israel-only-english-title).",
+      "fields": [
+        "description",
+        "headCoreSha"
+      ],
+      "routes": [
+        "/blog/46/api-mcp-credits-how-gambot-counts-interface-usage-and-what-it-costs/",
+        "/blog/49/one-time-whatsapp-broadcast-with-no-number-and-no-meta-verification-we-built-the-solution/",
+        "/blog/55/who-is-one-time-whatsapp-broadcast-for-group-invites-webinars-conferences-and-a-test-before-whatsapp-api/",
+        "/one-time-whatsapp-broadcast/"
+      ]
+    },
+    {
+      "id": "israel-only-english-title",
+      "why": "Final approval (owner decision 1): the title of the English one-time broadcast page read '... | From ₪59 | Gambot'; it now reads '... | From ₪59 (Israel only) | Gambot'. The same string is og:title / twitter:title (headCoreSha, covered above). check-legacy-en.js asserts the wording. One page only - check-chrome.js allows the title field on a single route.",
+      "fields": [
+        "title"
+      ],
+      "routes": [
+        "/one-time-whatsapp-broadcast/"
+      ]
+    },
+    {
+      "id": "english-chrome-existing-pages",
+      "why": "The 24 existing English alias pages and the 5 /<section>/en/ legal/Muse documents switch from the Hebrew header/footer to the English one (NavbarEn/FooterEn) and get <html lang=\"en\" dir=\"ltr\"> (scripts/set-html-lang.js). Their main content, title, description, canonical, hreflang and JSON-LD stay identical. /whatsapp-marketing-reports/ gains the same chrome.",
+      "fields": [
+        "htmlLang",
+        "htmlDir",
+        "navSha",
+        "footerSha",
+        "chromeSha"
+      ],
+      "routes": [
+        "/TermOfPayments/en/",
+        "/TermOfUse/en/",
+        "/bot-whatsapp/",
+        "/muse-whatsapp/en/",
+        "/one-time-broadcast-terms/en/",
+        "/one-time-whatsapp-broadcast/",
+        "/privacy/en/",
+        "/recurring-whatsapp-broadcast/",
+        "/whatsapp-ai-bot/",
+        "/whatsapp-ai-lead-bot/",
+        "/whatsapp-appointment-booking/",
+        "/whatsapp-automation-guide/",
+        "/whatsapp-automation/",
+        "/whatsapp-bot-builder/",
+        "/whatsapp-broadcast/",
+        "/whatsapp-business/",
+        "/whatsapp-campaigns/",
+        "/whatsapp-chatbot/",
+        "/whatsapp-customer-service-bot/",
+        "/whatsapp-invoices/",
+        "/whatsapp-landing-page-leads/",
+        "/whatsapp-lead-management/",
+        "/whatsapp-marketing-reports/",
+        "/whatsapp-newsletter/",
+        "/whatsapp-sales-bot/",
+        "/whatsapp-shared-inbox/",
+        "/whatsapp-task-management/",
+        "/whatsapp-telephony/",
+        "/whatsapp-time-tracking/"
+      ]
+    },
+    {
+      "id": "international-block-hub-pages",
+      "why": "CS-C4: one short section ('Gambot outside Israel') is appended at the end of the three existing hub pages (the English block everywhere; a 2-bullet Hebrew counterpart where the page is bilingual: /whatsapp-mcp/ and /whatsapp-api-for-ai-agents/). It is a pure addition from src/lib/intl/hubInternational.js: no existing sentence changes, and title, description, h1, canonical, hreflang, JSON-LD and <head> stay identical (only mainWords / mainTextSha differ). maxWordsAdded caps the growth so a deletion or a large rewrite cannot pass.",
+      "fields": [
+        "mainWords",
+        "mainTextSha"
+      ],
+      "maxWordsAdded": 200,
+      "routes": [
+        "/whatsapp-api-for-ai-agents/",
+        "/whatsapp-business-api/",
+        "/whatsapp-mcp/"
+      ]
+    },
+    {
+      "id": "volatile-live-business-counter",
+      "why": "Not a change: CampaignPage.js initialises its 'N active businesses' ticker with Math.random() (487-516) while the page is rendered, so mainTextSha of this page differs between ANY two builds, even of identical source (facts-diff.js --set baseline, saved twice and diffed, flags exactly this one page of the 149 that render without a build). Word count, title, description, canonical, hreflang, JSON-LD, head and chrome stay strictly compared, and check-scope fails on any edit of the page's source.",
+      "fields": [
+        "mainTextSha"
+      ],
+      "routes": [
+        "/קמפיין-בוט-וואטסאפ/"
+      ]
+    },
+    {
+      "id": "x3-english-wording-and-usd-price-text",
+      "why": "X3 (owner decisions D-1 and D-3): in the English text of the existing English MCP / API / Muse pages, 'Meta Business Solution Provider' (BSP) becomes 'Official Meta Partner', and the shekel price ('plans from ₪179/month') becomes the USD price that self-serve and MCP accounts are really created with (backend OnboardingV1Controller: default currency USD), with links to /en/pricing/ and /en/whatsapp-coexistence/ instead of the Hebrew price list and Hebrew Coexistence guide. Only visible sentences change; title, description (except the two listed in x3-english-meta-description), h1, canonical, hreflang and robots stay identical. maxWordsAdded / maxWordsRemoved cap the size of each rewrite.",
+      "fields": [
+        "mainWords",
+        "mainTextSha"
+      ],
+      "maxWordsAdded": 8,
+      "maxWordsRemoved": 6,
+      "routes": [
+        "/muse-whatsapp/",
+        "/muse-whatsapp/en/",
+        "/whatsapp-api-for-ai-agents/",
+        "/whatsapp-api-for-developers/",
+        "/whatsapp-api-vs-meta-cloud-api/",
+        "/whatsapp-api/automation/",
+        "/whatsapp-business-api/",
+        "/whatsapp-cloud-api/",
+        "/whatsapp-mcp-vs-whatsapp-web/",
+        "/whatsapp-mcp/",
+        "/whatsapp-mcp/chatgpt/",
+        "/whatsapp-mcp/claude-code/",
+        "/whatsapp-mcp/claude/",
+        "/whatsapp-mcp/codex/",
+        "/whatsapp-mcp/copilot-studio/",
+        "/whatsapp-mcp/cursor/",
+        "/whatsapp-mcp/gemini/",
+        "/whatsapp-mcp/grok/",
+        "/whatsapp-mcp/instinct/",
+        "/whatsapp-mcp/lovable/",
+        "/whatsapp-mcp/make/",
+        "/whatsapp-mcp/manus/",
+        "/whatsapp-mcp/muse/",
+        "/whatsapp-mcp/n8n/",
+        "/whatsapp-mcp/openclaw/",
+        "/whatsapp-mcp/perplexity/",
+        "/whatsapp-mcp/poke/",
+        "/whatsapp-mcp/town/",
+        "/whatsapp-mcp/vscode-copilot/",
+        "/whatsapp-mcp/windsurf/",
+        "/whatsapp-mcp/zapier/"
+      ]
+    },
+    {
+      "id": "x3-english-structured-data",
+      "why": "X3: the same wording / price correction in the JSON-LD of the same pages - the SoftwareApplication offer description 'plans from ₪179/month' of the shared landing builder (src/lib/landing.js) becomes 'plans from $51/month' (USD, from the single price source), FAQ answers follow the visible FAQ, /developers/ quotes its API offer in USD, the /whatsapp-mcp/ hub offer says $51. Hebrew pages are not affected (they do not use these builders).",
+      "fields": [
+        "ldSha"
+      ],
+      "routes": [
+        "/developers/",
+        "/muse-whatsapp/",
+        "/muse-whatsapp/en/",
+        "/whatsapp-api-for-ai-agents/",
+        "/whatsapp-api-for-developers/",
+        "/whatsapp-api-vs-meta-cloud-api/",
+        "/whatsapp-api/analytics/",
+        "/whatsapp-api/automation/",
+        "/whatsapp-api/bulk-messaging/",
+        "/whatsapp-api/campaigns/",
+        "/whatsapp-api/scheduled-messages/",
+        "/whatsapp-api/webhooks/",
+        "/whatsapp-business-api/",
+        "/whatsapp-cloud-api/",
+        "/whatsapp-mcp/",
+        "/whatsapp-mcp/agent-skill/",
+        "/whatsapp-mcp/base44/",
+        "/whatsapp-mcp/chatgpt/",
+        "/whatsapp-mcp/claude-code/",
+        "/whatsapp-mcp/claude/",
+        "/whatsapp-mcp/codex/",
+        "/whatsapp-mcp/copilot-studio/",
+        "/whatsapp-mcp/cursor/",
+        "/whatsapp-mcp/gemini/",
+        "/whatsapp-mcp/grok/",
+        "/whatsapp-mcp/instinct/",
+        "/whatsapp-mcp/lovable/",
+        "/whatsapp-mcp/make/",
+        "/whatsapp-mcp/manus/",
+        "/whatsapp-mcp/muse/",
+        "/whatsapp-mcp/n8n/",
+        "/whatsapp-mcp/openclaw/",
+        "/whatsapp-mcp/perplexity/",
+        "/whatsapp-mcp/poke/",
+        "/whatsapp-mcp/replit/",
+        "/whatsapp-mcp/town/",
+        "/whatsapp-mcp/vscode-copilot/",
+        "/whatsapp-mcp/windsurf/",
+        "/whatsapp-mcp/zapier/"
+      ]
+    },
+    {
+      "id": "x3-english-meta-description",
+      "why": "X3: the meta description of two English pages said 'Official Meta Business Solution Provider' / '(a Meta Business Solution Provider)'; it now says 'Official Meta Partner' / '(an Official Meta Partner)'. The same sentence is repeated in the og:description / twitter:description tags and, on /whatsapp-business/, in the keywords tag, which sit in the <head> (headCoreSha); no other <head> tag changes. Title, h1, canonical and hreflang are unchanged.",
+      "fields": [
+        "description",
+        "metaSha",
+        "headCoreSha"
+      ],
+      "routes": [
+        "/whatsapp-business-api/",
+        "/whatsapp-business/"
+      ]
+    },
+    {
+      "id": "en-alias-lead-form-english",
+      "why": "The 23 English alias pages that switch to the English header/footer (see english-chrome-existing-pages) now also server-render their embedded lead form (heading, field labels, consent text, button, privacy note) in English. The pages are English, but the form takes the visitor-language default of the server render, which was Hebrew for these paths, so their static HTML carried a Hebrew form inside English content. isGlobalEnSsrPath() now covers the English-chrome paths, so the default language of these pages is 'en'. Checked on 2026-12-28 against the live pages: the word diff is the same 13-word swap (Hebrew form text -> English form text) on all 23 pages and nothing else. After hydration the language is still decided by LangSync exactly as before (saved choice, ?lang, English-path list, geo). maxWordsAdded caps the growth.",
+      "fields": [
+        "mainWords",
+        "mainTextSha"
+      ],
+      "maxWordsAdded": 16,
+      "maxWordsRemoved": 0,
+      "routes": [
+        "/bot-whatsapp/",
+        "/recurring-whatsapp-broadcast/",
+        "/whatsapp-ai-bot/",
+        "/whatsapp-ai-lead-bot/",
+        "/whatsapp-appointment-booking/",
+        "/whatsapp-automation-guide/",
+        "/whatsapp-automation/",
+        "/whatsapp-bot-builder/",
+        "/whatsapp-broadcast/",
+        "/whatsapp-business/",
+        "/whatsapp-campaigns/",
+        "/whatsapp-chatbot/",
+        "/whatsapp-customer-service-bot/",
+        "/whatsapp-invoices/",
+        "/whatsapp-landing-page-leads/",
+        "/whatsapp-lead-management/",
+        "/whatsapp-marketing-reports/",
+        "/whatsapp-newsletter/",
+        "/whatsapp-sales-bot/",
+        "/whatsapp-shared-inbox/",
+        "/whatsapp-task-management/",
+        "/whatsapp-telephony/",
+        "/whatsapp-time-tracking/"
+      ]
+    },
+    {
+      "id": "english-chrome-gained-header-head",
+      "why": "/whatsapp-marketing-reports/ rendered no site header or footer (baseline navSha / footerSha are empty); with the English header and footer (see english-chrome-existing-pages) its <head> gains the one image preload every page with the site header has: <link rel=\"preload\" as=\"image\" href=\"/gambot_logo_transparent.png\"/> (checked 2026-12-28 against the live page: no other <head> tag changes).",
+      "fields": [
+        "headCoreSha"
+      ],
+      "routes": [
+        "/whatsapp-marketing-reports/"
+      ]
+    }
+  ]
+}

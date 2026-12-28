@@ -1,0 +1,26 @@
+/* Additions for NavbarEn. The visual language (colours, spacing, dropdown behaviour) comes from Navbar.module.css, which
+   NavbarEn imports as `base`, so the English header looks like the existing one. */
+
+/* The Platform menu has four columns: slightly narrower columns keep it inside the viewport on 1024-1280px screens. */
+.wide .col { min-width: 176px; }
+
+.hebrew { text-decoration: none; }
+
+.mobileGroupTitle {
+  margin-top: 6px;
+  padding: 8px 14px 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #128C7E;
+}
+
+/* Tighter header between 901px and 1180px: the labels stay readable without wrapping. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .col { min-width: 168px; }
+  .links > li > a,
+  .links > li > button {
+    padding: 6px 8px;
+    font-size: 0.86rem;
+  }
+}

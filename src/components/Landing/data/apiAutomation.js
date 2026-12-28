@@ -81,7 +81,7 @@ Authorization: Bearer gmbt_your_token
     { q: 'What WhatsApp automations can I create via API?', a: 'Keyword auto-replies (POST /bots/keyword-reply), template-button replies (POST /bots/template-button-reply), menu bots (POST /bots/menu), and advanced multi-step bot flows (GET/POST /bots) — including menus and sub-menus with interactive buttons and lists, which need no template inside the conversation (a template only opens a conversation you start).' },
     { q: 'Can I enable/disable a bot programmatically?', a: 'Yes \u2014 use POST /bots/{id}/status to change a bot\u2019s status.' },
     { q: 'Can an AI agent build automations for me?', a: 'Yes. Through the Gambot MCP server, an agent can create keyword auto-replies, menu bots and template-button flows in natural language.' },
-    { q: 'Is this the official WhatsApp API?', a: 'Yes \u2014 Gambot runs on the authorized WhatsApp Business (Cloud) API as an official Meta Business Solution Provider.' },
+    { q: 'Is this the official WhatsApp API?', a: 'Yes \u2014 Gambot runs on the authorized WhatsApp Business (Cloud) API as an Official Meta Partner.' },
   ],
   he: {
     hero: {

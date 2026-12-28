@@ -3,6 +3,7 @@
  * Builds Next.js metadata and valid schema.org JSON-LD from a single page `data` object,
  * so the FAQ/breadcrumb structured data can never drift from what is visible on the page.
  */
+import { FROM_PRICE } from '@/lib/enSite/content';
 
 const OG_IMAGE = 'https://gambot.co.il/og-image.jpg';
 const ORG_REF = 'https://gambot.co.il/#organization';
@@ -56,7 +57,7 @@ export function landingSchema(data) {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
-        description: 'Free trial; requires a Gambot account (plans from ₪179/month).',
+        description: `Free trial; requires a Gambot account (plans from ${FROM_PRICE}/month).`,
       },
       author: { '@id': ORG_REF },
       publisher: { '@id': ORG_REF },

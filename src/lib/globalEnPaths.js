@@ -28,6 +28,72 @@ export function firstPathSegment(path) {
   }
 }
 
+/**
+ * English-authored pages that live at the site root next to the Hebrew pages ("English alias pages",
+ * see src/lib/enPages.js, plus the dedicated English routes of the same kind).
+ *
+ * Their main content is English, but until now their header/footer were server-rendered in Hebrew.
+ * These pages are rendered with the English header/footer (NavbarEn / FooterEn) and an English
+ * server-render language, and scripts/set-html-lang.js gives their static HTML lang="en" dir="ltr".
+ *
+ * NOT in GLOBAL_EN_SSR_SEGMENTS on purpose: that array is inlined into the <head> script of EVERY page
+ * (layout.js), so changing it would change the <head> of every Hebrew page. This list is only read by
+ * the components below (and, as text, by scripts/set-html-lang.js - keep it a plain array literal).
+ */
+export const EN_ALIAS_SEGMENTS = [
+  'bot-whatsapp',
+  'one-time-whatsapp-broadcast',
+  'recurring-whatsapp-broadcast',
+  'whatsapp-ai-bot',
+  'whatsapp-ai-lead-bot',
+  'whatsapp-appointment-booking',
+  'whatsapp-automation',
+  'whatsapp-automation-guide',
+  'whatsapp-bot-builder',
+  'whatsapp-broadcast',
+  'whatsapp-business',
+  'whatsapp-campaigns',
+  'whatsapp-chatbot',
+  'whatsapp-customer-service-bot',
+  'whatsapp-invoices',
+  'whatsapp-landing-page-leads',
+  'whatsapp-lead-management',
+  'whatsapp-marketing-reports',
+  'whatsapp-newsletter',
+  'whatsapp-sales-bot',
+  'whatsapp-shared-inbox',
+  'whatsapp-task-management',
+  'whatsapp-telephony',
+  'whatsapp-time-tracking',
+];
+
+/** All non-empty, decoded path segments: "/privacy/en/" -> ["privacy", "en"]. */
+export function pathSegments(path) {
+  let p = path || '';
+  try { p = decodeURIComponent(p); } catch { /* keep raw */ }
+  return p.split(/[?#]/)[0].split('/').filter(Boolean);
+}
+
+/** True for the new English marketing site: /en and everything under /en/. */
+export function isEnglishSitePath(path) {
+  return pathSegments(path)[0] === 'en';
+}
+
+/**
+ * True when the page must render the ENGLISH header and footer (NavbarEn / FooterEn):
+ *   - the new English site (/en/**)
+ *   - the English alias pages (EN_ALIAS_SEGMENTS)
+ *   - English documents published as /<section>/en/ (privacy, terms, Muse ... - exactly two segments, the last being "en")
+ * Everything else - every Hebrew page and the 8 MCP/API cluster segments - keeps the existing header/footer.
+ */
+export function isEnglishChromePath(path) {
+  const segs = pathSegments(path);
+  if (!segs.length) return false;
+  if (segs[0] === 'en') return true;
+  if (EN_ALIAS_SEGMENTS.includes(segs[0])) return true;
+  return segs.length === 2 && segs[1] === 'en';
+}
+
 export function isGlobalEnSsrPath(path) {
-  return GLOBAL_EN_SSR_SEGMENTS.includes(firstPathSegment(path));
+  return GLOBAL_EN_SSR_SEGMENTS.includes(firstPathSegment(path)) || isEnglishChromePath(path);
 }

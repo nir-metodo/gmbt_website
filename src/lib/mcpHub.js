@@ -26,7 +26,7 @@ export const MCP_FAQ_EN = [
   },
   {
     q: 'Is this the official WhatsApp API?',
-    a: 'Yes. Gambot is an official Meta Business Solution Provider and the MCP server runs on the authorized WhatsApp Business (Cloud) API. There are no QR-code sessions and no unofficial libraries.',
+    a: 'Yes. Gambot is an Official Meta Partner and the MCP server runs on the authorized WhatsApp Business (Cloud) API. There are no QR-code sessions and no unofficial libraries.',
   },
   {
     q: 'What can an AI agent do through Gambot?',

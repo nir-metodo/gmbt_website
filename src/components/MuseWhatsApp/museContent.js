@@ -34,7 +34,9 @@ export const URLS = {
   onboardingMcp: 'https://mcp.gambot.co.il/mcp/onboarding',
   hostedMcp: 'https://mcp.gambot.co.il/mcp',
   priceList: `${SITE}/PriceList/`,
+  priceListEn: `${SITE}/en/pricing/`,
   coexistenceGuide: `${SITE}/guide/whatsapp-coexistence`,
+  coexistenceGuideEn: `${SITE}/en/whatsapp-coexistence/`,
   blogGuide: `${SITE}/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/`,
   github: 'https://github.com/gambot-ai/gambot-mcp',
   npm: 'https://www.npmjs.com/package/gambot-mcp',
@@ -88,8 +90,8 @@ export const TOOLS = { floor: 250, shown: '250+', verified: 255, version: '1.23.
 /** Maps a link to an analytics event (null = not tracked). Used by every link on the page. */
 export function classifyLink(href) {
   const h = String(href || '');
-  if (h.includes('/PriceList')) return { event: 'pricing_click', params: { target: 'price_list' } };
-  if (h.includes('/guide/whatsapp-coexistence')) return { event: 'guide_click', params: { target: 'coexistence_guide' } };
+  if (h.includes('/PriceList') || h.includes('/en/pricing')) return { event: 'pricing_click', params: { target: 'price_list' } };
+  if (h.includes('/guide/whatsapp-coexistence') || h.includes('/en/whatsapp-coexistence')) return { event: 'guide_click', params: { target: 'coexistence_guide' } };
   if (h.includes('/blog/')) return { event: 'guide_click', params: { target: 'blog_muse_guide' } };
   if (h.includes('/whatsapp-mcp/muse/')) return { event: 'technical_docs_click', params: { target: 'muse_technical_page' } };
   if (h.includes('mcp.gambot.co.il/mcp/onboarding')) return { event: 'technical_docs_click', params: { target: 'onboarding_mcp' } };
@@ -348,7 +350,7 @@ const he = {
       },
       {
         q: 'האם החיבור מבוסס על ה-API הרשמי של Meta?',
-        a: 'כן. גמבוט היא ספקית WhatsApp Business API רשמית (Meta Business Solution Provider) שעובדת מול WhatsApp Business Platform של Meta. אין שימוש ב-WhatsApp Web, בקוד QR או באוטומציה לא רשמית. גמבוט היא חברה עצמאית ואינה מוצר של Meta.',
+        a: 'כן. גמבוט היא ספקית WhatsApp Business API רשמית ושותפה רשמית של Meta ל-WhatsApp Business Platform. אין שימוש ב-WhatsApp Web, בקוד QR או באוטומציה לא רשמית. גמבוט היא חברה עצמאית ואינה מוצר של Meta.',
       },
       {
         q: 'מהו MCP?',
@@ -380,7 +382,7 @@ const he = {
     rows: [
       {
         k: 'מי זו גמבוט',
-        v: 'חברה ישראלית עצמאית ו-Meta Business Solution Provider. היא חושפת את WhatsApp Business (Cloud) API הרשמי כשרת MCP וכ-REST API. זו אינה אוטומציה של WhatsApp Web או קוד QR, והיא אינה מוצר של Meta.',
+        v: 'חברה ישראלית עצמאית ושותפה רשמית של Meta ל-WhatsApp Business Platform. היא חושפת את WhatsApp Business (Cloud) API הרשמי כשרת MCP וכ-REST API. זו אינה אוטומציה של WhatsApp Web או קוד QR, והיא אינה מוצר של Meta.',
       },
       {
         k: 'יצירת חשבון מאפס',
@@ -636,11 +638,11 @@ const en = {
       },
       {
         q: 'Can I keep using the WhatsApp Business app?',
-        a: 'Yes. With Coexistence the number keeps working in the app on your phone, in parallel with the API connection, and your existing chat history stays in the app. More details in the [Coexistence guide](https://gambot.co.il/guide/whatsapp-coexistence).',
+        a: 'Yes. With Coexistence the number keeps working in the app on your phone, in parallel with the API connection, and your existing chat history stays in the app. More details on the [Coexistence page](https://gambot.co.il/en/whatsapp-coexistence/).',
       },
       {
         q: 'Is the connection based on Meta’s official API?',
-        a: 'Yes. Gambot is an official WhatsApp Business API provider (a Meta Business Solution Provider) that works with Meta’s WhatsApp Business Platform. There is no WhatsApp Web session, no QR code and no unofficial automation. Gambot is an independent company and not a Meta product.',
+        a: 'Yes. Gambot is an official WhatsApp Business API provider and an Official Meta Partner for the WhatsApp Business Platform. There is no WhatsApp Web session, no QR code and no unofficial automation. Gambot is an independent company and not a Meta product.',
       },
       {
         q: 'What is MCP?',
@@ -648,7 +650,7 @@ const en = {
       },
       {
         q: 'How much does the connection cost?',
-        a: 'The cost depends on the Gambot plan you choose and on WhatsApp’s message rates. All current prices and terms are on the [price list](https://gambot.co.il/PriceList/).',
+        a: 'The cost depends on the Gambot plan you choose and on WhatsApp’s message rates. All current prices, in US dollars, and terms are on the [pricing page](https://gambot.co.il/en/pricing/).',
       },
       {
         q: 'Is there a free trial?',
@@ -672,7 +674,7 @@ const en = {
     rows: [
       {
         k: 'What Gambot is',
-        v: 'An independent Israeli company and Meta Business Solution Provider. It exposes the official WhatsApp Business (Cloud) API as an MCP server and a REST API. It is not WhatsApp Web / QR-code automation, and it is not a Meta product.',
+        v: 'An independent Israeli company and an Official Meta Partner for the WhatsApp Business Platform. It exposes the official WhatsApp Business (Cloud) API as an MCP server and a REST API. It is not WhatsApp Web / QR-code automation, and it is not a Meta product.',
       },
       {
         k: 'Creating an account from scratch',
@@ -702,7 +704,7 @@ const en = {
     text: 'Open a free account, or ask Muse to open it for you.',
     primary: 'Start for free',
     secondary: 'Technical page for developers and AI agents',
-    pricing: 'See the price list',
+    pricing: 'See pricing',
     note: '30-day free trial, no credit card — subject to eligibility.',
   },
 

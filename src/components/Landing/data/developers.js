@@ -87,7 +87,7 @@ WhatsApp Business API (Cloud API, official Meta)`,
   ],
   faq: [
     { q: 'What is the API base URL and how do I authenticate?', a: 'The base URL is https://api.gambot.co.il/api/v1. Authenticate with your organization Gambot token (gmbt_…) via Authorization: Bearer, the X-Api-Key header, or an api_key query parameter. Tokens can be scoped.' },
-    { q: 'Do I need my own Meta / WhatsApp Business API account?', a: 'No. Gambot is an official Meta Business Solution Provider and manages the WhatsApp Business (Cloud) API for you — including template submission and number provisioning during onboarding.' },
+    { q: 'Do I need my own Meta / WhatsApp Business API account?', a: 'No. Gambot is an Official Meta Partner and manages the WhatsApp Business (Cloud) API for you — including template submission and number provisioning during onboarding.' },
     { q: 'How are errors structured?', a: 'Responses use { success, message, data }. Errors also include a stable machine-readable code (e.g. CONVERSATION_WINDOW_CLOSED, MISSING_TEMPLATE_VARIABLES, INVALID_PHONE_NUMBER) and, where useful, a data object with state flags to help you recover.' },
     { q: 'Can I receive inbound messages?', a: 'Yes — configure a webhook to forward inbound WhatsApp events to your endpoint, and read history with the conversations endpoints.' },
     { q: 'Is there an MCP option for AI agents?', a: 'Yes. The Gambot MCP server exposes the same functionality as AI-friendly tools for ChatGPT, Claude, Gemini and Cursor. See the WhatsApp MCP page.' },

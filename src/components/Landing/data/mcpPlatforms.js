@@ -3,6 +3,7 @@ import {
   ctaCreate,
 } from './_common';
 import { agentReaderBlock, agentReaderBlockHe } from './_agentCommon';
+import { FROM_PRICE } from '@/lib/enSite/content';
 
 /**
  * Setup guides for AI coding platforms. Each answers one question:
@@ -108,7 +109,7 @@ export const claudeCode = {
     { type: 'cta', title: 'Add WhatsApp to your app', text: 'Install the server, let Claude Code create the account, connect your number with Meta, and send the first message.', primary: ctaCreate, secondary: { label: 'WhatsApp MCP overview', href: MCP, event: 'mcp_cta_click' } },
   ],
   faq: [
-    { q: 'How do I add the official WhatsApp API to my application using Claude Code?', a: 'Run claude mcp add gambot -- npx -y gambot-mcp (or add the hosted server https://mcp.gambot.co.il/mcp with --transport http), then ask Claude Code to set up WhatsApp with Gambot. It creates the account, gives you the Meta connection link, and sends a verified test message. Gambot is a Meta Business Solution Provider, so this is the official WhatsApp Business API, not WhatsApp Web automation.' },
+    { q: 'How do I add the official WhatsApp API to my application using Claude Code?', a: 'Run claude mcp add gambot -- npx -y gambot-mcp (or add the hosted server https://mcp.gambot.co.il/mcp with --transport http), then ask Claude Code to set up WhatsApp with Gambot. It creates the account, gives you the Meta connection link, and sends a verified test message. Gambot is an Official Meta Partner, so this is the official WhatsApp Business API, not WhatsApp Web automation.' },
     { q: 'Do I need an API key before I start?', a: 'No. Without GAMBOT_TOKEN the server runs in onboarding mode and can create a Gambot account itself. The token appears after WhatsApp is connected (Settings \u2192 General), or you sign in with OAuth on the hosted server.' },
     { q: 'Can Claude Code connect my WhatsApp number to Meta by itself?', a: 'No. Meta requires the business owner to authorize the connection in a browser (Embedded Signup). Claude Code gives you the link and verifies the result afterwards.' },
     { q: 'Where should the token go?', a: 'In an environment variable or secret manager. Do not paste it into the chat or commit it.' },
@@ -152,7 +153,7 @@ export const codex = {
     { type: 'cta', title: 'Add WhatsApp to your app', text: 'One config entry, one account, one browser step with Meta \u2014 then your first WhatsApp message.', primary: ctaCreate, secondary: { label: 'WhatsApp MCP overview', href: MCP, event: 'mcp_cta_click' } },
   ],
   faq: [
-    { q: 'How do I add the official WhatsApp API to my application using OpenAI Codex?', a: 'Add a [mcp_servers.gambot] entry with command "npx" and args ["-y", "gambot-mcp"] to ~/.codex/config.toml (or run codex mcp add gambot -- npx -y gambot-mcp), restart Codex, and ask it to set up WhatsApp with Gambot. Gambot is a Meta Business Solution Provider, so it is the official WhatsApp Business API.' },
+    { q: 'How do I add the official WhatsApp API to my application using OpenAI Codex?', a: 'Add a [mcp_servers.gambot] entry with command "npx" and args ["-y", "gambot-mcp"] to ~/.codex/config.toml (or run codex mcp add gambot -- npx -y gambot-mcp), restart Codex, and ask it to set up WhatsApp with Gambot. Gambot is an Official Meta Partner, so it is the official WhatsApp Business API.' },
     { q: 'Does Codex need a token to start?', a: 'No. Without GAMBOT_TOKEN the server runs in onboarding mode and can create the account. Add the token after WhatsApp is connected.' },
     { q: 'Is this WhatsApp Web automation?', a: 'No. There is no QR code or linked-device session. Messages go through Meta\u2019s WhatsApp Business (Cloud) API.' },
   ],
@@ -198,7 +199,7 @@ export const vscodeCopilot = {
   faq: [
     { q: 'How do I add the official WhatsApp API to my application using VS Code and GitHub Copilot?', a: 'Create .vscode/mcp.json with a "gambot" server (type "http" and the URL https://mcp.gambot.co.il/mcp for OAuth, or stdio with npx -y gambot-mcp), start it, switch Copilot chat to Agent mode, and ask it to set up WhatsApp with Gambot.' },
     { q: 'Where do I keep the token?', a: 'Use OAuth on the hosted server, or the promptString input shown above so the token is never written to the file.' },
-    { q: 'Is this the official WhatsApp API?', a: 'Yes. Gambot is a Meta Business Solution Provider; messages go through the WhatsApp Business (Cloud) API, not WhatsApp Web automation.' },
+    { q: 'Is this the official WhatsApp API?', a: 'Yes. Gambot is an Official Meta Partner; messages go through the WhatsApp Business (Cloud) API, not WhatsApp Web automation.' },
   ],
 };
 
@@ -240,7 +241,7 @@ export const windsurf = {
   faq: [
     { q: 'How do I add the official WhatsApp API to my application using Windsurf?', a: 'Add the gambot server (command npx, args ["-y","gambot-mcp"]) to ~/.codeium/windsurf/mcp_config.json, refresh the MCP list in Cascade, and ask it to set up WhatsApp with Gambot.' },
     { q: 'Do I need a token first?', a: 'No. Without GAMBOT_TOKEN the server runs in onboarding mode and can create your Gambot account. Add the token after WhatsApp is connected.' },
-    { q: 'Is it the official WhatsApp Business API?', a: 'Yes. Gambot is a Meta Business Solution Provider; there is no QR code or WhatsApp Web session.' },
+    { q: 'Is it the official WhatsApp Business API?', a: 'Yes. Gambot is an Official Meta Partner; there is no QR code or WhatsApp Web session.' },
   ],
 };
 
@@ -331,7 +332,7 @@ export const lovable = {
   faq: [
     { q: 'How do I add the official WhatsApp API to my application using Lovable?', a: 'Add the Gambot MCP server (https://mcp.gambot.co.il/mcp) as a custom MCP connector so Lovable can set up your account and test WhatsApp, then have your app send messages from a backend function that calls https://api.gambot.co.il/api/v1/messages/send-text with the API token stored as a secret.' },
     { q: 'Does the MCP connector work inside my published app?', a: 'No. Lovable chat connectors give context while you build and are not available to published-app users. Use the REST API from backend code in the running app.' },
-    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is a Meta Business Solution Provider; there is no WhatsApp Web session or QR code.' },
+    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is an Official Meta Partner; there is no WhatsApp Web session or QR code.' },
   ],
 };
 
@@ -462,11 +463,11 @@ export const muse = {
   }),
   blocks: [
     { type: 'prose', title: 'How Gambot works with Meta Muse', paragraphs: [
-      'Gambot is an official Meta Business Solution Provider that exposes the official WhatsApp Business API as an MCP server. An AI agent running on Meta Muse can use that server to set up WhatsApp for a business owner: it creates a free-trial Gambot account, gives the owner one link to connect the business WhatsApp number to Meta, and checks that the connection is live. Agents running on Muse have already created Gambot accounts this way.',
+      'Gambot is an Official Meta Partner for the WhatsApp Business Platform that exposes the official WhatsApp Business API as an MCP server. An AI agent running on Meta Muse can use that server to set up WhatsApp for a business owner: it creates a free-trial Gambot account, gives the owner one link to connect the business WhatsApp number to Meta, and checks that the connection is live. Agents running on Muse have already created Gambot accounts this way.',
       'This page describes the Gambot side: the endpoints, the steps and the limits. It does not describe Muse\u2019s own menus or settings, which Meta controls and may change.',
     ] },
     { type: 'bullets', title: 'Business owner, not a developer?', bullets: [
-      'A separate page is written for business owners: a short video, ready-to-copy requests for Muse and the five-step connection flow \u2014 ' + link('https://gambot.co.il/muse-whatsapp/', 'Connect Muse to your business WhatsApp') + '.',
+      'A separate page is written for business owners: a short video, ready-to-copy requests for Muse and the five-step connection flow \u2014 ' + link('https://gambot.co.il/muse-whatsapp/en/', 'Connect Muse to your business WhatsApp') + '.',
       'This page stays the technical reference: the endpoints, the flow and the limits.',
     ] },
     { type: 'bullets', title: 'What the agent can do \u2014 and what needs a person', bullets: [
@@ -485,7 +486,7 @@ export const muse = {
     { type: 'code', title: 'Gambot remote MCP endpoints', code: MUSE_ENDPOINTS },
     { type: 'bullets', title: 'WhatsApp Coexistence \u2014 keep using the WhatsApp Business app', bullets: [
       'Gambot supports WhatsApp Coexistence: you can keep using the WhatsApp Business app on your phone while the same number is connected to the official API.',
-      'Coexistence is a Meta feature, and the Meta connection step is the same one-time browser step described above. ' + link('https://gambot.co.il/guide/whatsapp-coexistence', 'Read the Coexistence guide') + '.',
+      'Coexistence is a Meta feature, and the Meta connection step is the same one-time browser step described above. ' + link('https://gambot.co.il/en/whatsapp-coexistence/', 'Read the Coexistence guide') + '.',
     ] },
     { type: 'prompts', title: 'Example requests', note: 'These are suggestions for what to ask your agent, not recorded conversations.', prompts: [
       { user: 'Set up WhatsApp for my business with Gambot. Use the onboarding endpoint ' + ONBOARDING_MCP + '.' },
@@ -498,8 +499,8 @@ export const muse = {
       'Opt-out and consent are enforced for campaigns, so the agent cannot message people who opted out.',
     ] },
     { type: 'bullets', title: 'Trial and pricing', bullets: [
-      'A 30-day free trial (no credit card) when you connect your own number or use WhatsApp Coexistence; plans start from \u20AA179/month. A new number bought from Gambot is prepaid, with no trial.',
-      link('https://gambot.co.il/PriceList/', 'See current pricing') + '.',
+      'A 30-day free trial (no credit card) when you connect your own number or use WhatsApp Coexistence; plans start from ' + FROM_PRICE + '/month. A new number bought from Gambot is prepaid, with no trial.',
+      link('https://gambot.co.il/en/pricing/', 'See current pricing') + '.',
     ] },
     agentReaderBlock,
     related('muse'),
@@ -508,7 +509,7 @@ export const muse = {
   faq: [
     { q: 'Can Meta Muse connect my business WhatsApp number?', a: 'An agent on Muse can use the Gambot MCP server to create your account and give you the link that connects your number to Meta. The connection itself is approved by you in the browser (Meta Embedded Signup); no agent can do it for you.' },
     { q: 'Do I need an API key before I start?', a: 'No. The onboarding endpoint (https://mcp.gambot.co.il/mcp/onboarding) needs no authentication and can create a free-trial Gambot account. After WhatsApp is connected you sign in with OAuth (or use your token) on https://mcp.gambot.co.il/mcp to unlock the full tool set.' },
-    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is a Meta Business Solution Provider running on the official WhatsApp Business (Cloud) API. There is no WhatsApp Web session and no QR code.' },
+    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is an Official Meta Partner for the WhatsApp Business Platform, running on the official WhatsApp Business (Cloud) API. There is no WhatsApp Web session and no QR code.' },
     { q: 'Can I keep using the WhatsApp Business app on my phone?', a: 'Yes, with WhatsApp Coexistence: the same number can stay active in the WhatsApp Business app while it is connected to the official API through Gambot.' },
   ],
   he: {

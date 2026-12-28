@@ -40,7 +40,7 @@ export const data = {
       columns: ['Dimension', 'Official Business API (Gambot + MCP)', 'WhatsApp Web automation'],
       rows: [
         ['Architecture', 'Your app or agent calls an HTTPS API (REST or MCP); Meta delivers the messages from a verified business account', 'A script drives a browser or linked-device session that mirrors a personal WhatsApp'],
-        ['Meta relationship', 'Meta Business Solution Provider; the number sits in your own verified WhatsApp Business Account', 'No business account or contractual channel with Meta behind it'],
+        ['Meta relationship', 'Official Meta Partner; the number sits in your own verified WhatsApp Business Account', 'No business account or contractual channel with Meta behind it'],
         ['QR code', 'None. Connection is a one-time Meta Embedded Signup in the browser', 'A QR code must be scanned from a phone, and re-scanned when the session drops'],
         ['Authentication', 'Business tokens on the official Cloud API; managed by Gambot', 'Tied to a logged-in phone/session'],
         ['Sessions', 'Server-side, stable, no phone tethering', 'Depends on an active linked session'],

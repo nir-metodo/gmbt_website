@@ -1,4 +1,6 @@
 import { MCP_FAQ_EN } from './mcpHub';
+import { FROM_PRICE } from './enSite/content';
+import { USD_PLANS } from './pricing/usdPlans';
 
 /**
  * Centralized SEO metadata for all public pages.
@@ -333,7 +335,7 @@ export const PAGE_META = {
           inLanguage: ['en', 'he'],
           termsOfService: 'https://gambot.co.il/TermOfUse/',
           provider: { '@id': 'https://gambot.co.il/#organization' },
-          offers: { '@type': 'Offer', price: '179', priceCurrency: 'ILS', priceValidUntil: '2026-12-31' },
+          offers: { '@type': 'Offer', price: String(USD_PLANS[0].monthly), priceCurrency: 'USD', priceValidUntil: '2026-12-31' },
         },
         {
           '@type': 'APIReference',
@@ -354,7 +356,7 @@ export const PAGE_META = {
           mainEntity: [
             { '@type': 'Question', name: 'Does Gambot have a WhatsApp API?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Gambot provides an official REST WhatsApp Business API. You can send WhatsApp messages and templates, and manage contacts, leads, cases, tasks, campaigns, web forms, documents and e-signatures programmatically. See the docs at https://gambot.co.il/developers/.' } },
             { '@type': 'Question', name: 'How do I send a WhatsApp message via API?', acceptedAnswer: { '@type': 'Answer', text: 'Authenticate with your Gambot token (Authorization: Bearer gmbt_…) and POST to the /api/v1/messages endpoint with the recipient and message. Full curl examples are in the Gambot developer guide at https://gambot.co.il/developers/.' } },
-            { '@type': 'Question', name: 'Is there a WhatsApp Business API for developers in Israel?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — Gambot is an official Meta Business Solution Provider in Israel offering a developer-friendly REST WhatsApp API, with Hebrew and English documentation, bearer-token authentication and ready-made curl examples.' } },
+            { '@type': 'Question', name: 'Is there a WhatsApp Business API for developers in Israel?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — Gambot is an Official Meta Partner in Israel offering a developer-friendly REST WhatsApp API, with Hebrew and English documentation, bearer-token authentication and ready-made curl examples.' } },
             { '@type': 'Question', name: 'Can AI assistants like Claude, ChatGPT or Gemini connect to WhatsApp through Gambot?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Gambot ships a Model Context Protocol (MCP) server that exposes the WhatsApp API as tools, so AI assistants such as Claude, ChatGPT and Gemini can send WhatsApp messages, create templates and manage CRM data directly. Details are in the developer docs.' } },
             { '@type': 'Question', name: 'How do I authenticate with the Gambot API?', acceptedAnswer: { '@type': 'Answer', text: 'Use your organization Gambot token as a bearer token (Authorization: Bearer gmbt_…), an X-Api-Key header, or an api_key query parameter. The organization is resolved automatically from the token — no extra organization parameter is needed.' } },
           ],
@@ -664,7 +666,7 @@ export const PAGE_META = {
           inLanguage: 'en',
           description: 'A WhatsApp Business MCP server that connects AI agents — Claude, ChatGPT, Cursor, Gemini and other MCP clients — to the official WhatsApp Business API (not WhatsApp Web). Send WhatsApp messages and templates, run campaigns, and manage contacts, leads, cases, tasks, quotes, invoices, forms, e-signatures and users. Install: npx -y gambot-mcp.',
           featureList: 'Send WhatsApp messages, Send WhatsApp templates, Run & schedule campaigns, Manage contacts & leads, CRM (cases, tasks), Quotes & invoices, Web forms & e-signatures, Onboarding & payments',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Open-source MCP server (MIT). Self-serve: the AI agent can create a free-trial Gambot account; paid plans from ₪179/month.' },
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: `Open-source MCP server (MIT). Self-serve: the AI agent can create a free-trial Gambot account; paid plans from ${FROM_PRICE}/month.` },
           author: { '@id': 'https://gambot.co.il/#organization' },
           publisher: { '@id': 'https://gambot.co.il/#organization' },
         },

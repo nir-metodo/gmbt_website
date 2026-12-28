@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-28",
+  "purpose": "Frozen shape of the website signup payload BEFORE any Phase-1 edit (HEAD b829dbb). scripts/regression/check-israel-wizard.js parses the live source and fails if any key was removed/renamed, or if anything other than the explicitly allowed additions appeared.",
+  "source": "gmbt_website/src/components/OnBoard/Verification.js (const data = {...}) -> POST /api/Webhooks/createNewTrialSubscription",
+  "rootKeys": [
+    "plan",
+    "forwardingPhoneNumber",
+    "totalAmount",
+    "payEach",
+    "planPrice",
+    "currency",
+    "customerEmail",
+    "hasSim",
+    "companyInfo",
+    "timezone",
+    "contactInfo",
+    "contactEmail",
+    "contactFullName",
+    "contactPhoneNumber",
+    "simInfo",
+    "useFreeNumber",
+    "useCoexisting",
+    "updateToken",
+    "simPaymentRef"
+  ],
+  "companyInfoKeys": [
+    "companyName",
+    "organizationName",
+    "companyUrl",
+    "companyPhoneNumber",
+    "companyId",
+    "idNumber",
+    "timezone"
+  ],
+  "contactInfoKeys": [
+    "contactFullName",
+    "contactEmail",
+    "contactPhoneNumber"
+  ],
+  "simInfoKeys": [
+    "hasSim",
+    "useFreeNumber",
+    "useCoexisting",
+    "purchaseInTwilio",
+    "selectedSimNumber",
+    "simNumberEntered",
+    "sendSmsOnFailure"
+  ],
+  "allowedAdditions": {
+    "rootKeys": ["attribution"],
+    "note": "CS-D1 only: one flat attribution object (<=12 non-empty string keys, values <=200 chars; accepted by the existing server ParseAttribution). NEVER 'country' (CS-D2 was removed by the owner): the server's IsIsraeliCustomer gives companyInfo.country first priority, so sending it could change an Israeli customer's billing currency."
+  },
+  "forbiddenRootKeys": ["country", "market", "isInternational"],
+  "otherInvariants": {
+    "companyIdRegexInBasicInfo": "/^[0-9]{9}$/ (unchanged for every language - known owner-visible risk for non-Israeli signups, NOT changed in Phase 1)",
+    "autoTimezoneAsiaJerusalem": "only when the UI language is Hebrew",
+    "defaultPhoneCountry": "il"
+  }
+}

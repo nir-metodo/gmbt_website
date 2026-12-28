@@ -6,7 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-api-reference.js",
     "build": "next build",
-    "postbuild": "node scripts/copy-shells.js",
+    "postbuild": "node scripts/copy-shells.js && node scripts/set-html-lang.js",
     "start": "next start",
     "lint": "eslint"
   },

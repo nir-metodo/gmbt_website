@@ -56,7 +56,7 @@ const mk = (c) => {
     chips: c.chips,
   });
   const faqCommon = [
-    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is a Meta Business Solution Provider running on the official WhatsApp Business (Cloud) API. There is no WhatsApp Web session and no QR code.' },
+    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is an Official Meta Partner running on the official WhatsApp Business (Cloud) API. There is no WhatsApp Web session and no QR code.' },
     { q: 'Do I need an API key before I start?', a: 'No. The onboarding endpoint (' + ONBOARDING_MCP + ') needs no authentication and can create a free-trial Gambot account. After WhatsApp is connected you sign in with OAuth (or use your token) on ' + HOSTED_MCP + ' to unlock the full tool set.' },
     { q: 'Can I keep using the WhatsApp Business app on my phone?', a: 'Yes, with WhatsApp Coexistence: the same number can stay active in the WhatsApp Business app while it is connected to the official API through Gambot.' },
   ];
@@ -128,7 +128,7 @@ export const instinct = mk({
   chips: ['personal AI agent', 'remote MCP', 'no API key to start', 'official WhatsApp API'],
   chipsHe: ['סוכן AI אישי', 'MCP מרוחק', 'ללא מפתח API בהתחלה', 'WhatsApp API רשמי'],
   intro: [
-    'Instinct is a personal AI agent you message (text or call). Gambot is an official Meta Business Solution Provider that exposes the official WhatsApp Business API as a remote MCP server, so an agent like Instinct can set up WhatsApp for a business owner: create a free-trial Gambot account, hand over one link to connect the business number to Meta, and check that the connection is live.',
+    'Instinct is a personal AI agent you message (text or call). Gambot is an Official Meta Partner for the WhatsApp Business Platform that exposes the official WhatsApp Business API as a remote MCP server, so an agent like Instinct can set up WhatsApp for a business owner: create a free-trial Gambot account, hand over one link to connect the business number to Meta, and check that the connection is live.',
     'Instinct does not publish its own MCP documentation, so this page lists the ways other vendors report connecting to it. Gambot publishes standard Streamable HTTP endpoints; we have not published a tested-compatibility claim for Instinct. If the flow on your account differs, the endpoints below are the part that stays the same.',
   ],
   introHe: [

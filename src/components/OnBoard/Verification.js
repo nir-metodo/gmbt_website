@@ -8,6 +8,8 @@ import { FaWhatsapp, FaEnvelope, FaClock, FaArrowRight, FaArrowLeft, FaCheckCirc
 import { MdVerified } from "react-icons/md";
 import { useLanguage } from '@/contexts/LanguageContext';
 import { getCanonicalPlanName } from '@/lib/planNames';
+import { buildSignupAttribution } from '@/lib/signupAttribution';
+import { reportSignupCompleted } from '@/lib/intl/wizardFunnel';
 import Swal from 'sweetalert2';
 const Verification = ({
     companyInfo,
@@ -326,6 +328,9 @@ const Verification = ({
           updateToken: readUpdateToken() || undefined, // required by the server to UPDATE an existing account
           // Card verified in the SIM payment step; the server debits the SIM with it (only when buying a number from us)
           simPaymentRef: shouldChargeSim ? (simPaymentRef || undefined) : undefined,
+          // First-touch acquisition context (utm / landing page / referrer host / market, lang, cta): flat strings, nothing typed by the visitor.
+          // undefined (key omitted) when nothing is known. The server already accepts and sanitises it (ParseAttribution).
+          attribution: buildSignupAttribution(),
         };
 
         // 🔍 DEBUG: Log the exact payload being sent
@@ -369,6 +374,7 @@ const Verification = ({
               sessionStorage.setItem('gambot_reg_tracked', '1');
             }
           } catch { }
+          reportSignupCompleted(translatePlanName(plan), currency, useCoexisting); // GA4 funnel event (allow-listed, no PII, best-effort)
           nextStep();
         } else {
           showAlert(

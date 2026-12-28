@@ -119,7 +119,7 @@ export const data = {
     { q: 'Can I use WhatsApp with Claude Desktop and Claude.ai?', a: 'Yes. Claude Desktop runs the server locally via npx (claude_desktop_config.json). In Claude clients that support custom connectors / remote MCP, you can instead add the hosted Gambot MCP URL and authenticate with OAuth.' },
     { q: 'Where do I get my Gambot token?', a: 'In Gambot, go to Settings \u2192 General and copy your organization token (starts with gmbt_).' },
     { q: 'Do I need to host anything for the remote connector?', a: 'No \u2014 Gambot hosts the MCP server at ' + HOSTED_MCP + '. You just authenticate with your token.' },
-    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an official Meta Business Solution Provider running on the authorized WhatsApp Business (Cloud) API.' },
+    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an Official Meta Partner running on the authorized WhatsApp Business (Cloud) API.' },
   ],
   he: {
     hero: {

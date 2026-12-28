@@ -112,6 +112,9 @@ function LangSync() {
       document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
     };
 
+    // The English marketing site (/en/**) is English by URL: it wins over ?lang, the saved choice and geo (no IP lookups).
+    if (firstSegment(path) === 'en') { applyLang('en'); return; }
+
     // Priorities 1–3 are explicit and final — no geo lookup needed.
     if (qLang === 'he' || qLang === 'en') { applyLang(qLang); return; }
     if (saved === 'he' || saved === 'en') { applyLang(saved); return; }

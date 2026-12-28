@@ -12,6 +12,8 @@
  * localStorage and attached to every event, so the signup event can be tied back to the entry page.
  */
 
+import { sanitizeFunnelEvent, funnelAnalyticsEnabled } from '@/lib/funnelEvents';
+
 const ATTR_KEY = 'gmbt_first_touch';
 
 /**
@@ -103,6 +105,52 @@ export function trackEvent(name, params = {}) {
     if (typeof window.gtag === 'function') {
       window.gtag('event', name, { ...getAttribution(), ...params });
     }
+  } catch {
+    /* analytics must never break the page */
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// International funnel events (CS-D3) - additive; nothing above this line behaves differently.
+// Only the event names / properties allow-listed in src/lib/funnelEvents.js are sent, values that look like an
+// e-mail, phone number, token or URL are dropped, and the whole thing can be switched off with
+// NEXT_PUBLIC_INTL_ANALYTICS=0. Goes through gtag(), so Consent Mode v2 (denied by default) still applies.
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Random letters-only id, one per browser session, used only to line up the steps of ONE visit. Not an account/org id. */
+export function getSignupId() {
+  if (typeof window === 'undefined') return '';
+  try {
+    let id = window.sessionStorage.getItem('gambot_signup_id');
+    if (!id) {
+      const bytes = new Uint8Array(12);
+      (window.crypto || { getRandomValues: (a) => a.map(() => Math.floor(Math.random() * 256)) }).getRandomValues(bytes);
+      id = Array.from(bytes, (b) => 'abcdefghijklmnopqrstuvwxyz'[b % 26]).join('');
+      window.sessionStorage.setItem('gambot_signup_id', id);
+    }
+    return id;
+  } catch {
+    return '';
+  }
+}
+
+/** Fire one allow-listed funnel event. Safe/no-op on the server, when disabled, or when gtag is unavailable. */
+export function trackFunnel(name, props = {}) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!funnelAnalyticsEnabled() || typeof window.gtag !== 'function') return;
+    const attr = getAttribution();
+    let referrerHost = '';
+    try { referrerHost = new URL(attr.referrer).hostname.replace(/^www\./, ''); } catch { /* "(direct)" or none */ }
+    const clean = sanitizeFunnelEvent(name, {
+      source: attr.utm_source,
+      medium: attr.utm_medium,
+      campaign: attr.utm_campaign,
+      ai_channel: attr.ai_channel,
+      referrer_host: referrerHost,
+      ...props,
+    });
+    if (clean) window.gtag('event', clean.name, clean.params);
   } catch {
     /* analytics must never break the page */
   }

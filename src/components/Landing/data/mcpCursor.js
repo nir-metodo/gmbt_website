@@ -108,7 +108,7 @@ export const data = {
     { q: 'How do I add the Gambot WhatsApp MCP server to Cursor?', a: 'Use the one-click \u201cAdd to Cursor\u201d button, or add the gambot server block to .cursor/mcp.json with command npx, args ["-y","gambot-mcp"], and your GAMBOT_TOKEN in env, then restart Cursor.' },
     { q: 'Where do I get my Gambot token?', a: 'In Gambot, go to Settings \u2192 General and copy your organization token (starts with gmbt_).' },
     { q: 'Does it need a build step?', a: 'No. Cursor runs the server on demand with npx -y gambot-mcp; you only need Node.js 18+.' },
-    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an official Meta Business Solution Provider, so it runs on the authorized WhatsApp Business (Cloud) API.' },
+    { q: 'Is it the official WhatsApp API?', a: 'Yes \u2014 Gambot is an Official Meta Partner, so it runs on the authorized WhatsApp Business (Cloud) API.' },
   ],
   he: {
     hero: {

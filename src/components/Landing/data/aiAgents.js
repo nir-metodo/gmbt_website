@@ -2,6 +2,8 @@ import {
   SIGNUP, DOCS, MCP, DEVELOPERS, HOME, CRUMB_DEV,
   ctaCreate, ctaMcp,
 } from './_common';
+import { INTL_EN, landingBlock } from '@/lib/intl/hubInternational';
+import { INTL_HE, landingBlockHe } from '@/lib/intl/hubInternational.he';
 
 export const data = {
   pageKey: 'whatsapp-api-for-ai-agents',
@@ -92,12 +94,13 @@ export const data = {
       primary: ctaCreate,
       secondary: { label: 'Read the API docs', href: DOCS, event: 'developer_docs_click' },
     },
+    landingBlock(INTL_EN), // CS-C4: appended at the end; nothing above is changed
   ],
   faq: [
     { q: 'Can an AI agent both send and understand WhatsApp activity?', a: 'Yes. Beyond sending messages and templates, agents can read conversations, query analytics (messages received/sent, conversations waiting for a reply, leads, campaign results) and manage CRM data — so they can reason about the operation, not just push messages.' },
     { q: 'How do agents recover from errors like a closed 24-hour window?', a: 'The API returns a machine-readable code (e.g. CONVERSATION_WINDOW_CLOSED) plus state flags (canSendFreeText, canSendTemplate). The Gambot MCP layer converts this into a recommended next action — for example, send an approved template — so the agent recovers without guessing.' },
     { q: 'Will an agent message the wrong person if a name is ambiguous?', a: 'No. Gambot returns structured results for lookups and does not silently pick a recipient when there is ambiguity; the agent is guided to disambiguate first.' },
-    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is an official Meta Business Solution Provider, so agents operate on the authorized WhatsApp Business (Cloud) API.' },
+    { q: 'Is this the official WhatsApp Business API?', a: 'Yes. Gambot is an Official Meta Partner, so agents operate on the authorized WhatsApp Business (Cloud) API.' },
     { q: 'Which AI clients are supported?', a: 'Any MCP-compatible client — including ChatGPT, Claude, Gemini and Cursor — plus any custom agent or backend via the REST API.' },
   ],
   he: {
@@ -168,6 +171,7 @@ export const data = {
         primary: { label: '\u05e6\u05d5\u05e8 \u05d7\u05e9\u05d1\u05d5\u05df \u05d7\u05d9\u05e0\u05dd \u2192' },
         secondary: { label: '\u05e7\u05e8\u05d0 \u05d0\u05ea \u05ea\u05d9\u05e2\u05d5\u05d3 \u05d4\u2011API' },
       },
+      landingBlockHe(INTL_HE), // CS-C4: Hebrew counterpart of the appended block (blocks are matched by index)
     ],
     faq: [
       { q: '\u05d4\u05d0\u05dd \u05e1\u05d5\u05db\u05df AI \u05d9\u05db\u05d5\u05dc \u05d2\u05dd \u05dc\u05e9\u05dc\u05d5\u05d7 \u05d5\u05d2\u05dd \u05dc\u05d4\u05d1\u05d9\u05df \u05e4\u05e2\u05d9\u05dc\u05d5\u05ea \u05d5\u05d5\u05d0\u05d8\u05e1\u05d0\u05e4?', a: '\u05db\u05df. \u05de\u05e2\u05d1\u05e8 \u05dc\u05e9\u05dc\u05d9\u05d7\u05ea \u05d4\u05d5\u05d3\u05e2\u05d5\u05ea \u05d5\u05ea\u05d1\u05e0\u05d9\u05d5\u05ea, \u05e1\u05d5\u05db\u05e0\u05d9\u05dd \u05d9\u05db\u05d5\u05dc\u05d9\u05dd \u05dc\u05e7\u05e8\u05d5\u05d0 \u05e9\u05d9\u05d7\u05d5\u05ea, \u05dc\u05ea\u05e9\u05d0\u05dc \u05d0\u05e0\u05dc\u05d9\u05d8\u05d9\u05e7\u05e1 (\u05d4\u05d5\u05d3\u05e2\u05d5\u05ea \u05e9\u05d4\u05ea\u05e7\u05d1\u05dc\u05d5/\u05e0\u05e9\u05dc\u05d7\u05d5, \u05e9\u05d9\u05d7\u05d5\u05ea \u05d4\u05de\u05de\u05ea\u05d9\u05e0\u05d5\u05ea \u05dc\u05de\u05e2\u05e0\u05d4, \u05dc\u05d9\u05d3\u05d9\u05dd, \u05ea\u05d5\u05e6\u05d0\u05d5\u05ea \u05e7\u05de\u05e4\u05d9\u05d9\u05e0\u05d9\u05dd) \u05d5\u05dc\u05e0\u05d4\u05dc \u05e0\u05ea\u05d5\u05e0\u05d9 CRM \u2014 \u05db\u05da \u05e9\u05d4\u05dd \u05d9\u05db\u05d5\u05dc\u05d9\u05dd \u05dc\u05d4\u05e1\u05d9\u05e7 \u05e2\u05dc \u05d4\u05ea\u05e4\u05e2\u05d5\u05dc, \u05dc\u05d0 \u05e8\u05e7 \u05dc\u05d3\u05d7\u05d5\u05e3 \u05d4\u05d5\u05d3\u05e2\u05d5\u05ea.' },

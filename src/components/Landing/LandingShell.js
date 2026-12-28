@@ -220,11 +220,18 @@ function Block({ block, page, ui }) {
   }
 }
 
+// Readers outside Israel: every page of this template that does not already link the USD price list in its own content gets one line
+// that does (the hub / AI-agent pages carry the link in their data: lib/intl/hubInternational.js, _agentCommon.js). English view only -
+// the Hebrew overlay (data.he) is rendered exactly as before.
+const INTL_PRICING_HREF = '/en/pricing/';
+const linksIntlPricing = (d) => JSON.stringify([d.hero, d.blocks, d.faq]).includes(INTL_PRICING_HREF);
+
 export default function LandingShell({ data }) {
   const { currentLanguage } = useLanguage();
   const isHe = currentLanguage === 'he' && !!data.he;
   const d = resolveData(data, isHe);
   const { pageKey, hero, blocks = [], faq = [], breadcrumbs = [] } = d;
+  const showIntlPricing = !isHe && !linksIntlPricing(d);
   const ui = {
     faqHeading: isHe ? 'שאלות נפוצות' : 'Frequently asked questions',
     you: isHe ? 'אתה' : 'You',
@@ -328,6 +335,25 @@ export default function LandingShell({ data }) {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {showIntlPricing && (
+        <section className="ls-sec" style={{ paddingTop: 0 }}>
+          <div className="ls-wrap" style={{ textAlign: 'center' }}>
+            <p className="ls-p" style={{ margin: 0 }}>
+              Outside Israel? See Gambot&apos;s{' '}
+              <TrackedLink
+                href={INTL_PRICING_HREF}
+                event="pricing_click"
+                eventParams={{ page: pageKey, target: 'price_list', label: 'international_price_list' }}
+                style={{ color: GREEN, fontWeight: 600 }}
+              >
+                international price list (US dollars)
+              </TrackedLink>
+              .
+            </p>
           </div>
         </section>
       )}

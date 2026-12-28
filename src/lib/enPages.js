@@ -40,8 +40,8 @@ export const EN_PAGES = {
     heSlug: 'וואטסאפ-עסקי',
     label: 'WhatsApp Business API',
     title: 'WhatsApp Business API | Official Meta Platform | Gambot',
-    description: 'WhatsApp Business API for your company — manage conversations, campaigns and automation in one platform. Official Meta Business Solution Provider. Green badge, CRM & bots. Free trial.',
-    keywords: 'WhatsApp Business, WhatsApp Business API, WhatsApp Business platform, WhatsApp CRM, Meta Business Solution Provider, official WhatsApp API',
+    description: 'WhatsApp Business API for your company — manage conversations, campaigns and automation in one platform. Official Meta Partner. Green badge, CRM & bots. Free trial.',
+    keywords: 'WhatsApp Business, WhatsApp Business API, WhatsApp Business platform, WhatsApp CRM, Official Meta Partner, official WhatsApp API',
     related: ['bot-whatsapp', 'whatsapp-shared-inbox', 'whatsapp-broadcast', 'whatsapp-automation'],
   },
   'whatsapp-automation': {

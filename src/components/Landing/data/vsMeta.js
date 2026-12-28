@@ -23,7 +23,7 @@ export const data = {
       'Both run on the <strong style="color:#e9edef">same official WhatsApp Business (Cloud) API</strong> from Meta. The question is how much of the surrounding infrastructure <strong style="color:#e9edef">you build and maintain</strong> versus get ready-made. This is a factual build-vs-buy comparison.',
     primary: ctaCreate,
     secondary: { label: 'WhatsApp API for AI agents', href: AI_AGENTS, event: 'mcp_cta_click' },
-    chips: ['Meta Cloud API', 'BSP platform', 'MCP', 'AI agents', 'Production'],
+    chips: ['Meta Cloud API', 'Official Meta Partner', 'MCP', 'AI agents', 'Production'],
   },
   blocks: [
     {
@@ -31,7 +31,7 @@ export const data = {
       title: 'Same Meta API underneath — very different amount of work',
       paragraphs: [
         'Meta\u2019s <strong style="color:#e9edef">WhatsApp Cloud API</strong> is the official, low-level HTTP API for sending and receiving WhatsApp. It is powerful, but it is a <em>building block</em>, not a product: you still have to handle Business verification, phone-number registration, template lifecycle, webhook infrastructure, media handling, messaging-tier limits, retries, opt-out/consent and error handling yourself.',
-        'Gambot is an <strong style="color:#e9edef">official Meta Business Solution Provider (BSP)</strong> that runs on the exact same Cloud API and gives you all of that infrastructure ready-made \u2014 plus campaigns, CRM, bots, analytics and, crucially for AI, an <a href="' + MCP + '" style="color:#25D366">MCP server</a> and a <a href="' + DEVELOPERS + '" style="color:#25D366">clean REST API</a> with structured, machine-readable states. You keep the official API; you skip months of plumbing.',
+        'Gambot is an <strong style="color:#e9edef">Official Meta Partner</strong> that runs on the exact same Cloud API and gives you all of that infrastructure ready-made \u2014 plus campaigns, CRM, bots, analytics and, crucially for AI, an <a href="' + MCP + '" style="color:#25D366">MCP server</a> and a <a href="' + DEVELOPERS + '" style="color:#25D366">clean REST API</a> with structured, machine-readable states. You keep the official API; you skip months of plumbing.',
       ],
     },
     {
@@ -94,7 +94,7 @@ export const data = {
   ],
   faq: [
     { q: 'Can I just use Meta\u2019s WhatsApp Cloud API directly instead of Gambot?', a: 'Yes \u2014 the Cloud API is open to businesses. But you then build and operate everything around it: Meta app review and Business verification, phone-number registration, template submission and approval tracking, a public webhook endpoint with retries and dedupe, media hosting, messaging-tier and rate-limit handling, opt-out/consent, and error handling. Gambot runs on the same official API and provides all of that ready-made.' },
-    { q: 'Is Gambot official, or a workaround?', a: 'Official. Gambot is a Meta Business Solution Provider (BSP) and runs on the authorized WhatsApp Business (Cloud) API \u2014 not an unofficial or WhatsApp Web workaround.' },
+    { q: 'Is Gambot official, or a workaround?', a: 'Official. Gambot is an Official Meta Partner and runs on the authorized WhatsApp Business (Cloud) API \u2014 not an unofficial or WhatsApp Web workaround.' },
     { q: 'Do I still own my WhatsApp number and WABA?', a: 'Yes. You connect your own WhatsApp Business number/WABA; you can migrate an existing number, and Coexistence lets a bot run on a number you still use manually.' },
     { q: 'What does Gambot add on top of the Meta Cloud API?', a: 'Guided onboarding and verification, a visual template editor, managed webhooks, media handling, 24-hour-window enforcement, messaging-tier handling, native campaigns with consent and per-recipient results, CRM, bots/automation, analytics, a REST API, and an MCP server that exposes it all to AI agents with structured states and next-action guidance.' },
     { q: 'Which is better for AI agents \u2014 direct Cloud API or Gambot?', a: 'Gambot. Raw Cloud API returns low-level Graph errors an agent must interpret; Gambot returns machine-readable states (e.g. CONVERSATION_WINDOW_CLOSED with canSendTemplate) and, via MCP, recommended next actions \u2014 so the agent reasons and recovers instead of parsing brittle errors.' },

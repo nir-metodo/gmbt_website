@@ -1,1048 +1,1098 @@
-/* Add payment specific styles */
-.addpayment-container {
-    display: flex;
-    flex-direction: column;
-    padding: clamp(15px, 4vw, 40px);
-    background-color: #fff;
-    max-width: 600px;
-    padding-top: clamp(80px, 15vw, 150px);
-    margin: auto;
-    box-sizing: border-box; 
-    text-align: right;
-    min-height: 100vh;
+/* ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   The add-card page (gambot.co.il/addpayment) - AddPayment.js.
+   Everything is namespaced "ap-" and scoped under .ap-page, so nothing leaks to (or is hit by) the rest of the site.
+   Right-to-left AND left-to-right: logical properties only (inline-start / inline-end), the direction comes from the dir attribute of .ap-page.
+   Contrast: every text / background pair below is at least 4.5:1 (WCAG AA); the brand green of the button is #0f7f72 → #0a6358 under white text.
+   ───────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.ap-page {
+  --ap-ink: #14213d;
+  --ap-text: #1f2937;
+  --ap-muted: #5b6676;
+  --ap-line: #e4ece9;
+  --ap-line-strong: #cfdfda;
+  --ap-surface: #ffffff;
+  --ap-wash: #f5f9f8;
+  --ap-brand: #0f7f72;
+  --ap-brand-deep: #0a6358;
+  --ap-brand-soft: #e8f6f3;
+  --ap-brand-ring: rgba(15, 127, 114, 0.2);
+  --ap-gold-bg: #ffe9b3;
+  --ap-gold-line: #f0cd7a;
+  --ap-gold-text: #6b3a00;
+  --ap-danger: #b42318;
+  --ap-danger-bg: #fff1f0;
+  --ap-danger-line: #f4b8b3;
+  --ap-radius: 14px;
+  --ap-radius-lg: 20px;
+  --ap-shadow: 0 1px 2px rgba(15, 40, 36, 0.05), 0 10px 30px rgba(15, 40, 36, 0.07);
+
+  min-height: 100vh;
+  padding: clamp(88px, 11vw, 128px) clamp(14px, 4vw, 32px) clamp(48px, 8vw, 88px);
+  background:
+    radial-gradient(900px 380px at 50% -80px, #dff2ee 0%, rgba(223, 242, 238, 0) 72%),
+    linear-gradient(180deg, #f4faf8 0%, #ffffff 520px);
+  color: var(--ap-text);
+  font-family: var(--font-main, 'Rubik', Arial, sans-serif);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-align: start;
 }
 
-.addpayment-container-header {
-    border-bottom: 1px solid #9DC08B; 
-    font-size: clamp(20px, 4vw, 24px);
-    color: #333;
-    margin-bottom: clamp(10px, 2vw, 20px);
-    text-align: center;
-    padding-bottom: 10px;
+.ap-page *,
+.ap-page *::before,
+.ap-page *::after {
+  box-sizing: border-box;
 }
 
-.addpayment-container-plan-info,
-.addpayment-container-sim-price,
-.addpayment-container-total-amount {
-    font-size: clamp(15px, 3.5vw, 18px);
-    margin: clamp(8px, 2vw, 15px) 0;
-    text-align: right;
-    direction: rtl;
-    display: flex;
-    align-items: center;
-    gap: clamp(6px, 1.5vw, 10px);
-    flex-wrap: wrap;
+.ap-shell {
+  max-width: 1060px;
+  margin: 0 auto;
 }
 
-.addpayment-container-plan-info u {
-    direction: ltr;
-    display: inline; 
-    text-align: right; 
+.ap-shell-narrow {
+  max-width: 560px;
 }
 
-.addpayment-container-purchase-btn {
-    background-color:#2e6155;
-    color: white;
-    padding: clamp(10px, 2vw, 12px) clamp(20px, 5vw, 30px);
-    font-size: clamp(14px, 3vw, 16px);
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-    margin-top: clamp(15px, 3vw, 25px);
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(8px, 2vw, 12px);
-    min-height: 48px; /* Touch-friendly */
+/* ── header ───────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.ap-header {
+  text-align: center;
+  margin-bottom: clamp(22px, 4vw, 36px);
 }
 
-.addpayment-container-purchase-btn:hover {
-    background-color: #86A788;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(46, 97, 85, 0.3);
+.ap-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--ap-brand-soft);
+  color: var(--ap-brand-deep);
+  font-size: 13.5px;
+  font-weight: 600;
 }
 
-.addpayment-vat-disclaimer {
-    color: rgb(117, 117, 117);
-    font-size: clamp(12px, 2.5vw, 14px);
-    text-align: right;
-    margin-top: 8px;
-    margin-bottom: 15px;
-    font-style: italic;
-    direction: rtl;
+.ap-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ap-brand);
+  box-shadow: 0 0 0 4px rgba(15, 127, 114, 0.16);
 }
 
-/* Payment info notice */
-.payment-info-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    background: #e3f2fd;
-    border-left: 4px solid #2196f3;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 20px 0;
-    text-align: right;
-    direction: rtl;
+.ap-title {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4.6vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ap-ink);
 }
 
-.payment-info-notice .info-icon {
-    font-size: 20px;
-    flex-shrink: 0;
+.ap-subtitle {
+  max-width: 620px;
+  margin: 0 auto 24px;
+  font-size: clamp(15px, 2.3vw, 17px);
+  line-height: 1.6;
+  color: var(--ap-muted);
 }
 
-.payment-info-notice p {
-    margin: 0;
-    color: #1976d2;
-    font-size: clamp(13px, 2.8vw, 15px);
-    line-height: 1.5;
+.ap-steps {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
 }
 
-/* Next charge date notice */
-.next-charge-notice {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    background: #fff3cd;
-    border-left: 4px solid #ffc107;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 15px 0;
-    text-align: right;
-    direction: rtl;
+.ap-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ap-muted);
 }
 
-.next-charge-notice .calendar-icon {
-    font-size: 20px;
-    flex-shrink: 0;
+.ap-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+  background: #e9f0ee;
+  color: var(--ap-muted);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.next-charge-notice p {
-    margin: 0;
-    color: #856404;
-    font-size: clamp(13px, 2.8vw, 15px);
-    line-height: 1.5;
+.ap-step-num .ap-icon {
+  width: 15px;
+  height: 15px;
 }
 
-.next-charge-notice .charge-date {
-    font-weight: 700;
-    color: #ff6f00;
-    font-size: clamp(14px, 3vw, 16px);
+.ap-step.is-current {
+  color: var(--ap-ink);
 }
 
-/* Trial: "...or when the trial quota ends, whichever comes first" - its own line under the date, so the date never splits across lines */
-.next-charge-notice .charge-quota {
-    display: block;
+.ap-step.is-current .ap-step-num {
+  background: var(--ap-brand);
+  color: #fff;
+  box-shadow: 0 0 0 5px var(--ap-brand-ring);
 }
 
-.addpayment-error-message {
-    color: red;
-    font-size: clamp(14px, 3vw, 16px);
-    margin-top: clamp(10px, 2vw, 15px);
-    padding: 10px;
-    background: #fee;
-    border-radius: 8px;
-    border: 1px solid #fcc;
+.ap-step.is-done {
+  color: var(--ap-brand-deep);
 }
 
-/* ✅ Tranzila iframe styles */
-.tranzila-iframe-wrapper {
-    width: 100%;
-    margin-top: 30px;
-    animation: slideDown 0.4s ease-out;
+.ap-step.is-done .ap-step-num {
+  background: var(--ap-brand-soft);
+  color: var(--ap-brand-deep);
 }
 
-.tranzila-iframe-header {
-    background: linear-gradient(135deg, #2e6155 0%, #3d7a68 100%);
-    padding: 20px;
-    border-radius: 12px 12px 0 0;
-    text-align: center;
+.ap-step-line {
+  flex: 0 0 56px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ap-line-strong);
 }
 
-.security-badge {
-    display: inline-flex;
-    align-items: center;
+/* ── layout ───────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.ap-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'picker'
+    'summary'
+    'action'
+    'info';
+}
+
+.ap-area-picker { grid-area: picker; }
+.ap-area-summary { grid-area: summary; }
+.ap-area-action { grid-area: action; }
+.ap-area-info { grid-area: info; }
+
+@media (min-width: 980px) {
+  .ap-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(330px, 0.9fr);
+    grid-template-areas:
+      'picker summary'
+      'action summary'
+      'info   summary';
+    column-gap: 28px;
+    row-gap: 20px;
+    align-items: start;
+  }
+
+  .ap-area-summary {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.ap-card {
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius-lg);
+  padding: clamp(18px, 3.2vw, 28px);
+  box-shadow: var(--ap-shadow);
+}
+
+.ap-card-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ap-ink);
+}
+
+.ap-org {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ap-line);
+  font-size: 14px;
+  color: var(--ap-muted);
+}
+
+.ap-org-name {
+  color: var(--ap-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ap-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── the choice: annual / monthly ─────────────────────────────────────────────────────────────────────────── */
+
+.ap-plans {
+  display: grid;
+  /* two cards side by side while each keeps at least ~250px; below that they stack (a narrow card wrapped the savings line into a thin column) */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.ap-plan {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+
+.ap-plan input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.ap-plan-card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 18px 18px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 18px;
+  background: #fff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ap-plan-annual .ap-plan-card {
+  border-color: #a9d2ca;
+}
+
+.ap-plan:hover .ap-plan-card {
+  border-color: #7fbcb1;
+  transform: translateY(-1px);
+}
+
+.ap-plan input:checked + .ap-plan-card {
+  border-color: var(--ap-brand);
+  background: linear-gradient(180deg, #f1faf8 0%, #ffffff 62%);
+  box-shadow: 0 0 0 4px var(--ap-brand-ring), 0 14px 30px rgba(15, 127, 114, 0.14);
+}
+
+.ap-plan input:focus-visible + .ap-plan-card {
+  outline: 3px solid #1a73e8;
+  outline-offset: 3px;
+}
+
+.ap-plan-card > span:last-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ap-badge {
+  position: absolute;
+  top: -13px;
+  inset-inline-end: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ap-gold-line);
+  background: var(--ap-gold-bg);
+  color: var(--ap-gold-text);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(120, 80, 0, 0.12);
+}
+
+.ap-badge-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ap-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-radio {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid #aebfba;
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ap-radio .ap-icon {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ap-plan input:checked + .ap-plan-card .ap-radio {
+  background: var(--ap-brand);
+  border-color: var(--ap-brand);
+}
+
+.ap-plan input:checked + .ap-plan-card .ap-radio .ap-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ap-plan-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.ap-price-main {
+  font-size: clamp(28px, 4vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ap-ink);
+}
+
+.ap-price-unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ap-muted);
+}
+
+.ap-price-was {
+  font-size: 15px;
+  color: var(--ap-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.ap-plan-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ap-muted);
+}
+
+.ap-save-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--ap-brand-soft);
+  color: var(--ap-brand-deep);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ap-save-strip .ap-icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  flex: none;
+}
+
+.ap-plan-loss {
+  display: block;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ap-muted);
+}
+
+.ap-picker-note {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ap-muted);
+}
+
+.ap-plans-skeleton {
+  margin-top: 0;
+}
+
+.ap-skeleton {
+  display: block;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #eef4f2 25%, #f8fbfa 37%, #eef4f2 63%);
+  background-size: 400% 100%;
+  animation: ap-shimmer 1.4s ease infinite;
+}
+
+.ap-skeleton-plan {
+  min-height: 176px;
+}
+
+.ap-skeleton-consent {
+  min-height: 112px;
+  margin-bottom: 14px;
+}
+
+/* the plan overview (no choice to make) and the recap while the card form is open */
+
+.ap-overview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  background: var(--ap-wash);
+}
+
+.ap-overview-check {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ap-brand);
+  color: #fff;
+}
+
+.ap-overview-check .ap-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ap-overview-plan {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-overview-price {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  color: var(--ap-muted);
+}
+
+.ap-overview-discount {
+  margin-inline-start: 8px;
+  font-weight: 600;
+  color: var(--ap-brand-deep);
+}
+
+.ap-recap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ap-recap-label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ap-muted);
+}
+
+.ap-recap-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-recap-sep {
+  margin: 0 8px;
+  color: #a7b6b2;
+}
+
+.ap-recap-value .ap-recap-sep {
+  margin: 0;
+}
+
+/* ── the order summary ────────────────────────────────────────────────────────────────────────────────────── */
+
+.ap-rows {
+  margin: 0 0 6px;
+}
+
+.ap-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  font-size: 15px;
+}
+
+.ap-row dt {
+  color: var(--ap-muted);
+}
+
+.ap-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ap-text);
+  white-space: nowrap;
+}
+
+.ap-row.is-saving dt,
+.ap-row.is-saving dd {
+  color: var(--ap-brand-deep);
+}
+
+.ap-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ap-line-strong);
+}
+
+.ap-total-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-total-value {
+  font-size: clamp(24px, 3.4vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ap-ink);
+}
+
+.ap-equivalent {
+  margin: 2px 0 0;
+  text-align: end;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ap-brand-deep);
+}
+
+.ap-fine {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ap-muted);
+}
+
+.ap-date {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  background: var(--ap-wash);
+}
+
+.ap-date-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--ap-brand);
+}
+
+.ap-date-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ap-muted);
+}
+
+.ap-date-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-date-extra {
+  font-size: 13px;
+}
+
+.ap-verify-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--ap-muted);
+}
+
+.ap-verify-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ap-brand);
+}
+
+/* ── approvals + the button ───────────────────────────────────────────────────────────────────────────────── */
+
+.ap-consent {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1.5px solid var(--ap-line-strong);
+  border-radius: 16px;
+  background: var(--ap-wash);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.ap-consent.is-on {
+  border-color: #86c9bd;
+  background: #f1faf8;
+}
+
+.ap-consent.has-error {
+  border-color: var(--ap-danger-line);
+  background: var(--ap-danger-bg);
+  animation: ap-shake 0.4s ease;
+}
+
+.ap-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.ap-check input[type='checkbox'] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  accent-color: var(--ap-brand);
+  cursor: pointer;
+}
+
+.ap-check-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ap-check-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ap-ink);
+}
+
+.ap-check-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ap-brand);
+}
+
+.ap-check-desc {
+  display: block;
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ap-muted);
+}
+
+.ap-check-desc-line {
+  display: block;
+  margin-top: 6px;
+}
+
+.ap-terms {
+  margin-bottom: 18px;
+  padding: 2px 4px 0;
+}
+
+.ap-terms.has-error .ap-check input[type='checkbox'] {
+  outline: 2px solid var(--ap-danger);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ap-terms-text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ap-text);
+}
+
+.ap-terms-link {
+  color: var(--ap-brand-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ap-error,
+.ap-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ap-danger-line);
+  border-radius: 10px;
+  background: var(--ap-danger-bg);
+  color: var(--ap-danger);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ap-error .ap-icon,
+.ap-alert .ap-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.ap-error .ap-link-btn {
+  color: var(--ap-danger);
+}
+
+.ap-link-btn {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ap-brand-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ap-cta {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f7f72 0%, #0a6358 100%);
+  box-shadow: 0 12px 26px rgba(10, 99, 88, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.ap-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(10, 99, 88, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  filter: saturate(1.06);
+}
+
+.ap-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(10, 99, 88, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ap-cta:focus-visible {
+  outline-offset: 3px;
+}
+
+.ap-cta-lock {
+  width: 20px;
+  height: 20px;
+}
+
+.ap-cta-arrow {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.16s ease;
+}
+
+.ap-cta:hover .ap-cta-arrow {
+  transform: translateX(3px);
+}
+
+.ap-page[dir='rtl'] .ap-cta-arrow {
+  transform: scaleX(-1);
+}
+
+.ap-page[dir='rtl'] .ap-cta:hover .ap-cta-arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+
+.ap-trust {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ap-muted);
+}
+
+.ap-trust-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+  color: var(--ap-brand);
+}
+
+/* ── the card form (Tranzila iframe) ──────────────────────────────────────────────────────────────────────── */
+
+.ap-card-form {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius-lg);
+  background: var(--ap-surface);
+  box-shadow: var(--ap-shadow);
+  scroll-margin-top: 96px;
+}
+
+.ap-card-form:focus {
+  outline: none;
+}
+
+.ap-card-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ap-card-form-head .ap-card-title {
+  margin-bottom: 4px;
+}
+
+.ap-card-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ap-muted);
+}
+
+.ap-secure {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ap-brand-soft);
+  color: var(--ap-brand-deep);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ap-secure-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ap-iframe-box {
+  overflow: hidden;
+  border: 1px solid var(--ap-line);
+  border-radius: var(--ap-radius);
+  background: #fff;
+}
+
+.ap-iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: 0;
+}
+
+/* ── questions ────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.ap-area-info {
+  padding: 4px 4px 0;
+}
+
+.ap-info-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ap-ink);
+}
+
+.ap-faq {
+  border-bottom: 1px solid var(--ap-line);
+}
+
+.ap-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ap-ink);
+  cursor: pointer;
+}
+
+.ap-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.ap-faq-chevron {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ap-muted);
+  transition: transform 0.2s ease;
+}
+
+.ap-faq[open] .ap-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.ap-faq p {
+  margin: 0;
+  padding: 0 2px 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ap-muted);
+}
+
+.ap-help {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--ap-muted);
+}
+
+/* ── utilities ────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.ap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ap-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+@keyframes ap-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@keyframes ap-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+/* ── small screens ────────────────────────────────────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .ap-plans {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .ap-step-line {
+    flex-basis: 28px;
+  }
+
+  .ap-step {
     gap: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    padding: 8px 20px;
-    border-radius: 20px;
-    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .ap-recap {
+    align-items: flex-start;
+  }
+
+  .ap-row dd {
+    white-space: normal;
+  }
 }
 
-.security-icon {
-    font-size: 20px;
-}
-
-.security-text {
-    color: white;
-    font-weight: 600;
-    font-size: 16px;
-}
-
-.iframe-instruction {
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 14px;
-    margin: 10px 0 0 0;
-    line-height: 1.5;
-}
-
-.tranzila-iframe-container {
-    background: #f9f9f9;
-    padding: 0;
-    border-radius: 0 0 12px 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-}
-
-.tranzila-iframe {
-    width: 100%;
-    height: 650px;
-    border: none;
-    display: block;
-    background: white;
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive iframe */
 @media (max-width: 768px) {
-    .tranzila-iframe {
-        height: 700px;
-    }
-    
-    .tranzila-iframe-header {
-        padding: 15px;
-    }
-    
-    .security-text {
-        font-size: 14px;
-    }
-    
-    .iframe-instruction {
-        font-size: 13px;
-    }
-}
-
-.addpayment-container-sim-price,
-.addpayment-container-total-amount {
-    margin-top: clamp(12px, 2.5vw, 18px);
-}
-
-.addpayment-container-purchase-btn:active {
-    transform: scale(0.98);
-}
-
-.checkmark-icon {
-    font-size: clamp(18px, 4vw, 22px);
-    color: #2e6155;
-    flex-shrink: 0;
-}
-
-.payment-icon {
-    font-size: clamp(18px, 4vw, 22px);
-    flex-shrink: 0;
-}
-
-.plan-price-info {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.addpayment-container label{
-    display: block;
-    margin-bottom: clamp(5px, 1vw, 8px);
-    font-size: clamp(14px, 2.5vw, 16px);
-}
-
-.addpayment-container input, .addpayment-container select{
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: clamp(8px, 2vw, 12px);
-    width: 100%;
-    font-size: clamp(14px, 2.5vw, 16px);
-}
-
-/* Modal Background */
-.addpayment-credit-card-info-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    padding: clamp(10px, 3vw, 20px);
-    backdrop-filter: blur(2px);
-    overflow-y: auto;
-}
-
-/* Modal Content Box */
-.addpayment-credit-card-info-modal-content {
-    background-color: #fff;
-    padding: clamp(15px, 4vw, 30px);
-    padding-bottom: clamp(20px, 5vw, 35px); /* Extra bottom padding */
-    border-radius: clamp(8px, 2vw, 16px);
-    width: calc(100% - 20px);
-    max-width: 550px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    position: relative;
-    max-height: 90vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    box-sizing: border-box;
-    margin: auto;
-}
-
-/* Close Button Styling */
-.addpayment-credit-card-info-close-btn {
-    color: red;
-    background: none;
-    border: none;
-    font-size: clamp(24px, 5vw, 32px);
-    cursor: pointer;
-    position: absolute;
-    top: clamp(10px, 2vw, 15px);
-    right: clamp(10px, 2vw, 15px);
-    width: clamp(32px, 6vw, 44px);
-    height: clamp(32px, 6vw, 44px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-    z-index: 10;
-}
-
-.addpayment-credit-card-info-close-btn:hover {
-    background: rgba(255, 0, 0, 0.1);
-    transform: rotate(90deg);
-}
-
-/* The rest of the CSS for forms and inputs remains the same, just add the "addpayment-" prefix for all the class names */
-.addpayment-credit-card-info-form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.addpayment-credit-card-info-form * {
-    box-sizing: border-box;
-}
-
-.addpayment-credit-card-info-form-group {
-    margin-bottom: clamp(15px, 3vw, 25px);
-    width: 100%;
-}
-
-.addpayment-credit-card-info-label {
-    font-weight: 600;
-    margin-bottom: clamp(5px, 1vw, 8px);
-    text-align: left;
-    font-size: clamp(14px, 2.5vw, 16px);
-    color: #333;
-    display: block;
-}
-
-.addpayment-credit-card-info-input-container {
-    position: relative;
-    width: 100%;
-}
-
-.addpayment-credit-card-info-input {
-    padding: clamp(10px, 2.5vw, 14px);
-    padding-right: clamp(35px, 8vw, 45px); /* Space for icon */
-    font-size: clamp(14px, 3vw, 16px);
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    width: 100%;
-    letter-spacing: 1px;
-    box-sizing: border-box;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-    max-width: 100%;
-}
-
-.addpayment-credit-card-info-input:focus {
-    outline: none;
-    border-color: #007bff;
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-}
-
-.addpayment-credit-card-info-icon {
-    position: absolute;
-    right: clamp(10px, 2vw, 15px);
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: clamp(18px, 4vw, 22px);
-    color: #666;
-}
-
-.addpayment-credit-card-info-error {
-    color: #dc3545;
-    font-size: clamp(11px, 2vw, 13px);
-    margin-top: clamp(4px, 1vw, 6px);
-    text-align: left;
-}
-
-.addpayment-credit-card-info-form-group-flex {
-    display: flex;
-    justify-content: space-between;
-    gap: clamp(10px, 2vw, 15px);
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-.addpayment-credit-card-info-expiration,
-.addpayment-credit-card-info-cvv {
-    flex: 1;
-    min-width: 0;
-    max-width: 100%;
-}
-
-.addpayment-credit-card-info-expiration input,
-.addpayment-credit-card-info-cvv input {
-    width: 100%;
-    max-width: 100%;
-}
-
-.addpayment-credit-card-info-submit-btn {
-    background-color: #2e6155;
-    color: white;
-    padding: clamp(12px, 2.5vw, 16px);
-    font-size: clamp(14px, 3vw, 16px);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: "Varela Round", sans-serif;
-    width: 100%;
-    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
-    min-height: 48px; /* Touch-friendly */
-    font-weight: 600;
-    margin-top: clamp(15px, 3vw, 20px);
-}
-
-.addpayment-credit-card-info-submit-btn:hover:not(:disabled) {
-    background-color: #86A788;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(46, 97, 85, 0.3);
-}
-
-.addpayment-credit-card-info-submit-btn:active:not(:disabled) {
-    transform: translateY(0);
-}
-
-.addpayment-credit-card-info-submit-btn:disabled {
-    background-color: #ccc;
-    color: #666;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-/* Adjusting error message positions */
-.addpayment-credit-card-info-form-group-flex .addpayment-credit-card-info-expiration,
-.addpayment-credit-card-info-form-group-flex .addpayment-credit-card-info-cvv {
-    position: relative;
-}
-
-.addpayment-credit-card-info-expiration .addpayment-credit-card-info-error,
-.addpayment-credit-card-info-cvv .addpayment-credit-card-info-error {
-    position: absolute;
-    bottom: clamp(-22px, -4vw, -18px);
-    left: 0;
-}
-
-.addpayment-credit-card-info-form-group-flex {
-    margin-bottom: clamp(35px, 8vw, 55px);
-}
-
-.addpayment-credit-card-info-brand-message {
-    text-align: left;
-    margin-bottom: clamp(15px, 3vw, 25px);
-    font-size: clamp(13px, 2.5vw, 15px);
-}
-
-.addpayment-credit-card-info-brand-message span {
-    margin-right: clamp(8px, 2vw, 12px);
-}
-
-.addpayment-credit-card-info-modal-header {
-    text-align: center;
-    font-size: clamp(18px, 4vw, 24px);
-    margin-bottom: clamp(15px, 3vw, 25px);
-    color: #333;
-}
-
-.addpayment-credit-card-info-form-group-checkbox-conatiner {
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 12px !important;
-    align-items: flex-start !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    padding: 15px 0 !important;
-    background: transparent !important;
-    min-height: 50px !important;
-}
-
-.addpayment-credit-card-info-form-group-checkbox-input {
-    width: 20px !important;
-    height: 20px !important;
-    cursor: pointer !important;
-    margin: 0 !important;
-    margin-top: 2px !important;
-    flex-shrink: 0 !important;
-    min-width: 20px !important;
-    accent-color: #2e6155 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    position: relative !important;
-    z-index: 10 !important;
-    display: block !important;
-    appearance: auto !important;
-    -webkit-appearance: checkbox !important;
-}
-
-.addpayment-credit-card-info-checkbox-termofpayments {
-    font-size: 14px !important;
-    color: #333 !important;
-    text-align: left !important;
-    line-height: 1.6 !important;
-    display: block !important;
-    word-wrap: break-word !important;
-    overflow-wrap: break-word !important;
-    flex: 1 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    margin: 0 !important;
-    background: transparent !important;
-}
-
-.addpayment-credit-card-info-checkbox-termofpayments a {
-    color: #2e6155 !important;
-    text-decoration: none !important;
-    margin-left: 4px !important;
-    margin-right: 4px !important;
-    font-weight: 500 !important;
-}
-
-.addpayment-credit-card-info-checkbox-termofpayments a:hover {
-    text-decoration: underline !important;
-    color: #86A788 !important;
-}
-
-/* Ensure the checkbox form group is visible */
-.addpayment-credit-card-info-form-group:has(.addpayment-credit-card-info-form-group-checkbox-conatiner) {
-    margin-bottom: clamp(20px, 4vw, 30px);
-    padding-bottom: 5px;
-}
-
-/* =========================
-   RESPONSIVE BREAKPOINTS
-   ========================= */
-
-/* Extra Small Devices (phones, less than 400px) */
-@media (max-width: 399px) {
-    .addpayment-container {
-        padding: 12px;
-        padding-top: 80px;
-    }
-
-    .addpayment-container-header {
-        font-size: 18px;
-    }
-
-    .addpayment-credit-card-info-modal {
-        padding: 10px;
-    }
-
-    .addpayment-credit-card-info-modal-content {
-        padding: 12px;
-        width: calc(100% - 20px);
-        min-width: 0;
-    }
-
-    .addpayment-credit-card-info-modal-header {
-        font-size: 18px;
-        padding-right: 35px; /* Space for close button */
-    }
-
-    .addpayment-credit-card-info-form-group-flex {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .addpayment-credit-card-info-expiration,
-    .addpayment-credit-card-info-cvv {
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .addpayment-credit-card-info-form input {
-        font-size: 14px;
-    }
-}
-
-/* Small Devices (phones, 400px-600px) */
-@media (min-width: 400px) and (max-width: 600px) {
-    .addpayment-container {
-        padding: 15px;
-        padding-top: 100px;
-    }
-
-    .addpayment-credit-card-info-form-group-flex {
-        gap: 40px;
-    }
-}
-
-/* Medium Devices (tablets, 601px-900px) */
-@media (min-width: 601px) and (max-width: 900px) {
-    .addpayment-container {
-        padding: 25px;
-        max-width: 550px;
-    }
-
-    .addpayment-credit-card-info-modal-content {
-        max-width: 500px;
-    }
-}
-
-/* Large Devices (desktops, 901px and up) */
-@media (min-width: 901px) {
-    .addpayment-container {
-        padding: 30px 40px;
-    }
-
-    .addpayment-credit-card-info-modal-content {
-        max-width: 550px;
-    }
-}
-
-/* Landscape Orientation Adjustments */
-@media (orientation: landscape) and (max-height: 600px) {
-    .addpayment-container {
-        padding-top: 60px;
-        min-height: auto;
-    }
-
-    .addpayment-credit-card-info-modal-content {
-        max-height: 85vh;
-        padding: 20px;
-    }
-
-    .addpayment-container-header {
-        margin-bottom: 10px;
-    }
-}
-
-/* Touch Device Optimizations */
-@media (hover: none) and (pointer: coarse) {
-    .addpayment-container-purchase-btn,
-    .addpayment-credit-card-info-submit-btn {
-        min-height: 52px; /* Larger touch targets */
-    }
-
-    .addpayment-credit-card-info-close-btn {
-        min-width: 44px;
-        min-height: 44px;
-    }
-}
-
-/* High Resolution Displays */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    .addpayment-container {
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-    }
-}
-
-/* Extra Large Screens */
-@media (min-width: 1400px) {
-    .addpayment-container {
-        max-width: 650px;
-    }
-
-    .addpayment-credit-card-info-modal-content {
-        max-width: 600px;
-    }
-}
-
-/* Success Dialog Styles */
-.success-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10000;
-    animation: fadeIn 0.3s ease-in;
-}
-
-.success-dialog {
-    background: white;
-    padding: clamp(40px, 6vw, 60px);
-    border-radius: 24px;
-    text-align: center;
-    max-width: 450px;
-    width: 90%;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    animation: slideUp 0.4s ease-out;
-}
-
-.success-icon {
-    width: clamp(80px, 12vw, 100px);
-    height: clamp(80px, 12vw, 100px);
-    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(50px, 8vw, 60px);
-    font-weight: bold;
-    margin: 0 auto 30px;
-    animation: scaleIn 0.5s ease-out 0.2s backwards;
-}
-
-.success-dialog h2 {
-    font-size: clamp(24px, 4vw, 32px);
-    color: #2e6155;
-    margin-bottom: 15px;
-    font-weight: 700;
-}
-
-.success-dialog p {
-    font-size: clamp(16px, 2.5vw, 18px);
-    color: #666;
-    margin-bottom: 10px;
-    line-height: 1.6;
-}
-
-.redirect-message {
-    font-size: clamp(14px, 2vw, 16px);
-    color: #999;
-    font-style: italic;
-    margin-top: 20px;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes scaleIn {
-    from {
-        transform: scale(0);
-    }
-    to {
-        transform: scale(1);
-    }
-}
-
-/* ✅ Terms of Payment Acceptance Styles */
-/* ✅ UNIQUE ADDPAYMENT CHECKBOX STYLES - NO CONFLICTS */
-.addpayment-terms-acceptance-container {
-    margin: 25px 0 !important;
-    padding: 20px !important;
-    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%) !important;
-    border-radius: 12px !important;
-    border: 3px solid #2d6a4f !important;
-    box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2) !important;
-    display: block !important;
-    visibility: visible !important;
-}
-
-.addpayment-terms-checkbox-label {
-    display: flex !important;
-    align-items: flex-start !important;
-    cursor: pointer !important;
-    user-select: none !important;
-    gap: 12px !important;
-    direction: rtl !important;
-    text-align: right !important;
-    position: relative !important;
-}
-
-.addpayment-terms-checkbox {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
-    cursor: pointer !important;
-    margin-top: 2px !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    accent-color: #2d6a4f !important;
-    flex-shrink: 0 !important;
-    /* ✅ Make checkbox SUPER visible with !important */
-    border: 3px solid #2d6a4f !important;
-    border-radius: 6px !important;
-    background: white !important;
-    appearance: auto !important;
-    -webkit-appearance: checkbox !important;
-    -moz-appearance: checkbox !important;
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative !important;
-    z-index: 100 !important;
-}
-
-.addpayment-terms-checkbox:hover {
-    transform: scale(1.1) !important;
-    transition: transform 0.2s ease !important;
-    border-color: #1b4332 !important;
-}
-
-.addpayment-terms-checkbox:checked {
-    background-color: #2d6a4f !important;
-    border-color: #2d6a4f !important;
-}
-
-.addpayment-terms-text {
-    font-size: 16px !important;
-    color: #1b4332 !important;
-    line-height: 1.6 !important;
-    font-weight: 500 !important;
-}
-
-.addpayment-terms-link {
-    color: #2d6a4f !important;
-    text-decoration: underline !important;
-    font-weight: 700 !important;
-    transition: background-color 0.2s ease !important, color 0.2s ease !important, border-color 0.2s ease !important, box-shadow 0.2s ease !important, opacity 0.2s ease !important, transform 0.2s ease !important;
-}
-
-.addpayment-terms-link:hover {
-    color: #1b4332 !important;
-    text-decoration: none !important;
-    background: rgba(45, 106, 79, 0.1) !important;
-    padding: 2px 6px !important;
-    border-radius: 4px !important;
-}
-
-.addpayment-terms-required-message {
-    margin-top: 12px !important;
-    padding: 12px 16px !important;
-    background: #fff5f5 !important;
-    border: 2px solid #dc3545 !important;
-    border-radius: 8px !important;
-    color: #dc3545 !important;
-    font-size: 14px !important;
-    font-weight: 600 !important;
-    text-align: center !important;
-    direction: rtl !important;
-}
-
-.terms-required-message::before {
-    content: "⚠️";
-    font-size: 16px;
-}
-
-/* ✅ Disabled Button Style */
-.addpayment-container-purchase-btn:disabled {
-    background: linear-gradient(135deg, #adb5bd 0%, #868e96 100%);
-    cursor: not-allowed;
-    opacity: 0.6;
-    transform: none;
-}
-
-.addpayment-container-purchase-btn:disabled:hover {
-    transform: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-/* ✅ RTL Support for Terms */
-[dir="rtl"] .addpayment-terms-checkbox-label {
-    direction: rtl !important;
-    text-align: right !important;
-}
-
-[dir="rtl"] .addpayment-terms-text {
-    text-align: right !important;
-}
-
-.addpayment-terms-checkbox-label:hover .addpayment-terms-checkbox {
-    border-color: #1b4332 !important;
-}
-
-/* ✅ Responsive Design */
-@media (max-width: 768px) {
-    /* ✅ Reduce container padding for mobile */
-    .addpayment-container {
-        padding: 15px;
-        padding-top: 80px;
-    }
-    
-    /* ✅ Reduce margins between elements */
-    .addpayment-container-plan-info,
-    .addpayment-container-sim-price,
-    .addpayment-container-total-amount {
-        margin: 8px 0;
-    }
-    
-    .addpayment-container-header {
-        margin-bottom: 12px;
-        font-size: 20px;
-    }
-    
-    /* ✅ Compact payment info notice */
-    .payment-info-notice {
-        padding: 12px;
-        margin: 12px 0;
-    }
-    
-    .payment-info-notice p {
-        font-size: 13px;
-    }
-    
-    /* ✅ Compact next charge notice */
-    .next-charge-notice {
-        padding: 12px;
-        margin: 12px 0;
-    }
-    
-    .next-charge-notice p {
-        font-size: 13px;
-    }
-    
-    /* ✅ Reduce VAT disclaimer margin */
-    .addpayment-vat-disclaimer {
-        margin-top: 5px;
-        margin-bottom: 8px;
-        font-size: 11px;
-    }
-    
-    /* ✅ Compact terms container */
-    .addpayment-terms-acceptance-container {
-        padding: 12px !important;
-        margin: 12px 0 !important;
-    }
-    
-    .addpayment-terms-checkbox {
-        width: 24px !important;
-        height: 24px !important;
-        min-width: 24px !important;
-        min-height: 24px !important;
-    }
-    
-    .addpayment-terms-text {
-        font-size: 13px !important;
-    }
-    
-    .addpayment-terms-required-message {
-        font-size: 12px !important;
-        margin-top: 8px !important;
-        padding: 8px 12px !important;
-    }
-    
-    /* ✅ Reduce button margin */
-    .addpayment-container-purchase-btn {
-        margin-top: 12px;
-        padding: 12px 20px;
-        font-size: 14px;
-    }
-}
-
-/* ✅ Extra small screens - even more compact */
-@media (max-width: 480px) {
-    .addpayment-container {
-        padding: 12px;
-        padding-top: 70px;
-    }
-    
-    .addpayment-container-header {
-        margin-bottom: 10px;
-        font-size: 18px;
-    }
-    
-    .addpayment-container-plan-info,
-    .addpayment-container-sim-price,
-    .addpayment-container-total-amount {
-        margin: 6px 0;
-        font-size: 14px;
-    }
-    
-    .payment-info-notice,
-    .next-charge-notice {
-        padding: 10px;
-        margin: 10px 0;
-    }
-    
-    .payment-info-notice p,
-    .next-charge-notice p {
-        font-size: 12px;
-    }
-    
-    .addpayment-vat-disclaimer {
-        margin-top: 4px;
-        margin-bottom: 6px;
-        font-size: 10px;
-    }
-    
-    .addpayment-terms-acceptance-container {
-        padding: 10px !important;
-        margin: 10px 0 !important;
-    }
-    
-    .addpayment-terms-checkbox {
-        width: 26px !important;
-        height: 26px !important;
-        min-width: 26px !important;
-        min-height: 26px !important;
-    }
-    
-    .addpayment-terms-text {
-        font-size: 12px !important;
-    }
-    
-    .addpayment-terms-required-message {
-        font-size: 11px !important;
-        margin-top: 6px !important;
-        padding: 6px 10px !important;
-    }
-    
-    .addpayment-container-purchase-btn {
-        margin-top: 10px;
-        padding: 10px 16px;
-        font-size: 13px;
-        min-height: 44px;
-    }
+  .ap-iframe {
+    height: 700px;
+  }
+}
+
+/* ── motion / contrast preferences ────────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-page *,
+  .ap-page *::before,
+  .ap-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ap-plan input:checked + .ap-plan-card {
+    outline: 3px solid Highlight;
+  }
+
+  .ap-cta {
+    border: 2px solid ButtonText;
+  }
+
+  .ap-skeleton {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
 }

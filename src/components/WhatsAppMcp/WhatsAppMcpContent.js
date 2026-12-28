@@ -19,6 +19,8 @@ import TrackedLink from '@/components/Landing/TrackedLink';
 import PageViewTracker from '@/components/Landing/PageViewTracker';
 import { MCP_FAQ_EN, MCP_INSTALL_CMD } from '@/lib/mcpHub';
 import { HOSTED_MCP, ONBOARDING_MCP } from '@/components/Landing/data/_common';
+import { INTL_EN } from '@/lib/intl/hubInternational';
+import { INTL_HE } from '@/lib/intl/hubInternational.he';
 
 const GREEN = '#25D366';
 const DARK = '#0b141a';
@@ -143,7 +145,7 @@ const CONTENT = {
     trustH2: 'Open source, official API',
     trustText: (
       <>
-        Gambot is an <strong style={{ color: TEXT }}>official Meta Business Solution Provider</strong>. The MCP server is open
+        Gambot is an <strong style={{ color: TEXT }}>Official Meta Partner</strong>. The MCP server is open
         source (MIT), published on npm as <code>gambot-mcp</code> and listed in the MCP Registry. Your number stays compliant —
         with message templates, opt-out handling and consent built in.
       </>
@@ -165,7 +167,7 @@ const CONTENT = {
       { t: 'WhatsApp API for Lovable', d: 'Custom MCP connector + backend function.', href: 'https://gambot.co.il/whatsapp-mcp/lovable/' },
       { t: 'WhatsApp API for Base44', d: 'MCP connection + backend function with secrets.', href: 'https://gambot.co.il/whatsapp-mcp/base44/' },
       { t: 'WhatsApp MCP for Meta Muse', d: 'Agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
-      { t: 'Meta Muse for business owners', d: 'Video, example requests and the five-step connection.', href: 'https://gambot.co.il/muse-whatsapp/' },
+      { t: 'Meta Muse for business owners', d: 'Video, example requests and the five-step connection.', href: 'https://gambot.co.il/muse-whatsapp/en/' },
       { t: 'WhatsApp MCP for Instinct', d: 'Personal agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
       { t: 'WhatsApp MCP for Poke', d: 'Custom integration by URL, CLI or prefilled link.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
       { t: 'WhatsApp MCP for Town', d: 'Custom MCP integration over Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },
@@ -191,6 +193,7 @@ const CONTENT = {
     ctaText: 'Run one command, let your agent create the account, connect your number — and send the first WhatsApp message.',
     ctaBtn: 'Connect Your AI Agent',
     ctaAlt: 'Prefer the web? Create an account in the browser →',
+    intl: INTL_EN,
   },
   he: {
     heroBadge: 'Model Context Protocol · WhatsApp Business API רשמי',
@@ -324,8 +327,16 @@ const CONTENT = {
     ctaText: 'הריצו פקודה אחת, תנו לסוכן ליצור את החשבון, חברו את המספר — ושלחו את הודעת הוואטסאפ הראשונה.',
     ctaBtn: 'חברו את סוכן ה־AI שלכם',
     ctaAlt: 'מעדיפים דפדפן? צרו חשבון באתר ←',
+    intl: INTL_HE,
   },
 };
+
+// CS-C4: renders a segment list of src/lib/intl/hubInternational.js (strings and { href, label } links).
+function IntlSegments({ segments }) {
+  return segments.map((s, i) => (typeof s === 'string'
+    ? <span key={i}>{s}</span>
+    : <TrackedLink key={i} href={s.href} event="mcp_cta_click" eventParams={{ target: s.href }} style={{ color: GREEN }}>{s.label}</TrackedLink>));
+}
 
 function InstallCommand({ location, copyLabel, copiedLabel, command = MCP_INSTALL_CMD, small = false }) {
   const [copied, setCopied] = useState(false);
@@ -564,6 +575,16 @@ export default function WhatsAppMcpContent() {
               </details>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* International availability (CS-C4): added section; the copy is shared with the other hub pages and llms.txt */}
+      <section style={{ padding: '30px 0 10px' }}>
+        <div className="wm-wrap">
+          <h2 className="wm-h2">{c.intl.title}</h2>
+          <ul style={{ margin: '14px 0 0', ...listPad, color: MUTED, lineHeight: 1.8, fontSize: 16 }}>
+            {c.intl.items.map((segments, i) => <li key={i}><IntlSegments segments={segments} /></li>)}
+          </ul>
         </div>
       </section>
 

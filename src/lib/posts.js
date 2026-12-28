@@ -9062,7 +9062,7 @@ const posts = [
   <p style="margin:0;opacity:0.95;">The right choice can save you tens of thousands and double your sales</p>
 </div>
 <h2>The Core Difference</h2>
-<p><strong>WhatsApp Business App</strong>: Free app, up to 5 devices, basic automation, for small businesses. <strong>WhatsApp API</strong>: Via BSP like Gambot, unlimited agents, full automation, API/Webhook, for medium-large businesses.</p>
+<p><strong>WhatsApp Business App</strong>: Free app, up to 5 devices, basic automation, for small businesses. <strong>WhatsApp API</strong>: Via an Official Meta Partner like Gambot, unlimited agents, full automation, API/Webhook, for medium-large businesses.</p>
 <h2>Feature Comparison</h2>
 <p>Agents: 5 vs unlimited. Campaigns: limited vs full. Bot/automation: basic vs advanced. CRM integration: no vs yes. Analytics: no vs yes. Cost: free vs from $100/month.</p>
 <h2>When to Choose WhatsApp API</h2>
@@ -11694,7 +11694,7 @@ const posts = [
     <a href="/OnboardingProcess/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;font-size:1rem;">Create a Gambot account →</a>
     <a href="#video" style="display:inline-block;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;font-size:1rem;">Watch the full video</a>
   </div>
-  <p style="margin:16px 0 0;opacity:0.7;font-size:0.85rem;">Want to see pricing first? <a href="/PriceList/" style="color:#25D366;">Gambot pricing →</a></p>
+  <p style="margin:16px 0 0;opacity:0.7;font-size:0.85rem;">Want to see pricing first? <a href="/en/pricing/" style="color:#25D366;">Gambot pricing →</a></p>
 </div>
 `
   },
@@ -11801,7 +11801,7 @@ const posts = [
       </ul>
 
       <div style="background:#fff3cd;border-left:5px solid #ffc107;padding:16px 20px;border-radius:10px;margin:22px 0;">
-        <strong>Compliance is built in.</strong> Gambot is an official Meta Business Solution Provider, so every send runs on the approved WhatsApp Business (Cloud) API, with templates and automatic opt-out handling.
+        <strong>Compliance is built in.</strong> Gambot is an Official Meta Partner, so every send runs on the approved WhatsApp Business (Cloud) API, with templates and automatic opt-out handling.
       </div>
 
       <h3>Works with more than Claude</h3>
@@ -11956,7 +11956,7 @@ const posts = [
       },
       {
         question: { en: "Is this the official WhatsApp API?", he: "האם זה ה-API הרשמי של WhatsApp?" },
-        answer: { en: "Yes. Gambot is a Meta Business Solution Provider, so the MCP server runs on the approved WhatsApp Business (Cloud) API.", he: "כן. Gambot היא Meta Business Solution Provider, ולכן שרת ה-MCP רץ מעל ה-WhatsApp Business (Cloud) API המאושר." }
+        answer: { en: "Yes. Gambot is an Official Meta Partner, so the MCP server runs on the approved WhatsApp Business (Cloud) API.", he: "כן. Gambot היא Meta Business Solution Provider, ולכן שרת ה-MCP רץ מעל ה-WhatsApp Business (Cloud) API המאושר." }
       },
       {
         question: { en: "What is the difference between a local and a hosted (online) MCP server?", he: "מה ההבדל בין שרת MCP מקומי לשרת מקוון (Hosted)?" },
@@ -12002,7 +12002,7 @@ const posts = [
       </ul>
 
       <h3>Official API, not a workaround</h3>
-      <p>Unofficial "WhatsApp automation" libraries that drive WhatsApp Web can get your number banned. Because Gambot is an official <strong>Meta Business Solution Provider</strong>, the MCP server runs on the authorized WhatsApp Business (Cloud) API — with message templates, quality ratings and opt-out handling done properly.</p>
+      <p>Unofficial "WhatsApp automation" libraries that drive WhatsApp Web can get your number banned. Because Gambot is an <strong>Official Meta Partner</strong>, the MCP server runs on the authorized WhatsApp Business (Cloud) API — with message templates, quality ratings and opt-out handling done properly.</p>
 
       <h3>Local vs hosted (online) MCP servers</h3>
       <p>There are two ways to connect the same server, and you can switch anytime:</p>
@@ -12112,7 +12112,7 @@ const posts = [
       },
       {
         question: { en: "Is it free?", he: "האם זה בחינם?" },
-        answer: { en: "The MCP server is open-source (MIT). You need a Gambot account; plans start from ₪179/month with a free trial.", he: "שרת ה-MCP הוא קוד פתוח (MIT). צריך חשבון Gambot; החבילות מתחילות מ-₪179 לחודש עם ניסיון חינם." }
+        answer: { en: "The MCP server is open-source (MIT). You need a Gambot account; plans start from $51/month with a free trial.", he: "שרת ה-MCP הוא קוד פתוח (MIT). צריך חשבון Gambot; החבילות מתחילות מ-₪179 לחודש עם ניסיון חינם." }
       },
       {
         question: { en: "How do I connect the hosted MCP server by URL?", he: "איך מתחברים לשרת ה-MCP המקוון לפי URL?" },
@@ -12304,7 +12304,7 @@ const posts = [
       { q: 'Which actions consume credits?', a: 'Bot replies, voice-note and media transcription, AI decisions inside botomations, AI reports, Paprika meetings (joining bot, transcription and summary), the Copilot (help questions are free) and AI media generation.' },
       { q: 'How many credits and how much storage does a Paprika meeting (the AI meeting agent) use?', a: 'On average about 9.4 credits per meeting minute (≈ 8.7 for the joining bot and transcription and 0.7 for the AI summary) — roughly 280 credits for a half-hour meeting and 560 for an hour, from the same credit allowance as your plan. By default only the transcript and summary are kept, with no recording and no storage used. If you choose to keep a video recording, it takes about 150–175 MB per hour of your plan\'s storage quota.' },
       { q: 'How do I estimate my monthly credits?', a: 'Pick a model, estimate how many bot messages you expect per month, and use the table or the calculator in the article to see how many credits that costs and which plan fits.' },
-      { q: 'What happens if I run out of credits?', a: 'You can add credit packs of 500 credits, from ₪39 per pack, or move to a higher plan. The price drops the more you add: ₪39 per 500 up to 5,000 extra credits a month, ₪25 up to 20,000, ₪15 up to 60,000 and ₪10 above that. You can set a monthly spending cap to control the cost.' }
+      { q: 'What happens if I run out of credits?', a: 'You can add credit packs of 500 credits or move to a higher plan. The price (Israel only) drops the more you add: ₪39 per 500 up to 5,000 extra credits a month, ₪25 up to 20,000, ₪15 up to 60,000 and ₪10 above that. You can set a monthly spending cap to control the cost.' }
     ]
   },
   content: {
@@ -12443,6 +12443,10 @@ const posts = [
   <div style="font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;">🪙 Credits & AI Pricing</div>
   <div style="font-size:1.5rem;font-weight:800;line-height:1.35;">How many AI messages you get per month — by the model you choose</div>
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">Every bot reply uses credits from your plan's monthly allowance. How many credits? It depends on the model you pick: a cheap model gives more messages, a strong and expensive one gives fewer. This article shows exactly how many messages you get in each plan and each model.</p>
+</div>
+
+<div style="background:#f0fdf4;border-inline-start:4px solid #128C7E;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#14532d;">
+  💡 <strong>Israel only:</strong> the prices in this article are Israeli shekel (₪) prices for Gambot customers in Israel. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>.
 </div>
 
 <h2>⚖️ The Simple Rule: A More Expensive Model = More Credits per Message</h2>
@@ -12923,7 +12927,7 @@ const posts = [
   },
   metaDescription: {
     he: 'מדריך לקרדיטי הממשק (API/MCP) בגמבוט: קרדיט = הודעה שעוברת דרך האינטגרציה. הודעה יוצאת קרדיט אחד, הודעה שהועברה אליכם (נכנסת או שנשלחה מאפליקציית WhatsApp Business) רבע קרדיט (4 הודעות = קרדיט), עדכוני סטטוס, קריאות קריאה (GET) והגדרות כמו יצירת תבנית או הגדרת בוט — חינם. מכסות כלולות 1,500 / 5,000 / 20,000 לכל מחזור חיוב וחריגה ב-₪0.08 / ₪0.04 / ₪0.02 לקרדיט לפי החבילה — עם דוגמאות חישוב.',
-    en: 'A guide to Gambot interface credits (API/MCP): a credit = a message passing through the integration. An outgoing message is 1 credit, a message forwarded to you (an incoming one, or one sent from the WhatsApp Business app) is a quarter of a credit (4 messages = 1 credit), status updates, read calls (GET) and settings such as creating a template or setting up a bot are free. Included quotas 1,500 / 5,000 / 20,000 per billing cycle and overage at ₪0.08 / ₪0.04 / ₪0.02 per credit by plan — with worked examples.'
+    en: 'A guide to Gambot interface credits (API/MCP): a credit = a message passing through the integration. An outgoing message is 1 credit, a message forwarded to you (an incoming one, or one sent from the WhatsApp Business app) is a quarter of a credit (4 messages = 1 credit), status updates, read calls (GET) and settings such as creating a template or setting up a bot are free. Included quotas 1,500 / 5,000 / 20,000 per billing cycle and overage at ₪0.08 / ₪0.04 / ₪0.02 per credit by plan (Israel only) — with worked examples.'
   },
   keywords: {
     he: ['קרדיטים API', 'קרדיטים MCP', 'תמחור API וואטסאפ', 'WhatsApp API מחיר', 'MCP גמבוט', 'קרדיטים גמבוט', 'עלות API', 'מכסת API', 'webhook וואטסאפ'],
@@ -12963,9 +12967,9 @@ const posts = [
       { q: 'I only receive incoming messages into my own system. Do I pay?', a: 'Yes — a quarter of a credit (4 messages = 1 credit) for every incoming message Gambot successfully forwards to your URL. If your endpoint did not answer successfully you are not charged. A message is counted once even if retries were needed.' },
       { q: 'My number is also connected to the WhatsApp Business app. Are messages I type on my phone counted?', a: 'Only if they are forwarded to your webhook. When the "Other Meta events" event is on in the message-forwarding settings (Settings → General), every message sent from the app that Gambot successfully forwards to your URL costs a quarter of a credit, once per message — like an incoming message. Edits and deletions of a message, contact updates and history import are not counted. If you do not need these messages in your own system, turn the switch off and they will not use credits.' },
       { q: 'Why does an outgoing message cost more than an incoming one?', a: 'An outgoing message goes through our whole sending pipeline: authentication, delivery to Meta, storage and retries. An incoming message is only stored and forwarded to you, so it costs half.' },
-      { q: 'How many credits does each plan include and what does overage cost?', a: 'Growth includes 1,500 credits per billing cycle, Pro 5,000 and Business 20,000. The billing cycle runs from your organization\'s charge day to the next charge day (for example, if you are charged on the 25th: from the 25th to the next 25th), and the quota resets when a new cycle starts. A whole credit counts as a whole credit and a quarter credit as a quarter. Whatever is beyond the quota is billed on the charge that closes the cycle, by plan: Growth ₪0.08, Pro ₪0.04, Business ₪0.02 per extra credit (the same per outgoing message, a quarter of it per message forwarded to you). To keep the cost under control there is an overage limit of ₪400 per cycle; once it is reached, sending messages through the interface stops until the next cycle starts (you can upgrade the plan or contact support). With yearly billing, overage is measured and billed per calendar month.' },
+      { q: 'How many credits does each plan include and what does overage cost?', a: 'Growth includes 1,500 credits per billing cycle, Pro 5,000 and Business 20,000. The billing cycle runs from your organization\'s charge day to the next charge day (for example, if you are charged on the 25th: from the 25th to the next 25th), and the quota resets when a new cycle starts. A whole credit counts as a whole credit and a quarter credit as a quarter. Whatever is beyond the quota is billed on the charge that closes the cycle, by plan (Israel only): Growth ₪0.08, Pro ₪0.04, Business ₪0.02 per extra credit (the same per outgoing message, a quarter of it per message forwarded to you). To keep the cost under control there is an overage limit of ₪400 per cycle (Israel only); once it is reached, sending messages through the interface stops until the next cycle starts (you can upgrade the plan or contact support). With yearly billing, overage is measured and billed per calendar month.' },
       { q: 'Are Meta\'s WhatsApp fees included in the credits?', a: 'No. Meta\'s conversation and template fees are billed separately by conversation type and country, and are not part of interface credits.' },
-      { q: 'What about AI actions?', a: 'AI actions are charged from your plan\'s AI credits pool (each additional 500 AI credits costs from ₪39, less at higher volumes), not from interface credits.' },
+      { q: 'What about AI actions?', a: 'AI actions are charged from your plan\'s AI credits pool (Israel only: each additional 500 AI credits costs from ₪39, less at higher volumes), not from interface credits.' },
       { q: 'Where do I see how many credits I used?', a: 'Settings → General shows the API/MCP activity log and a usage meter for your billing cycle: how many credits you used out of your quota, broken down into outgoing messages, incoming messages and WhatsApp Business app messages forwarded to you.' }
     ]
   },
@@ -13116,6 +13120,10 @@ const posts = [
   <div style="font-size:0.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0.8;margin-bottom:8px;">🔌 INTERFACE CREDITS · API / MCP</div>
   <div style="font-size:1.5rem;font-weight:800;line-height:1.35;">You pay for messages — not for every call</div>
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">Every plan includes a credit quota for each billing cycle for using the integration. This article explains exactly what is counted, what it costs, and what happens on overage — so you can estimate your usage up front.</p>
+</div>
+
+<div style="background:#f0fdf4;border-inline-start:4px solid #128C7E;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#14532d;">
+  💡 <strong>Israel only:</strong> the prices in this article are Israeli shekel (₪) prices for Gambot customers in Israel. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>.
 </div>
 
 <div style="background:#f0f9ff;border-inline-start:4px solid #0891b2;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#0c4a6e;">
@@ -13292,11 +13300,11 @@ const posts = [
       { q: 'האם חיוב שנתי משנה את החישוב?', a: 'כן. בחיוב שנתי המחיר החודשי המקביל הוא Growth ₪143, Pro ₪287, Business ₪516 (חיסכון של כ‑20%). מכסות החריגה והתוספות זהות.' }
     ],
     en: [
-      { q: 'What is included in the monthly plan price?', a: 'The plan price (Growth ₪179, Pro ₪359, Business ₪645 per month, before VAT) includes the plan quotas: bots, new conversations, broadcast messages, contacts, storage, AI credits, API/MCP credits, users and one WhatsApp number. Anything beyond a quota is priced separately according to the table in this article.' },
-      { q: 'What is not included in the plan price?', a: 'The WhatsApp message fees that Meta charges (by message type and country), VAT, overage beyond quotas, and optional add-ons such as invoices on the Pro plan (₪89/month) or Support Plus (₪650/month).' },
+      { q: 'What is included in the monthly plan price?', a: 'The plan price (Israel only: Growth ₪179, Pro ₪359, Business ₪645 per month, before VAT) includes the plan quotas: bots, new conversations, broadcast messages, contacts, storage, AI credits, API/MCP credits, users and one WhatsApp number. Anything beyond a quota is priced separately according to the table in this article.' },
+      { q: 'What is not included in the plan price?', a: 'The WhatsApp message fees that Meta charges (by message type and country), VAT, overage beyond quotas, and optional add-ons such as invoices on the Pro plan (₪89/month) or Support Plus (₪650/month); these add-on prices are Israel only.' },
       { q: 'What happens if I exceed a quota?', a: 'For AI credits, API/MCP credits, broadcast messages, storage and users you keep working and pay only for what is beyond the quota, at your plan\'s overage price. Other quotas (bots, new conversations, contacts) are plan limits — if you are close to them, consider moving to the next plan.' },
       { q: 'How do I know if I should move to a higher plan?', a: 'Calculate the expected monthly bill on each plan (plan price + overage). If a higher plan costs less or the same, move up. The article includes rules of thumb and a worked example: for instance, at 8,000 broadcast messages a month Business is cheaper than Pro even before counting AI credits and users.' },
-      { q: 'Does annual billing change the calculation?', a: 'Yes. With annual billing the equivalent monthly price is Growth ₪143, Pro ₪287, Business ₪516 (about 20% savings). Overage prices and add-ons are the same.' }
+      { q: 'Does annual billing change the calculation?', a: 'Yes. With annual billing the equivalent monthly price (Israel only) is Growth ₪143, Pro ₪287, Business ₪516 (about 20% savings). Overage prices and add-ons are the same.' }
     ]
   },
   content: {
@@ -13472,7 +13480,7 @@ const posts = [
 </div>
 
 <div style="background:#f0fdf4;border-inline-start:4px solid #128C7E;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#14532d;">
-  💡 <strong>All prices in this article are in ILS (₪) and before VAT.</strong> With annual billing the equivalent monthly price is about 20% lower.
+  💡 <strong>Israel only: all prices in this article are in ILS (₪) and before VAT.</strong> With annual billing the equivalent monthly price is about 20% lower. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>.
 </div>
 
 <h2>🧩 Your monthly bill = 4 components</h2>
@@ -13855,7 +13863,7 @@ const posts = [
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">Want to plan a safe campaign?</h3>
   <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Talk to us — we'll help you pick the right channel and plan for your volume.</p>
-  <a href="/PriceList/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">See the full pricing →</a>
+  <a href="/en/pricing/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">See the full pricing →</a>
 </div>
 `
   },
@@ -13869,7 +13877,7 @@ const posts = [
   },
   metaDescription: {
     he: 'רוצים לשלוח הודעת וואטסאפ אחת לרשימה — למשל הזמנה לקבוצה — בלי להקים מספר ובלי לעבור אימות עסק מול מטא? בנינו דיוור חד פעמי: מעלים אקסל, כותבים הודעה, משלמים ומתזמנים. החל מ-59 ש"ח לפני מע"מ.',
-    en: 'Want to send a single WhatsApp message to a list — for example an invitation to a group — without setting up a number or going through Meta business verification? We built one-time broadcast: upload a spreadsheet, write a message, pay and schedule. From ILS 59 before VAT.'
+    en: 'Want to send a single WhatsApp message to a list — for example an invitation to a group — without setting up a number or going through Meta business verification? We built one-time broadcast: upload a spreadsheet, write a message, pay and schedule. From ILS 59 before VAT (Israel only).'
   },
   keywords: {
     he: ['דיוור חד פעמי', 'דיוור חד פעמי בוואטסאפ', 'שליחת הודעה חד פעמית בוואטסאפ', 'הזמנה לקבוצת וואטסאפ', 'דיוור וואטסאפ בלי מספר', 'דיוור וואטסאפ בלי אימות מטא', 'שליחת וואטסאפ לרשימה', 'גמבוט'],
@@ -13900,7 +13908,7 @@ const posts = [
     en: [
       { q: 'Do I need a dedicated phone number to send a one-time broadcast?', a: 'No. Messages are sent through Gambot\'s verified WhatsApp Business API account, so there is no need to set up a number, open your own account or go through Meta business verification.' },
       { q: 'Can I send right away?', a: 'Ordering takes minutes with no prior setup, but the send itself is scheduled at least 25 hours ahead, because every message template needs Meta approval (usually within 24 hours). You get an email as soon as the template is approved.' },
-      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.' },
+      { q: 'How much does it cost?', a: 'Pricing (Israel only) is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.' },
       { q: 'Who appears as the sender?', a: 'The message is sent from Gambot\'s number, and its footer reads "Sent by Gambot for [your business name] - Reply STOP to unsubscribe". Replies do not reach you, so add a website or call button.' },
       { q: 'Can I use it to invite people to a WhatsApp group?', a: 'Yes, that is one of the main uses. Write a message with a link button to the group invitation; the template library includes a ready-made template. Send only to people who gave consent to receive messages.' }
     ]
@@ -13985,7 +13993,7 @@ const posts = [
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">No dedicated number, no Meta business verification, no subscription. Upload a spreadsheet, write a message, pay and schedule.</p>
 </div>
 
-<p><strong>Gambot's one-time WhatsApp broadcast is a service where you upload a spreadsheet of phone numbers, write a message, pay and schedule — with no WhatsApp business number, no Meta verification and no subscription.</strong> Pricing starts at ILS 59 before VAT and includes WhatsApp fees.</p>
+<p><strong>Gambot's one-time WhatsApp broadcast is a service where you upload a spreadsheet of phone numbers, write a message, pay and schedule — with no WhatsApp business number, no Meta verification and no subscription.</strong> Pricing (Israel only) starts at ILS 59 before VAT and includes WhatsApp fees.</p>
 
 <h2>The problem: sending one message meant setting everything up</h2>
 <p>People kept coming to us with a simple need: send one message to a list. Send a link to join a WhatsApp group, event details or a change of address. The usual way required:</p>
@@ -14019,7 +14027,7 @@ const posts = [
   ⏱️ <strong>About "right away":</strong> ordering is immediate, but the send itself is scheduled at least 25 hours ahead. Every message template goes through Meta approval, which usually takes up to 24 hours. If a template is rejected, we come back to you to fix it at no charge.
 </div>
 
-<h2>What it costs</h2>
+<h2>What it costs (Israel only)</h2>
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
   <thead><tr><th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">Messages</th><th style="border:1px solid #e2e8f0;padding:8px 12px;background:#f1f5f9;">Price per message (before VAT)</th></tr></thead>
   <tbody>
@@ -14046,7 +14054,7 @@ const posts = [
 
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">Ready to send?</h3>
-  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 59 before VAT.</p>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 59 before VAT (Israel only).</p>
   <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">Order a one-time broadcast →</a>
 </div>
 `
@@ -14588,7 +14596,7 @@ const posts = [
       { q: 'How do I enable an AI bot that answers when I do not?', a: 'Build an automation with the "incoming call" trigger and a GAMBOT AI step on the phone channel. To make the AI answer only forwarded calls, use a dedicated organization number for forwarding and attach the automation to it, because the automation runs on every call that meets its conditions.' },
       { q: 'Can I set how long the mobile rings before forwarding?', a: 'On most carriers, yes: **61*DID**20# rings 20 seconds before forwarding, in a 5 to 30 second range. If your carrier does not support it, set it in its portal or through customer service.' },
       { q: 'Do I need a separate number per salesperson?', a: 'No. All salespeople forward to the same organization number, and the system recognizes each one by the mobile saved on their extension. A separate number is only needed for a dedicated automation, for example an AI that answers only forwarded calls.' },
-      { q: 'A customer called and I did not answer. How do they get an automatic WhatsApp message, and is Android different from iPhone?', a: 'Yes, it differs. On Android, install the Gambot app and turn on Call2Chat. It detects a call that went unanswered on the phone and triggers an automation, for example a WhatsApp message to the customer. On iPhone, Apple does not let an app see regular calls, so you forward the calls from the phone (on no answer, busy or unreachable) to the organization number on the Gambot PBX. The call reaches the PBX, and when nobody answers the "missed call" automation runs. Forwarding requires an active extension, and an extension costs 29 NIS per month (excluding VAT). Take the number to forward to from Settings → Telephony → "My Phone Numbers".' }
+      { q: 'A customer called and I did not answer. How do they get an automatic WhatsApp message, and is Android different from iPhone?', a: 'Yes, it differs. On Android, install the Gambot app and turn on Call2Chat. It detects a call that went unanswered on the phone and triggers an automation, for example a WhatsApp message to the customer. On iPhone, Apple does not let an app see regular calls, so you forward the calls from the phone (on no answer, busy or unreachable) to the organization number on the Gambot PBX. The call reaches the PBX, and when nobody answers the "missed call" automation runs. Forwarding requires an active extension, and an extension costs 29 NIS per month (excluding VAT; Israel only). Take the number to forward to from Settings → Telephony → "My Phone Numbers".' }
     ]
   },
   content: {
@@ -15187,7 +15195,7 @@ const posts = [
   },
   metaDescription: {
     he: 'דיוור חד פעמי בוואטסאפ מתאים להצטרפות לקבוצה, פרטי וובינר או כנס, אישור הגעה שהתקבל ותזכורות למי שאישר (הודעות שירות) וגם לבדיקה אם וואטסאפ מביא תוצאות לפני שמקימים WhatsApp API. בלי מספר, בלי אימות מטא ובלי מנוי. מ-59 ש"ח לפני מע"מ.',
-    en: 'One-time WhatsApp broadcast fits joining a group, webinar or conference details, and received-attendance confirmations and reminders for guests who confirmed (service messages) — and a quick test of whether WhatsApp brings results before you set up the WhatsApp API. No number, no Meta verification, no subscription. From ILS 59 before VAT.'
+    en: 'One-time WhatsApp broadcast fits joining a group, webinar or conference details, and received-attendance confirmations and reminders for guests who confirmed (service messages) — and a quick test of whether WhatsApp brings results before you set up the WhatsApp API. No number, no Meta verification, no subscription. From ILS 59 before VAT (Israel only).'
   },
   keywords: {
     he: ['דיוור חד פעמי בוואטסאפ', 'הזמנה לקבוצת וואטסאפ', 'הזמנה לוובינר בוואטסאפ', 'הזמנה לכנס בוואטסאפ', 'שליחת וואטסאפ לרשימה פעם אחת', 'לנסות וואטסאפ API', 'דיוור וואטסאפ בלי מספר', 'דיוור וואטסאפ בלי מנוי', 'גמבוט'],
@@ -15221,7 +15229,7 @@ const posts = [
       { q: 'Can I invite people to a WhatsApp group with a one-time broadcast?', a: 'Yes. Write a message with a link button to the group invitation; the template library includes a ready-made template for inviting people to a WhatsApp group. Send only to people who consented to receive messages.' },
       { q: 'Is it suitable for a webinar or conference invitation?', a: 'Yes. Send a message with a link button to the registration or event page. You can schedule the send around the event date, and about a day after the send you get a report with messages sent, delivered and read and button clicks.' },
       { q: 'Can I test whether WhatsApp brings results without setting up the WhatsApp API?', a: 'Yes. One-time broadcast lets you send to a real list with no number, no Meta verification and no subscription, and measure by the report: sent, delivered, read and clicks. It is a cheap test before you decide on a permanent system.' },
-      { q: 'How much does it cost?', a: 'Pricing is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59, before VAT, including WhatsApp fees, for recipients in Israel.' },
+      { q: 'How much does it cost?', a: 'Pricing (Israel only) is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59, before VAT, including WhatsApp fees, for recipients in Israel.' },
       { q: 'Do recipients\' replies reach me?', a: 'No. The message is sent from Gambot\'s number, so add a website or call button that points to you. If you need two-way conversation and reply tracking, a full broadcasting system on your own business number is a better fit.' }
     ]
   },
@@ -15311,7 +15319,7 @@ const posts = [
   <p style="margin:12px 0 0;opacity:0.92;font-size:0.98rem;">A group invitation, a webinar, a conference, an event — or a test of whether WhatsApp works for you. No number, no Meta verification, no subscription.</p>
 </div>
 
-<p><strong>One-time WhatsApp broadcast fits anyone who wants to send one message, or a few, to a list of phone numbers: a link to join a group, registration details for a webinar or conference, a received attendance confirmation and a reminder for guests who confirmed — and a test of whether WhatsApp brings results before setting up the WhatsApp API.</strong> The service is for service messages only (not promotions or sales). You upload a spreadsheet, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. Pricing starts at ILS 59 before VAT.</p>
+<p><strong>One-time WhatsApp broadcast fits anyone who wants to send one message, or a few, to a list of phone numbers: a link to join a group, registration details for a webinar or conference, a received attendance confirmation and a reminder for guests who confirmed — and a test of whether WhatsApp brings results before setting up the WhatsApp API.</strong> The service is for service messages only (not promotions or sales). You upload a spreadsheet, write a message, pay and schedule. No dedicated number, no Meta business verification and no subscription. Pricing (Israel only) starts at ILS 59 before VAT.</p>
 
 <h2>How do I send WhatsApp to a list of people who are not my contacts?</h2>
 <p>There are three ways, and they differ a lot:</p>
@@ -15365,7 +15373,7 @@ const posts = [
 </ol>
 <p>So order at least a day before the send time you want, especially for a webinar or conference invitation.</p>
 
-<h2>What it costs</h2>
+<h2>What it costs (Israel only)</h2>
 <p>Pricing is tiered: ILS 1.08 per message up to 500 messages, 0.90 up to 1,000, 0.75 up to 2,000, 0.65 up to 5,000 and 0.58 up to 10,000. Minimum order is ILS 59. For example, 1,000 recipients cost ILS 990. Prices are before VAT, include WhatsApp fees and apply to recipients in Israel.</p>
 
 <h2>When one-time broadcast does not fit</h2>
@@ -15378,7 +15386,7 @@ const posts = [
 
 <div style="background:linear-gradient(135deg,#128C7E,#075E54);border-radius:16px;padding:30px;text-align:center;margin:34px 0;color:#fff;">
   <h3 style="margin:0 0 12px;color:#fff;border:none;">Ready to send?</h3>
-  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 59 before VAT.</p>
+  <p style="margin:0 0 20px;opacity:0.9;font-size:0.95rem;">Upload a spreadsheet, write a message and schedule. From ILS 59 before VAT (Israel only).</p>
   <a href="/one-time-broadcast/" style="display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:13px 30px;border-radius:50px;text-decoration:none;">Order a one-time broadcast →</a>
 </div>
 `
@@ -15428,9 +15436,9 @@ const posts = [
       { q: 'How do I send WhatsApp messages to customers with Meta Muse?', a: 'Connect Muse to Gambot through an MCP server. Create a Gambot account (or ask the agent to create it), connect the business WhatsApp number to Meta with one link, and sign in to https://mcp.gambot.co.il/mcp with OAuth or with the token from Settings → General. From there you ask Muse to send a message, run a campaign or answer customers, and it acts through the official WhatsApp Business API.' },
       { q: 'Can Muse do everything on its own?', a: 'Almost everything. The agent can create the account, check the connection status, send messages and templates, run campaigns and manage contacts and leads. Only connecting the WhatsApp number to Meta (Embedded Signup) needs a person, once, in a browser, because Meta requires it.' },
       { q: 'Do I need to code to work with Muse and Gambot?', a: 'No. You talk to the agent in plain language, for example: "Send everyone who showed interest this week a message with the offer." You connect the connector once, or ask the agent to walk you through it.' },
-      { q: 'How much does it cost?', a: 'A free 30-day trial with no credit card when you connect an existing business number or use WhatsApp Coexistence. Plans start from ILS 179 per month. Messages sent through the MCP count as interface credits (an outgoing message = 1 credit), and Meta fees on template messages are billed separately by conversation type and country.' },
+      { q: 'How much does it cost?', a: 'A free 30-day trial with no credit card when you connect an existing business number or use WhatsApp Coexistence. Plans start from $51 per month. Messages sent through the MCP count as interface credits (an outgoing message = 1 credit), and Meta fees on template messages are billed separately by conversation type and country.' },
       { q: 'Can I keep using the WhatsApp Business app on my phone?', a: 'Yes, with WhatsApp Coexistence: the same number keeps working in the app on your phone and is also connected to the official API through Gambot, so Muse can act on it.' },
-      { q: 'Is this official WhatsApp or WhatsApp Web automation?', a: 'Official. Gambot is a Meta Business Solution Provider and the server runs on the WhatsApp Business (Cloud) API. There is no WhatsApp Web session and no QR code, so you avoid the risk of running unofficial libraries on your business number.' },
+      { q: 'Is this official WhatsApp or WhatsApp Web automation?', a: 'Official. Gambot is an Official Meta Partner and the server runs on the WhatsApp Business (Cloud) API. There is no WhatsApp Web session and no QR code, so you avoid the risk of running unofficial libraries on your business number.' },
       { q: 'Is it safe to give an AI agent access to my business WhatsApp?', a: 'You can sign in with OAuth and hold no token at all. If you use a token, keep it in the connector credentials field and not in the chat message. Consent and opt-out are enforced on the Gambot side, so the agent cannot message people who asked to stop receiving messages.' },
       { q: 'Does it work with other AI agents too?', a: 'Yes. The same MCP server works with Claude, ChatGPT, Cursor, Grok, Gemini, Instinct, Manus, Perplexity and more. The setup guide for each agent is on the Gambot WhatsApp MCP page.' }
     ]
@@ -15539,7 +15547,7 @@ https://mcp.gambot.co.il/mcp
 
 <h3>Step 1: create a Gambot account</h3>
 <p>There are two ways. You can <a href="/OnboardingProcess/">create an account yourself</a>, or ask Muse: "Set up WhatsApp for my business with Gambot." The agent connects to the Gambot onboarding endpoint, asks about the business (name, website and company details) and creates a trial account. No API key and no sales call.</p>
-<p>The trial is free for 30 days with no credit card when you connect an existing business number or use Coexistence. Plans start from ILS 179 per month.</p>
+<p>The trial is free for 30 days with no credit card when you connect an existing business number or use Coexistence. Plans start from $51 per month.</p>
 
 <h3>Step 2: connect the business WhatsApp</h3>
 <p>This is the only step that needs a person, and that is by design: Meta requires the business owner to approve the connection in a browser (Embedded Signup). The agent gives you one secure link, you complete the approval, and it checks that the number is connected.</p>
@@ -15595,7 +15603,7 @@ https://mcp.gambot.co.il/mcp
 
 <h2>Why choose Gambot</h2>
 <ul>
-  <li><strong>Official.</strong> Gambot is a Meta Business Solution Provider and everything runs on the WhatsApp Business (Cloud) API. No WhatsApp Web session and no QR code.</li>
+  <li><strong>Official.</strong> Gambot is an Official Meta Partner and everything runs on the WhatsApp Business (Cloud) API. No WhatsApp Web session and no QR code.</li>
   <li><strong>The best solution in Israel.</strong> Real businesses from every industry choose Gambot, and more join every day. It is popular, it is growing fast, and now AI agents open accounts on it by themselves.</li>
   <li><strong>An open MCP server.</strong> Open source (MIT), available on GitHub, npm and the MCP Registry.</li>
   <li><strong>Built for agents.</strong> Machine-readable errors, for example a closed window with a suggestion to send a template, so the agent recovers instead of guessing.</li>
@@ -15659,7 +15667,7 @@ https://mcp.gambot.co.il/mcp
       { q: 'Which AI agents does Gambot work with?', a: 'Any client that supports MCP servers: Claude (Desktop and Code), ChatGPT, Cursor, Grok, Gemini, OpenAI Codex, VS Code and GitHub Copilot, Windsurf, Instinct, Meta Muse, Manus, Perplexity, Poke, Town and more, plus automation platforms such as n8n, Make and Zapier. Each has a setup guide on the Gambot WhatsApp MCP page.' },
       { q: 'How is Gambot different from unofficial WhatsApp MCP servers?', a: 'Most WhatsApp MCP servers automate WhatsApp Web: a QR session on a personal number, with no templates and no webhooks. Gambot uses the official API, so it supports approved templates, 24-hour-window rules, consent and opt-out, and stable use on a business number.' },
       { q: 'Can an AI agent create a Gambot account by itself?', a: 'Yes. The agent connects to the onboarding endpoint https://mcp.gambot.co.il/mcp/onboarding, asks the business owner about the business and creates a free trial account. Only connecting the WhatsApp number to Meta (Embedded Signup) needs a person, once, in a browser.' },
-      { q: 'How much does it cost to start?', a: 'A free 30-day trial with no credit card when you connect an existing number or use WhatsApp Coexistence. Plans start from ILS 179 per month. Messages through the MCP count as interface credits, and Meta fees on templates are billed separately.' },
+      { q: 'How much does it cost to start?', a: 'A free 30-day trial with no credit card when you connect an existing number or use WhatsApp Coexistence. Plans start from $51 per month. Messages through the MCP count as interface credits, and Meta fees on templates are billed separately.' },
       { q: 'Is the server open and can it be inspected?', a: 'Yes. The MCP server is open source (MIT) at github.com/gambot-ai/gambot-mcp, published on npm as gambot-mcp and on the MCP Registry. Full documentation is at gambot.co.il/developers/.' },
       { q: 'How does an agent know what to do when the 24-hour window is closed?', a: 'The API returns a machine-readable state, for example CONVERSATION_WINDOW_CLOSED, together with the recommended next step (send an approved template). The agent recovers instead of guessing.' },
       { q: 'What should not be done through an agent?', a: 'Connecting the number to Meta must be done by a person. Do not ask the agent to pass a token or password in the chat, and do not send to lists without consent. Ask the agent to confirm recipients and wording before sending to a large audience.' }
@@ -15769,7 +15777,7 @@ https://mcp.gambot.co.il/mcp
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">Can you inspect the code?</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">Yes. Open source (MIT) on GitHub, npm and the MCP Registry.</td></tr>
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">Who works with them?</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">The best solution in Israel: real businesses choose it, it is popular and grows every day, and AI agents already create accounts on it by themselves.</td></tr>
     <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">Language and support?</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">An Israeli company. Hebrew and English.</td></tr>
-    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">What does it cost?</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">A 30-day trial with no credit card. Plans from ILS 179 per month. <a href="/PriceList/">See pricing</a>.</td></tr>
+    <tr><td style="border:1px solid #e2e8f0;padding:8px 12px;">What does it cost?</td><td style="border:1px solid #e2e8f0;padding:8px 12px;">A 30-day trial with no credit card. Plans from $51 per month. <a href="/en/pricing/">See pricing</a>.</td></tr>
   </tbody>
 </table>
 
