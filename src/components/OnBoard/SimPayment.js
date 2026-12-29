@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import axiosInstance from './axiosInstance';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { FaArrowRight, FaArrowLeft, FaLock, FaShoppingCart } from 'react-icons/fa';
+import { trInline } from '@/i18n/inline';
 
 // Step 4 gate for customers who BUY a number from Gambot: the SIM is paid up front (35 ILS / 10 USD + VAT) while the
 // account itself stays a free trial. The card is entered in Tranzila's hosted iframe (we never see card data). Tranzila
@@ -56,7 +57,7 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
         const onMessage = (e) => {
             if (e.origin !== window.location.origin || e.data?.type !== 'gambot-sim-card') return;
             if (e.data.status === 'success') checkStatus(simPaymentRef);
-            else setError(he ? 'אימות הכרטיס נכשל. נסה שוב או השתמש בכרטיס אחר.' : 'Card verification failed. Try again or use another card.');
+            else setError(he ? 'אימות הכרטיס נכשל. נסה שוב או השתמש בכרטיס אחר.' : trInline('Card verification failed. Try again or use another card.'));
         };
         window.addEventListener('message', onMessage);
         return () => { clearInterval(timer); window.removeEventListener('message', onMessage); };
@@ -81,7 +82,7 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
             remarks: 'SIM purchase at signup',
             simref: ref,
             pdesc: 'SIM',
-            buttonLabel: he ? 'אימות כרטיס' : 'Verify Card',
+            buttonLabel: he ? 'אימות כרטיס' : trInline('Verify Card'),
             notify_url_address: 'https://gambot.azurewebsites.net/api/Webhooks/TranzilaWebhookCallback',
             success_url_address: `${window.location.origin}/sim-payment-success.html`,
             fail_url_address: `${window.location.origin}/sim-payment-failure.html`,
@@ -95,25 +96,25 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
         <div dir={isRTL ? 'rtl' : 'ltr'} style={{ maxWidth: 640, margin: '0 auto', padding: '24px 16px' }}>
             <h2 style={{ textAlign: 'center', marginBottom: 8 }}>
                 <FaShoppingCart style={{ marginInlineEnd: 8 }} />
-                {he ? 'תשלום על כרטיס ה-SIM' : 'Payment for your SIM'}
+                {he ? 'תשלום על כרטיס ה-SIM' : trInline('Payment for your SIM')}
             </h2>
 
             <div style={{ background: '#fff7ed', border: '1px solid #fdba74', borderRadius: 12, padding: 16, margin: '16px 0', lineHeight: 1.6 }}>
-                <strong>{he ? 'שים לב לפני שממשיכים:' : 'Please note before continuing:'}</strong>
+                <strong>{he ? 'שים לב לפני שממשיכים:' : trInline('Please note before continuing:')}</strong>
                 <p style={{ margin: '8px 0 0' }}>
                     {he
                         ? `רכישת מספר מאיתנו מחויבת מיידית בסך ${simLabel} + מע״מ (חודש ראשון של ה-SIM). זה נעשה כי אנחנו משלמים על המספר מיד עם הקצאתו.`
-                        : `Buying a number from us is charged immediately: ${simLabel} + VAT (the first month of the SIM). We pay for the number as soon as it is assigned to you.`}
+                        : trInline('Buying a number from us is charged immediately: {0} + VAT (the first month of the SIM). We pay for the number as soon as it is assigned to you.', [simLabel])}
                 </p>
                 <p style={{ margin: '8px 0 0' }}>
                     {he
                         ? 'החשבון עצמו נשאר בתקופת ניסיון חינם — החיוב היחיד עכשיו הוא על ה-SIM.'
-                        : 'Your account itself stays on the free trial — the SIM is the only charge now.'}
+                        : trInline('Your account itself stays on the free trial — the SIM is the only charge now.')}
                 </p>
                 <p style={{ margin: '8px 0 0', fontSize: '0.9em', opacity: 0.85 }}>
                     {he
                         ? 'הכרטיס יישמר לחיובים הבאים (SIM חודשי ומנוי בסיום הניסיון).'
-                        : 'The card is kept on file for the following charges (monthly SIM and the subscription once the trial ends).'}
+                        : trInline('The card is kept on file for the following charges (monthly SIM and the subscription once the trial ends).')}
                 </p>
             </div>
 
@@ -124,17 +125,17 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
                         <span>
                             {he
                                 ? `אני מאשר/ת חיוב מיידי של ${simLabel} + מע״מ עבור ה-SIM`
-                                : `I approve an immediate charge of ${simLabel} + VAT for the SIM`}
+                                : trInline('I approve an immediate charge of {0} + VAT for the SIM', [simLabel])}
                         </span>
                     </label>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 16 }}>
                         <button type="button" className="nav-button prev-button" onClick={prevStep}>
                             <Arrow className="nav-icon" />
-                            <span>{he ? 'חזרה' : 'Back'}</span>
+                            <span>{he ? 'חזרה' : trInline('Back')}</span>
                         </button>
                         <button type="button" className="nav-button next-button" onClick={startPayment} disabled={!accepted}>
                             <FaLock className="nav-icon" />
-                            <span>{he ? `המשך לתשלום (${simLabel})` : `Continue to payment (${simLabel})`}</span>
+                            <span>{he ? `המשך לתשלום (${simLabel})` : trInline('Continue to payment ({0})', [simLabel])}</span>
                         </button>
                     </div>
                 </>
@@ -143,7 +144,7 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
             {iframeUrl && (
                 <div>
                     <p style={{ textAlign: 'center', margin: '8px 0' }}>
-                        <FaLock /> {he ? 'תשלום מאובטח — מלא את פרטי הכרטיס למטה' : 'Secure payment — fill in your card details below'}
+                        <FaLock /> {he ? 'תשלום מאובטח — מלא את פרטי הכרטיס למטה' : trInline('Secure payment — fill in your card details below')}
                     </p>
                     <iframe
                         src={iframeUrl}
@@ -152,12 +153,12 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
                         style={{ width: '100%', height: 520, border: '1px solid #e5e7eb', borderRadius: 12 }}
                     />
                     <p style={{ textAlign: 'center', fontSize: '0.9em', opacity: 0.8 }}>
-                        {he ? 'ממתין לאישור הכרטיס…' : 'Waiting for card confirmation…'}
+                        {he ? 'ממתין לאישור הכרטיס…' : trInline('Waiting for card confirmation…')}
                     </p>
                     <div style={{ textAlign: 'center', marginTop: 8 }}>
                         <button type="button" className="nav-button prev-button" onClick={() => { setIframeUrl(''); setError(''); }}>
                             <Arrow className="nav-icon" />
-                            <span>{he ? 'חזרה' : 'Back'}</span>
+                            <span>{he ? 'חזרה' : trInline('Back')}</span>
                         </button>
                     </div>
                 </div>

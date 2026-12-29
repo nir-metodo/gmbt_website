@@ -10,6 +10,7 @@ import { FaUser, FaBuilding, FaGlobe, FaEnvelope, FaIdCard, FaArrowRight, FaArro
 import { useLanguage } from '@/contexts/LanguageContext';
 import axios from 'axios';
 import { cleanIsraeliPhoneNumber } from '@/utils/phoneUtils';
+import { trInline } from '@/i18n/inline';
 import LoadingOverlay from './LoadingOverlay'; // ✅ Add loading overlay
 
 // Collapsible "why add a website" hint shown under the company-URL field. Closed by default;
@@ -25,7 +26,7 @@ const WebsiteAiHint = ({ he }) => {
             >
                 <span style={{ fontSize: 18, lineHeight: 1, flexShrink: 0 }}>🤖</span>
                 <span style={{ fontWeight: 700, color: '#065f46', fontSize: 13, flex: 1 }}>
-                    {he ? 'חשוב להוסיף אתר אינטרנט' : 'Adding a website matters'}
+                    {he ? 'חשוב להוסיף אתר אינטרנט' : trInline('Adding a website matters')}
                 </span>
                 <span style={{ color: '#059669', flexShrink: 0, transform: expanded ? 'rotate(180deg)' : 'none', transition: 'transform .15s' }}>▾</span>
             </button>
@@ -33,11 +34,11 @@ const WebsiteAiHint = ({ he }) => {
                 <div style={{ fontSize: 12.5, color: '#334155', lineHeight: 1.6, marginTop: 8, paddingInlineStart: 28 }}>
                     {he
                         ? 'לאחר ההרשמה אנחנו סורקים את האתר ובונים לכם אוטומטית בוט בינה מלאכותית עם שאלות ותשובות מותאמות לעסק שלכם.'
-                        : 'After signup we scan your website and automatically build an AI bot with Q&A tailored to your business.'}
+                        : trInline('After signup we scan your website and automatically build an AI bot with Q&A tailored to your business.')}
                     <div style={{ marginTop: 6, color: '#475569' }}>
                         {he
                             ? 'אין אתר? אפשר להזין כל דף ציבורי שניתן לסריקה — דף נחיתה, Linktree, Google Sites/Wix או פרופיל Google Business. (דפי פייסבוק/אינסטגרם לרוב אינם ניתנים לסריקה כי הם דורשים התחברות.)'
-                            : "No website? Enter any public, scannable page — a landing page, Linktree, Google Sites/Wix, or a Google Business profile. (Facebook/Instagram pages usually can't be scanned because they require login.)"}
+                            : trInline('No website? Enter any public, scannable page — a landing page, Linktree, Google Sites/Wix, or a Google Business profile. (Facebook/Instagram pages usually can\'t be scanned because they require login.)')}
                     </div>
                 </div>
             )}
@@ -110,49 +111,49 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
         if (translation === key) {
             // Translation key returned unchanged, use fallback
             const fallbacks = {
-                'basicInfo.header.badge': currentLanguage === 'he' ? 'שלב 3' : 'Step 3',
-                'basicInfo.header.title': currentLanguage === 'he' ? 'פרטי החברה' : 'Company Information',
-                'basicInfo.header.subtitle': currentLanguage === 'he' ? 'מלא את פרטי החברה שלך כדי להמשיך בתהליך ההרשמה' : 'Fill in your company details to continue with the registration process',
-                'basicInfo.fields.companyName.label': currentLanguage === 'he' ? 'שם החברה / עוסק לחשבונית' : 'Company Name / Business for Invoice',
-                'basicInfo.fields.companyName.placeholder': currentLanguage === 'he' ? 'הזן את שם החברה' : 'Enter company name',
-                'basicInfo.fields.companyName.description': currentLanguage === 'he' ? 'שם החברה כפי שיופיע בחשבונית' : 'Company name as it will appear on the invoice',
-                'basicInfo.fields.companyName.required': currentLanguage === 'he' ? 'שם החברה הוא שדה חובה.' : 'Company name is required.',
-                'basicInfo.fields.idNumber.label': currentLanguage === 'he' ? 'מספר ח.פ או תעודת זהות' : 'Company Number or ID Number',
-                'basicInfo.fields.idNumber.placeholder': currentLanguage === 'he' ? '9 ספרות' : '9 digits',
-                'basicInfo.fields.idNumber.description': currentLanguage === 'he' ? 'מספר החברה הרשמי או תעודת זהות של עוסק מורשה' : 'Official company number or authorized business ID',
-                'basicInfo.fields.idNumber.invalid': currentLanguage === 'he' ? 'אנא הזן מספר ח.פ או תעודת זהות תקינים (9 ספרות).' : 'Please enter a valid company number or ID (9 digits).',
-                'basicInfo.fields.organizationName.label': currentLanguage === 'he' ? 'שם ארגון (באנגלית ללא רווחים)' : 'Organization Name (English, no spaces)',
-                'basicInfo.fields.organizationName.placeholder': currentLanguage === 'he' ? 'לדוגמה: MyCompany' : 'Example: MyCompany',
-                'basicInfo.fields.organizationName.description': currentLanguage === 'he' ? 'שם ייחודי באנגלית לזיהוי הארגון במערכת' : 'Unique English name for organization identification in the system',
-                'basicInfo.fields.organizationName.invalid': currentLanguage === 'he' ? 'שם הארגון חייב להיות באנגלית וללא רווחים.' : 'Organization name must be in English with no spaces.',
-                'basicInfo.fields.companyUrl.label': currentLanguage === 'he' ? 'כתובת אתר החברה' : 'Company Website',
-                'basicInfo.fields.companyUrl.placeholder': currentLanguage === 'he' ? 'לדוגמה: https://example.com' : 'Example: https://example.com',
-                'basicInfo.fields.companyUrl.description': currentLanguage === 'he' ? 'כתובת האתר הרשמי של החברה' : 'Official company website address',
-                'basicInfo.fields.companyUrl.invalid': currentLanguage === 'he' ? 'אנא הזן כתובת אתר תקינה.' : 'Please enter a valid website address.',
-                'basicInfo.fields.contactFullName.label': currentLanguage === 'he' ? 'שם מלא של איש קשר ראשי' : 'Primary Contact Full Name',
-                'basicInfo.fields.contactFullName.placeholder': currentLanguage === 'he' ? 'לדוגמה: ישראל ישראלי' : 'Example: John Doe',
-                'basicInfo.fields.contactFullName.description': currentLanguage === 'he' ? 'איש הקשר הראשי מטעם החברה' : 'Primary contact person for the company',
-                'basicInfo.fields.contactFullName.required': currentLanguage === 'he' ? 'שם מלא של איש קשר הוא שדה חובה.' : 'Contact full name is required.',
-                'basicInfo.fields.contactEmail.label': currentLanguage === 'he' ? 'אימייל של איש קשר ראשי' : 'Primary Contact Email',
-                'basicInfo.fields.contactEmail.placeholder': currentLanguage === 'he' ? 'לדוגמה: example@email.com' : 'Example: example@email.com',
-                'basicInfo.fields.contactEmail.description': currentLanguage === 'he' ? 'כתובת אימייל לתקשורת ועדכונים' : 'Email address for communication and updates',
-                'basicInfo.fields.contactEmail.note': currentLanguage === 'he' ? 'יווצר לך משתמש עם המייל הזה' : 'A user will be created with this email',
-                'basicInfo.fields.contactEmail.invalid': currentLanguage === 'he' ? 'אנא הזן כתובת אימייל תקינה.' : 'Please enter a valid email address.',
-                'basicInfo.fields.contactPhoneNumber.label': currentLanguage === 'he' ? 'מספר טלפון של איש קשר ראשי' : 'Primary Contact Phone Number',
-                'basicInfo.fields.contactPhoneNumber.searchPlaceholder': currentLanguage === 'he' ? 'חיפוש מדינה...' : 'Search country...',
-                'basicInfo.fields.contactPhoneNumber.description': currentLanguage === 'he' ? 'מספר טלפון לתקשורת ועדכונים' : 'Phone number for communication and updates',
-                'basicInfo.fields.contactPhoneNumber.note': currentLanguage === 'he' ? 'מספר טלפון של איש קשר - לא המספר איתו תשתמשו במערכת' : 'Contact person phone number - not the number you will use in the system',
-                'basicInfo.fields.contactPhoneNumber.invalid': currentLanguage === 'he' ? 'מספר הטלפון אינו תקין' : 'Invalid phone number',
-                'basicInfo.fields.contactPhoneNumber.required': currentLanguage === 'he' ? 'מספר הטלפון אינו תקין לפי המדינה שנבחרה.' : 'Phone number is invalid for the selected country.',
-                'basicInfo.fields.timezone.label': currentLanguage === 'he' ? 'אזור זמן' : 'Timezone',
-                'basicInfo.fields.timezone.placeholder': currentLanguage === 'he' ? 'בחר אזור זמן...' : 'Select timezone...',
-                'basicInfo.fields.timezone.description': currentLanguage === 'he' ? 'בחר את אזור הזמן של החברה' : 'Select the company timezone',
-                'basicInfo.fields.timezone.required': currentLanguage === 'he' ? 'אנא בחר אזור זמן.' : 'Please select a timezone.',
-                'basicInfo.navigation.back': currentLanguage === 'he' ? 'חזרה' : 'Back',
-                'basicInfo.navigation.next': currentLanguage === 'he' ? 'המשך' : 'Continue',
-                'basicInfo.validation.formError': currentLanguage === 'he' ? 'אנא תקן את השגיאות בטופס לפני המעבר לשלב הבא.' : 'Please fix the errors in the form before proceeding to the next step.',
-                'basicInfo.validation.errorTitle': currentLanguage === 'he' ? 'שגיאה' : 'Error',
-                'basicInfo.alerts.confirm': currentLanguage === 'he' ? 'אישור' : 'Confirm'
+                'basicInfo.header.badge': currentLanguage === 'he' ? 'שלב 3' : trInline('Step 3'),
+                'basicInfo.header.title': currentLanguage === 'he' ? 'פרטי החברה' : trInline('Company Information'),
+                'basicInfo.header.subtitle': currentLanguage === 'he' ? 'מלא את פרטי החברה שלך כדי להמשיך בתהליך ההרשמה' : trInline('Fill in your company details to continue with the registration process'),
+                'basicInfo.fields.companyName.label': currentLanguage === 'he' ? 'שם החברה / עוסק לחשבונית' : trInline('Company Name / Business for Invoice'),
+                'basicInfo.fields.companyName.placeholder': currentLanguage === 'he' ? 'הזן את שם החברה' : trInline('Enter company name'),
+                'basicInfo.fields.companyName.description': currentLanguage === 'he' ? 'שם החברה כפי שיופיע בחשבונית' : trInline('Company name as it will appear on the invoice'),
+                'basicInfo.fields.companyName.required': currentLanguage === 'he' ? 'שם החברה הוא שדה חובה.' : trInline('Company name is required.'),
+                'basicInfo.fields.idNumber.label': currentLanguage === 'he' ? 'מספר ח.פ או תעודת זהות' : trInline('Company Number or ID Number'),
+                'basicInfo.fields.idNumber.placeholder': currentLanguage === 'he' ? '9 ספרות' : trInline('9 digits'),
+                'basicInfo.fields.idNumber.description': currentLanguage === 'he' ? 'מספר החברה הרשמי או תעודת זהות של עוסק מורשה' : trInline('Official company number or authorized business ID'),
+                'basicInfo.fields.idNumber.invalid': currentLanguage === 'he' ? 'אנא הזן מספר ח.פ או תעודת זהות תקינים (9 ספרות).' : trInline('Please enter a valid company number or ID (9 digits).'),
+                'basicInfo.fields.organizationName.label': currentLanguage === 'he' ? 'שם ארגון (באנגלית ללא רווחים)' : trInline('Organization Name (English, no spaces)'),
+                'basicInfo.fields.organizationName.placeholder': currentLanguage === 'he' ? 'לדוגמה: MyCompany' : trInline('Example: MyCompany'),
+                'basicInfo.fields.organizationName.description': currentLanguage === 'he' ? 'שם ייחודי באנגלית לזיהוי הארגון במערכת' : trInline('Unique English name for organization identification in the system'),
+                'basicInfo.fields.organizationName.invalid': currentLanguage === 'he' ? 'שם הארגון חייב להיות באנגלית וללא רווחים.' : trInline('Organization name must be in English with no spaces.'),
+                'basicInfo.fields.companyUrl.label': currentLanguage === 'he' ? 'כתובת אתר החברה' : trInline('Company Website'),
+                'basicInfo.fields.companyUrl.placeholder': currentLanguage === 'he' ? 'לדוגמה: https://example.com' : trInline('Example: https://example.com'),
+                'basicInfo.fields.companyUrl.description': currentLanguage === 'he' ? 'כתובת האתר הרשמי של החברה' : trInline('Official company website address'),
+                'basicInfo.fields.companyUrl.invalid': currentLanguage === 'he' ? 'אנא הזן כתובת אתר תקינה.' : trInline('Please enter a valid website address.'),
+                'basicInfo.fields.contactFullName.label': currentLanguage === 'he' ? 'שם מלא של איש קשר ראשי' : trInline('Primary Contact Full Name'),
+                'basicInfo.fields.contactFullName.placeholder': currentLanguage === 'he' ? 'לדוגמה: ישראל ישראלי' : trInline('Example: John Doe'),
+                'basicInfo.fields.contactFullName.description': currentLanguage === 'he' ? 'איש הקשר הראשי מטעם החברה' : trInline('Primary contact person for the company'),
+                'basicInfo.fields.contactFullName.required': currentLanguage === 'he' ? 'שם מלא של איש קשר הוא שדה חובה.' : trInline('Contact full name is required.'),
+                'basicInfo.fields.contactEmail.label': currentLanguage === 'he' ? 'אימייל של איש קשר ראשי' : trInline('Primary Contact Email'),
+                'basicInfo.fields.contactEmail.placeholder': currentLanguage === 'he' ? 'לדוגמה: example@email.com' : trInline('Example: example@email.com'),
+                'basicInfo.fields.contactEmail.description': currentLanguage === 'he' ? 'כתובת אימייל לתקשורת ועדכונים' : trInline('Email address for communication and updates'),
+                'basicInfo.fields.contactEmail.note': currentLanguage === 'he' ? 'יווצר לך משתמש עם המייל הזה' : trInline('A user will be created with this email'),
+                'basicInfo.fields.contactEmail.invalid': currentLanguage === 'he' ? 'אנא הזן כתובת אימייל תקינה.' : trInline('Please enter a valid email address.'),
+                'basicInfo.fields.contactPhoneNumber.label': currentLanguage === 'he' ? 'מספר טלפון של איש קשר ראשי' : trInline('Primary Contact Phone Number'),
+                'basicInfo.fields.contactPhoneNumber.searchPlaceholder': currentLanguage === 'he' ? 'חיפוש מדינה...' : trInline('Search country...'),
+                'basicInfo.fields.contactPhoneNumber.description': currentLanguage === 'he' ? 'מספר טלפון לתקשורת ועדכונים' : trInline('Phone number for communication and updates'),
+                'basicInfo.fields.contactPhoneNumber.note': currentLanguage === 'he' ? 'מספר טלפון של איש קשר - לא המספר איתו תשתמשו במערכת' : trInline('Contact person phone number - not the number you will use in the system'),
+                'basicInfo.fields.contactPhoneNumber.invalid': currentLanguage === 'he' ? 'מספר הטלפון אינו תקין' : trInline('Invalid phone number'),
+                'basicInfo.fields.contactPhoneNumber.required': currentLanguage === 'he' ? 'מספר הטלפון אינו תקין לפי המדינה שנבחרה.' : trInline('Phone number is invalid for the selected country.'),
+                'basicInfo.fields.timezone.label': currentLanguage === 'he' ? 'אזור זמן' : trInline('Timezone'),
+                'basicInfo.fields.timezone.placeholder': currentLanguage === 'he' ? 'בחר אזור זמן...' : trInline('Select timezone...'),
+                'basicInfo.fields.timezone.description': currentLanguage === 'he' ? 'בחר את אזור הזמן של החברה' : trInline('Select the company timezone'),
+                'basicInfo.fields.timezone.required': currentLanguage === 'he' ? 'אנא בחר אזור זמן.' : trInline('Please select a timezone.'),
+                'basicInfo.navigation.back': currentLanguage === 'he' ? 'חזרה' : trInline('Back'),
+                'basicInfo.navigation.next': currentLanguage === 'he' ? 'המשך' : trInline('Continue'),
+                'basicInfo.validation.formError': currentLanguage === 'he' ? 'אנא תקן את השגיאות בטופס לפני המעבר לשלב הבא.' : trInline('Please fix the errors in the form before proceeding to the next step.'),
+                'basicInfo.validation.errorTitle': currentLanguage === 'he' ? 'שגיאה' : trInline('Error'),
+                'basicInfo.alerts.confirm': currentLanguage === 'he' ? 'אישור' : trInline('Confirm')
             };
             return fallbacks[key] || key;
         }
@@ -300,11 +301,11 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
     const verifyErrorText = (code) => {
         const he = currentLanguage === 'he';
         switch (code) {
-            case 'code_incorrect': return he ? 'הקוד שגוי, נסה שוב' : 'Incorrect code, try again';
-            case 'expired': return he ? 'הקוד פג תוקף - שלח קוד חדש' : 'The code expired - send a new one';
-            case 'too_many_attempts': return he ? 'יותר מדי ניסיונות - המתן שהקוד יפוג ושלח קוד חדש' : 'Too many attempts - wait for the code to expire and send a new one';
-            case 'not_found': return he ? 'לא נשלח קוד - שלח קוד חדש' : 'No code was sent - send a new one';
-            default: return he ? 'האימות נכשל, נסה שוב' : 'Verification failed, try again';
+            case 'code_incorrect': return he ? 'הקוד שגוי, נסה שוב' : trInline('Incorrect code, try again');
+            case 'expired': return he ? 'הקוד פג תוקף - שלח קוד חדש' : trInline('The code expired - send a new one');
+            case 'too_many_attempts': return he ? 'יותר מדי ניסיונות - המתן שהקוד יפוג ושלח קוד חדש' : trInline('Too many attempts - wait for the code to expire and send a new one');
+            case 'not_found': return he ? 'לא נשלח קוד - שלח קוד חדש' : trInline('No code was sent - send a new one');
+            default: return he ? 'האימות נכשל, נסה שוב' : trInline('Verification failed, try again');
         }
     };
 
@@ -325,20 +326,20 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
     const verifyExistingAccount = async (checkResult) => {
         const he = currentLanguage === 'he';
         const where = [checkResult.maskedPhone && (he ? `לטלפון ${checkResult.maskedPhone}` : `to ${checkResult.maskedPhone}`),
-                       checkResult.maskedEmail && (he ? `ולמייל ${checkResult.maskedEmail}` : `and ${checkResult.maskedEmail}`)]
+                       checkResult.maskedEmail && (he ? `ולמייל ${checkResult.maskedEmail}` : trInline('and {0}', [checkResult.maskedEmail]))]
                        .filter(Boolean).join(' ');
 
         const intro = await Swal.fire({
-            title: he ? 'כבר יש לך חשבון בגמבוט' : 'You already have a Gambot account',
+            title: he ? 'כבר יש לך חשבון בגמבוט' : trInline('You already have a Gambot account'),
             html: `<div style="text-align:${isRTL ? 'right' : 'left'};direction:${isRTL ? 'rtl' : 'ltr'};color:#374151;line-height:1.7">
                 ${he
                     ? `נשלח קוד אימות ${where} הרשומים בחשבון.<br/>אחרי האימות תוכל לעדכן פרטים (מספר וואטסאפ, חבילה, פרטי החברה, איש קשר ומייל) ולהמשיך לחיבור וואטסאפ.`
-                    : `We'll send a verification code ${where} registered on the account.<br/>After verifying you can update your details (WhatsApp number, plan, company, contact and email) and continue to connect WhatsApp.`}
+                    : trInline('We\'ll send a verification code {0} registered on the account.<br/>After verifying you can update your details (WhatsApp number, plan, company, contact and email) and continue to connect WhatsApp.', [where])}
             </div>`,
             icon: 'info',
             showCancelButton: true,
-            confirmButtonText: he ? 'שלח קוד אימות' : 'Send verification code',
-            cancelButtonText: he ? 'ביטול' : 'Cancel',
+            confirmButtonText: he ? 'שלח קוד אימות' : trInline('Send verification code'),
+            cancelButtonText: he ? 'ביטול' : trInline('Cancel'),
             confirmButtonColor: '#059669',
             cancelButtonColor: '#6b7280',
             customClass: { popup: `${isRTL ? 'rtl-popup' : 'ltr-popup'} gambot-modal` }
@@ -347,10 +348,10 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
 
         const sendErrorAlert = (code) => Swal.fire({
             icon: 'error',
-            title: he ? 'לא ניתן לשלוח קוד' : 'Could not send the code',
+            title: he ? 'לא ניתן לשלוח קוד' : trInline('Could not send the code'),
             text: code === 'no_contact_on_file'
-                ? (he ? 'אין טלפון או מייל רשומים בחשבון. פנה לתמיכה: 052-595-8080' : 'There is no phone or email on the account. Contact support: +972-52-595-8080')
-                : (he ? 'נסה שוב בעוד רגע, או פנה לתמיכה: 052-595-8080' : 'Please try again in a moment, or contact support: +972-52-595-8080'),
+                ? (he ? 'אין טלפון או מייל רשומים בחשבון. פנה לתמיכה: 052-595-8080' : trInline('There is no phone or email on the account. Contact support: +972-52-595-8080'))
+                : (he ? 'נסה שוב בעוד רגע, או פנה לתמיכה: 052-595-8080' : trInline('Please try again in a moment, or contact support: +972-52-595-8080')),
             confirmButtonColor: '#059669'
         });
 
@@ -367,15 +368,15 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
         // eslint-disable-next-line no-constant-condition
         while (true) {
             const result = await Swal.fire({
-                title: he ? 'הזן את קוד האימות' : 'Enter the verification code',
-                text: hint || (he ? 'הקוד בן 6 ספרות ובתוקף 10 דקות' : 'The 6-digit code is valid for 10 minutes'),
+                title: he ? 'הזן את קוד האימות' : trInline('Enter the verification code'),
+                text: hint || (he ? 'הקוד בן 6 ספרות ובתוקף 10 דקות' : trInline('The 6-digit code is valid for 10 minutes')),
                 input: 'text',
                 inputAttributes: { maxlength: 6, inputmode: 'numeric', autocomplete: 'one-time-code', dir: 'ltr' },
                 showCancelButton: true,
                 showDenyButton: true,
-                confirmButtonText: he ? 'אמת והמשך' : 'Verify and continue',
-                denyButtonText: he ? 'שלח קוד שוב' : 'Send code again',
-                cancelButtonText: he ? 'ביטול' : 'Cancel',
+                confirmButtonText: he ? 'אמת והמשך' : trInline('Verify and continue'),
+                denyButtonText: he ? 'שלח קוד שוב' : trInline('Send code again'),
+                cancelButtonText: he ? 'ביטול' : trInline('Cancel'),
                 confirmButtonColor: '#059669',
                 denyButtonColor: '#6b7280',
                 showLoaderOnConfirm: true,
@@ -383,7 +384,7 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
                 customClass: { popup: `${isRTL ? 'rtl-popup' : 'ltr-popup'} gambot-modal` },
                 preConfirm: async (value) => {
                     const code = (value || '').trim();
-                    if (!code) { Swal.showValidationMessage(he ? 'הזן את הקוד' : 'Enter the code'); return false; }
+                    if (!code) { Swal.showValidationMessage(he ? 'הזן את הקוד' : trInline('Enter the code')); return false; }
                     try {
                         const res = await axios.post(
                             'https://gambot.azurewebsites.net/api/webhooks/VerifyExistingAccountCode',
@@ -408,12 +409,12 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
                 try {
                     const sent = await sendExistingAccountCode(checkResult);
                     hint = sent.success
-                        ? (he ? 'קוד חדש נשלח' : 'A new code was sent')
+                        ? (he ? 'קוד חדש נשלח' : trInline('A new code was sent'))
                         : (sent.code === 'too_soon'
-                            ? (he ? 'קוד נשלח זה עתה - המתן דקה לפני שליחה חוזרת' : 'A code was just sent - wait a minute before resending')
-                            : (he ? 'השליחה נכשלה, נסה שוב' : 'Sending failed, try again'));
+                            ? (he ? 'קוד נשלח זה עתה - המתן דקה לפני שליחה חוזרת' : trInline('A code was just sent - wait a minute before resending'))
+                            : (he ? 'השליחה נכשלה, נסה שוב' : trInline('Sending failed, try again')));
                 } catch (e) {
-                    hint = he ? 'השליחה נכשלה, נסה שוב' : 'Sending failed, try again';
+                    hint = he ? 'השליחה נכשלה, נסה שוב' : trInline('Sending failed, try again');
                 }
                 continue;
             }
@@ -528,7 +529,7 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
                     getBasicInfoText('basicInfo.validation.errorTitle'),
                     currentLanguage === 'he' 
                         ? 'אירעה שגיאה בעת יצירת שם הארגון. נסה שוב.'
-                        : 'An error occurred while creating the organization name. Please try again.',
+                        : trInline('An error occurred while creating the organization name. Please try again.'),
                     "error"
                 );
             } finally {
@@ -646,7 +647,7 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
                                         <span>{currentLength}/{maxLength}</span>
                                         {isAtLimit && (
                                             <span className="limit-warning">
-                                                {currentLanguage === 'he' ? 'הגעת למקסימום תווים' : 'Maximum characters reached'}
+                                                {currentLanguage === 'he' ? 'הגעת למקסימום תווים' : trInline('Maximum characters reached')}
                                             </span>
                                         )}
                                     </div>

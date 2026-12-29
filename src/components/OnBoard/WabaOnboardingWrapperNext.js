@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import WabaOnboarding from './WabaOnboarding';
+import { trInline } from '@/i18n/inline';
 
 const WabaOnboardingWrapperNext = () => {
   const router = useRouter();
@@ -145,10 +146,10 @@ const WabaOnboardingWrapperNext = () => {
         console.error(`[WabaOnboardingWrapperNext] Could not resolve a real org (queryOrg='${queryOrg}', email='${email}', realOrgs=${JSON.stringify(realOrgs)})`);
         setError(he
           ? 'לא הצלחנו לאתר את הארגון שלך להשלמת החיבור. אנא התחבר/י מחדש למערכת (או פנה/י לתמיכה) והשלם/י את החיבור משם.'
-          : "We couldn't locate your organization to complete the connection. Please sign in again (or contact support) and finish the connection from there.");
+          : trInline('We couldn\'t locate your organization to complete the connection. Please sign in again (or contact support) and finish the connection from there.'));
         setLoading(false);
       } catch (err) {
-        setError(he ? 'שגיאה בטעינת נתוני הארגון' : 'Error loading organization data');
+        setError(he ? 'שגיאה בטעינת נתוני הארגון' : trInline('Error loading organization data'));
         setLoading(false);
       }
     };
@@ -159,7 +160,7 @@ const WabaOnboardingWrapperNext = () => {
   if (loading) {
     return (
       <div dir={isRTL ? 'rtl' : 'ltr'} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', fontSize: '18px', color: '#6b7280' }}>
-        {he ? 'טוען נתוני ארגון...' : 'Loading organization data…'}
+        {he ? 'טוען נתוני ארגון...' : trInline('Loading organization data…')}
       </div>
     );
   }
@@ -169,7 +170,7 @@ const WabaOnboardingWrapperNext = () => {
       <div dir={isRTL ? 'rtl' : 'ltr'} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh', fontSize: '18px', color: '#ef4444', gap: '16px' }}>
         <div>❌ {error}</div>
         <button onClick={() => router.push('/login')} style={{ padding: '10px 20px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>
-          {he ? 'חזור להתחברות' : 'Back to sign in'}
+          {he ? 'חזור להתחברות' : trInline('Back to sign in')}
         </button>
       </div>
     );

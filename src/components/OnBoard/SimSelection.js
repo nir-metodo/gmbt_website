@@ -10,6 +10,7 @@ import TutorialVideoButton from './TutorialVideoButton';
 import { FaMobileAlt, FaPhoneAlt, FaArrowRight, FaArrowLeft, FaShoppingCart, FaSync, FaCheckCircle, FaInfoCircle } from "react-icons/fa";
 import { MdVerified, MdCallReceived } from "react-icons/md";
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trInline } from '@/i18n/inline';
 
 // Buying a Gambot number at signup is offered to everyone (Hebrew and English site, any country).
 // The SIM is paid up front (35 ILS / 10 USD + VAT) while the account itself stays a free trial.
@@ -160,7 +161,7 @@ const SimSelection = ({
                         }}
                     >
                         <FaInfoCircle />
-                        {currentLanguage === 'he' ? 'איך לבחור סוג חשבון?' : 'How to choose account type?'}
+                        {currentLanguage === 'he' ? 'איך לבחור סוג חשבון?' : trInline('How to choose account type?')}
                     </button>
                 </div>}
 
@@ -188,7 +189,7 @@ const SimSelection = ({
                         >
                             <div className="recommended-badge">
                                 <MdVerified className="verified-icon" />
-                                <span>{currentLanguage === 'he' ? 'מומלץ ביותר' : 'Highly Recommended'}</span>
+                                <span>{currentLanguage === 'he' ? 'מומלץ ביותר' : trInline('Highly Recommended')}</span>
                             </div>
                             <div className="option-icon coexisting">
                                 <FaSync />
@@ -196,18 +197,18 @@ const SimSelection = ({
                             <h3>
                                 {currentLanguage === 'he' 
                                     ? 'חיבור חשבון WhatsApp Business קיים (Coexistence)' 
-                                    : 'Connect Existing WhatsApp Business Account (Coexistence)'}
+                                    : trInline('Connect Existing WhatsApp Business Account (Coexistence)')}
                             </h3>
                             <p>
                                 {currentLanguage === 'he'
                                     ? 'כבר יש לך חשבון WhatsApp Business פעיל? חבר אותו למערכת ושמור על כל ההיסטוריה'
-                                    : 'Already have an active WhatsApp Business account? Connect it to the system and preserve all history'}
+                                    : trInline('Already have an active WhatsApp Business account? Connect it to the system and preserve all history')}
                             </p>
                             <div className="option-features">
                                 <div className="feature" style={{ position: 'relative' }}>
                                     <FaCheckCircle className="feature-icon" />
                                     <span>
-                                        {currentLanguage === 'he' ? 'סנכרון כל ההיסטוריה (6 חודשים טקסט, מדיה 14 ימים אחורה)' : 'Sync all history (6 months text, media 14 days back)'}
+                                        {currentLanguage === 'he' ? 'סנכרון כל ההיסטוריה (6 חודשים טקסט, מדיה 14 ימים אחורה)' : trInline('Sync all history (6 months text, media 14 days back)')}
                                     </span>
                                     <FaInfoCircle 
                                         className="info-icon"
@@ -332,19 +333,19 @@ const SimSelection = ({
                                 <div className="feature">
                                     <FaCheckCircle className="feature-icon" />
                                     <span>
-                                        {currentLanguage === 'he' ? 'סנכרון אוטומטי של שיחות בזמן אמת' : 'Automatic real-time chat sync'}
+                                        {currentLanguage === 'he' ? 'סנכרון אוטומטי של שיחות בזמן אמת' : trInline('Automatic real-time chat sync')}
                                     </span>
                                 </div>
                                 <div className="feature">
                                     <FaCheckCircle className="feature-icon" />
                                     <span>
-                                        {currentLanguage === 'he' ? 'עבודה מהאפליקציה והמערכת במקביל' : 'Work from app and system in parallel'}
+                                        {currentLanguage === 'he' ? 'עבודה מהאפליקציה והמערכת במקביל' : trInline('Work from app and system in parallel')}
                                     </span>
                                 </div>
                             </div>
                             <button className="option-button coexisting-btn primary">
                                 <span>
-                                    {currentLanguage === 'he' ? 'חבר חשבון קיים' : 'Connect Existing Account'}
+                                    {currentLanguage === 'he' ? 'חבר חשבון קיים' : trInline('Connect Existing Account')}
                                 </span>
                             </button>
                         </div>
@@ -375,7 +376,7 @@ const SimSelection = ({
                             <p style={{ margin: '10px 0 0', fontSize: '0.85em', fontWeight: 600, color: '#b45309' }}>
                                 {currentLanguage === 'he'
                                     ? `⚠️ רכישת מספר מאיתנו מחויבת מיידית: ${simChargeLabel} + מע״מ (החשבון עצמו נשאר בתקופת ניסיון חינם)`
-                                    : `⚠️ Buying a number from us is charged immediately: ${simChargeLabel} + VAT (your account itself stays on a free trial)`}
+                                    : trInline('⚠️ Buying a number from us is charged immediately: {0} + VAT (your account itself stays on a free trial)', [simChargeLabel])}
                             </p>
                             <button className="option-button">
                                 <span>{t('simSelection.options.purchase.button')}</span>
@@ -452,7 +453,7 @@ const SimSelection = ({
                         }}
                     >
                         <FaSync className="change-icon" />
-                        <span>{currentLanguage === 'he' ? 'שינוי סוג חשבון' : 'Change Account Type'}</span>
+                        <span>{currentLanguage === 'he' ? 'שינוי סוג חשבון' : trInline('Change Account Type')}</span>
                     </button>)}
 
                     {useCoexisting ? (
@@ -462,12 +463,12 @@ const SimSelection = ({
                                 <h3>
                                     {currentLanguage === 'he' 
                                         ? 'חיבור חשבון WhatsApp Business קיים' 
-                                        : 'Connect Existing WhatsApp Business Account'}
+                                        : trInline('Connect Existing WhatsApp Business Account')}
                                 </h3>
                                 <p>
                                     {currentLanguage === 'he'
                                         ? 'הזן את מספר WhatsApp Business שלך (המספר שמשתמש באפליקציית WhatsApp Business)'
-                                        : 'Enter your WhatsApp Business number (the number used in WhatsApp Business app)'}
+                                        : trInline('Enter your WhatsApp Business number (the number used in WhatsApp Business app)')}
                                 </p>
                             </div>
 
@@ -478,17 +479,17 @@ const SimSelection = ({
                                     <h3>
                                         {currentLanguage === 'he' 
                                             ? 'מספר WhatsApp Business הקיים שלך' 
-                                            : 'Your Existing WhatsApp Business Number'}
+                                            : trInline('Your Existing WhatsApp Business Number')}
                                     </h3>
                                     <div className="coexisting-explanation">
                                         <div className="explanation-badge">
                                             <FaCheckCircle className="badge-icon" />
-                                            <span>{currentLanguage === 'he' ? 'חשוב לדעת' : 'Important'}</span>
+                                            <span>{currentLanguage === 'he' ? 'חשוב לדעת' : trInline('Important')}</span>
                                         </div>
                                         <p>
                                             {currentLanguage === 'he'
                                                 ? 'זהו מספר WhatsApp Business שכבר עובד אצלך באפליקציה. נחבר את המספר הזה ל-API של Gambot כך שתוכל לעבוד גם מהאפליקציה וגם מהמערכת במקביל, עם שמירה על כל ההיסטוריה.'
-                                                : 'This is your WhatsApp Business number that is already active in the app. We will connect this number to Gambot API so you can work from both the app and the system in parallel, while preserving all history.'}
+                                                : trInline('This is your WhatsApp Business number that is already active in the app. We will connect this number to Gambot API so you can work from both the app and the system in parallel, while preserving all history.')}
                                         </p>
                                     </div>
                                 </div>
@@ -501,7 +502,7 @@ const SimSelection = ({
                                         inputProps={{
                                             name: 'coexistingPhoneNumber',
                                             required: true,
-                                            placeholder: currentLanguage === 'he' ? 'הזן את מספר WhatsApp Business שלך' : 'Enter your WhatsApp Business number',
+                                            placeholder: currentLanguage === 'he' ? 'הזן את מספר WhatsApp Business שלך' : trInline('Enter your WhatsApp Business number'),
                                         }}
                                         enableSearch
                                         disableDropdown={false}
@@ -512,13 +513,13 @@ const SimSelection = ({
                                 {organizationPhoneNumber && !isValidPhoneNumber && (
                                     <div className="error-message">
                                         <span className="error-icon">⚠️</span>
-                                        <span>{currentLanguage === 'he' ? 'מספר הטלפון חייב להכיל לפחות 10 ספרות' : 'Phone number must contain at least 10 digits'}</span>
+                                        <span>{currentLanguage === 'he' ? 'מספר הטלפון חייב להכיל לפחות 10 ספרות' : trInline('Phone number must contain at least 10 digits')}</span>
                                     </div>
                                 )}
                                 {!organizationPhoneNumber && (
                                     <div className="error-message">
                                         <span className="error-icon">⚠️</span>
-                                        <span>{currentLanguage === 'he' ? 'יש להזין מספר טלפון' : 'Phone number is required'}</span>
+                                        <span>{currentLanguage === 'he' ? 'יש להזין מספר טלפון' : trInline('Phone number is required')}</span>
                                     </div>
                                 )}
                             </div>
@@ -527,7 +528,7 @@ const SimSelection = ({
                                 <div className="detail-item" style={{ position: 'relative' }}>
                                     <FaCheckCircle className="detail-icon" />
                                     <span>
-                                        {currentLanguage === 'he' ? 'סנכרון כל ההיסטוריה (6 חודשים טקסט, מדיה 14 ימים אחורה)' : 'Sync all history (6 months text, media 14 days back)'}
+                                        {currentLanguage === 'he' ? 'סנכרון כל ההיסטוריה (6 חודשים טקסט, מדיה 14 ימים אחורה)' : trInline('Sync all history (6 months text, media 14 days back)')}
                                     </span>
                                     <FaInfoCircle 
                                         className="info-icon"
@@ -652,13 +653,13 @@ const SimSelection = ({
                                 <div className="detail-item">
                                     <FaCheckCircle className="detail-icon" />
                                     <span>
-                                        {currentLanguage === 'he' ? 'סנכרון אוטומטי של שיחות בזמן אמת' : 'Real-time automatic chat synchronization'}
+                                        {currentLanguage === 'he' ? 'סנכרון אוטומטי של שיחות בזמן אמת' : trInline('Real-time automatic chat synchronization')}
                                     </span>
                                 </div>
                                 <div className="detail-item">
                                     <FaCheckCircle className="detail-icon" />
                                     <span>
-                                        {currentLanguage === 'he' ? 'עבודה במקביל מהאפליקציה והמערכת' : 'Parallel work from app and system'}
+                                        {currentLanguage === 'he' ? 'עבודה במקביל מהאפליקציה והמערכת' : trInline('Parallel work from app and system')}
                                     </span>
                                 </div>
                                 
@@ -677,12 +678,12 @@ const SimSelection = ({
                                         <FaInfoCircle style={{ color: '#FF9800', fontSize: '24px', flexShrink: 0 }} />
                                         <div style={{ flex: 1 }}>
                                             <strong style={{ color: '#E65100', fontSize: '16px', display: 'block', marginBottom: '4px' }}>
-                                                {currentLanguage === 'he' ? '⚠️ חשוב לדעת: שמות אנשי קשר לא יטענו' : '⚠️ Important: Contact names will not load'}
+                                                {currentLanguage === 'he' ? '⚠️ חשוב לדעת: שמות אנשי קשר לא יטענו' : trInline('⚠️ Important: Contact names will not load')}
                                             </strong>
                                             <span style={{ color: '#666', fontSize: '14px' }}>
                                                 {currentLanguage === 'he' 
                                                     ? 'תראה רק מספרי טלפון בשיחות. זו מגבלה טכנית של Meta מסיבות פרטיות.'
-                                                    : 'You will only see phone numbers in chats. This is a Meta technical limitation for privacy reasons.'}
+                                                    : trInline('You will only see phone numbers in chats. This is a Meta technical limitation for privacy reasons.')}
                                             </span>
                                         </div>
                                     </div>
@@ -711,7 +712,7 @@ const SimSelection = ({
                                         onMouseLeave={(e) => e.target.style.transform = 'scale(1)'}
                                     >
                                         <FaInfoCircle />
-                                        {currentLanguage === 'he' ? 'למה זה קורה? (הסבר מפורט)' : 'Why does this happen? (Detailed explanation)'}
+                                        {currentLanguage === 'he' ? 'למה זה קורה? (הסבר מפורט)' : trInline('Why does this happen? (Detailed explanation)')}
                                     </button>
                                 </div>
                             </div>
@@ -811,7 +812,7 @@ const SimSelection = ({
                                         <p className="required-note">
                                             {currentLanguage === 'he'
                                                 ? '* שדה חובה - קודי אימות יועברו למספר זה בתהליך ההצטרפות'
-                                                : '* Required - verification codes will be forwarded to this number during sign-up'}
+                                                : trInline('* Required - verification codes will be forwarded to this number during sign-up')}
                                         </p>
                                     </div>
                                     {/* ✅ Always show phone input - mandatory for SIM purchase */}
@@ -971,10 +972,10 @@ const SimSelection = ({
                                 color: '#333',
                                 marginBottom: '12px'
                             }}>
-                                {currentLanguage === 'he' ? 'איך לבחור את סוג החשבון המתאים?' : 'How to choose the right account type?'}
+                                {currentLanguage === 'he' ? 'איך לבחור את סוג החשבון המתאים?' : trInline('How to choose the right account type?')}
                             </h2>
                             <p style={{ fontSize: '16px', color: '#666' }}>
-                                {currentLanguage === 'he' ? 'בחר את האופציה המתאימה לצרכים העסקיים שלך' : 'Choose the option that fits your business needs'}
+                                {currentLanguage === 'he' ? 'בחר את האופציה המתאימה לצרכים העסקיים שלך' : trInline('Choose the option that fits your business needs')}
                             </p>
                         </div>
 
@@ -1002,10 +1003,10 @@ const SimSelection = ({
                                     </div>
                                     <div>
                                         <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#333', margin: 0 }}>
-                                            {currentLanguage === 'he' ? 'Pure API - לארגונים גדולים' : 'Pure API - For Large Organizations'}
+                                            {currentLanguage === 'he' ? 'Pure API - לארגונים גדולים' : trInline('Pure API - For Large Organizations')}
                                         </h3>
                                         <p style={{ fontSize: '14px', color: '#666', margin: '4px 0 0 0' }}>
-                                            {currentLanguage === 'he' ? 'מוקדי שירות ומכירות' : 'Service and sales centers'}
+                                            {currentLanguage === 'he' ? 'מוקדי שירות ומכירות' : trInline('Service and sales centers')}
                                         </p>
                                     </div>
                                 </div>
@@ -1013,37 +1014,37 @@ const SimSelection = ({
                                     <p style={{ fontSize: '16px', color: '#555', lineHeight: '1.6', marginBottom: '12px' }}>
                                         {currentLanguage === 'he' 
                                             ? 'מתאים לעסקים שאין להם חשיבות לשמירה על גישה לאפליקציית WhatsApp Business'
-                                            : 'Suitable for businesses that don\'t need to maintain access to WhatsApp Business app'}
+                                            : trInline('Suitable for businesses that don\'t need to maintain access to WhatsApp Business app')}
                                     </p>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'לרכוש SIM מאיתנו' : 'Purchase SIM from us'}
+                                                {currentLanguage === 'he' ? 'לרכוש SIM מאיתנו' : trInline('Purchase SIM from us')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'להביא SIM משלכם' : 'Bring your own SIM'}
+                                                {currentLanguage === 'he' ? 'להביא SIM משלכם' : trInline('Bring your own SIM')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'שליטה מלאה דרך API בלבד' : 'Full control via API only'}
+                                                {currentLanguage === 'he' ? 'שליטה מלאה דרך API בלבד' : trInline('Full control via API only')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'מתאים לעבודה אינטנסיבית במערכת - התכתבות בריבוי נציגים באופן שוטף' : 'Suitable for intensive system work - multi-agent communication'}
+                                                {currentLanguage === 'he' ? 'מתאים לעבודה אינטנסיבית במערכת - התכתבות בריבוי נציגים באופן שוטף' : trInline('Suitable for intensive system work - multi-agent communication')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'סינון לידים, אוטומציות ותהליכים מתקדמים' : 'Lead filtering, automation, and advanced processes'}
+                                                {currentLanguage === 'he' ? 'סינון לידים, אוטומציות ותהליכים מתקדמים' : trInline('Lead filtering, automation, and advanced processes')}
                                             </span>
                                         </div>
                                     </div>
@@ -1071,7 +1072,7 @@ const SimSelection = ({
                                     fontSize: '12px',
                                     fontWeight: 'bold'
                                 }}>
-                                    ⭐ {currentLanguage === 'he' ? 'מומלץ' : 'Recommended'}
+                                    ⭐ {currentLanguage === 'he' ? 'מומלץ' : trInline('Recommended')}
                                 </div>
                                 
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px', marginTop: '8px' }}>
@@ -1089,10 +1090,10 @@ const SimSelection = ({
                                     </div>
                                     <div>
                                         <h3 style={{ fontSize: '20px', fontWeight: 'bold', color: '#333', margin: 0 }}>
-                                            {currentLanguage === 'he' ? 'חיבור חשבון WhatsApp - Coexistence' : 'Connect WhatsApp Account - Coexistence'}
+                                            {currentLanguage === 'he' ? 'חיבור חשבון WhatsApp - Coexistence' : trInline('Connect WhatsApp Account - Coexistence')}
                                         </h3>
                                         <p style={{ fontSize: '14px', color: '#666', margin: '4px 0 0 0' }}>
-                                            {currentLanguage === 'he' ? 'SMB - עבודה במקביל' : 'SMB - Parallel work'}
+                                            {currentLanguage === 'he' ? 'SMB - עבודה במקביל' : trInline('SMB - Parallel work')}
                                         </p>
                                     </div>
                                 </div>
@@ -1100,43 +1101,43 @@ const SimSelection = ({
                                     <p style={{ fontSize: '16px', color: '#555', lineHeight: '1.6', marginBottom: '12px' }}>
                                         {currentLanguage === 'he' 
                                             ? 'מתאים לעסקים שרוצים לשמור על הגישה לאפליקציית WhatsApp Business ולעבוד במקביל'
-                                            : 'Suitable for businesses that want to keep access to WhatsApp Business app and work in parallel'}
+                                            : trInline('Suitable for businesses that want to keep access to WhatsApp Business app and work in parallel')}
                                     </p>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'עבודה מהאפליקציה והמערכת במקביל' : 'Work from app and system in parallel'}
+                                                {currentLanguage === 'he' ? 'עבודה מהאפליקציה והמערכת במקביל' : trInline('Work from app and system in parallel')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'סנכרון היסטוריה (6 חודשים טקסט)' : 'History sync (6 months text)'}
+                                                {currentLanguage === 'he' ? 'סנכרון היסטוריה (6 חודשים טקסט)' : trInline('History sync (6 months text)')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'שמירת המספר והחשבון הקיים' : 'Keep existing number and account'}
+                                                {currentLanguage === 'he' ? 'שמירת המספר והחשבון הקיים' : trInline('Keep existing number and account')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'בוט AI לסינון לידים ועבודה במקביל לנציג אנושי' : 'AI bot for lead filtering working alongside human agents'}
+                                                {currentLanguage === 'he' ? 'בוט AI לסינון לידים ועבודה במקביל לנציג אנושי' : trInline('AI bot for lead filtering working alongside human agents')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'מתאים לעסקים שעושים קמפיינים מדי פעם' : 'Suitable for businesses running campaigns occasionally'}
+                                                {currentLanguage === 'he' ? 'מתאים לעסקים שעושים קמפיינים מדי פעם' : trInline('Suitable for businesses running campaigns occasionally')}
                                             </span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                             <FaCheckCircle style={{ color: '#25D366', flexShrink: 0 }} />
                                             <span style={{ fontSize: '14px', color: '#555' }}>
-                                                {currentLanguage === 'he' ? 'עבודה מדי פעם במערכת עם ריבוי נציגים' : 'Occasional system work with multiple agents'}
+                                                {currentLanguage === 'he' ? 'עבודה מדי פעם במערכת עם ריבוי נציגים' : trInline('Occasional system work with multiple agents')}
                                             </span>
                                         </div>
                                     </div>
@@ -1166,7 +1167,7 @@ const SimSelection = ({
                                 onMouseEnter={(e) => e.target.style.backgroundColor = '#20BD5A'}
                                 onMouseLeave={(e) => e.target.style.backgroundColor = '#25D366'}
                             >
-                                {currentLanguage === 'he' ? 'הבנתי, תודה!' : 'Got it, thanks!'}
+                                {currentLanguage === 'he' ? 'הבנתי, תודה!' : trInline('Got it, thanks!')}
                             </button>
                         </div>
                     </div>
@@ -1249,12 +1250,12 @@ const SimSelection = ({
                                 WebkitTextFillColor: 'transparent',
                                 marginBottom: '8px'
                             }}>
-                                {currentLanguage === 'he' ? 'השוואת פיצ\'רים' : 'Feature Comparison'}
+                                {currentLanguage === 'he' ? 'השוואת פיצ\'רים' : trInline('Feature Comparison')}
                             </h2>
                             <p style={{ color: '#666', fontSize: '16px' }}>
                                 {currentLanguage === 'he' 
                                     ? 'השינויים באפליקציית WhatsApp Business לאחר חיבור למערכת' 
-                                    : 'Changes to WhatsApp Business app after connecting to the system'}
+                                    : trInline('Changes to WhatsApp Business app after connecting to the system')}
                             </p>
                         </div>
 
@@ -1269,13 +1270,13 @@ const SimSelection = ({
                                 <thead>
                                     <tr style={{ backgroundColor: '#f0f9f4', borderBottom: '3px solid #25D366' }}>
                                         <th style={{ padding: '16px', fontWeight: 'bold', color: '#128C7E', minWidth: '200px' }}>
-                                            {currentLanguage === 'he' ? 'פיצ\'ר קיים באפליקציית WhatsApp Business' : 'Existing feature on WhatsApp Business App'}
+                                            {currentLanguage === 'he' ? 'פיצ\'ר קיים באפליקציית WhatsApp Business' : trInline('Existing feature on WhatsApp Business App')}
                                         </th>
                                         <th style={{ padding: '16px', fontWeight: 'bold', color: '#128C7E', minWidth: '250px' }}>
-                                            {currentLanguage === 'he' ? 'שינויים לאחר חיבור ל-Cloud API' : 'Changes AFTER onboarding to Cloud API'}
+                                            {currentLanguage === 'he' ? 'שינויים לאחר חיבור ל-Cloud API' : trInline('Changes AFTER onboarding to Cloud API')}
                                         </th>
                                         <th style={{ padding: '16px', fontWeight: 'bold', color: '#128C7E', minWidth: '200px' }}>
-                                            {currentLanguage === 'he' ? 'מה תקבל ב-Gambot' : 'What you get in Gambot'}
+                                            {currentLanguage === 'he' ? 'מה תקבל ב-Gambot' : trInline('What you get in Gambot')}
                                         </th>
                                     </tr>
                                 </thead>
@@ -1582,7 +1583,7 @@ const SimSelection = ({
                                 color: '#128C7E', 
                                 marginBottom: '12px' 
                             }}>
-                                {currentLanguage === 'he' ? '📚 רוצים הסבר מפורט יותר?' : '📚 Want a more detailed explanation?'}
+                                {currentLanguage === 'he' ? '📚 רוצים הסבר מפורט יותר?' : trInline('📚 Want a more detailed explanation?')}
                             </div>
                             <p style={{ 
                                 color: '#555', 
@@ -1592,7 +1593,7 @@ const SimSelection = ({
                             }}>
                                 {currentLanguage === 'he' 
                                     ? 'קראו את המאמר המלא שלנו עם הסברים מפורטים, הטבלה המלאה, וסרטון הסבר מקיף על כל מה שחשוב לדעת לפני המעבר ל-Cloud API'
-                                    : 'Read our comprehensive article with detailed explanations, the full comparison table, and an explanatory video about everything you need to know before switching to Cloud API'}
+                                    : trInline('Read our comprehensive article with detailed explanations, the full comparison table, and an explanatory video about everything you need to know before switching to Cloud API')}
                             </p>
             <a 
                 href="https://gambot.co.il/blog/coexistence-של-whatsapp-מה-זה-ומה-חשוב-לדעת-לפני-שבוחרים"
@@ -1619,7 +1620,7 @@ const SimSelection = ({
                                     e.target.style.boxShadow = '0 4px 12px rgba(37, 211, 102, 0.3)';
                                 }}
                             >
-                                {currentLanguage === 'he' ? '📖 למאמר המלא + סרטון הסבר 🎥' : '📖 Read Full Article + Watch Video 🎥'}
+                                {currentLanguage === 'he' ? '📖 למאמר המלא + סרטון הסבר 🎥' : trInline('📖 Read Full Article + Watch Video 🎥')}
                             </a>
                         </div>
 
@@ -1645,7 +1646,7 @@ const SimSelection = ({
                                 onMouseEnter={(e) => e.target.style.backgroundColor = '#20BD5A'}
                                 onMouseLeave={(e) => e.target.style.backgroundColor = '#25D366'}
                             >
-                                {currentLanguage === 'he' ? 'הבנתי, תודה!' : 'Got it, thanks!'}
+                                {currentLanguage === 'he' ? 'הבנתי, תודה!' : trInline('Got it, thanks!')}
                             </button>
                         </div>
                     </div>
@@ -1732,12 +1733,12 @@ const SimSelection = ({
                                 color: '#E65100',
                                 marginBottom: '8px'
                             }}>
-                                {currentLanguage === 'he' ? 'למה שמות אנשי קשר לא יטענו?' : 'Why won\'t contact names load?'}
+                                {currentLanguage === 'he' ? 'למה שמות אנשי קשר לא יטענו?' : trInline('Why won\'t contact names load?')}
                             </h2>
                             <p style={{ color: '#666', fontSize: '16px' }}>
                                 {currentLanguage === 'he' 
                                     ? 'הסבר טכני על מגבלות סנכרון אנשי קשר' 
-                                    : 'Technical explanation of contacts sync limitations'}
+                                    : trInline('Technical explanation of contacts sync limitations')}
                             </p>
                         </div>
 
@@ -2059,7 +2060,7 @@ const SimSelection = ({
                                 onMouseEnter={(e) => e.target.style.backgroundColor = '#20BD5A'}
                                 onMouseLeave={(e) => e.target.style.backgroundColor = '#25D366'}
                             >
-                                {currentLanguage === 'he' ? 'הבנתי, תודה!' : 'Got it, thanks!'}
+                                {currentLanguage === 'he' ? 'הבנתי, תודה!' : trInline('Got it, thanks!')}
                             </button>
                         </div>
                     </div>

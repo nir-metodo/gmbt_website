@@ -1,0 +1,34 @@
+/*
+ * Right-to-left overrides of the shared marketing-site styles (EnglishSite.module.css), for the Arabic pages (/ar/**) only.
+ * The module's class names are hashed, so the rules match on the stable "EnglishSite_<name>__" prefix inside a page wrapper that
+ * carries data-intl-dir="rtl" (set by <EnPage dir="rtl">). Nothing outside /ar/** has that attribute, so nothing else changes.
+ * Only the physically-positioned bits need a mirror; flex/grid layouts already follow the direction.
+ */
+[data-intl-dir='rtl'] { text-align: right; }
+
+[data-intl-dir='rtl'] [class*='EnglishSite_breadcrumbs'] li + li::before { margin-right: 0; margin-left: 6px; }
+
+/* numbered steps */
+[data-intl-dir='rtl'] [class*='EnglishSite_steps'] li { padding: 0 56px 0 0; }
+[data-intl-dir='rtl'] [class*='EnglishSite_steps'] li::before { left: auto; right: 0; }
+
+/* FAQ */
+[data-intl-dir='rtl'] [class*='EnglishSite_faqItem'] summary { padding: 16px 20px 16px 52px; }
+[data-intl-dir='rtl'] [class*='EnglishSite_faqItem'] summary::after { right: auto; left: 20px; }
+
+/* tables */
+[data-intl-dir='rtl'] [class*='EnglishSite_table'] caption,
+[data-intl-dir='rtl'] [class*='EnglishSite_table'] th,
+[data-intl-dir='rtl'] [class*='EnglishSite_table'] td { text-align: right; }
+
+/* lists, callouts */
+[data-intl-dir='rtl'] [class*='EnglishSite_prose'] ul,
+[data-intl-dir='rtl'] [class*='EnglishSite_prose'] ol { padding-left: 0; padding-right: 22px; }
+[data-intl-dir='rtl'] [class*='EnglishSite_callout'] {
+  border-left: 0;
+  border-right: 4px solid var(--accent, #0b7a5e);
+  border-radius: 12px 0 0 12px;
+}
+
+/* the honeypot field stays off-screen in both directions */
+[data-intl-dir='rtl'] [class*='EnglishSite_hp'] { left: auto; right: -10000px; }

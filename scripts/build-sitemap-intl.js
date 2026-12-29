@@ -1,0 +1,26 @@
+// Generates public/sitemap-intl.xml: the translated marketing pages (/es, /pt, /ar) with their hreflang alternates
+// (English counterpart + every translation, x-default = English). Run:  node scripts/build-sitemap-intl.js
+const fs = require('fs');
+const path = require('path');
+
+const ORIGIN = 'https://gambot.co.il';
+const LANGS = ['es', 'pt', 'ar'];
+const PAGES = ['home', 'pricing', 'about', 'contact', 'whatsapp-coexistence', 'whatsapp-message-templates', 'click-to-whatsapp-ads', 'whatsapp-api-pricing', 'integrations', 'blog'];
+const LASTMOD = process.env.SITEMAP_LASTMOD || new Date().toISOString().slice(0, 10);
+
+const en = (p) => (p === 'home' ? '/en/' : `/en/${p}/`);
+const loc = (l, p) => (p === 'home' ? `/${l}/` : `/${l}/${p}/`);
+
+const urls = [];
+for (const page of PAGES) {
+  const alts = [`    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${en(page)}"/>`]
+    .concat(LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${loc(l, page)}"/>`))
+    .concat([`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${en(page)}"/>`]);
+  for (const l of LANGS) {
+    urls.push(`  <url>\n    <loc>${ORIGIN}${loc(l, page)}</loc>\n    <lastmod>${LASTMOD}</lastmod>\n${alts.join('\n')}\n  </url>`);
+  }
+}
+
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+fs.writeFileSync(path.join(__dirname, '..', 'public', 'sitemap-intl.xml'), xml, 'utf8');
+console.log(`public/sitemap-intl.xml written: ${urls.length} URLs (lastmod ${LASTMOD})`);

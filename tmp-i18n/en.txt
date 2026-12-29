@@ -1,0 +1,722 @@
+0	WhatsApp Message Templates: Approval and Categories | Gambot
+1	How WhatsApp message templates work: the three categories, how Meta reviews them, common rejection reasons and fixes. Build and send them with Gambot.
+2	WhatsApp message templates, WhatsApp template categories, WhatsApp template approval, WhatsApp template rejected, marketing utility authentication templates, Gambot
+3	Gambot
+4	WhatsApp message templates
+5	Question
+6	What is a WhatsApp message template?
+7	Answer
+8	A template is a message with fixed wording and optional variables that you submit to Meta for approval before you can send it. Outside a customer service window, a template is the one kind of message you can send to a customer, for example to start a conversation or to send a broadcast.
+9	When do I need a template?
+10	When a customer writes to you, a 24-hour customer service window opens, and every new message from the customer resets it. While the window is open you can reply with regular messages. When it is closed, you can only send an approved template. Customers must also have opted in to receive messages from you.
+11	How long does template approval take?
+12	Meta says it can take up to 24 hours. Meta shows the result in WhatsApp Manager, emails the admins of your Meta Business account and sends a webhook. Gambot shows the status next to the template.
+13	Why was my template rejected?
+14	The reasons Meta lists most often are variable formatting mistakes, a category that does not match the content, wording that breaks the Commerce Policy or the Business Policy, abusive or threatening wording, a duplicate of an existing template, and character limits. The table on this page gives each reason with the fix. Gambot shows the reason Meta gives next to a rejected template, so you can correct it and submit it again.
+15	What is the difference between marketing and utility templates?
+16	A utility template follows up on something the customer did or asked for, such as an order update, and must not promote anything. Promotions, retargeting, generic surveys and any template that mixes utility and marketing content are marketing. The category affects how Meta prices the message, so choose it carefully.
+17	Can I send a one-time passcode with a utility template?
+18	No. Only authentication templates can send a one-time passcode. They use Meta’s authentication format with a one-time-password button, and they cannot contain URLs, media or emojis. Their parameters are limited to 15 characters.
+19	How many templates can I create?
+20	Meta allows up to 100 new templates per hour in a WhatsApp Business account. A template that exists in several languages counts once for each language.
+21	Does Gambot approve my templates?
+22	No. Meta reviews and approves every template. Gambot helps you write the template, estimates its category, submits it to Meta and shows you the status. It cannot speed up or override Meta’s decision.
+23	Can I create and send templates through an API?
+24	Yes. The Gambot REST API can list your templates, create new ones, read the variables each one needs and send them. The REST API, webhooks and MCP server are included from the first plan.
+25	Does it cost anything to send a template?
+26	Meta charges for template messages by category and by the customer’s country. WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan. See Meta’s pricing page for the current rates.
+27	Is there a free trial?
+28	Yes. 30-day free trial, no credit card, when you connect a number you already own or use WhatsApp Coexistence. A new number bought from Gambot is prepaid, with no trial.
+29	Breadcrumb
+30	WhatsApp message templates: categories, approval and how to get them accepted
+31	When no customer service window is open, a template is the one kind of WhatsApp message you can send to a customer. This guide explains Meta's three categories, how the review works, why templates are rejected and how to fix them. Gambot lets you build, submit and send templates from one place.
+32	Start free trial
+33	See pricing
+34	30-day free trial when you connect your own number or use WhatsApp Coexistence.
+35	Three categories: marketing, utility and authentication
+36	Meta reviews every template, in up to 24 hours
+37	A rejected template can be edited, resubmitted or appealed
+38	The category affects the price Meta charges per message
+39	What a template message is
+40	A WhatsApp message template is a message with fixed wording and optional variables, such as the customer’s name or an order number. You submit it to Meta, and Meta reviews it. Once it is approved you can send it again and again, filling in the variables each time.
+41	When no customer service window is open, a template is the one kind of message you can send to a customer. The window opens for 24 hours when the customer messages you and resets with every new customer message. While it is open you can reply with regular messages. Outside it, you can only send approved templates, to start a conversation, send a reminder or run a broadcast.
+42	Customers must have opted in to receive messages from you. Gambot is an 
+43	Official Meta Partner
+44	: it submits your templates to Meta through the official WhatsApp Business Platform, and it does not decide whether a template is approved.
+45	The three template categories
+46	Every template belongs to one category. Meta checks the category against the content, and the category affects the price of each message.
+47	Marketing, utility and authentication templates
+48	Category
+49	Use it for
+50	Example in our words
+51	Marketing
+52	Promotions, offers, announcements, retargeting and messages that build the relationship.
+53	The most flexible category. Meta also treats a template as marketing when it mixes utility and marketing content, or when its content is unclear, for example a body that is only "{{1}}". Retargeting is marketing even when the customer asked for it.
+54	As a thank you for your last order, enjoy {{discount}} off your next one.
+55	Utility
+56	Follow-ups to something the customer did or asked for: order and account updates, and feedback requests about a specific order.
+57	Must be non-promotional, and also specific to or requested by the customer, or essential to them. It must not promote, recommend, upsell or cross-sell. A generic survey is not utility.
+58	Your order {{order_number}} is confirmed. We will let you know when it ships.
+59	Authentication
+60	One-time passcodes that verify a customer’s identity.
+61	The most restrictive category. It needs Meta’s authentication template format with a one-time-password button (copy code or one-tap). No URLs, media or emojis, and parameters up to 15 characters. Only authentication templates can send a one-time passcode.
+62	{{code}} is your verification code.
+63	Source: Meta’s template categorization guidelines, checked 28 December 2026.
+64	Message fees
+65	Meta prices template messages by category and by the customer’s country. WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan.
+66	noopener noreferrer
+67	Meta’s WhatsApp Business Platform pricing
+68	How template approval works
+69	From the first draft to a template you can send.
+70	Write the template
+71	Choose the category and language, write the body with variables, and add a header, footer and buttons if you need them. Every variable needs a sample value.
+72	Submit it to Meta
+73	Meta checks the template with automated systems and manual review. It can take up to 24 hours to reach a decision.
+74	Read the decision
+75	Meta shows the result in WhatsApp Manager, emails the admins of the Meta Business account and sends a webhook. An approved template shows as Active, with the quality rating "pending", and can be sent straight away.
+76	If it is rejected, fix it or appeal
+77	Edit the template and submit it again, or file an appeal with a sample. Meta decides an appeal within 24 hours.
+78	Watch the quality rating
+79	Once customers receive the template, Meta rates it from their feedback and read rates. A template that reaches low quality is paused, and later disabled.
+80	Template statuses and quality ratings
+81	A template moves through these statuses. Gambot shows the status Meta reports next to each template.
+82	WhatsApp template statuses
+83	Status
+84	What it means
+85	What you can do
+86	In review
+87	Meta is checking the template. This can take up to 24 hours.
+88	Wait for the decision. A template that is not approved cannot be sent.
+89	Active
+90	Meta approved the template. Its quality rating starts as "pending" until Meta has feedback and read-rate data.
+91	Send it in campaigns, automations or through the API.
+92	Rejected
+93	Meta refused the template, or disagreed with the category you chose.
+94	Edit it and submit it again, or file an appeal with a sample. For a category mismatch you can also create a new template, change the category, or request a review.
+95	Paused
+96	The template reached low quality, so Meta paused it automatically: for 3 hours the first time and 6 hours the second time.
+97	Wait. The template unpauses on its own. Stop campaigns that use it, because Meta rejects sends while it is paused.
+98	Disabled
+99	The template reached low quality for the third time.
+100	Edit it and submit it for approval again, or create a new template.
+101	Source: Meta’s template review, quality rating and pausing pages, checked 28 December 2026.
+102	Quality rating of an active template
+103	Quality rating
+104	Quality pending
+105	No customer feedback or read-rate data yet. Every new template starts here, and it can be sent.
+106	High quality
+107	The template has received little or no negative feedback. It can be sent.
+108	Medium quality
+109	Several customers gave negative feedback, or read rates are low. The template can still be sent, but it may soon be paused or disabled.
+110	Low quality
+111	Meta pauses the template automatically: 3 hours the first time, 6 hours the second time, and the third time it is disabled.
+112	Why templates get rejected, and how to fix them
+113	These are the reasons Meta lists most often. The fix column is what Meta’s own pages recommend.
+114	Common reasons Meta rejects a WhatsApp template
+115	Reason
+116	What triggers it
+117	How to fix it
+118	Variable formatting
+119	Curly braces that are missing or do not match, a special character such as #, $ or % inside a variable, variables that are not numbered in order, too many variables for the length of the message, or a message that starts or ends with a variable.
+120	Number variables in order ({{1}}, {{2}}, {{3}}) or use lowercase names with underscores. Keep each variable to a plain value, put words before and after it, and give every variable a sample value.
+121	Wrong category
+122	The category you chose does not match what the template says.
+123	Choose the category that matches the content. Since 9 April 2025, a utility template that Meta judges to be marketing is approved as marketing instead of being rejected.
+124	Commerce policy
+125	Descriptions, prices, fees, taxes or legal disclosures for goods or services you sell that do not follow the WhatsApp Commerce Policy.
+126	Read the WhatsApp Commerce Policy and bring the wording in line with it.
+127	Sensitive identifiers
+128	Asking customers for full card numbers, financial account numbers, national ID numbers or other sensitive identifiers, or for documents that contain them.
+129	Do not ask for them. Asking for a partial identifier, such as the last 4 digits, is allowed.
+130	Abusive or threatening content
+131	Threatening a customer with legal action or with public shaming.
+132	Rewrite the message in neutral language.
+133	Duplicate
+134	A template whose body and footer repeat the wording of an existing template. This check does not apply to authentication templates.
+135	Use the existing template, or change the wording. Meta’s Business Support Home names the template that yours duplicates.
+136	Character limits
+137	A body longer than Meta allows for its format, or more emojis than Meta allows.
+138	Shorten the body, which can have at most 1,024 characters, and use fewer emojis.
+139	Source: Meta’s template review and categorization pages, checked 28 December 2026.
+140	Before you submit
+141	Choose the category that matches the content, not the one you hope for.
+142	Give every variable a sample value that shows what it will really contain.
+143	Keep variables to plain values, and do not start or end the message with a variable.
+144	Do not ask customers for full card, account or national ID numbers.
+145	Keep the body within 1,024 characters.
+146	Use an authentication template for one-time passcodes. Marketing and utility templates cannot send them.
+147	When Meta changes a category
+148	Meta can change the category of a template, including after it was approved.
+149	Category changes after you submit a template
+150	Situation
+151	What happens
+152	You choose utility and Meta decides the content is marketing
+153	Since 9 April 2025, Meta approves the template as marketing. You can request a review within 60 days of the category update.
+154	An approved utility template turns out to be marketing
+155	Meta gives one day of notice and then changes the category to marketing. The template stays Active. Since 16 April 2025, Meta gives no notice to a business it has warned about misusing categories. You can request a review of the change.
+156	An approved marketing or utility template turns out to be authentication
+157	Meta gives notice. Since 1 December 2026 the template is rejected one day later and can no longer be sent. You cannot request a review, so create a new authentication template.
+158	Source: Meta’s template categorization page, checked 28 December 2026.
+159	Template rules and limits
+160	The limits Meta publishes for each part of a template.
+161	WhatsApp template limits
+162	Part
+163	Limit
+164	Name
+165	Lowercase letters, numbers and underscores, up to 512 characters. Names are not unique: one name can exist in several languages, and each language counts toward your template limit.
+166	Language
+167	You choose a language code for every template. Meta does not translate your text or your sample values.
+168	Header
+169	Optional. Text of up to 60 characters with one variable, or an image, video, document or location.
+170	Body
+171	Required, one per template. Up to 1,024 characters, with as many variables as the length allows.
+172	Footer
+173	Optional. Up to 60 characters, without variables.
+174	Buttons
+175	Up to 10 buttons in total. Limits per type: 2 link buttons, 1 call button, 1 copy-code button and 10 quick replies. Labels up to 40 characters. Quick replies and other buttons are grouped separately.
+176	Variables
+177	Numbered ({{1}}) or named in lowercase with underscores ({{first_name}}). Each one needs a sample value when you submit the template.
+178	Creating templates
+179	Up to 100 new templates per hour in a WhatsApp Business account.
+180	Source: Meta’s template fundamentals and components pages, checked 28 December 2026. Templates with four or more buttons, or a quick reply plus another button type, cannot be viewed on WhatsApp desktop: customers are asked to open the message on their phone.
+181	Build and send templates with Gambot
+182	Everything from the first draft to the send, in one place.
+183	One editor for every part
+184	Write the header (text or media), the body with variables, the footer and the buttons: quick reply, link, call and copy code. A preview shows the message the way the customer will see it.
+185	Start from a ready-made template
+186	Choose from more than 50 templates in English, Hebrew, Spanish, French, Arabic and Russian, grouped by topic: welcome, appointments, e-commerce, promotions, feedback, support, finance, HR and healthcare.
+187	Draft with AI
+188	Describe what you want to send and Gambot’s AI writes a first draft. You edit it before you submit it to Meta.
+189	Check the category first
+190	Gambot estimates whether the draft reads as utility or marketing and can suggest a rewrite. It is an estimate: Meta decides the category when it reviews the template.
+191	Follow the status
+192	Each template shows the status Meta reports. For a rejected template, Gambot shows the reason Meta gives, so you can fix it and submit it again.
+193	Use templates everywhere
+194	Send a template in a broadcast, inside an automation or through the REST API. In an automation, Gambot suggests the value for each variable, such as the customer’s name, and you can change every value.
+195	Free trial
+196	30-day free trial, no credit card, when you connect a number you already own or use WhatsApp Coexistence. A new number bought from Gambot is prepaid, with no trial.
+197	Message template questions
+198	Keep reading
+199	Utility or marketing: which fits?
+200	How the two categories differ and how to get a template approved as utility.
+201	Read the guide
+202	Templates that drive results
+203	How to write templates that customers read and answer.
+204	Broadcasts
+205	Send an approved template to a list of customers who opted in.
+206	See broadcasts
+207	API documentation
+208	List, create and send templates from your own system.
+209	Open the docs
+210	Sources
+211	Meta pages this page is based on
+212	Meta: Template fundamentals
+213	Meta: Template components
+214	Meta: Template categorization
+215	Meta: Template review
+216	Meta: Template quality rating
+217	Meta: Template pausing
+218	Meta: Pricing on the WhatsApp Business Platform
+219	Checked against Meta’s documentation on 28 December 2026. Meta can change these rules; WhatsApp Manager shows what applies to your account.
+220	Write your first template
+221	Start a 30-day free trial, build a template and submit it to Meta.
+222	Talk to us
+223	WhatsApp Coexistence: Business App + API on One Number | Gambot
+224	Use the WhatsApp Business app and the official API on the same number. What syncs, what changes, the limits Meta sets, and how to connect with Gambot.
+225	WhatsApp Coexistence, WhatsApp Business app and API on the same number, onboard WhatsApp Business app users, Embedded Signup, Gambot
+226	WhatsApp Coexistence
+227	What is WhatsApp Coexistence?
+228	Coexistence is Meta’s way for a business to use the WhatsApp Business app and the WhatsApp Business Platform on the same phone number. The business connects the number it already uses in the app to the platform, keeps messaging customers one-to-one from the app, and WhatsApp keeps the message history in sync between both.
+229	Can I use the WhatsApp Business app and the API on the same number?
+230	Yes, with Coexistence. Connect the number through the Gambot sign-up flow and keep using the WhatsApp Business app on your phone. Your team, bots and automations use the same number through Gambot.
+231	Which version of the WhatsApp Business app do I need?
+232	Meta requires WhatsApp Business app version 2.24.17 or higher.
+233	Does Coexistence work in my country?
+234	Meta enabled Coexistence in stages. Its changelog lists India from 5 May 2025; Australia, Japan, the Philippines, Russia, South Korea, Turkey, the EEA, the EU and the United Kingdom from 23 October 2025; and Nigeria and South Africa from 15 April 2026. Every region that Meta left out of the first rollout has been added since. Meta still decides whether a specific number can be connected, in its own sign-up window.
+235	Will my existing chats and contacts move to Gambot?
+236	If you approve it during the connection, Gambot receives your one-to-one chat history from the last 6 months and your contacts. Media is included for the last 14 days. Group chats are not synced. Loading the history can take up to 24 hours.
+237	What changes in the WhatsApp Business app after I connect?
+238	Most of the app keeps working as before, including contacts, groups, calls, catalog, status, labels and the business profile. Disappearing messages, view-once messages and live location are turned off for one-to-one chats. Broadcast lists are disabled: you cannot create new ones, and existing lists become read-only.
+239	Do I pay for messages sent from the WhatsApp Business app?
+240	No. Meta keeps messages sent from the WhatsApp Business app free. Messages sent through the API follow Meta’s WhatsApp Business Platform pricing. WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan.
+241	How many messages can I send per second?
+242	A number that is used with both the WhatsApp Business app and the API has a fixed throughput of 20 messages per second, set by Meta.
+243	Why does Meta refuse to connect my number?
+244	Meta checks every number in its own sign-up window. The documented reasons include a region that is not supported, a number that is not eligible yet because it needs more activity in the WhatsApp Business app, Meta Business Agent or Auto lists being turned on in the app, and a number that is already connected to another platform. The troubleshooting table on this page lists each Meta error with the fix Meta suggests.
+245	Can I keep my linked devices?
+246	Yes, with limits. A WhatsApp Business app account can have up to 4 linked devices, and every companion app is supported except WhatsApp for Windows and WhatsApp for WearOS. Connecting to the API unlinks your companion apps once, and you can then link the supported ones again.
+247	What can disconnect my number from the API?
+248	Meta can disconnect a number when the phone that runs the WhatsApp Business app has been inactive for about 14 days. A number is also disconnected if you register it in the regular WhatsApp app, change the number, or re-register it on a new device. Open the WhatsApp Business app regularly to keep the connection.
+249	Does Gambot use WhatsApp Web automation?
+250	No. Gambot connects through Meta’s official WhatsApp Business Platform. It does not automate WhatsApp Web or use unofficial sessions.
+251	Is there a free trial for Coexistence?
+252	Use the WhatsApp Business app and the API on the same number
+253	WhatsApp Coexistence connects the number you already use in the WhatsApp Business app to the official WhatsApp Business Platform. You keep the app on your phone. Your team, bots and AI agents work on the same number through Gambot.
+254	One number in both the WhatsApp Business app and the API
+255	Chat history and contacts sync, with your approval
+256	Messages sent from the app stay free
+257	Needs WhatsApp Business app 2.24.17 or higher
+258	What Coexistence is
+259	Meta’s name for the feature is “onboarding WhatsApp Business app users”. Partners and support teams call it Coexistence. A business that already uses the WhatsApp Business app can connect that same number to the WhatsApp Business Platform through Meta’s Embedded Signup, without giving up the app.
+260	After the connection, the business can send messages at volume through the platform and still message customers one-to-one in the WhatsApp Business app. WhatsApp keeps the message history in sync between the two.
+261	Gambot is an 
+262	 and offers Coexistence in its sign-up flow, with the free trial.
+263	What you get with Gambot on top of the app
+264	The number and the customers stay the same. The tools around them change.
+265	Same number, same customers
+266	Customers keep messaging the number they know. You keep answering from the WhatsApp Business app on your phone.
+267	Team inbox and automation
+268	Your team shares one inbox in Gambot. Bots, AI agents, broadcasts with approved templates and workflows run on the same number.
+269	Messages stay in sync
+270	Messages sent from the app appear in Gambot, and messages sent from Gambot appear in the app. The inbox shows which messages were sent from the phone.
+271	Your history comes along
+272	With your approval, up to 6 months of one-to-one chats and your contacts are synced into Gambot.
+273	How to connect your number
+274	Five steps, from sign-up to a connected number.
+275	Start your free trial
+276	Open the Gambot sign-up and choose “Connect Existing WhatsApp Business Account (Coexistence)”. Enter the number you use in the WhatsApp Business app.
+277	Confirm in the WhatsApp Business app
+278	Meta’s sign-up window guides you through a short confirmation. You receive a message from the official Facebook Business Account in the app. Tap Connect, choose whether to share your chat history, and enter the verification code.
+279	Add your business details
+280	Complete the business details in Meta’s window and add a payment method in your Meta Business account. Meta bills WhatsApp message fees to that payment method.
+281	Keep the app open while your history syncs
+282	Syncing takes from a few minutes up to 24 hours, depending on how much history you have. Keep the WhatsApp Business app open until it finishes.
+283	Work from both
+284	The WhatsApp Business app shows that your number is connected to the API. Answer from your phone, from Gambot, or let a bot handle the first reply.
+285	What you need
+286	A phone number that is active in the WhatsApp Business app
+287	WhatsApp Business app version 2.24.17 or higher
+288	Your phone, to confirm the connection in the app
+289	A Meta Business account with a payment method for WhatsApp message fees
+290	A number that Meta accepts for Coexistence (see availability below)
+291	What changes in the WhatsApp Business app
+292	Meta keeps most of the app as it is. A few features are switched off, and some features are not available through the API.
+293	WhatsApp Business app features after connecting to the API
+294	Feature
+295	In the WhatsApp Business app
+296	Through the API
+297	One-to-one chats
+298	Work as before. Editing and revoking messages is now supported.
+299	Supported. Chats from the last 6 months can be synced, and messages are mirrored both ways.
+300	Contacts
+301	No change.
+302	Supported. Contacts with a WhatsApp number can be synced.
+303	Group chats
+304	Not supported. Groups are not synced.
+305	Disappearing messages
+306	Turned off for one-to-one chats.
+307	Not supported.
+308	View-once messages
+309	Disabled for one-to-one chats.
+310	Live location
+311	Broadcast lists
+312	Disabled. You cannot create new lists, and existing lists become read-only.
+313	Voice and video calls
+314	Catalog, orders and status
+315	Greeting, away message, quick replies and labels
+316	Business profile
+317	Channels
+318	Source: Meta’s feature comparison for onboarded WhatsApp Business app users, checked 28 December 2026.
+319	Where Coexistence is available
+320	Meta added regions in stages. These are the dates in Meta’s own changelog and launch announcement.
+321	Coexistence rollout by Meta
+322	Date
+323	What Meta announced
+324	Meta lets solution providers onboard WhatsApp Business app users through Embedded Signup. This is the launch of Coexistence.
+325	Launch announcement: a global rollout that leaves out India, the UK, the EEA, Turkey, Japan, Nigeria, Australia, the Philippines, South Korea, South Africa and Russia.
+326	India is added: numbers with an India country dialing code.
+327	Australia, Japan, the Philippines, Russia, South Korea, Turkey, the European Economic Area (EEA), the European Union (EU) and the United Kingdom are added.
+328	Nigeria and South Africa are added.
+329	Every region in the first rollout’s exclusion list has since been added. Meta still decides whether a specific number can be connected, in its own sign-up window.
+330	Limits and rules to know
+331	Speed
+332	A number that is used with both the app and the API has a fixed throughput of 20 messages per second.
+333	Customer service window
+334	Replies sent through the API follow WhatsApp’s 24-hour customer service window. Messages sent from the WhatsApp Business app are not subject to it. If a customer wrote just before you connected, your first reply through the API has to be a template message.
+335	Messages sent from the WhatsApp Business app stay free. Messages sent through the API follow Meta’s pricing. WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan.
+336	Linked devices
+337	Up to 4 linked devices. WhatsApp for Windows and WhatsApp for WearOS are not supported. Connecting to the API unlinks your companion apps once, and you can link the supported ones again.
+338	Staying connected
+339	Meta can disconnect a number when the phone with the WhatsApp Business app has been inactive for about 14 days, or when the number is registered in the regular WhatsApp app, changed, or re-registered on a new device.
+340	Groups
+341	Group chats stay in the WhatsApp Business app. They are not synced and not available through the API.
+342	If Meta does not accept your number
+343	Meta checks the number in its own sign-up window. These are the refusals Meta documents for WhatsApp Business app numbers, with the fix Meta suggests.
+344	Meta errors when connecting a WhatsApp Business app number
+345	Meta error
+346	What Meta suggests
+347	Meta says the feature is unavailable for phone numbers from the region of that number.
+348	Meta suggests entering a number from a different region.
+349	The number is not eligible to connect to the WhatsApp Business Platform.
+350	More activity in the WhatsApp Business app is needed to help Meta determine eligibility.
+351	The number is not eligible yet.
+352	Keep using it in the WhatsApp Business app and try again later.
+353	Meta Business Agent is connected to the number in the WhatsApp Business app.
+354	In the app, open Meta Business Agent, go to Response settings and tap Disconnect AI.
+355	The number is linked to Automatic Events.
+356	In the app, go to Business Tools > Lists, turn off Auto lists, then try again.
+357	The number is used for business broadcasts in the WhatsApp Business app.
+358	Meta suggests entering a different number.
+359	The number is already connected to another product or business platform.
+360	In the app, open Settings > Account > Business Platform (or Business apps and services), tap the connected app and choose Disconnect, then try again. For 3441049 Meta asks you to wait 15 minutes first.
+361	The number’s WhatsApp Business account is billed through another partner.
+362	Meta suggests a different number, or its guide for switching partners and removing the previous line of credit.
+363	Meta could not find a WhatsApp Business app account for the number.
+364	Check that the number is on the WhatsApp Business app, then try again.
+365	Source: Meta’s Embedded Signup flow errors, checked 28 December 2026. Errors that only concern the platform provider are left out.
+366	Coexistence or another number option
+367	Gambot gives you three ways to bring a number. Pick the one that matches where your number lives today.
+368	Keep your app
+369	Coexistence
+370	Your number is active in the WhatsApp Business app and you want to keep using it. Connect it and work from the app and from Gambot. 30-day free trial.
+371	Your own number, API only
+372	A business number you own that is not registered with WhatsApp. If the number is in the WhatsApp Business app today, choose Coexistence instead. 30-day free trial.
+373	A new number from Gambot
+374	A new WhatsApp number from Gambot is $10 per month, prepaid, with no free trial. Availability is shown during sign-up.
+375	Coexistence questions
+376	Coexistence, explained step by step
+377	What changes, what stays and what to check before you choose, with a video.
+378	The official WhatsApp Business API
+379	What the official API is and how Gambot connects to it.
+380	See how it works
+381	Meta: Onboard WhatsApp Business app users
+382	Meta: WhatsApp Business Platform changelog
+383	Meta: New API Solutions for WhatsApp Business Users (19 March 2025)
+384	Meta: Embedded Signup flow errors (WhatsApp Business app user onboarding)
+385	Checked against Meta’s documentation on 28 December 2026. Meta can change these rules; the sign-up window shows what applies to your number.
+386	Connect the number you already use
+387	Start a 30-day free trial with Coexistence and keep your WhatsApp Business app.
+388	Click-to-WhatsApp Ads: Track Leads and Automate Replies | Gambot
+389	Run ads that open a WhatsApp chat and see which ad each lead came from. Gambot saves the ad details, starts the right bot and counts leads by ad.
+390	Click-to-WhatsApp ads, CTWA ads, Facebook ads to WhatsApp, Instagram ads to WhatsApp, WhatsApp ad leads, ad attribution, Gambot
+391	Click-to-WhatsApp ads
+392	What is a Click-to-WhatsApp ad?
+393	It is a Meta ad on Facebook or Instagram with a button that opens a WhatsApp chat with your business. The customer sends the first message, and the conversation starts on your WhatsApp Business number. Meta adds the details of the ad to that first message.
+394	Which ad details does Gambot save?
+395	The ad ID, whether the customer came from an ad or a post, the link, the headline, the ad text and Meta’s click ID. Gambot also records whether the ad ran on Facebook or Instagram. These details are saved with the contact and with the first message.
+396	Does Gambot open a lead for each ad conversation?
+397	Yes. Gambot includes a ready-made automation that opens a lead for each conversation that starts from an ad and fills in the platform, ad ID, headline, link, ad text and click ID. It is an automation like any other, so you can edit it or switch it off.
+398	Can I start a bot only for one ad?
+399	Yes. The incoming-message trigger in an automation has a campaign filter. Choose any campaign, a list of ad IDs or one ad ID, and choose any platform, only Facebook or only Instagram.
+400	Can a bot use the ad in its reply?
+401	Yes. Automations can use the ad’s headline, text and link in a message, so the first reply fits the ad the customer clicked.
+402	Are replies to ad conversations free?
+403	Meta can make them free. If a customer messages you from a Click-to-WhatsApp ad on the WhatsApp app for Android or iOS and you reply within the customer service window, Meta opens a free entry point window that can stay open for up to 7 days. While it is open, Meta does not charge for marketing, utility, authentication or service messages. WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan.
+404	How do I see which ads bring leads?
+405	Gambot’s daily, weekly and monthly reports count the leads that came from ads, and the monthly report ranks your top ads by the number of leads.
+406	What do I need to get started?
+407	A WhatsApp Business number connected to Gambot through the official WhatsApp Business Platform, and a Click-to-WhatsApp ad in Meta that sends customers to that number.
+408	Turn Click-to-WhatsApp ad clicks into tracked conversations
+409	When someone taps your Facebook or Instagram ad and writes to your WhatsApp number, Meta tells your platform which ad it was. Gambot saves the ad details with the contact, opens a lead, starts the right bot for that ad and counts your leads by ad.
+410	For ads on Facebook and Instagram that open a WhatsApp chat
+411	The ad ID, headline, text and link are saved with the contact
+412	A bot can start for every ad, or only for the ads you choose
+413	Meta can make replies free for up to 7 days
+414	What a Click-to-WhatsApp ad is
+415	A Click-to-WhatsApp ad is a Meta ad on Facebook or Instagram with a button that opens a WhatsApp chat with your business. The customer sends the first message, and the conversation starts on your WhatsApp Business number.
+416	Because the customer started the chat, a 24-hour customer service window opens and you can reply with regular messages. Meta also adds a referral object to that first message. It says which ad the customer clicked.
+417	. It receives the referral object through the official WhatsApp Business Platform and uses it in your contacts, leads, automations and reports.
+418	How it works with Gambot
+419	Five steps, from the ad to the report.
+420	You run the ad in Meta
+421	Create a Click-to-WhatsApp ad with Meta’s ad tools and choose your WhatsApp Business number as the destination.
+422	A customer taps the ad and writes
+423	WhatsApp opens a chat with your number. When the customer sends a message, the conversation starts, and Meta includes the details of the ad in the message it delivers to Gambot.
+424	Gambot saves the ad details
+425	The ad ID, headline, text, link and Meta’s click ID are saved with the contact and with the first message. Gambot also records whether the ad ran on Facebook or Instagram.
+426	The right automation starts
+427	A ready-made automation opens a lead with the ad details. Bots and flows can start for every ad conversation, for one platform only, or only for the ad IDs you list.
+428	You see the results by ad
+429	Daily, weekly and monthly reports count the leads that came from ads, and the monthly report ranks your top ads by the number of leads.
+430	What Meta sends with every ad conversation
+431	Meta adds these fields to the first message of a conversation that starts from an ad.
+432	The referral object in Meta’s messages webhook
+433	Meta field
+434	What it tells you
+435	The ID of the ad the customer clicked.
+436	Whether the customer came from an ad or from a post.
+437	The link to the ad or post on Facebook or Instagram.
+438	The title of the ad.
+439	The text of the ad.
+440	Whether the ad shows an image or a video, and where the media is.
+441	Meta’s click ID for this ad click.
+442	Source: Meta’s webhook reference for Click to WhatsApp ads, checked 28 December 2026. Gambot saves these details with the contact and with the first message. Of the media fields it keeps the media type and the thumbnail, with the first message.
+443	What you can do with the ad details
+444	The ad ID and the rest of the details are not only stored. They drive your leads, your bots and your reports.
+445	Capture ad leads automatically
+446	A ready-made automation opens a lead for each ad conversation and fills in the platform, ad ID, headline, link, ad text and click ID.
+447	Start the right bot
+448	Use the campaign filter on the incoming-message trigger. Choose any campaign, a list of ad IDs or one ad ID, and any platform, Facebook or Instagram.
+449	Reply with the ad in mind
+450	Bots can use the ad’s headline, text and link in their messages, so the first reply fits the ad the customer clicked.
+451	See your leads by ad
+452	Daily, weekly and monthly reports count the leads that came from ads. The monthly report ranks your top ads by the number of leads.
+453	Replies to ad conversations and Meta’s free entry point window
+454	When a customer messages you from a Click-to-WhatsApp ad on the WhatsApp app for Android or iOS, a customer service window opens. If you reply within that window with a marketing, utility, authentication or service message, that message is not charged, and it opens a free entry point window that can stay open for up to 7 days.
+455	While the free entry point window is open, Meta does not charge for marketing, utility, authentication or service messages. Meta Business Agent messages remain charged, and the WhatsApp desktop and web apps are not supported.
+456	A bot can send the first reply as soon as the message arrives, so the window opens even when nobody on your team is online.
+457	Who pays Meta
+458	WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan.
+459	Click-to-WhatsApp ads questions
+460	Lead management
+461	Leads, pipeline stages and tasks, with every conversation in one place.
+462	See lead management
+463	No-code bot builder
+464	Build the bot that answers your ad conversations.
+465	See the bot builder
+466	Marketing reports
+467	Reports on your campaigns and on the leads they bring.
+468	See the reports
+469	Message templates
+470	How template categories and approval work, for the messages you send after the window closes.
+471	Meta: Click to WhatsApp ads, the messages webhook with the referral object
+472	Meta: Pricing on the WhatsApp Business Platform (free entry point window)
+473	Checked against Meta’s documentation on 28 December 2026. Meta can change these rules; its pricing page shows what applies today.
+474	Turn ad clicks into conversations you can track
+475	Start a 30-day free trial and connect your WhatsApp Business number.
+476	WhatsApp Business API Pricing: Per-Message Fees | Gambot
+477	How Meta charges for the WhatsApp Business API: per-message fees by category and country, what is free, volume tiers and when prices change.
+478	WhatsApp Business API pricing, WhatsApp API cost, WhatsApp per-message pricing, WhatsApp message categories, WhatsApp service messages, Gambot
+479	WhatsApp Business API pricing
+480	How much does the WhatsApp Business API cost?
+481	There are two parts. Your Gambot plan starts at $51 per month and is billed by Gambot. WhatsApp message fees are billed by Meta, per delivered message, by category and by the customer’s country. Meta publishes the rates in rate cards for 47 markets, and it can change them each quarter, so this page links to them instead of copying them.
+482	Does WhatsApp still charge per conversation?
+483	No. Since 1 July 2025 Meta charges per message, and only for messages that a business sends to a customer and that are delivered.
+484	Are service messages free?
+485	Only the first 1,000 service messages each month for each business phone number. Since 1 October 2026 Meta charges for the rest. A service message is any message that is not a template and that you send inside the 24-hour customer service window, whether a person, a bot or a third-party AI writes it.
+486	Are replies to Click-to-WhatsApp ads free?
+487	They can be. If a customer messages you from a Click-to-WhatsApp ad on the WhatsApp app for Android or iOS and you reply within the customer service window, Meta opens a free entry point window that can stay open for up to 7 days. While it is open, Meta does not charge for marketing, utility, authentication or service messages. Meta Business Agent messages are still charged.
+488	Do I pay for messages that are not delivered?
+489	No. Meta charges for a message when it is delivered, not when it is sent.
+490	Who bills the message fees, Meta or Gambot?
+491	WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan. Gambot’s plan prices are on the English pricing page.
+492	In which currency does Meta charge?
+493	In the currency of your WhatsApp Business messaging account. Meta supports 16 currencies. The currency is chosen when the account is created, and Meta provides Currency Migration APIs for moving to a different one later.
+494	How often does Meta change its prices?
+495	Meta may update pricing only on the first day of a quarter: 1 January, 1 April, 1 July or 1 October. A rate card update comes with at least 1 month of notice.
+496	Are calls priced the same way?
+497	No. Calling is priced separately. Meta does not charge for calls that a customer starts. It charges business-initiated calls by call duration, the customer’s country calling code and volume tier.
+498	WhatsApp Business API pricing: how Meta charges for messages
+499	WhatsApp Business API messages are charged by Meta, per delivered message, by category and by the customer’s country. This page explains what Meta charges for, what is free, how volume tiers work and when prices change. It does not copy the rate card, because Meta can change the rates every quarter. It shows where to find them.
+500	See Gambot plans
+501	Meta charges per delivered message, not per conversation
+502	The rate depends on the message category and the customer’s country
+503	Messages from customers to you are not charged
+504	Meta bills the fees, separately from your Gambot plan
+505	Two bills, not one
+506	Using Gambot involves two separate payments. Your Gambot plan is billed by Gambot, and plans start at $51 per month. WhatsApp message fees are charged by Meta, directly to the Meta payment method you add in your own Meta Business account. They are separate from your Gambot plan.
+507	 and connects you to the official WhatsApp Business Platform. Meta sets the message fees and publishes them in its rate cards.
+508	How Meta charges for messages
+509	Three rules explain most of a WhatsApp bill.
+510	Per delivered message
+511	Since 1 July 2025 Meta charges per message instead of per conversation. A message is charged when it is delivered, not when it is sent.
+512	Only messages to customers
+513	Meta charges for messages from a business to a customer. Messages from customers to you are not charged.
+514	By category and country
+515	The rate depends on the message category and on the country calling code of the customer’s WhatsApp number, which Meta calls the market.
+516	The five message categories
+517	Every message from a business has exactly one category, so it can incur only one charge.
+518	How Meta charges for each message category
+519	What it is
+520	How Meta charges it
+521	A template message with a promotional goal.
+522	Per delivered message, at the marketing rate of the customer’s market.
+523	A template message with a transactional or informational goal.
+524	Per delivered message, at the utility rate of the customer’s market. Volume tiers can lower the rate. Utility messages sent inside an open customer service window were free from 1 July 2025 and have been charged again since 1 October 2026.
+525	A template message that verifies a customer’s identity.
+526	Per delivered message, at the authentication rate of the customer’s market. Volume tiers can lower the rate.
+527	Service
+528	Any message that is not a template and is not powered by Meta Business Agent, sent inside an open 24-hour customer service window. A person, a bot or a third-party AI can write it.
+529	Per delivered message, from the 1,001st message each month for each business phone number. The first 1,000 each month are free.
+530	Meta Business Agent
+531	Any message that is not a template and is written by Meta’s own AI agent platform.
+532	Per message, based on the tokens the AI agent uses, at one global rate that Meta publishes. Volume tiers and free messages do not apply.
+533	Source: Meta’s pricing page, checked 28 December 2026.
+534	Changed on 1 October 2026
+535	Meta charges again for service messages, with a free tier of 1,000 a month for each business phone number, and for utility messages sent inside an open customer service window. Both were free before. If you read an older price comparison, check it against this date.
+536	What is free
+537	Meta does not charge in three situations.
+538	When Meta does not charge for a WhatsApp message
+539	What is not charged
+540	Conditions
+541	Messages from a customer to you
+542	Every message.
+543	Always. Meta charges only for messages from a business to a customer.
+544	A free entry point window
+545	Marketing, utility, authentication and service messages.
+546	The customer messages you from a Click-to-WhatsApp ad on the WhatsApp app for Android or iOS, and you reply within the customer service window. The free window can stay open for up to 7 days. Meta Business Agent messages are still charged.
+547	The first 1,000 service messages each month
+548	Service messages.
+549	Counted for each business phone number. Unused messages do not roll over, and the count starts again each month. A number with no payment method keeps its free tier, but Meta stops delivering its service messages once the tier is used up.
+550	The free entry point window comes from Click-to-WhatsApp ads. 
+551	See how Gambot saves the ad details and starts the right bot.
+552	Volume tiers for utility and authentication messages
+553	Meta lowers the rate for utility and authentication messages when you send more of them in a month. Marketing and service messages have no volume tiers.
+554	Tiers are set for each market and category, for example one set of tiers for utility messages to Brazil.
+555	Meta counts messages across all the messaging accounts in the same business portfolio.
+556	Only messages that are charged count. Utility and authentication messages sent in a free entry point window do not.
+557	Tiers start again each month.
+558	How to estimate your Meta fees
+559	You need three things: your message counts by category, your customers’ countries and Meta’s current rate card.
+560	Count your messages by category
+561	Marketing templates, utility templates, authentication templates and service replies. A message has one category and one charge.
+562	Group them by customer country
+563	Meta prices by the country calling code of the customer’s number. The rate card has 47 markets: 39 named countries and 8 regional groups, such as “Rest of Latin America”.
+564	Look up each rate
+565	Find the rate for each market and category in Meta’s rate card, in the currency of your messaging account.
+566	Take away what is free
+567	Do not count messages from customers, replies inside a free entry point window, or the first 1,000 service messages each month for each business phone number.
+568	Apply volume tiers
+569	For utility and authentication messages, a higher monthly volume in a market unlocks a lower rate in that market.
+570	When Meta changes prices
+571	Meta announces price changes on a calendar, and a few dates are worth knowing.
+572	Dated pricing changes
+573	What changed
+574	Meta moved from conversation-based pricing to per-message pricing and introduced volume tiers for utility and authentication messages. Utility messages sent inside an open customer service window became free.
+575	Meta resumed charging for service messages, with a free tier of 1,000 a month for each business phone number, and for utility messages sent inside an open customer service window. Meta also updated 40 rates and gave nine markets their own rate instead of a regional one.
+576	New rate cards take effect. On the USD rate card, rates for messages to India and Indonesia decrease. Colombia gets higher utility, authentication and service rates.
+577	Meta’s pricing calendar: the minimum notice for each type of change
+578	Type of change
+579	Example
+580	Minimum notice
+581	Rate card update
+582	Changing the rate for one market and category, changing the volume tiers for one market and category (utility and authentication only), or moving a market to another pricing region or onto its own rate.
+583	Pricing model add-on
+584	The volume tiers for utility and authentication messages, introduced on 1 July 2025.
+585	Pricing model change
+586	The move from conversation-based to per-message pricing on 1 July 2025.
+587	Meta may update pricing only on the first day of a quarter: 1 January, 1 April, 1 July or 1 October.
+588	Where to find the current rates
+589	Meta publishes its rate cards and volume tiers as CSV and PDF files for each of its 16 currencies, and also shows the rates interactively on its WhatsApp Business website. The rate cards that take effect on 1 January 2027 are published as spreadsheets.
+590	WhatsApp Business API pricing questions
+591	Gambot plans in US dollars
+592	Growth, Pro and Business, with a 30-day free trial.
+593	See the price list
+594	Save the ad details with each contact and use Meta’s free entry point window.
+595	The three template categories, which decide the rate Meta charges.
+596	Use the WhatsApp Business app and the API on the same number.
+597	Meta page this page is based on
+598	Checked against Meta’s documentation on 28 December 2026. Meta can change its prices on the first day of any quarter; its pricing page shows what applies today.
+599	Start with a 30-day free trial
+600	See Gambot plans in US dollars and connect your WhatsApp Business number.
+601	Gambot Integrations: Email, Ads, Online Stores and AI Agents
+602	Connect Gambot to Google Workspace, Microsoft 365, Facebook, Instagram and TikTok Lead Ads, Google Ads, Shopify, WooCommerce, the REST API and MCP.
+603	Gambot integrations, WhatsApp Business API integrations, WhatsApp Shopify, WhatsApp WooCommerce, WhatsApp Google Calendar, WhatsApp Facebook Lead Ads, WhatsApp Zapier, WhatsApp MCP
+604	Integrations
+605	Which integrations are built into Gambot?
+606	Google Workspace and Microsoft 365 for email and calendar, Google Ads, Facebook and Instagram Lead Ads, TikTok Lead Ads, and Shopify and WooCommerce stores. You connect them in the Gambot app by following the on-screen steps, and you can disconnect them from the same screen.
+607	Do I need a developer to connect them?
+608	No. The built-in connections are set up in the app. The REST API, webhooks and MCP server are for developers and AI agents.
+609	Does Gambot work with Zapier, Make and n8n?
+610	Yes, through the REST API, webhooks or the MCP server. Gambot has a setup guide for each of the three, and Zapier uses Webhooks by Zapier with the REST API. They are not built-in connections.
+611	Can I connect a tool that is not listed here?
+612	If it can call a REST API or send and receive webhooks, yes. The REST API, webhooks and MCP server are included from the first plan.
+613	What about my CRM or ERP?
+614	Gambot manages leads and contacts itself. To exchange data with another CRM or ERP, use the REST API or webhooks.
+615	Does Gambot change anything in my online store?
+616	Gambot never deletes anything in your Shopify or WooCommerce store. It does not change product titles or prices. The one product change it can make is a stock quantity update, and only if you turn stock sync on.
+617	Do the AI guides mean those companies approve Gambot?
+618	No. Each guide is written by Gambot and describes the platform’s own way of adding a remote MCP server. It does not mean the platform’s vendor has tested or approved Gambot.
+619	Connect Gambot to your email, ads, store and AI agents
+620	Everything on this page works today. Built-in connections are set up in the app. Any other tool can use the REST API, webhooks or the MCP server.
+621	See the API
+622	Built-in connections
+623	Connect them in the Gambot app, on the Connections screen (online stores: Settings, then Orders, then Stores). You can disconnect from the same screen.
+624	Email and calendar
+625	Google Workspace
+626	Gmail, Calendar, Sheets and Drive
+627	Send and receive Gmail, manage Google Calendar events and read Google Sheets and Drive files from Gambot. You sign in with Google once and approve access.
+628	Outlook, Calendar, Excel and OneDrive
+629	Send and receive Outlook email, create calendar events and read Excel and OneDrive files from Gambot. You sign in with Microsoft once and approve access.
+630	Ads and lead generation
+631	Google Ads
+632	Campaign costs, ROI and conversion tracking
+633	Track campaign costs, ROI and conversions. When a lead is won, Gambot sends an offline conversion back to Google, so the sale is attributed to the right campaign.
+634	Facebook and Instagram Lead Ads
+635	Lead forms from Facebook and Instagram
+636	Receive the leads from your Facebook and Instagram Lead Ads in Gambot in real time. Each new lead starts an automation.
+637	TikTok Lead Ads
+638	TikTok Instant Form leads
+639	TikTok Instant Form leads flow into Gambot and appear in Leads with the source TikTok. A new lead can start an automation.
+640	Online stores
+641	Shopify
+642	Products, customers and orders
+643	Import products and customers and sync orders.
+644	Store connections are built to be safe
+645	Gambot never deletes anything in your Shopify or WooCommerce store.
+646	It does not change product titles or prices. The one product change it can make is a stock quantity update, and only if you turn stock sync on.
+647	Other changes are limited to a short fixed list, such as registering webhooks, creating orders and updating orders.
+648	For anything else: API, webhooks and MCP
+649	If a tool can call an API or send a webhook, it can work with Gambot. The REST API, webhooks and MCP server are included from the first plan.
+650	REST API
+651	Send messages and templates, read conversations, and manage contacts, leads, campaigns, bots and automations with an API key.
+652	Webhooks
+653	Gambot forwards incoming WhatsApp messages and events to your endpoint as JSON, so your own software can react in real time.
+654	How webhooks work
+655	MCP server
+656	A hosted MCP server lets AI assistants and agents use your WhatsApp numbers. A person completes the Meta connection step in a browser.
+657	See the MCP server
+658	Landing-page forms
+659	Any form builder that can send a webhook, for example Wix, Webflow or WordPress, can send leads into Gambot, where an automation can message them on WhatsApp.
+660	Connect a landing page
+661	AI assistants, coding tools and automation platforms
+662	Setup guides for the platforms below. Each one is a page of its own.
+663	AI assistants and personal agents
+664	Claude Desktop
+665	Grok
+666	Perplexity
+667	Meta Muse
+668	Manus
+669	Instinct
+670	Poke
+671	Town
+672	Coding tools and app builders
+673	Claude Code
+674	Cursor
+675	OpenAI Codex
+676	Gemini CLI
+677	VS Code and GitHub Copilot
+678	Windsurf
+679	Replit
+680	Lovable
+681	Gambot Agent Skill
+682	Workflow and enterprise builders
+683	Make
+684	Zapier
+685	Microsoft Copilot Studio
+686	Each guide shows the platform’s own way of adding a remote MCP server (for Zapier, Webhooks by Zapier with the REST API) and the Gambot side. A guide does not mean the platform’s vendor has tested or approved Gambot.
+687	Questions about integrations
+688	Connect the tools you use
+689	30-day free trial when you connect your own number or use WhatsApp Coexistence. Look at the plans first if you prefer.
+690	Gambot Blog: WhatsApp Business API and AI Agent Guides
+691	Guides from Gambot: connect AI agents to WhatsApp with an MCP server, learn how Meta classifies message templates, and keep a WhatsApp Business account healthy.
+692	Gambot blog, WhatsApp Business API guides, WhatsApp MCP server, WhatsApp message templates, WhatsApp Business Platform, Official Meta Partner
+693	Blog
+694	Gambot guides
+695	How to Set Up a WhatsApp MCP Server in 5 Minutes
+696	How to Send WhatsApp Messages from Claude Using MCP
+697	WhatsApp API for AI Agents: The Model Context Protocol, Explained
+698	Gambot integrations: email, ads, online stores and AI agents
+699	WhatsApp Utility vs Marketing Templates — The Differences and How to Get a Template Approved as Utility
+700	WhatsApp Business Blocked
+701	The Green Badge & Blue Badge on WhatsApp — What's Really the Difference and How to Get It
+702	WhatsApp Coexistence: the Business app and the API on one number
+703	Guides for the WhatsApp Business Platform and AI agents
+704	Guides from the Gambot team on connecting AI assistants to WhatsApp, how Meta classifies message templates, and how to keep a WhatsApp Business account in good standing.
+705	WhatsApp MCP server
+706	AI agents and MCP
+707	How the Model Context Protocol lets an AI assistant send WhatsApp messages, how to connect Claude, Cursor and other MCP clients to the Gambot server, and what else Gambot connects to.
+708	Developers
+709	Install the Gambot WhatsApp MCP server with npx and connect WhatsApp to Cursor, Claude and other AI clients — step by step.
+710	A step-by-step guide to connecting Claude to WhatsApp with the Gambot MCP server — so your AI assistant can message customers, send templates and run campaigns.
+711	Why AI agents need a WhatsApp MCP server, how the Model Context Protocol works, and what your assistant can do on WhatsApp through the official API.
+712	Guide
+713	WhatsApp Business Platform: rules and account health
+714	How Meta classifies message templates, what to do when a WhatsApp Business account is blocked, how the verification badges work, and how Coexistence keeps the Business app in use.
+715	WhatsApp API
+716	What Meta requires to classify a template as Utility, why marketing gets blocked with errors 131049 and 130472, how to write it right, and what Gambot does for you.
+717	Compliance
+718	A transparent, practical guide for anyone whose WhatsApp Business was blocked or limited — why it happens, what to do now, and when to consider moving to the WhatsApp Business Platform / API.
+719	Meta Verified
+720	Green and blue are not two different tiers — blue simply replaced green. A full guide to the Official Business Account, Meta Verified, what Meta Business Partner actually is, and how to buy or apply.
+721	Try Gambot free

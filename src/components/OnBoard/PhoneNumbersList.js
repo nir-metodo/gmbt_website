@@ -3,16 +3,17 @@ import { FaSearch, FaSyncAlt, FaPhoneAlt } from 'react-icons/fa';
 import axiosInstance from './axiosInstance';
 import './PhoneNumbersList.css';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trInline } from '@/i18n/inline';
 
 const COUNTRIES = [
-    ['IL', 'ישראל', 'Israel'], ['US', 'ארצות הברית', 'United States'], ['GB', 'בריטניה', 'United Kingdom'],
-    ['DE', 'גרמניה', 'Germany'], ['FR', 'צרפת', 'France'], ['IT', 'איטליה', 'Italy'], ['ES', 'ספרד', 'Spain'],
-    ['TR', 'טורקיה', 'Turkey'], ['RU', 'רוסיה', 'Russia'], ['IN', 'הודו', 'India'], ['BR', 'ברזיל', 'Brazil'],
-    ['MX', 'מקסיקו', 'Mexico'], ['AR', 'ארגנטינה', 'Argentina'], ['CO', 'קולומביה', 'Colombia'], ['PE', 'פרו', 'Peru'],
-    ['ID', 'אינדונזיה', 'Indonesia'], ['PH', 'הפיליפינים', 'Philippines'], ['VN', 'וייטנאם', 'Vietnam'],
-    ['TH', 'תאילנד', 'Thailand'], ['PK', 'פקיסטן', 'Pakistan'], ['BD', 'בנגלדש', 'Bangladesh'],
-    ['NG', 'ניגריה', 'Nigeria'], ['EG', 'מצרים', 'Egypt'], ['KE', 'קניה', 'Kenya'], ['DZ', "אלג'יריה", 'Algeria'],
-    ['SA', 'ערב הסעודית', 'Saudi Arabia'],
+    ['IL', 'ישראל', trInline('Israel')], ['US', 'ארצות הברית', trInline('United States')], ['GB', 'בריטניה', trInline('United Kingdom')],
+    ['DE', 'גרמניה', trInline('Germany')], ['FR', 'צרפת', trInline('France')], ['IT', 'איטליה', trInline('Italy')], ['ES', 'ספרד', trInline('Spain')],
+    ['TR', 'טורקיה', trInline('Turkey')], ['RU', 'רוסיה', trInline('Russia')], ['IN', 'הודו', trInline('India')], ['BR', 'ברזיל', trInline('Brazil')],
+    ['MX', 'מקסיקו', trInline('Mexico')], ['AR', 'ארגנטינה', trInline('Argentina')], ['CO', 'קולומביה', trInline('Colombia')], ['PE', 'פרו', trInline('Peru')],
+    ['ID', 'אינדונזיה', trInline('Indonesia')], ['PH', 'הפיליפינים', trInline('Philippines')], ['VN', 'וייטנאם', trInline('Vietnam')],
+    ['TH', 'תאילנד', trInline('Thailand')], ['PK', 'פקיסטן', trInline('Pakistan')], ['BD', 'בנגלדש', trInline('Bangladesh')],
+    ['NG', 'ניגריה', trInline('Nigeria')], ['EG', 'מצרים', trInline('Egypt')], ['KE', 'קניה', trInline('Kenya')], ['DZ', "אלג'יריה", trInline('Algeria')],
+    ['SA', 'ערב הסעודית', trInline('Saudi Arabia')],
 ];
 
 const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
@@ -45,7 +46,7 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
         } catch (err) {
             if (id !== requestId.current) return;
             console.error('Error fetching phone numbers:', err);
-            setError(tr('phoneNumbersList.error', 'שגיאה בטעינת מספרי טלפון', 'Error loading phone numbers'));
+            setError(tr('phoneNumbersList.error', 'שגיאה בטעינת מספרי טלפון', trInline('Error loading phone numbers')));
             setPhoneNumbers([]);
         } finally {
             if (id === requestId.current) setLoading(false);
@@ -70,17 +71,17 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
         <div className="pn" dir={isRTL ? 'rtl' : 'ltr'}>
             <div className="pn-head">
                 <div className="pn-head-text">
-                    <h3 className="pn-title">{isHe ? 'בחירת מספר WhatsApp' : 'Choose your WhatsApp number'}</h3>
-                    <p className="pn-sub">{isHe ? 'בחרו מדינה ואז מספר פנוי מהרשימה.' : 'Pick a country, then an available number from the list.'}</p>
+                    <h3 className="pn-title">{isHe ? 'בחירת מספר WhatsApp' : trInline('Choose your WhatsApp number')}</h3>
+                    <p className="pn-sub">{isHe ? 'בחרו מדינה ואז מספר פנוי מהרשימה.' : trInline('Pick a country, then an available number from the list.')}</p>
                 </div>
                 <span className="pn-price">
-                    <strong>{priceLabel}</strong> {isHe ? 'לחודש למספר' : 'per number / month'}
+                    <strong>{priceLabel}</strong> {isHe ? 'לחודש למספר' : trInline('per number / month')}
                 </span>
             </div>
 
             <div className="pn-toolbar">
                 <label className="pn-field">
-                    <span className="pn-label">{tr('phoneNumbersList.countryLabel', 'מדינה', 'Country').replace(/:\s*$/, '')}</span>
+                    <span className="pn-label">{tr('phoneNumbersList.countryLabel', 'מדינה', trInline('Country')).replace(/:\s*$/, '')}</span>
                     <select
                         id="countryCode-select"
                         className="pn-select"
@@ -94,7 +95,7 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
                     </select>
                 </label>
                 <label className="pn-field pn-search">
-                    <span className="pn-label">{isHe ? 'חיפוש לפי ספרות' : 'Search by digits'}</span>
+                    <span className="pn-label">{isHe ? 'חיפוש לפי ספרות' : trInline('Search by digits')}</span>
                     <span className="pn-search-box">
                         <FaSearch className="pn-search-icon" aria-hidden="true" />
                         <input
@@ -111,7 +112,7 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
             </div>
 
             {loading && (
-                <ul className="pn-list" aria-busy="true" aria-label={tr('phoneNumbersList.loading', 'טוען מספרי טלפון...', 'Loading phone numbers...')}>
+                <ul className="pn-list" aria-busy="true" aria-label={tr('phoneNumbersList.loading', 'טוען מספרי טלפון...', trInline('Loading phone numbers...'))}>
                     {[0, 1, 2, 3, 4].map((i) => (
                         <li key={i} className="pn-row pn-skeleton"><span /><span /><span /></li>
                     ))}
@@ -122,7 +123,7 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
                 <div className="pn-state pn-state-error" role="alert">
                     <span>{error}</span>
                     <button type="button" className="pn-retry" onClick={() => fetchPhoneNumbers(countryCode)}>
-                        <FaSyncAlt /> {isHe ? 'נסו שוב' : 'Try again'}
+                        <FaSyncAlt /> {isHe ? 'נסו שוב' : trInline('Try again')}
                     </button>
                 </div>
             )}
@@ -130,13 +131,13 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
             {!loading && !error && phoneNumbers.length === 0 && (
                 <div className="pn-state">
                     <FaPhoneAlt className="pn-state-icon" aria-hidden="true" />
-                    <span>{tr('phoneNumbersList.noNumbers', 'אין מספרים זמינים כרגע', 'No numbers available at the moment')}</span>
+                    <span>{tr('phoneNumbersList.noNumbers', 'אין מספרים זמינים כרגע', trInline('No numbers available at the moment'))}</span>
                 </div>
             )}
 
             {!loading && !error && phoneNumbers.length > 0 && visibleNumbers.length === 0 && (
                 <div className="pn-state">
-                    <span>{isHe ? 'לא נמצאו מספרים שמתאימים לחיפוש' : 'No numbers match your search'}</span>
+                    <span>{isHe ? 'לא נמצאו מספרים שמתאימים לחיפוש' : trInline('No numbers match your search')}</span>
                 </div>
             )}
 
@@ -154,7 +155,7 @@ const PhoneNumbersList = ({ onPhoneNumberSelect }) => {
                                 className="pn-select-btn"
                                 onClick={() => onPhoneNumberSelect(number.phone_number)}
                             >
-                                {isHe ? 'בחירה' : 'Select'}
+                                {isHe ? 'בחירה' : trInline('Select')}
                             </button>
                         </li>
                     ))}

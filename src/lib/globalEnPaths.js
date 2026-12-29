@@ -94,6 +94,18 @@ export function isEnglishChromePath(path) {
   return segs.length === 2 && segs[1] === 'en';
 }
 
+/**
+ * First path segments of the translated marketing site (Spanish, Portuguese, Arabic): /es/**, /pt/**, /ar/**.
+ * Keep in sync with INTL_LANGS (src/lib/intlSite/langs.js) and scripts/set-html-lang.js.
+ */
+export const INTL_SEGMENTS = ['es', 'pt', 'ar'];
+
+/** True for /es, /pt, /ar and everything under them (they get NavbarIntl / FooterIntl and their own <html lang/dir>). */
+export function isIntlSitePath(path) {
+  return INTL_SEGMENTS.includes(pathSegments(path)[0]);
+}
+
 export function isGlobalEnSsrPath(path) {
-  return GLOBAL_EN_SSR_SEGMENTS.includes(firstPathSegment(path)) || isEnglishChromePath(path);
+  // The translated pages server-render the shared widgets (cookie banner, WhatsApp widget ...) in English, not in the Hebrew default.
+  return GLOBAL_EN_SSR_SEGMENTS.includes(firstPathSegment(path)) || isEnglishChromePath(path) || isIntlSitePath(path);
 }

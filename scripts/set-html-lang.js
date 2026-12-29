@@ -6,6 +6,7 @@
 //   - everything under /en/**                                   (the new English site)
 //   - the English alias pages (EN_ALIAS_SEGMENTS, e.g. /whatsapp-chatbot/)
 //   - English pages published as /<something>/en/               (privacy, terms, Muse ... : exactly two segments, the second is "en")
+//   - the translated marketing site /es/**, /pt/**, /ar/**      (INTL_SEGMENTS; lang=<code>, dir=rtl for Arabic)
 // Hebrew pages, the MCP/API cluster (CS-A3b, optional) and every other file are never touched.
 //
 // Fail-safe by design: any problem only logs a warning and exits 0 (the pages simply keep lang="he", the status quo), so this
@@ -43,6 +44,9 @@ function main() {
     const alias = parseArray(src, 'EN_ALIAS_SEGMENTS');
     if (!alias || alias.length < 20) { console.warn('[set-html-lang] EN_ALIAS_SEGMENTS not found in globalEnPaths.js - skipped (pages keep lang="he")'); return; }
     const aliasSet = new Set(alias);
+    // Translated marketing site: /es/**, /pt/**, /ar/** (INTL_SEGMENTS in globalEnPaths.js) -> lang=<code>, dir=rtl for Arabic.
+    const intl = parseArray(src, 'INTL_SEGMENTS') || [];
+    const intlSet = new Set(intl);
     let changed = 0;
     let already = 0;
     const touched = [];
@@ -52,13 +56,15 @@ function main() {
       if (!segs.length) continue;
       let seg0 = segs[0];
       try { seg0 = decodeURIComponent(seg0); } catch { /* keep raw */ }
+      const isIntl = intlSet.has(seg0);
       const english = seg0 === 'en' || aliasSet.has(seg0) || (segs.length === 2 && segs[1] === 'en');
-      if (!english) continue;
+      if (!english && !isIntl) continue;
+      const targetTag = isIntl ? `<html lang="${seg0}" dir="${seg0 === 'ar' ? 'rtl' : 'ltr'}"` : EN_TAG;
       const html = fs.readFileSync(file, 'utf8');
-      if (html.includes(EN_TAG)) { already++; continue; }
+      if (html.includes(targetTag)) { already++; continue; }
       const i = html.indexOf(HE_TAG);
       if (i < 0 || i > 40) { console.warn(`[set-html-lang] unexpected <html> tag in ${rel} - left unchanged`); continue; }
-      fs.writeFileSync(file, html.slice(0, i) + EN_TAG + html.slice(i + HE_TAG.length), 'utf8');
+      fs.writeFileSync(file, html.slice(0, i) + targetTag + html.slice(i + HE_TAG.length), 'utf8');
       changed++;
       touched.push('/' + segs.join('/') + '/');
     }

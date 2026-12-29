@@ -11,6 +11,7 @@ import { getCanonicalPlanName } from '@/lib/planNames';
 import { buildSignupAttribution } from '@/lib/signupAttribution';
 import { reportSignupCompleted } from '@/lib/intl/wizardFunnel';
 import Swal from 'sweetalert2';
+import { trInline } from '@/i18n/inline';
 const Verification = ({
     companyInfo,
     nextStep,
@@ -50,25 +51,25 @@ const Verification = ({
         if (translation === key) {
             // Translation key returned unchanged, use fallback
             const fallbacks = {
-                'verification.header.badge': currentLanguage === 'he' ? 'שלב 4' : 'Step 4',
-                'verification.header.title': currentLanguage === 'he' ? 'אימות זהות' : 'Identity Verification',
-                'verification.header.subtitle': currentLanguage === 'he' ? 'אנא הזן את קוד האימות שנשלח אליך לסיום התהליך' : 'Please enter the verification code sent to you to complete the process',
-                'verification.security.title': currentLanguage === 'he' ? 'אימות בטוח ומאובטח' : 'Secure and Safe Verification',
-                'verification.security.description': currentLanguage === 'he' ? 'קוד האימות נשלח אל המספר והאימייל שהזנת לצורך אימות זהותך' : 'The verification code was sent to the phone number and email you entered to verify your identity',
+                'verification.header.badge': currentLanguage === 'he' ? 'שלב 4' : trInline('Step 4'),
+                'verification.header.title': currentLanguage === 'he' ? 'אימות זהות' : trInline('Identity Verification'),
+                'verification.header.subtitle': currentLanguage === 'he' ? 'אנא הזן את קוד האימות שנשלח אליך לסיום התהליך' : trInline('Please enter the verification code sent to you to complete the process'),
+                'verification.security.title': currentLanguage === 'he' ? 'אימות בטוח ומאובטח' : trInline('Secure and Safe Verification'),
+                'verification.security.description': currentLanguage === 'he' ? 'קוד האימות נשלח אל המספר והאימייל שהזנת לצורך אימות זהותך' : trInline('The verification code was sent to the phone number and email you entered to verify your identity'),
                 'verification.channels.whatsapp': 'WhatsApp',
-                'verification.channels.email': currentLanguage === 'he' ? 'אימייל' : 'Email',
-                'verification.channels.sentTo': currentLanguage === 'he' ? 'נשלח ל-' : 'Sent to',
-                'verification.codeInput.label': currentLanguage === 'he' ? 'קוד אימות' : 'Verification Code',
-                'verification.codeInput.placeholder': currentLanguage === 'he' ? 'הזן קוד אימות' : 'Enter verification code',
-                'verification.timer.validFor': currentLanguage === 'he' ? 'הקוד בתוקף לעוד' : 'Code is valid for',
-                'verification.timer.expired': currentLanguage === 'he' ? 'פג תוקף הקוד' : 'Code has expired',
-                'verification.resend.question': currentLanguage === 'he' ? 'לא קיבלת קוד?' : 'Didn\'t receive the code?',
-                'verification.resend.button': currentLanguage === 'he' ? 'שלח קוד שוב' : 'Send code again',
-                'verification.navigation.back': currentLanguage === 'he' ? 'חזרה' : 'Back',
-                'verification.navigation.verify': currentLanguage === 'he' ? 'אמת והמשך' : 'Verify and Continue',
-                'verification.alerts.codeExpired': currentLanguage === 'he' ? 'הקוד פג תוקף. שלח קוד חדש.' : 'The code has expired. Send a new code.',
-                'verification.alerts.codeIncorrect': currentLanguage === 'he' ? 'הקוד שהזנת שגוי' : 'The code you entered is incorrect',
-                'verification.alerts.subscriptionError': currentLanguage === 'he' ? 'אירעה שגיאה בעת יצירת המנוי' : 'An error occurred while creating the subscription'
+                'verification.channels.email': currentLanguage === 'he' ? 'אימייל' : trInline('Email'),
+                'verification.channels.sentTo': currentLanguage === 'he' ? 'נשלח ל-' : trInline('Sent to'),
+                'verification.codeInput.label': currentLanguage === 'he' ? 'קוד אימות' : trInline('Verification Code'),
+                'verification.codeInput.placeholder': currentLanguage === 'he' ? 'הזן קוד אימות' : trInline('Enter verification code'),
+                'verification.timer.validFor': currentLanguage === 'he' ? 'הקוד בתוקף לעוד' : trInline('Code is valid for'),
+                'verification.timer.expired': currentLanguage === 'he' ? 'פג תוקף הקוד' : trInline('Code has expired'),
+                'verification.resend.question': currentLanguage === 'he' ? 'לא קיבלת קוד?' : trInline('Didn\'t receive the code?'),
+                'verification.resend.button': currentLanguage === 'he' ? 'שלח קוד שוב' : trInline('Send code again'),
+                'verification.navigation.back': currentLanguage === 'he' ? 'חזרה' : trInline('Back'),
+                'verification.navigation.verify': currentLanguage === 'he' ? 'אמת והמשך' : trInline('Verify and Continue'),
+                'verification.alerts.codeExpired': currentLanguage === 'he' ? 'הקוד פג תוקף. שלח קוד חדש.' : trInline('The code has expired. Send a new code.'),
+                'verification.alerts.codeIncorrect': currentLanguage === 'he' ? 'הקוד שהזנת שגוי' : trInline('The code you entered is incorrect'),
+                'verification.alerts.subscriptionError': currentLanguage === 'he' ? 'אירעה שגיאה בעת יצירת המנוי' : trInline('An error occurred while creating the subscription')
             };
             return fallbacks[key] || key;
         }
@@ -148,8 +149,8 @@ const Verification = ({
         
         // Show error to user
         showAlert(
-          currentLanguage === 'he' ? 'שגיאה' : 'Error',
-          currentLanguage === 'he' ? 'אירעה שגיאה בשליחת קוד האימות. נסה שוב מאוחר יותר.' : 'An error occurred while sending the verification code. Please try again later.',
+          currentLanguage === 'he' ? 'שגיאה' : trInline('Error'),
+          currentLanguage === 'he' ? 'אירעה שגיאה בשליחת קוד האימות. נסה שוב מאוחר יותר.' : trInline('An error occurred while sending the verification code. Please try again later.'),
           "error"
         );
       } finally {
@@ -202,7 +203,7 @@ const Verification = ({
             title,
             text,
             icon,
-            confirmButtonText: currentLanguage === 'he' ? 'אישור' : 'Confirm',
+            confirmButtonText: currentLanguage === 'he' ? 'אישור' : trInline('Confirm'),
             customClass: {
                 popup: isRTL ? "rtl-popup" : "ltr-popup",
                 confirmButton: "swal2-confirm"
@@ -388,10 +389,10 @@ const Verification = ({
           // Token missing/expired for an existing account → drop it; going back to step 1 re-runs the verification.
           try { localStorage.removeItem(updateTokenKey); } catch { }
           showAlert(
-              currentLanguage === 'he' ? 'נדרש אימות חשבון' : 'Account verification required',
+              currentLanguage === 'he' ? 'נדרש אימות חשבון' : trInline('Account verification required'),
               currentLanguage === 'he'
                   ? 'כבר קיים חשבון עם ח.פ/ת.ז זה. חזור לשלב הראשון ואמת את הקוד שיישלח לטלפון הרשום בחשבון.'
-                  : 'An account already exists for this company ID. Go back to the first step and verify the code sent to the phone registered on the account.',
+                  : trInline('An account already exists for this company ID. Go back to the first step and verify the code sent to the phone registered on the account.'),
               "warning"
           );
           return;
@@ -400,7 +401,7 @@ const Verification = ({
           // SIM payment missing / declined: nothing was created. Back to the payment step to verify a card again.
           const serverMsg = error.response?.data?.message || '';
           await showAlert(
-              currentLanguage === 'he' ? 'התשלום על ה-SIM לא הושלם' : 'The SIM payment was not completed',
+              currentLanguage === 'he' ? 'התשלום על ה-SIM לא הושלם' : trInline('The SIM payment was not completed'),
               serverMsg,
               "error"
           );
@@ -526,7 +527,7 @@ const Verification = ({
               {isLoading ? (
                 <>
                   <FaSync className="nav-icon spinning" />
-                  <span>{currentLanguage === 'he' ? 'מאמת ויוצר מנוי...' : 'Verifying and creating subscription...'}</span>
+                  <span>{currentLanguage === 'he' ? 'מאמת ויוצר מנוי...' : trInline('Verifying and creating subscription...')}</span>
                 </>
               ) : (
                 <>

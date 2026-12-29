@@ -7,6 +7,7 @@
   import { TERMS_VERSION } from '@/components/Legal/termsVersion';
   import { WABA_CONNECT_NOTICE } from './wabaConnectNotice';
   import { reportConnectionStarted, reportConnectionResult } from '@/lib/intl/wizardFunnel';
+import { trInline } from '@/i18n/inline';
 
   // Evidence that the risk notice was shown and accepted before the connection started (written by Gambot-BE WabaConnectAck).
   const RECORD_ACK_URL = 'https://gambot.azurewebsites.net/api/Webhooks/RecordWabaConnectAck';
@@ -191,7 +192,7 @@
               },
               phone: {
                 // Pre-filled into the business profile step of Meta's popup, in the language the customer is working in.
-                description: (currentLanguage === 'en' ? "This WhatsApp Business account is operated by Gambot for " : "חשבון וואטסאפ עסקי זה מופעל על ידי גמבוט עבור ") + organizationName,
+                description: (currentLanguage === 'en' ? trInline('This WhatsApp Business account is operated by Gambot for ') : "חשבון וואטסאפ עסקי זה מופעל על ידי גמבוט עבור ") + organizationName,
                 ...(isCoexisting && coexistingPhoneNumber && { number: coexistingPhoneNumber.replace(/[^0-9]/g, '') }) // ✅ Pre-fill phone number for co-existing
               },
             },
@@ -233,10 +234,10 @@
         </div>
         {incomplete && (
           <div className="fb-incomplete" role="alert" dir={currentLanguage === 'en' ? 'ltr' : 'rtl'}>
-            <h4 className="fb-incomplete-title">{currentLanguage === 'en' ? 'The connection is not finished yet' : 'החיבור עדיין לא הושלם'}</h4>
+            <h4 className="fb-incomplete-title">{currentLanguage === 'en' ? trInline('The connection is not finished yet') : 'החיבור עדיין לא הושלם'}</h4>
             <p className="fb-incomplete-text">
               {currentLanguage === 'en'
-                ? 'Meta\u2019s window closed without returning the final approval to Gambot (it is returned only when you click \u201CFinish\u201D on the last screen), so messages cannot be sent from this number yet. Click \u201CConnect with Facebook\u201D again, go through all the steps and, on the last screen, click \u201CFinish\u201D - do not close the window yourself. If this repeats, try from a computer with Chrome or contact us.'
+                ? trInline('Meta’s window closed without returning the final approval to Gambot (it is returned only when you click “Finish” on the last screen), so messages cannot be sent from this number yet. Click “Connect with Facebook” again, go through all the steps and, on the last screen, click “Finish” - do not close the window yourself. If this repeats, try from a computer with Chrome or contact us.')
                 : 'חלון Meta נסגר בלי להחזיר לגמבוט את האישור הסופי (הוא מוחזר רק כשלוחצים על \u201Cסיום\u201D (Finish) במסך האחרון), ולכן עדיין אי אפשר לשלוח הודעות מהמספר. לחצו שוב על \u201Cהתחברות עם Facebook\u201D, עברו את כל השלבים, ובמסך האחרון לחצו \u201Cסיום\u201D - בלי לסגור את החלון בעצמכם. אם זה חוזר, נסו ממחשב עם Chrome או פנו אלינו.'}
             </p>
           </div>
@@ -251,12 +252,12 @@
           {isLoading ? (
             <>
               <div className="loading-spinner"></div>
-              <span>{currentLanguage === 'en' ? 'Connecting to Facebook...' : 'מתחבר לפייסבוק...'}</span>
+              <span>{currentLanguage === 'en' ? trInline('Connecting to Facebook...') : 'מתחבר לפייסבוק...'}</span>
             </>
           ) : (
             <>
               <FaFacebookF className="fb-icon" />
-              <span>{currentLanguage === 'en' ? 'Connect with Facebook' : 'התחברות עם Facebook'}</span>
+              <span>{currentLanguage === 'en' ? trInline('Connect with Facebook') : 'התחברות עם Facebook'}</span>
             </>
           )}
         </button>

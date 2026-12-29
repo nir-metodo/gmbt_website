@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
-import { isGlobalEnSsrPath } from '@/lib/globalEnPaths';
+import { isGlobalEnSsrPath, INTL_SEGMENTS } from '@/lib/globalEnPaths';
 import { EN_SLUGS } from '@/lib/enPages';
 
 // Best-effort, client-side guess of whether the visitor is physically in Israel — the SYNCHRONOUS
@@ -88,10 +88,13 @@ const GLOBAL_EN = [
 // Every English URL (global pages + the English-alias registry) defaults to English so that
 // crawlers and international visitors get English content on the English URL, while the Hebrew
 // URLs keep serving Hebrew. This is the routing half of the hreflang pairs.
+// Pages of the sign-up / payment flow that keep the translated UI language chosen with ?ui=.
+const WIZARD_SEGMENTS = ['OnboardingProcess', 'addpayment', 'payment-success', 'payment-failure', 'complete-waba', 'wa-connect', 'oauth-success'];
+
 const EN_PATHS = new Set([...GLOBAL_EN, ...EN_SLUGS]);
 
 function LangSync() {
-  const { setCurrentLanguage } = useLanguage();
+  const { setCurrentLanguage, setUiLang } = useLanguage();
 
   useEffect(() => {
     // Language resolution priority:
@@ -106,14 +109,39 @@ function LangSync() {
     let qLang = '';
     try { qLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase(); } catch { /* no-op */ }
 
-    const applyLang = (lang) => {
+    // Translated sign-up wizard: ?ui=es|pt|ar (set by the CTAs of the /es /pt /ar pages) shows the English flow in that language.
+    // Remembered for the browser session on the wizard / payment pages only, so the flow keeps its language between steps.
+    const UI_LANGS = ['es', 'pt', 'ar'];
+    let qUi = '';
+    try { qUi = (new URLSearchParams(window.location.search).get('ui') || '').toLowerCase(); } catch { /* no-op */ }
+    let uiWanted = null;
+    try {
+      if (UI_LANGS.includes(qUi)) { uiWanted = qUi; sessionStorage.setItem('gambot_ui', qUi); }
+      else if (qLang) sessionStorage.removeItem('gambot_ui'); // a fresh entry link (?lang=) without ?ui= resets the remembered language
+      else if (WIZARD_SEGMENTS.includes(firstSegment(path))) { const s = sessionStorage.getItem('gambot_ui'); if (UI_LANGS.includes(s)) uiWanted = s; }
+    } catch { /* no-op */ }
+
+    const applyLang = (lang, ui = uiWanted) => {
+      const activeUi = lang === 'en' ? ui : null;
       setCurrentLanguage(lang);
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+      setUiLang(activeUi);
+      document.documentElement.lang = activeUi || lang;
+      document.documentElement.dir = (lang === 'he' || activeUi === 'ar') ? 'rtl' : 'ltr';
     };
 
     // The English marketing site (/en/**) is English by URL: it wins over ?lang, the saved choice and geo (no IP lookups).
-    if (firstSegment(path) === 'en') { applyLang('en'); return; }
+    if (firstSegment(path) === 'en') { applyLang('en', null); return; }
+
+    // The translated marketing site (/es/**, /pt/**, /ar/**) is that language by URL, with the same priority and no geo lookups.
+    // The shared context only knows he/en, so it stays English (widgets) while <html lang/dir> carry the page's real language.
+    const intlSeg = firstSegment(path);
+    if (INTL_SEGMENTS.includes(intlSeg)) {
+      setCurrentLanguage('en');
+      setUiLang(null);
+      document.documentElement.lang = intlSeg;
+      document.documentElement.dir = intlSeg === 'ar' ? 'rtl' : 'ltr';
+      return;
+    }
 
     // Priorities 1–3 are explicit and final — no geo lookup needed.
     if (qLang === 'he' || qLang === 'en') { applyLang(qLang); return; }
@@ -134,7 +162,7 @@ function LangSync() {
     }).catch(() => { /* geo failed — keep the synchronous guess already applied */ });
 
     return () => controller.abort();
-  }, [setCurrentLanguage]);
+  }, [setCurrentLanguage, setUiLang]);
 
   return null;
 }

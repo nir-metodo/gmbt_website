@@ -3,6 +3,7 @@ import "./PlanSelection.css";
 import TutorialVideoButton from './TutorialVideoButton';
 import { FaCheck, FaCrown, FaStar, FaRocket, FaLightbulb, FaCheckCircle, FaArrowRight, FaArrowLeft, FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trInline } from '@/i18n/inline';
 
 const PlanSelection = ({ plan, setPlan, paymentCycle, setPaymentCycle, nextStep }) => {
   const { t, currentLanguage, isRTL } = useLanguage();
@@ -195,27 +196,27 @@ const PlanSelection = ({ plan, setPlan, paymentCycle, setPaymentCycle, nextStep 
                       const isApiMcp = /API\s*\/\s*MCP/i.test(feature) || /קרדיטים\s*API/.test(feature);
                       const isCredits = /קרדיט/i.test(feature) || /\bcredits?\b/i.test(feature);
                       const broadcastTooltip = currentLanguage === 'en'
-                        ? 'Broadcast messages = bulk mailing to many recipients. E.g. you upload an Excel and send one message to 100 people, then two weeks later to another 200 — that counts as 300 broadcast messages. The quota applies to each channel separately (WhatsApp and/or Email) — e.g. up to 5,000 on each channel.'
+                        ? trInline('Broadcast messages = bulk mailing to many recipients. E.g. you upload an Excel and send one message to 100 people, then two weeks later to another 200 — that counts as 300 broadcast messages. The quota applies to each channel separately (WhatsApp and/or Email) — e.g. up to 5,000 on each channel.')
                         : 'הודעות דיוור = שליחה בתפוצה רחבה לנמענים רבים. לדוגמה: העליתם אקסל ושלחתם הודעה אחת ל-100 איש, וכעבור שבועיים עוד 200 — זה נחשב 300 הודעות דיוור. המכסה חלה על כל ערוץ בנפרד (וואטסאפ ו/או מייל) — למשל עד 5,000 בכל ערוץ.';
                       const aiResponsesTooltip = currentLanguage === 'en'
-                        ? 'AI responses = replies your AI bot generates to customers. Each reply consumes credits by the model used and the amount of context/knowledge involved. Click to read the full credits guide.'
+                        ? trInline('AI responses = replies your AI bot generates to customers. Each reply consumes credits by the model used and the amount of context/knowledge involved. Click to read the full credits guide.')
                         : 'תגובות AI = התשובות שהבוט מייצר ללקוחות. כל תשובה צורכת קרדיטים לפי המודל שנבחר וכמות ההקשר/הידע בשימוש. לחצו למדריך הטוקנים המלא.';
                       const generalTokensTooltip = currentLanguage === 'en'
-                        ? 'General AI tokens power advanced AI actions beyond replies — proactive messages, AI reports, analysis and summaries. Click to read the full credits guide.'
+                        ? trInline('General AI tokens power advanced AI actions beyond replies — proactive messages, AI reports, analysis and summaries. Click to read the full credits guide.')
                         : 'טוקנים כלליים AI מפעילים פעולות AI מתקדמות מעבר לתשובות — הודעות פרואקטיביות, דוחות, ניתוח וסיכומים. לחצו למדריך הטוקנים המלא.';
                       const creditsTooltip = currentLanguage === 'en'
-                        ? 'AI credits are one unified pool for ALL AI usage — bot replies plus proactive messages, reports, analysis and summaries. Heavier/premium usage costs more. Extra: ₪39 per 500 credits, dropping in volume tiers. Click for the full guide.'
+                        ? trInline('AI credits are one unified pool for ALL AI usage — bot replies plus proactive messages, reports, analysis and summaries. Heavier/premium usage costs more. Extra: ₪39 per 500 credits, dropping in volume tiers. Click for the full guide.')
                         : 'קרדיטים AI הם מאגר אחד מאוחד לכל שימושי ה‑AI — תשובות הבוט וגם הודעות פרואקטיביות, דוחות, ניתוח וסיכומים. שימוש כבד/מודל יקר עולה יותר. תוספת: ₪39 לכל 500 קרדיטים, ובכמויות גדולות המחיר יורד במדרגות. לחצו למדריך המלא.';
                       const apiMcpTooltip = currentLanguage === 'en'
-                        ? 'API/MCP credits are a separate pool for external-interface usage: an outgoing message = 1 credit, API broadcast = 1 credit per recipient, 4 incoming messages forwarded to you = 1 credit (so are 4 messages sent from the WhatsApp Business app that are forwarded to you); status updates and management calls are free. Quota of the billing cycle is included; overage by plan: ₪0.08 / ₪0.04 / ₪0.02 per credit (Growth / Pro / Business). Click for the full guide.'
+                        ? trInline('API/MCP credits are a separate pool for external-interface usage: an outgoing message = 1 credit, API broadcast = 1 credit per recipient, 4 incoming messages forwarded to you = 1 credit (so are 4 messages sent from the WhatsApp Business app that are forwarded to you); status updates and management calls are free. Quota of the billing cycle is included; overage by plan: ₪0.08 / ₪0.04 / ₪0.02 per credit (Growth / Pro / Business). Click for the full guide.')
                         : 'קרדיטים API/MCP הם מאגר נפרד לשימוש בממשק החיצוני: הודעה יוצאת = קרדיט אחד, דיוור דרך ה-API = קרדיט לנמען, 4 הודעות נכנסות שהועברו אליכם = קרדיט אחד (וכך גם 4 הודעות שנשלחו מאפליקציית WhatsApp Business והועברו אליכם); עדכוני סטטוס וקריאות ניהול חינם. המכסה של מחזור החיוב כלולה; חריגה לפי החבילה: ₪0.08 / ₪0.04 / ₪0.02 לקרדיט (Growth / Pro / Business). לחצו למדריך המלא.';
                       const isCreditLine = isApiMcp || isCredits || isAiResponses || isGeneralTokens;
                       const creditsBlogUrl = isApiMcp
                         ? (currentLanguage === 'en'
-                            ? '/blog/46/api-mcp-credits-how-gambot-counts-interface-usage-and-what-it-costs/'
+                            ? trInline('/blog/46/api-mcp-credits-how-gambot-counts-interface-usage-and-what-it-costs/')
                             : '/blog/46/קרדיטים-api-ו-mcp-איך-נספרת-צריכת-הממשק-בגמבוט-וכמה-זה-עולה/')
                         : (currentLanguage === 'en'
-                            ? '/blog/44/gambot-tokens-credits-how-to-calculate-and-estimate-your-ai-usage/'
+                            ? trInline('/blog/44/gambot-tokens-credits-how-to-calculate-and-estimate-your-ai-usage/')
                             : '/blog/44/טוקני-גמבוט-קרדיטים-איך-מחשבים-ומעריכים-כמה-ai-תצרכו/');
                       const infoTooltip = isBroadcast ? broadcastTooltip : (isApiMcp ? apiMcpTooltip : (isCredits ? creditsTooltip : (isAiResponses ? aiResponsesTooltip : (isGeneralTokens ? generalTokensTooltip : null))));
                       const infoStyle = {
@@ -265,8 +266,8 @@ const PlanSelection = ({ plan, setPlan, paymentCycle, setPaymentCycle, nextStep 
                       }}
                     >
                       {isExpanded
-                        ? <><FaChevronUp /> {currentLanguage === 'en' ? 'Show less' : 'הצג פחות'}</>
-                        : <><FaChevronDown /> {currentLanguage === 'en' ? `Show all features (+${hiddenCount})` : `הצג את כל היכולות (+${hiddenCount})`}</>
+                        ? <><FaChevronUp /> {currentLanguage === 'en' ? trInline('Show less') : 'הצג פחות'}</>
+                        : <><FaChevronDown /> {currentLanguage === 'en' ? trInline('Show all features (+{0})', [hiddenCount]) : `הצג את כל היכולות (+${hiddenCount})`}</>
                       }
                     </button>
                   )}
@@ -302,7 +303,7 @@ const PlanSelection = ({ plan, setPlan, paymentCycle, setPaymentCycle, nextStep 
                   <span className="wz-selection-price">{selectedPrice.currency}{selectedPrice.amount} {t('planSelection.ui.perMonth')}</span>
                 </>
               ) : (
-                <span className="wz-selection-hint">{currentLanguage === 'en' ? 'Pick a plan to continue' : 'בחרו מסלול כדי להמשיך'}</span>
+                <span className="wz-selection-hint">{currentLanguage === 'en' ? trInline('Pick a plan to continue') : 'בחרו מסלול כדי להמשיך'}</span>
               )}
             </div>
 

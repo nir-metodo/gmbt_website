@@ -7,6 +7,7 @@ import PlanOfferModal from './PlanOfferModal';
 import useEnglishTitle from '@/lib/useEnglishTitle';
 import { readPlanOfferSession, clearPlanOfferSession, fetchPlanOffer, answerPlanOffer } from './planOffer';
 import './PaymentSuccess.css';
+import { trInline, isHebrewUi } from '@/i18n/inline';
 
 // The card notification from Tranzila reaches our server within a second or two of this page opening; wait for it that long (8 x 1.5s) before giving up on the plan offer.
 const OFFER_POLL_MS = 1500;
@@ -147,32 +148,32 @@ const PaymentSuccess = () => {
         {/* Content */}
         <div className="payment-success-content">
           <h1 className="payment-success-title">
-            {isRTL ? 'תודה רבה!' : 'Thank You!'}
+            {(isRTL && isHebrewUi()) ? 'תודה רבה!' : trInline('Thank You!')}
           </h1>
           
           <p className="payment-success-message">
-            {isRTL 
+            {(isRTL && isHebrewUi()) 
               ? 'פרטי התשלום נשמרו בהצלחה במערכת' 
-              : 'Payment details saved successfully'}
+              : trInline('Payment details saved successfully')}
           </p>
 
           <div className="payment-success-details">
             <div className="success-detail-item">
               <span className="detail-icon">✓</span>
               <span className="detail-text">
-                {isRTL ? 'כרטיס אומת' : 'Card Verified'}
+                {(isRTL && isHebrewUi()) ? 'כרטיס אומת' : trInline('Card Verified')}
               </span>
             </div>
             <div className="success-detail-item">
               <span className="detail-icon">✓</span>
               <span className="detail-text">
-                {isRTL ? 'טוקן נשמר בבטחה' : 'Token Saved Securely'}
+                {(isRTL && isHebrewUi()) ? 'טוקן נשמר בבטחה' : trInline('Token Saved Securely')}
               </span>
             </div>
             <div className="success-detail-item">
               <span className="detail-icon">✓</span>
               <span className="detail-text">
-                {isRTL ? 'החשבון שלך מוכן' : 'Your Account is Ready'}
+                {(isRTL && isHebrewUi()) ? 'החשבון שלך מוכן' : trInline('Your Account is Ready')}
               </span>
             </div>
           </div>
@@ -181,16 +182,16 @@ const PaymentSuccess = () => {
             <div className="redirect-spinner"></div>
             <p>
               {waitingForOffer && countdown <= 1
-                ? (isRTL ? 'עוד רגע...' : 'One moment...')
-                : (isRTL 
+                ? ((isRTL && isHebrewUi()) ? 'עוד רגע...' : trInline('One moment...'))
+                : ((isRTL && isHebrewUi()) 
                   ? `מעביר אותך לדף ההתחברות בעוד ${countdown} שניות...` 
-                  : `Redirecting to login in ${countdown} seconds...`)}
+                  : trInline('Redirecting to login in {0} seconds...', [countdown]))}
             </p>
             <button 
               className="redirect-now-btn"
               onClick={() => router.push('/login')}
             >
-              {isRTL ? 'עבור עכשיו' : 'Go Now'}
+              {(isRTL && isHebrewUi()) ? 'עבור עכשיו' : trInline('Go Now')}
             </button>
           </div>
         </div>

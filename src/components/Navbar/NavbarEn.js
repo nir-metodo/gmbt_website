@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import base from './Navbar.module.css';
 import styles from './NavbarEn.module.css';
+import intlStyles from './NavbarIntl.module.css';
 import { buildNavEn } from './navEn.data.js';
 import { isEnPageLive, hebrewCounterpart } from '@/lib/enSite/registry';
 import { signupHref, LOGIN_PATH, pageGroupFromPath, pageIdFromPath } from '@/lib/enSite/site';
 import { EN_PAGES } from '@/lib/enPages';
 import { trackFunnel } from '@/lib/track';
+import { INTL_CODES, INTL_LANGS, pageFromEnPath, counterpartHref } from '@/lib/intlSite/langs';
 
 // English-only header for the English marketing site (/en/**), the English alias pages and the /<section>/en/ documents.
 // Always English, always LTR, and every link goes to an English page - it does not read the language context, so the
@@ -53,6 +55,9 @@ export default function NavbarEn() {
   const nav = buildNavEn(isEnPageLive);
   const signup = signupHref('nav', pathname);
   const heHref = hebrewHrefFor(pathname);
+  // The same page in the translated sites (es / pt / ar) when it exists, otherwise that language's home page.
+  const intlPage = pageFromEnPath(pathname) || 'home';
+  const intlOptions = INTL_CODES.map((code) => ({ code, label: INTL_LANGS[code].native, href: counterpartHref(code, intlPage) }));
 
   const onSignup = (placement) => trackFunnel('cta_click', {
     cta_id: `${placement}_signup`,
@@ -133,6 +138,13 @@ export default function NavbarEn() {
         </ul>
 
         <div className={base.cta}>
+          <div className={intlStyles.langs} role="group" aria-label="Languages">
+            {intlOptions.map((o) => (
+              <a key={o.code} href={o.href} lang={o.code} hrefLang={o.code} title={o.label} aria-label={`Switch to ${o.label}`} className={intlStyles.langOpt}>
+                {o.code.toUpperCase()}
+              </a>
+            ))}
+          </div>
           <a href={heHref} className={`${base.langBtn} ${styles.hebrew}`} lang="he" hrefLang="he" onClick={switchToHebrew} aria-label="Switch to Hebrew">
             <span aria-hidden="true">🇮🇱</span>
             <span className={base.langLabel}>עברית</span>
@@ -195,6 +207,9 @@ export default function NavbarEn() {
             <Link href={LOGIN_PATH} className={base.loginBtn} onClick={() => setIsOpen(false)}>Log in</Link>
           </div>
           <div className={base.mobileLangRow}>
+            {intlOptions.map((o) => (
+              <a key={o.code} href={o.href} lang={o.code} hrefLang={o.code} className={base.mobileLangOpt} onClick={() => setIsOpen(false)}>{o.label}</a>
+            ))}
             <a href={heHref} lang="he" hrefLang="he" className={base.mobileLangOpt} onClick={() => { switchToHebrew(); setIsOpen(false); }}>
               🇮🇱 עברית
             </a>

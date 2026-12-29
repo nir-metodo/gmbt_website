@@ -49,7 +49,10 @@ export function pageGroupFromPath(path) {
  */
 export function signupHref(placement, path) {
   const cta = `${String(placement || 'link').replace(/[^a-z0-9_-]/gi, '')}_${pageIdFromPath(path)}`;
-  return `${SIGNUP_PATH}?lang=en&market=intl&cta=${cta}`;
+  // From a translated page (/es, /pt, /ar) the wizard opens in that language (?ui=, see LangSync / LanguageContext.uiLang).
+  const first = String(path || '').split(/[?#]/)[0].split('/').filter(Boolean)[0];
+  const ui = first === 'es' || first === 'pt' || first === 'ar' ? `&ui=${first}` : '';
+  return `${SIGNUP_PATH}?lang=en&market=intl${ui}&cta=${cta}`;
 }
 
 /** Absolute canonical URL with a trailing slash. */

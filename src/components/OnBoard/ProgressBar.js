@@ -2,6 +2,7 @@ import React from 'react';
 import './ProgressBar.css';
 import { FaCreditCard, FaMobileAlt, FaUser, FaShieldAlt, FaWhatsapp, FaCheck } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trInline } from '@/i18n/inline';
 
 // Wizard stepper. Desktop: numbered circles with labels joined by a progress line.
 // Mobile: the circles shrink and only the active step keeps its label ("Step 2 of 5" summary above).
@@ -17,8 +18,8 @@ const ProgressBar = ({ step }) => {
     ];
 
     const percent = steps.length > 1 ? ((step - 1) / (steps.length - 1)) * 100 : 0;
-    const stepWord = currentLanguage === 'he' ? 'שלב' : 'Step';
-    const ofWord = currentLanguage === 'he' ? 'מתוך' : 'of';
+    const stepWord = currentLanguage === 'he' ? 'שלב' : trInline('Step');
+    const ofWord = currentLanguage === 'he' ? 'מתוך' : trInline('of');
 
     return (
         <div className={`progress-container ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>

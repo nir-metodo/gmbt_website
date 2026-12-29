@@ -1,5 +1,6 @@
 import data from './pages.json';
 import { enMetadata, normalizeEnPath } from './site.js';
+import { alternatesForEnPath } from '../intlSite/langs.js';
 
 /**
  * Page registry of the English marketing site (/en/**). See pages.json for the meaning of each flag.
@@ -32,5 +33,7 @@ export function hebrewCounterpart(path) {
 /** Next.js metadata for a registered page: the registry decides indexability (indexable:false -> noindex). */
 export function buildEnMetadata(path, fields) {
   const page = getEnPage(path);
-  return enMetadata({ path, ...fields, noindex: page ? page.indexable === false : false });
+  // Pages that also exist in es / pt / ar (home, pricing, about, contact) declare the full hreflang set (reciprocal with the translations).
+  const languages = fields && fields.languages ? fields.languages : alternatesForEnPath(path);
+  return enMetadata({ path, ...fields, languages, noindex: page ? page.indexable === false : false });
 }

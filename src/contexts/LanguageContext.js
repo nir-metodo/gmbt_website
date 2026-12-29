@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
 import heTranslations from '@/lib/translations/he.json';
 import enTranslations from '@/lib/translations/en.json';
+import { setInlineLang, trInline } from '@/i18n/inline';
 
 const LanguageContext = createContext(null);
 
@@ -12,6 +13,10 @@ function getNestedValue(obj, path) {
 
 export function LanguageProvider({ children, defaultLanguage = 'he' }) {
   const [currentLanguage, setCurrentLanguage] = useState(defaultLanguage);
+  // Optional translated UI (es / pt / ar) on top of the English UI - set from ?ui= by LangSync. null = plain Hebrew / English.
+  const [uiLang, setUiLang] = useState(null);
+  const activeUi = currentLanguage === 'en' ? uiLang : null;
+  setInlineLang(activeUi);
 
   const translations = useMemo(
     () => (currentLanguage === 'he' ? heTranslations : enTranslations),
@@ -23,16 +28,23 @@ export function LanguageProvider({ children, defaultLanguage = 'he' }) {
     return str.replace(/\{(\w+)\}/g, (_, k) => (params[k] !== undefined ? params[k] : `{${k}}`));
   };
 
+  const localize = (v) => {
+    if (!activeUi) return v;
+    if (typeof v === 'string') return trInline(v);
+    return Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? trInline(x) : x)) : v;
+  };
+
   const t = (key, params) => {
     const value = getNestedValue(translations, key);
-    if (value !== undefined && (typeof value === 'string' || Array.isArray(value))) return interpolate(value, params);
+    if (value !== undefined && (typeof value === 'string' || Array.isArray(value))) return interpolate(localize(value), params);
     // fallback to English (global default)
     const enFallback = getNestedValue(enTranslations, key);
-    if (enFallback !== undefined && (typeof enFallback === 'string' || Array.isArray(enFallback))) return interpolate(enFallback, params);
+    if (enFallback !== undefined && (typeof enFallback === 'string' || Array.isArray(enFallback))) return interpolate(localize(enFallback), params);
     return key;
   };
 
-  const isRTL = currentLanguage === 'he';
+  // Layout direction. Text choices must use (isRTL && isHebrewUi()) so that Arabic gets Arabic text, not Hebrew.
+  const isRTL = currentLanguage === 'he' || activeUi === 'ar';
 
   const getCurrency = () => (currentLanguage === 'he' ? 'ILS' : 'USD');
   const getCurrencySymbol = () => (currentLanguage === 'he' ? '₪' : '$');
@@ -49,6 +61,8 @@ export function LanguageProvider({ children, defaultLanguage = 'he' }) {
     t,
     currentLanguage,
     setCurrentLanguage,
+    uiLang: activeUi,
+    setUiLang,
     isRTL,
     language: currentLanguage,
     getCurrency,

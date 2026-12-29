@@ -5,7 +5,10 @@ import Navbar from '@/components/Navbar/Navbar';
 import NavbarEn from '@/components/Navbar/NavbarEn';
 import Footer from '@/components/Footer/Footer';
 import FooterEn from '@/components/Footer/FooterEn';
-import { isEnglishChromePath } from '@/lib/globalEnPaths';
+import NavbarIntl from '@/components/Navbar/NavbarIntl';
+import FooterIntl from '@/components/Footer/FooterIntl';
+import { getContent } from '@/lib/intlSite/content';
+import { isEnglishChromePath, isIntlSitePath, INTL_SEGMENTS } from '@/lib/globalEnPaths';
 import CookieConsent from '@/components/Compliance/CookieConsent';
 import AccessibilityToolbar from '@/components/Compliance/AccessibilityToolbar';
 import GambotWhatsAppWidget from '@/components/Widget/GambotWhatsAppWidget';
@@ -23,7 +26,7 @@ const BARE_ROUTE = /(?:^|\/)(form|esig|esignature|wabaChatWidgetIframe|connectio
 
 export default function SiteChrome({ children }) {
   const pathname = usePathname() || '';
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, uiLang } = useLanguage();
   const bare = BARE_ROUTE.test(pathname);
 
   if (bare) return <main>{children}</main>;
@@ -32,16 +35,22 @@ export default function SiteChrome({ children }) {
   // (always English, English links only). Every other page - all Hebrew pages and the MCP/API cluster - keeps the
   // existing Navbar / Footer exactly as before.
   const english = isEnglishChromePath(pathname);
+  // The translated marketing site (/es/**, /pt/**, /ar/**) gets its own header and footer in the page's language.
+  const intl = isIntlSitePath(pathname);
+  // The sign-up / payment wizard opened from a translated page (?ui=es|pt|ar) keeps that language's header and footer.
+  const wizardUi = !intl && !english && uiLang ? uiLang : '';
+  const intlLang = intl ? pathname.split('/').filter(Boolean)[0] : '';
+  const skipText = intl && INTL_SEGMENTS.includes(intlLang) ? getContent(intlLang).ui.skip : (!intl && !english && uiLang) ? getContent(uiLang).ui.skip : (english || currentLanguage === 'en' ? 'Skip to main content' : 'דלג לתוכן הראשי');
 
   return (
     <>
       <a href="#main-content" className={styles.skip}>
-        {english || currentLanguage === 'en' ? 'Skip to main content' : 'דלג לתוכן הראשי'}
+        {skipText}
       </a>
       <CookieConsent />
-      {english ? <NavbarEn /> : <Navbar />}
+      {intl ? <NavbarIntl /> : wizardUi ? <NavbarIntl lang={wizardUi} /> : english ? <NavbarEn /> : <Navbar />}
       <main id="main-content" tabIndex={-1}>{children}</main>
-      {english ? <FooterEn /> : <Footer />}
+      {intl ? <FooterIntl /> : wizardUi ? <FooterIntl lang={wizardUi} /> : english ? <FooterEn /> : <Footer />}
       <AccessibilityToolbar />
       <GambotWhatsAppWidget />
     </>

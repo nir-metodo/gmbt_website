@@ -20,20 +20,20 @@ export function JsonLd({ data }) {
 }
 
 /** Page wrapper: forces English + LTR (the site body is RTL), fires the page-view event, emits page-level JSON-LD. */
-export function EnPage({ path, jsonLd = [], children }) {
+export function EnPage({ path, jsonLd = [], children, lang = 'en', dir = 'ltr', skipPageView = false }) {
   return (
-    <div className={styles.page} lang="en" dir="ltr">
+    <div className={styles.page} lang={lang} dir={dir} {...(lang !== 'en' ? { 'data-intl-dir': dir } : {})}>
       {jsonLd.filter(Boolean).map((data, i) => <JsonLd key={i} data={data} />)}
-      <EnPageView path={path} />
+      {skipPageView ? null : <EnPageView path={path} />}
       {children}
     </div>
   );
 }
 
-export function Breadcrumbs({ items }) {
+export function Breadcrumbs({ items, label = 'Breadcrumb' }) {
   if (!items || items.length < 2) return null;
   return (
-    <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+    <nav className={styles.breadcrumbs} aria-label={label}>
       <ol>
         {items.map((item, i) => (
           <li key={item.path} {...(i === items.length - 1 ? { 'aria-current': 'page' } : {})}>
@@ -50,11 +50,11 @@ export function breadcrumbJsonLd(items) {
   return breadcrumbLd(items);
 }
 
-export function Hero({ breadcrumbs, eyebrow, title, lead, actions, note, aside, single }) {
+export function Hero({ breadcrumbs, breadcrumbLabel, eyebrow, title, lead, actions, note, aside, single }) {
   return (
     <header className={styles.hero}>
       <div className={styles.wrap}>
-        <Breadcrumbs items={breadcrumbs} />
+        <Breadcrumbs items={breadcrumbs} label={breadcrumbLabel} />
         <div className={`${styles.heroInner} ${aside ? '' : styles.heroSingle}`}>
           <div>
             {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}

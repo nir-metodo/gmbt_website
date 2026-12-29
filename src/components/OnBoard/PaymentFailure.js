@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { cardErrorReason } from './cardErrors';
 import useEnglishTitle from '@/lib/useEnglishTitle';
 import './PaymentFailure.css';
+import { trInline, isHebrewUi } from '@/i18n/inline';
 
 const PaymentFailureInner = () => {
   const router = useRouter();
@@ -50,13 +51,13 @@ const PaymentFailureInner = () => {
         {/* Content */}
         <div className="payment-failure-content">
           <h1 className="payment-failure-title">
-            {isRTL ? 'אימות נכשל' : 'Verification Failed'}
+            {(isRTL && isHebrewUi()) ? 'אימות נכשל' : trInline('Verification Failed')}
           </h1>
           
           <p className="payment-failure-message">
-            {isRTL 
+            {(isRTL && isHebrewUi()) 
               ? 'לצערנו, לא הצלחנו לאמת את פרטי הכרטיס' 
-              : 'We were unable to verify your card details'}
+              : trInline('We were unable to verify your card details')}
           </p>
 
           {errorCode && (
@@ -65,7 +66,7 @@ const PaymentFailureInner = () => {
                 <div className="error-reason">{errorReason}</div>
               )}
               <div className="error-code">
-                {isRTL ? 'קוד שגיאה' : 'Error Code'}: <strong>{errorCode}</strong>
+                {(isRTL && isHebrewUi()) ? 'קוד שגיאה' : trInline('Error Code')}: <strong>{errorCode}</strong>
               </div>
               {errorMessage && !errorReason && (
                 <div className="error-description">
@@ -77,24 +78,24 @@ const PaymentFailureInner = () => {
 
           <div className="payment-failure-reasons">
             <p className="reasons-title">
-              {isRTL ? 'סיבות אפשריות:' : 'Possible reasons:'}
+              {(isRTL && isHebrewUi()) ? 'סיבות אפשריות:' : trInline('Possible reasons:')}
             </p>
             <ul>
-              <li>{isRTL ? 'פרטי כרטיס שגויים' : 'Incorrect card details'}</li>
-              <li>{isRTL ? 'יתרה לא מספקת' : 'Insufficient funds'}</li>
-              <li>{isRTL ? 'הכרטיס חסום או לא פעיל' : 'Card blocked or inactive'}</li>
-              <li>{isRTL ? 'בעיה בקשר' : 'Connection issue'}</li>
+              <li>{(isRTL && isHebrewUi()) ? 'פרטי כרטיס שגויים' : trInline('Incorrect card details')}</li>
+              <li>{(isRTL && isHebrewUi()) ? 'יתרה לא מספקת' : trInline('Insufficient funds')}</li>
+              <li>{(isRTL && isHebrewUi()) ? 'הכרטיס חסום או לא פעיל' : trInline('Card blocked or inactive')}</li>
+              <li>{(isRTL && isHebrewUi()) ? 'בעיה בקשר' : trInline('Connection issue')}</li>
             </ul>
           </div>
 
           <div className="payment-failure-actions">
             <button className="btn-retry" onClick={handleRetry}>
               <span className="btn-icon">↻</span>
-              {isRTL ? 'נסה שוב' : 'Try Again'}
+              {(isRTL && isHebrewUi()) ? 'נסה שוב' : trInline('Try Again')}
             </button>
             <button className="btn-support" onClick={handleContactSupport}>
               <span className="btn-icon">✉</span>
-              {isRTL ? 'צור קשר עם התמיכה' : 'Contact Support'}
+              {(isRTL && isHebrewUi()) ? 'צור קשר עם התמיכה' : trInline('Contact Support')}
             </button>
           </div>
         </div>

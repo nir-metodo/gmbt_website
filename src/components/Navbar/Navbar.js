@@ -112,6 +112,10 @@ const NAV_LINKS_EN = [
 const LANG_OPTIONS = [
   { code: 'he', flag: '🇮🇱', label: 'עברית' },
   { code: 'en', flag: '🇬🇧', label: 'English' },
+  // Translated sales site (own URLs, full page load): /es/, /pt/, /ar/
+  { code: 'es', flag: '🇪🇸', label: 'Español', href: '/es/' },
+  { code: 'pt', flag: '🇧🇷', label: 'Português', href: '/pt/' },
+  { code: 'ar', flag: '🌍', label: 'العربية', href: '/ar/' },
 ];
 
 export default function Navbar() {
@@ -237,7 +241,19 @@ export default function Navbar() {
             </button>
             {langDropOpen && (
               <div className={styles.langDrop}>
-                {LANG_OPTIONS.map(opt => (
+                {LANG_OPTIONS.map(opt => (opt.href ? (
+                  <a
+                    key={opt.code}
+                    href={opt.href}
+                    lang={opt.code}
+                    hrefLang={opt.code}
+                    className={styles.langOption}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <span>{opt.flag}</span>
+                    <span>{opt.label}</span>
+                  </a>
+                ) : (
                   <button
                     key={opt.code}
                     type="button"
@@ -249,7 +265,7 @@ export default function Navbar() {
                     <span>{opt.flag}</span>
                     <span>{opt.label}</span>
                   </button>
-                ))}
+                )))}
               </div>
             )}
           </div>
@@ -337,7 +353,18 @@ export default function Navbar() {
             </Link>
           </div>
           <div className={styles.mobileLangRow}>
-            {LANG_OPTIONS.map(opt => (
+            {LANG_OPTIONS.map(opt => (opt.href ? (
+              <a
+                key={opt.code}
+                href={opt.href}
+                lang={opt.code}
+                hrefLang={opt.code}
+                className={styles.mobileLangOpt}
+                style={{ textDecoration: 'none' }}
+              >
+                {opt.flag} {opt.label}
+              </a>
+            ) : (
               <button
                 key={opt.code}
                 type="button"
@@ -348,7 +375,7 @@ export default function Navbar() {
               >
                 {opt.flag} {opt.label}
               </button>
-            ))}
+            )))}
           </div>
         </div>
       )}
