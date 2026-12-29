@@ -1,8 +1,0 @@
-  ▲ Next.js 14.2.35
-  - Local:        http://localhost:3999
-
- ✓ Starting...
- ✓ Ready in 21.9s
- ○ Compiling /es/whatsapp-message-templates ...
- ✓ Compiled /es/whatsapp-message-templates in 37.1s (797 modules)
- GET /es/whatsapp-message-templates/ 200 in 41691ms

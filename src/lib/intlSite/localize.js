@@ -38,9 +38,17 @@ export function localizePath(lang, value) {
 // Text that should have been translated: it has a space between letters (a sentence) or is one capitalised word. Class names (hashed CSS modules) never match.
 const LOOKS_LIKE_PROSE = (s) => !s.includes('__') && ((/[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(s) && !/^(https?:|\/|[\w.-]+@)/.test(s)) || /^[A-Z][a-z]{2,}$/.test(s));
 
+// Product / brand names, schema.org types and rel values that are intentionally never translated.
+const NEVER_TRANSLATED = new Set([
+  'Gambot', 'Question', 'Answer', 'noopener noreferrer', 'WhatsApp Coexistence', 'WhatsApp API', 'Meta Verified', 'Meta Business Agent',
+  'Google Workspace', 'Gmail, Calendar, Sheets and Drive', 'Google Ads', 'Facebook and Instagram Lead Ads', 'TikTok Lead Ads', 'Shopify',
+  'Claude Desktop', 'Grok', 'Perplexity', 'Meta Muse', 'Manus', 'Instinct', 'Poke', 'Town', 'Claude Code', 'Cursor', 'OpenAI Codex', 'Gemini CLI',
+  'VS Code and GitHub Copilot', 'Windsurf', 'Replit', 'Lovable', 'Gambot Agent Skill', 'Make', 'Zapier', 'Microsoft Copilot Studio',
+]);
+
 const missing = new Set();
 function noteMissing(lang, s) {
-  if (!LOOKS_LIKE_PROSE(s)) return;
+  if (NEVER_TRANSLATED.has(s) || !LOOKS_LIKE_PROSE(s)) return;
   const key = `${lang}\u0000${s}`;
   if (missing.has(key)) return;
   missing.add(key);
@@ -53,6 +61,9 @@ function noteMissing(lang, s) {
     console.warn(`[intl-i18n] untranslated (${lang}): ${s.length > 110 ? `${s.slice(0, 110)}...` : s}`);
   }
 }
+
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const DATE = new RegExp(`^(\\d{1,2}) (${MONTHS.map((m) => m[0].toUpperCase() + m.slice(1)).join('|')}) (\\d{4})$`);
 
 export function tr(lang, s) {
   if (typeof s !== 'string' || s.length === 0) return s;
@@ -67,6 +78,14 @@ export function tr(lang, s) {
   }
   const path = localizePath(lang, s);
   if (path !== s) return path;
+  const date = DATE.exec(t);
+  if (date) {
+    // "1 July 2025" -> "1 de julio de 2025" / "1 de julho de 2025" / "1 يوليو 2025" (Latin digits, like the rest of the page)
+    const month = MONTHS.indexOf(date[2].toLowerCase());
+    const locale = lang === 'ar' ? 'ar-u-nu-latn' : lang;
+    return s.replace(t, new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(+date[3], month, +date[1]))));
+  }
   noteMissing(lang, s);
   return s;
 }
