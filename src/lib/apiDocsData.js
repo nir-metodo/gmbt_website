@@ -3316,8 +3316,8 @@ export const API_SECTIONS = [
         params: [{ name: 'formId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הטופס.', en: 'Form id.' } }],
         request: null,
         curl: `curl "${API_BASE}/forms/FORM_ID/link" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN"`,
-        response: `{ "success": true, "data": { "formId": "FORM_ID", "slug": "יצירת-קשר", "url": "https://gambot.co.il/forms/ORG/יצירת-קשר" } }`,
-        notes: { he: 'קישור קבוע לשימוש חוזר — כל הגשה נכנסת להגשות של הטופס.', en: 'A stable, reusable link — every submission lands in the form\'s submissions.' },
+        response: `{ "success": true, "data": { "formId": "FORM_ID", "slug": "יצירת-קשר", "url": "https://app.gambot.co.il/forms/ORG/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8" } }`,
+        notes: { he: 'קישור קבוע לשימוש חוזר — כל הגשה נכנסת להגשות של הטופס. הקישור יושב על דומיין האפליקציה (app.gambot.co.il) וה-slug בו מקודד (percent-encoded) — אפשר לשלוח אותו כמו שהוא.', en: 'A stable, reusable link — every submission lands in the form\'s submissions. The link lives on the app domain (app.gambot.co.il) and the slug is percent-encoded — send it as is.' },
       },
       {
         method: 'POST', path: '/forms/{formId}/send', scope: 'forms:write',
@@ -3330,7 +3330,7 @@ export const API_SECTIONS = [
         ],
         request: `{ "to": "+972501234567" }`,
         curl: curl('POST', '/forms/FORM_ID/send', { to: '+972501234567' }),
-        response: `{ "success": true, "data": { "formId": "FORM_ID", "url": "https://gambot.co.il/forms/ORG/slug", "delivery": { "channel": "whatsapp", "sent": true, "messageId": "wamid..." } } }`,
+        response: `{ "success": true, "data": { "formId": "FORM_ID", "url": "https://app.gambot.co.il/forms/ORG/slug", "delivery": { "channel": "whatsapp", "sent": true, "messageId": "wamid..." } } }`,
         notes: { he: 'נדרש חלון שיחה פתוח של 24 שעות; אחרת delivery.sent=false והקישור מוחזר. קרדיט API אחד לכל קישור שנשלח.', en: 'Needs an open 24-hour window; otherwise delivery.sent=false and the url is returned. One API credit per delivered link.' },
       },
       {
@@ -3677,13 +3677,16 @@ export const API_SECTIONS = [
       },
       {
         method: 'PATCH', path: '/bots/{botId}', scope: 'bots:write',
-        summary: { he: 'עדכון בוט (שלחו את אובייקט הבוט המלא). POST לאותה כתובת מתקבל גם כן.', en: 'Update a bot (send the full bot object). POST to the same path is also accepted.' },
+        summary: {
+          he: 'עדכון בוט (שלחו את אובייקט הבוט המלא). POST לאותה כתובת מתקבל גם כן. בטריגר של לחיצה על כפתור תבנית: <code>selectedTemplates[].value</code> הוא מזהה התבנית מ-GET /templates (או שמה) ו-<code>selectedButtons[].value</code> הוא טקסט הכפתור בדיוק; ה-switchCase שאחריו קורא <code>{{Step_1_ButtonText}}</code> (לא <code>{{Step_1_Message}}</code>, שריק בלחיצה על כפתור). השמירה מחליפה את המזהה במזהה שהנתב של ההודעות הנכנסות מתאים לו, ומחזירה <code>warnings</code> (TEMPLATE_ID_NORMALIZED / TEMPLATE_LABEL_FIXED / TEMPLATE_NOT_FOUND) על כל מה ששונה או לא נמצא - קראו אותם במקום לשמור שוב את הטריגר עם מזהה אחר.',
+          en: 'Update a bot (send the full bot object). POST to the same path is also accepted. For a template-button trigger: <code>selectedTemplates[].value</code> is the template\'s id from GET /templates (or its name) and <code>selectedButtons[].value</code> the exact button text; the switchCase right after it reads <code>{{Step_1_ButtonText}}</code> (not <code>{{Step_1_Message}}</code>, which is empty for a button tap). The save stores the id the inbound router matches and returns <code>warnings</code> (TEMPLATE_ID_NORMALIZED / TEMPLATE_LABEL_FIXED / TEMPLATE_NOT_FOUND) for anything it changed or could not find - read them instead of re-saving the trigger with another id.',
+        },
         params: [
           { name: 'botId', in: 'path', type: 'string', required: true, desc: { he: 'מזהה הבוט.', en: 'Bot id.' } },
         ],
         request: `{ "name": "Greeting bot (v2)", "status": "active", "steps": [ /* full steps[] */ ] }`,
         curl: `curl -X PATCH "${API_BASE}/bots/BOT_ID" \\\n  -H "Authorization: Bearer gmbt_YOUR_TOKEN" \\\n  -H "Content-Type: application/json" \\\n  -d '{ "name": "Greeting bot (v2)", "status": "active", "steps": [] }'`,
-        response: `{ "success": true, "message": "Bot updated.", "data": { "botId": "abc123" } }`,
+        response: `{ "success": true, "message": "Update Botomation successfully", "data": { "botId": "abc123", "warnings": [ /* e.g. { "code": "TEMPLATE_ID_NORMALIZED", "value": "123456789012345", "templateId": "987654321098765", "templateName": "welcome_menu_0126", "message": "…" } */ ] } }`,
       },
       {
         method: 'DELETE', path: '/bots/{botId}', scope: 'bots:write',

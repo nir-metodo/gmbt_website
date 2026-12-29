@@ -51,13 +51,18 @@
     </div>
     
     <script>
+        // The language the customer saw on the card page (AddPayment parks it in sessionStorage - English only), so the page we land on speaks it too.
+        var langQuery = '';
+        try { if (window.sessionStorage.getItem('gambot_pay_lang') === 'en') langQuery = '?lang=en'; } catch (e) {}
+        if (!langQuery) { try { if (window.parent.sessionStorage.getItem('gambot_pay_lang') === 'en') langQuery = '?lang=en'; } catch (e) {} }
+
         // Break out of iframe and redirect parent window
         if (window.parent && window.parent !== window) {
             // We're inside an iframe
-            window.parent.location.href = window.location.origin + '/payment-success';
+            window.parent.location.href = window.location.origin + '/payment-success' + langQuery;
         } else {
             // Direct navigation (shouldn't happen, but just in case)
-            window.location.href = '/payment-success';
+            window.location.href = '/payment-success' + langQuery;
         }
     </script>
 </body>

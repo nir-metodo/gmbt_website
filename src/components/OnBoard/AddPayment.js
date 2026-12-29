@@ -10,10 +10,23 @@ import { useSearchParams } from "next/navigation";
 import { useLanguage } from '@/contexts/LanguageContext'; // Import language context
 import { getCanonicalPlanName } from '@/lib/planNames'; // The plan's one name: Growth / Pro / Business
 import { trackEvent } from '@/lib/track';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 
 const REMINDER_URL_API = "https://gambot.azurewebsites.net/api/Webhooks/GetPaymentReminderUrl";
 const SUPPORT_WHATSAPP_URL = "https://wa.me/97233768997";
 const SUPPORT_PHONE = "03-376-8997";
+const SUPPORT_PHONE_INTL = "+972 3-376-8997"; // what a customer abroad has to dial (the English "noPlanFailed" text below already says it this way)
+
+// The card form is left through payment-success-redirect.html / payment-failure-redirect.html (they run inside the Tranzila iframe and send the whole tab on to /payment-success or /payment-failure).
+// They are told the language the customer saw here, so the page they land on speaks it too: an English customer whose browser or network says "Israel" must not end up on a Hebrew thank-you page.
+// English only - Hebrew is what those pages do by themselves.
+const PAY_LANG_KEY = 'gambot_pay_lang';
+const rememberPayLanguage = (isHebrew) => {
+  try {
+    if (isHebrew) window.sessionStorage.removeItem(PAY_LANG_KEY);
+    else window.sessionStorage.setItem(PAY_LANG_KEY, 'en');
+  } catch { /* storage blocked: the return page picks its language as it always did */ }
+};
 const SERVER_ANSWER_TIMEOUT_MS = 4000; // an answer that comes later than this is ignored: the page never changes under the customer's hands
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -336,6 +349,7 @@ const AddPaymentInner = () => {
   const s = isHe ? STR.he : STR.en;
   const dir = isHe ? 'rtl' : 'ltr';
   const isIls = urlCurrency === "ILS";
+  useEnglishTitle(!isHe, 'Add a payment method | Gambot'); // the route's static title is Hebrew
 
   // ── what the customer chooses ──
   const [pickedCycle, setPickedCycle] = useState('yearly');   // the annual plan is the default of the offer
@@ -393,6 +407,11 @@ const AddPaymentInner = () => {
     scrollToElement(el);
     try { el.focus({ preventScroll: true }); } catch { /* old browser */ }
   }, [showIframe]);
+
+  // While the card form is open, the return pages are told which language this page speaks (see PAY_LANG_KEY); it follows a language switch made meanwhile.
+  useEffect(() => {
+    if (showIframe) rememberPayLanguage(isHe);
+  }, [showIframe, isHe]);
 
   // ✅ Build Tranzila iframe URL (offerRef = this card session's plan-offer reference, see openCardForm)
   const buildTranzilaIframeUrl = (offerRef, choice) => {
@@ -806,7 +825,7 @@ const AddPaymentInner = () => {
             )}
             <p className="ap-help">
               {s.help}{' '}
-              <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ap-terms-link"><bdi dir="ltr">{SUPPORT_PHONE}</bdi></a>
+              <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="ap-terms-link"><bdi dir="ltr">{isHe ? SUPPORT_PHONE : SUPPORT_PHONE_INTL}</bdi></a>
             </p>
           </section>
         </div>

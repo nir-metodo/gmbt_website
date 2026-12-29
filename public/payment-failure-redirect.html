@@ -56,12 +56,18 @@
         const errorCode = urlParams.get('code') || urlParams.get('Response') || '';
         const errorMessage = urlParams.get('error') || urlParams.get('ResponseText') || '';
         
+        // The language the customer saw on the card page (AddPayment parks it in sessionStorage - English only), so the page we land on speaks it too.
+        let payLang = '';
+        try { if (window.sessionStorage.getItem('gambot_pay_lang') === 'en') payLang = 'en'; } catch (e) {}
+        if (!payLang) { try { if (window.parent.sessionStorage.getItem('gambot_pay_lang') === 'en') payLang = 'en'; } catch (e) {} }
+
         // Build redirect URL with error params
         let redirectUrl = window.location.origin + '/payment-failure';
-        if (errorCode || errorMessage) {
+        if (errorCode || errorMessage || payLang) {
             const params = new URLSearchParams();
             if (errorCode) params.set('code', errorCode);
             if (errorMessage) params.set('error', errorMessage);
+            if (payLang) params.set('lang', payLang);
             redirectUrl += '?' + params.toString();
         }
         

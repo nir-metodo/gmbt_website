@@ -753,7 +753,8 @@
       { "source": "/email/templates", "destination": "https://app.gambot.co.il/email/templates", "type": 301 },
       { "source": "/email/campaigns", "destination": "https://app.gambot.co.il/email/campaigns", "type": 301 },
       { "source": "/sms/templates", "destination": "https://app.gambot.co.il/sms/templates", "type": 301 },
-      { "source": "/sms/campaign", "destination": "https://app.gambot.co.il/sms/campaign", "type": 301 }
+      { "source": "/sms/campaign", "destination": "https://app.gambot.co.il/sms/campaign", "type": 301 },
+      { "source": "/forms/:org/:slug", "destination": "https://app.gambot.co.il/forms/:org/:slug", "type": 301 }
     ],
     "rewrites": [
       { "source": "/.well-known/security.txt", "destination": "/security.txt" },

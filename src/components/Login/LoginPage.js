@@ -5,6 +5,7 @@ import { MdEmail } from 'react-icons/md';
 import { useLanguage } from '@/contexts/LanguageContext';
 import LoginErrorModal from './LoginErrorModal';
 import { readSsoCookie } from '@/lib/ssoCookie';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 import './Login.css';
 import './LoginClean.css';
 
@@ -12,7 +13,9 @@ const APP_URL = 'https://app.gambot.co.il';
 const API_URL = 'https://gambot.azurewebsites.net';
 
 export default function LoginPage() {
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, currentLanguage } = useLanguage();
+  // The page after the payment / sign-up steps: its tab title is the site-wide Hebrew default, so an English visitor gets an English one.
+  useEnglishTitle(currentLanguage === 'en', 'Log in | Gambot');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   // Organization ids never contain whitespace: strip ALL of it, whether typed or pasted.

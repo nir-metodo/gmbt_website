@@ -2,11 +2,49 @@
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState, useEffect } from 'react';
 import FacebookLogin from '@/components/OnBoard/FacebookLogin';
+import { useLanguage } from '@/contexts/LanguageContext';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 
 const API_URL = 'https://gambot.azurewebsites.net';
 
+// The popup the app opens to connect one more WhatsApp number. Hebrew for Israel, English for everyone else: the app adds ?lang= to the link,
+// otherwise the site decides as everywhere (saved choice, then the visitor's location). The Hebrew is exactly what this page always said.
+const TEXT = {
+  he: {
+    invalidLink: 'קישור לא תקין. אנא חזור להגדרות ונסה שוב.',
+    expiredLink: 'הקישור פג תוקף או לא תקין. אנא חזור להגדרות ונסה שוב.',
+    verifyFailed: 'שגיאה באימות הקישור.',
+    done: 'החיבור הושלם בהצלחה! ניתן לסגור חלון זה.',
+    verifying: 'מאמת הרשאות...',
+    denied: 'גישה נדחתה',
+    title: 'חיבור מספר WhatsApp נוסף',
+    subtitle: 'לחץ על הכפתור למטה כדי להתחבר דרך Facebook',
+    coexistTitle: '⚠️ חשוב! מסלול Coexistence',
+    coexistBody: 'בחלון של Facebook שייפתח, בחר: ',
+    loading: 'טוען...',
+  },
+  en: {
+    invalidLink: 'This link is not valid. Please go back to Settings and try again.',
+    expiredLink: 'This link has expired or is not valid. Please go back to Settings and try again.',
+    verifyFailed: 'The link could not be verified.',
+    done: 'Connected successfully! You can close this window.',
+    verifying: 'Verifying permissions…',
+    denied: 'Access denied',
+    title: 'Connect another WhatsApp number',
+    subtitle: 'Click the button below to connect through Facebook',
+    coexistTitle: '⚠️ Important! Coexistence route',
+    coexistBody: 'In the Facebook window that opens, choose: ',
+    loading: 'Loading…',
+  },
+};
+
 function WaConnectInner() {
   const searchParams = useSearchParams();
+  const { currentLanguage } = useLanguage();
+  const he = currentLanguage !== 'en';
+  const T = he ? TEXT.he : TEXT.en;
+  useEnglishTitle(!he, 'Connect another WhatsApp number | Gambot');
+
   const organization = searchParams.get('organization') || '';
   const email = searchParams.get('email') || '';
   const orgName = searchParams.get('orgName') || organization;
@@ -16,11 +54,12 @@ function WaConnectInner() {
 
   const [verified, setVerified] = useState(false);
   const [verifying, setVerifying] = useState(true);
+  // 'invalidLink' | 'expiredLink' | 'verifyFailed' | '' - a key, not a sentence: the language can still change while the page loads (the site settles it after the first paint).
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (!token || !organization) {
-      setError('קישור לא תקין. אנא חזור להגדרות ונסה שוב.');
+      setError('invalidLink');
       setVerifying(false);
       return;
     }
@@ -30,10 +69,10 @@ function WaConnectInner() {
         if (data?.Valid) {
           setVerified(true);
         } else {
-          setError('הקישור פג תוקף או לא תקין. אנא חזור להגדרות ונסה שוב.');
+          setError('expiredLink');
         }
       })
-      .catch(() => setError('שגיאה באימות הקישור.'))
+      .catch(() => setError('verifyFailed'))
       .finally(() => setVerifying(false));
   }, [token, organization]);
 
@@ -43,17 +82,19 @@ function WaConnectInner() {
         { type: 'gambot-wa-connect-code', code },
         'https://app.gambot.co.il'
       );
-      document.getElementById('wa-connect-status').textContent = 'החיבור הושלם בהצלחה! ניתן לסגור חלון זה.';
+      document.getElementById('wa-connect-status').textContent = T.done;
       setTimeout(() => window.close(), 2000);
     }
   };
 
+  const container = containerStyle(he);
+
   if (verifying) {
     return (
-      <div style={containerStyle}>
+      <div style={container}>
         <div style={cardStyle}>
           <div style={{ fontSize: '32px', marginBottom: '16px' }}>⏳</div>
-          <p style={{ color: '#666' }}>מאמת הרשאות...</p>
+          <p style={{ color: '#666' }}>{T.verifying}</p>
         </div>
       </div>
     );
@@ -61,25 +102,25 @@ function WaConnectInner() {
 
   if (error) {
     return (
-      <div style={containerStyle}>
+      <div style={container}>
         <div style={cardStyle}>
           <div style={{ fontSize: '48px', marginBottom: '16px' }}>🚫</div>
-          <h2 style={{ margin: '0 0 8px', color: '#dc2626', fontSize: '20px' }}>גישה נדחתה</h2>
-          <p style={{ color: '#666', fontSize: '14px' }}>{error}</p>
+          <h2 style={{ margin: '0 0 8px', color: '#dc2626', fontSize: '20px' }}>{T.denied}</h2>
+          <p style={{ color: '#666', fontSize: '14px' }}>{T[error]}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div style={containerStyle}>
+    <div style={container}>
       <div style={cardStyle}>
         <div style={{ fontSize: '48px', marginBottom: '16px' }}>📱</div>
         <h2 style={{ margin: '0 0 8px', color: '#1a1a1a', fontSize: '22px' }}>
-          חיבור מספר WhatsApp נוסף
+          {T.title}
         </h2>
         <p style={{ color: '#666', fontSize: '14px', margin: '0 0 24px' }}>
-          לחץ על הכפתור למטה כדי להתחבר דרך Facebook
+          {T.subtitle}
         </p>
 
         {isCoexisting && (
@@ -93,8 +134,8 @@ function WaConnectInner() {
             fontSize: '13px',
             color: '#065f46',
           }}>
-            <strong>⚠️ חשוב! מסלול Coexistence</strong><br />
-            בחלון של Facebook שייפתח, בחר: <strong>&quot;Use an existing WhatsApp Business Account&quot;</strong>
+            <strong>{T.coexistTitle}</strong><br />
+            {T.coexistBody}<strong>&quot;Use an existing WhatsApp Business Account&quot;</strong>
           </div>
         )}
 
@@ -116,7 +157,7 @@ function WaConnectInner() {
   );
 }
 
-const containerStyle = {
+const containerStyle = (he) => ({
   minHeight: '100vh',
   display: 'flex',
   flexDirection: 'column',
@@ -124,9 +165,9 @@ const containerStyle = {
   justifyContent: 'center',
   background: 'linear-gradient(135deg, #1a73e8 0%, #2e6155 100%)',
   padding: '40px 20px',
-  direction: 'rtl',
+  direction: he ? 'rtl' : 'ltr',
   fontFamily: 'system-ui, -apple-system, sans-serif',
-};
+});
 
 const cardStyle = {
   background: 'white',
@@ -138,13 +179,19 @@ const cardStyle = {
   textAlign: 'center',
 };
 
+function WaConnectLoading() {
+  const { currentLanguage } = useLanguage();
+  const he = currentLanguage !== 'en';
+  return (
+    <div style={containerStyle(he)}>
+      <div style={{ color: 'white', fontSize: '18px' }}>{(he ? TEXT.he : TEXT.en).loading}</div>
+    </div>
+  );
+}
+
 export default function WaConnectPage() {
   return (
-    <Suspense fallback={
-      <div style={containerStyle}>
-        <div style={{ color: 'white', fontSize: '18px' }}>טוען...</div>
-      </div>
-    }>
+    <Suspense fallback={<WaConnectLoading />}>
       <WaConnectInner />
     </Suspense>
   );

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import PlanOfferModal from './PlanOfferModal';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 import { readPlanOfferSession, clearPlanOfferSession, fetchPlanOffer, answerPlanOffer } from './planOffer';
 import './PaymentSuccess.css';
 
@@ -16,6 +17,7 @@ const PaymentSuccess = () => {
   const { language } = useLanguage();
   const [countdown, setCountdown] = useState(5);
   const isRTL = language === 'he';
+  useEnglishTitle(!isRTL, 'Payment successful | Gambot'); // the route's static title is Hebrew
 
   // Plan offer (planOffer.js): after the card was entered, a trial customer whose pace of use makes a bigger plan cheaper is asked ONCE whether to upgrade.
   // idle | checking | offer | saving | accepted - while it is anything but idle the countdown must not take the customer away to the login page.

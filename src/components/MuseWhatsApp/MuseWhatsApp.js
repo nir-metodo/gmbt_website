@@ -1,6 +1,7 @@
 'use client';
 
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import axiosInstance from '@/components/OnBoard/axiosInstance';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { trackEvent } from '@/lib/track';
@@ -127,6 +128,32 @@ export default function MuseWhatsApp({ lang }) {
 function MusePage({ language, pinned }) {
   const t = contentFor(language);
 
+  // Record paid-campaign visitors (utm_* / fbclid / gclid) into the root "CampaignLeads" collection (shown in the admin
+  // "campaign leads" panel), like the other landing pages: once per browser session, only when campaign markers are present.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('gambot_landing_tracked')) return;
+      const params = new URLSearchParams(window.location.search);
+      const get = (k) => params.get(k) || '';
+      if (!['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'].some((k) => get(k))) return;
+      sessionStorage.setItem('gambot_landing_tracked', '1');
+      axiosInstance.post('/api/Webhooks/TrackLandingLead', {
+        utm_source: get('utm_source'),
+        utm_medium: get('utm_medium'),
+        utm_campaign: get('utm_campaign'),
+        utm_content: get('utm_content'),
+        utm_term: get('utm_term'),
+        fbclid: get('fbclid'),
+        gclid: get('gclid'),
+        landingPage: decodeURIComponent(window.location.pathname),
+        fullUrl: window.location.href,
+        referrer: document.referrer || '',
+        userAgent: navigator.userAgent || '',
+        language: navigator.language || '',
+      }).catch(() => { });
+    } catch { }
+  }, []);
+
   // The copy-prompt follows the page language until the visitor picks the other one; a pick made under another page language is dropped.
   const [promptPick, setPromptPick] = useState({ forLanguage: language, lang: language });
   const promptLang = promptPick.forLanguage === language ? promptPick.lang : language;
@@ -198,31 +225,6 @@ function MusePage({ language, pinned }) {
                   <li key={label} style={{ '--i': i }}>{label}</li>
                 ))}
               </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------- the video, in words */}
-      <section id="video" className={`${styles.section} ${styles.alt}`} aria-labelledby="video-title">
-        <div className={styles.container}>
-          <SectionHead titleId="video-title" kicker={t.video.kicker} title={t.video.h2} lead={t.video.intro} />
-          <div className={styles.videoInfo}>
-            <div className={`${styles.panel} ${styles.reveal}`}>
-              <h3>{t.video.descTitle}</h3>
-              <p><Rich text={t.video.description} /></p>
-              <p className={styles.small}>
-                {t.video.privacy}{' '}
-                <SmartLink href={VIDEO.watchUrl} onLink={linkTracker('video')}>{t.video.openYoutube}</SmartLink>
-              </p>
-            </div>
-            <div className={`${styles.panel} ${styles.reveal}`}>
-              <h3>{t.video.pointsTitle}</h3>
-              <ol className={styles.points} role="list">
-                {t.video.points.map((point) => (
-                  <li key={point}><Rich text={point} /></li>
-                ))}
-              </ol>
             </div>
           </div>
         </div>

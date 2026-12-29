@@ -8,6 +8,7 @@ import Verification from './Verification';
 import SimPayment from './SimPayment';
 import './OnboardingProcess.css';
 import { useLanguage } from '@/contexts/LanguageContext';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 import { rememberWizardEntry } from '@/lib/signupAttribution';
 import { reportWizardStep, wizardStepName } from '@/lib/intl/wizardFunnel';
 import axiosInstance from './axiosInstance';
@@ -15,7 +16,9 @@ import axiosInstance from './axiosInstance';
 const STORAGE_KEY = 'gambot_onboarding_state';
 
 const OnboardingProcess = () => {
-    const { isRTL } = useLanguage();
+    const { isRTL, currentLanguage } = useLanguage();
+    // The route's static tab title is Hebrew; an English visitor gets an English one.
+    useEnglishTitle(currentLanguage === 'en', 'Create your Gambot account | WhatsApp Business API');
 
     // Restore saved state from localStorage (survives page refresh)
     const saved = (() => {

@@ -1,5 +1,5 @@
 'use client';
-  import React, { useEffect, useState } from 'react';
+  import React, { useEffect, useRef, useState } from 'react';
   import './FacebookLogin.css';
   import { useRouter } from 'next/navigation';
   import { FaFacebookF } from 'react-icons/fa';
@@ -20,7 +20,23 @@
       // Meta can block or restrict a WhatsApp account while it is being connected, so nobody gets to Meta's popup without ticking the notice.
       const [ackChecked, setAckChecked] = useState(false);
       const notice = WABA_CONNECT_NOTICE[currentLanguage === 'en' ? 'en' : 'he'];
+      // Meta reports a signup as FINISHed (asset ids) even when its window is closed on the last screen instead of clicking "Finish" - but the exchangeable code
+      // (the only way to a business token) is returned only with "Finish". `incomplete` tells the customer that, instead of leaving the button as if nothing happened.
+      const [incomplete, setIncomplete] = useState(false);
+      const lastSignupEvent = useRef('');
     
+    useEffect(() => {
+      const onSignupMessage = (event) => {
+        if (!event || typeof event.origin !== 'string' || !event.origin.endsWith('facebook.com')) return;
+        try {
+          const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+          if (data && data.type === 'WA_EMBEDDED_SIGNUP') lastSignupEvent.current = String(data.event || '');
+        } catch (e) { /* not one of Meta's JSON messages */ }
+      };
+      window.addEventListener('message', onSignupMessage);
+      return () => window.removeEventListener('message', onSignupMessage);
+    }, []);
+
     useEffect(() => {
       // Load the Facebook SDK
       const loadFbSdk = () => {
@@ -81,7 +97,8 @@
           // trap them — this runs after both success and failure of the token exchange.
           try { localStorage.removeItem('gambot_onboarding_state'); } catch {}
           try {
-              window.location.href = 'https://gambot.co.il/login';
+              // A full page load: the site would pick the language afresh, so an English customer is sent on with ?lang=en (Hebrew stays exactly as before).
+              window.location.href = 'https://gambot.co.il/login' + (currentLanguage === 'en' ? '?lang=en' : '');
           } catch (e) {
               router.push('/login');
           }
@@ -126,6 +143,8 @@
 
       recordAcknowledgment();
       setIsLoading(true);
+      setIncomplete(false);
+      lastSignupEvent.current = '';
       // GA4 funnel events (allow-listed, no PII, best-effort). Not for existing customers re-connecting from inside the app.
       const reportFunnel = flow !== 'admin-reconnect';
       if (reportFunnel) reportConnectionStarted(isCoexisting);
@@ -154,6 +173,8 @@
             }
           } else {
             console.log('User cancelled login or did not fully authorize.');
+            // Meta said FINISH but sent no code: the window was closed before "Finish" - the connection is not complete on Gambot's side.
+            if (/^FINISH/.test(lastSignupEvent.current)) setIncomplete(true);
             setIsLoading(false);
           }
         },
@@ -169,7 +190,8 @@
                 email: buisnessEmail,
               },
               phone: {
-                description: "חשבון וואטסאפ עסקי זה מופעל על ידי גמבוט עבור " + organizationName,
+                // Pre-filled into the business profile step of Meta's popup, in the language the customer is working in.
+                description: (currentLanguage === 'en' ? "This WhatsApp Business account is operated by Gambot for " : "חשבון וואטסאפ עסקי זה מופעל על ידי גמבוט עבור ") + organizationName,
                 ...(isCoexisting && coexistingPhoneNumber && { number: coexistingPhoneNumber.replace(/[^0-9]/g, '') }) // ✅ Pre-fill phone number for co-existing
               },
             },
@@ -209,6 +231,16 @@
             </span>
           </label>
         </div>
+        {incomplete && (
+          <div className="fb-incomplete" role="alert" dir={currentLanguage === 'en' ? 'ltr' : 'rtl'}>
+            <h4 className="fb-incomplete-title">{currentLanguage === 'en' ? 'The connection is not finished yet' : 'החיבור עדיין לא הושלם'}</h4>
+            <p className="fb-incomplete-text">
+              {currentLanguage === 'en'
+                ? 'Meta\u2019s window closed without returning the final approval to Gambot (it is returned only when you click \u201CFinish\u201D on the last screen), so messages cannot be sent from this number yet. Click \u201CConnect with Facebook\u201D again, go through all the steps and, on the last screen, click \u201CFinish\u201D - do not close the window yourself. If this repeats, try from a computer with Chrome or contact us.'
+                : 'חלון Meta נסגר בלי להחזיר לגמבוט את האישור הסופי (הוא מוחזר רק כשלוחצים על \u201Cסיום\u201D (Finish) במסך האחרון), ולכן עדיין אי אפשר לשלוח הודעות מהמספר. לחצו שוב על \u201Cהתחברות עם Facebook\u201D, עברו את כל השלבים, ובמסך האחרון לחצו \u201Cסיום\u201D - בלי לסגור את החלון בעצמכם. אם זה חוזר, נסו ממחשב עם Chrome או פנו אלינו.'}
+            </p>
+          </div>
+        )}
         <button 
           className={`fb-login-button ${isLoading ? 'loading' : ''}`}
           onClick={launchWhatsAppSignup}

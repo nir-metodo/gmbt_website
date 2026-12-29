@@ -2,6 +2,8 @@
 import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { useLanguage } from '@/contexts/LanguageContext';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 
 // Loading text follows the language LangSync resolved onto <html lang> (Hebrew for Israeli
 // visitors, English otherwise). Falls back to English when the document isn't ready yet.
@@ -14,6 +16,9 @@ const WabaOnboardingWrapperNext = dynamic(
 );
 
 export default function CompleteWabaPage() {
+  const { currentLanguage } = useLanguage();
+  const he = currentLanguage !== 'en';
+  useEnglishTitle(!he, 'Connect your WhatsApp | Gambot'); // the page has no title of its own - the site default carries the Hebrew brand name and "Israel"
   return (
     <>
       <div style={{
@@ -30,7 +35,7 @@ export default function CompleteWabaPage() {
         direction: 'ltr'
       }}>
         {/* Top-left logo — always navigates to the marketing site home (gambot.co.il) */}
-        <a href="https://gambot.co.il/" aria-label="Gambot — חזרה לאתר" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', cursor: 'pointer' }}>
+        <a href="https://gambot.co.il/" aria-label={he ? 'Gambot — חזרה לאתר' : 'Gambot — back to the website'} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', cursor: 'pointer' }}>
           <Image src="/apple-touch-icon.png" alt="Gambot" width={36} height={36} style={{ marginInlineEnd: '10px', borderRadius: '8px' }} />
           <span style={{ fontFamily: '"Varela Round", sans-serif', fontWeight: 700, fontSize: '20px', color: '#1e293b' }}>Gambot</span>
         </a>

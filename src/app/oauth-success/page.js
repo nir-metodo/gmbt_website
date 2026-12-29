@@ -2,9 +2,22 @@
 
 import { useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { useLanguage } from '@/contexts/LanguageContext';
+import useEnglishTitle from '@/lib/useEnglishTitle';
+
+// The popup the OAuth connections (Google, Microsoft, Facebook, Google Ads, TikTok) land on before it closes itself.
+// Hebrew for Israel, English for everyone else (the site decides: saved choice, then the visitor's location). The Hebrew is what this page always said.
+const TEXT = {
+    he: { title: 'הצלחה!', done: 'החיבור הושלם בהצלחה', closing: 'חלון זה ייסגר אוטומטית...' },
+    en: { title: 'Success!', done: 'Connected successfully', closing: 'This window will close automatically…' },
+};
 
 function OAuthSuccessInner() {
     const searchParams = useSearchParams();
+    const { currentLanguage } = useLanguage();
+    const he = currentLanguage !== 'en';
+    const T = he ? TEXT.he : TEXT.en;
+    useEnglishTitle(!he, 'Connected | Gambot');
 
     useEffect(() => {
         const microsoftConnected = searchParams.get('microsoft_connected');
@@ -63,7 +76,7 @@ function OAuthSuccessInner() {
         <div style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             minHeight: '100vh', background: '#f0fdf4', fontFamily: 'Arial, sans-serif',
-            direction: 'rtl'
+            direction: he ? 'rtl' : 'ltr'
         }}>
             <div style={{
                 background: 'white', borderRadius: 16, padding: '40px 48px',
@@ -78,9 +91,9 @@ function OAuthSuccessInner() {
                         <polyline points="20 6 9 17 4 12" />
                     </svg>
                 </div>
-                <h2 style={{ margin: '0 0 8px', color: '#166534', fontSize: 22 }}>הצלחה!</h2>
-                <p style={{ margin: '0 0 4px', color: '#4b5563' }}>החיבור הושלם בהצלחה</p>
-                <p style={{ margin: 0, color: '#9ca3af', fontSize: 13 }}>חלון זה ייסגר אוטומטית...</p>
+                <h2 style={{ margin: '0 0 8px', color: '#166534', fontSize: 22 }}>{T.title}</h2>
+                <p style={{ margin: '0 0 4px', color: '#4b5563' }}>{T.done}</p>
+                <p style={{ margin: 0, color: '#9ca3af', fontSize: 13 }}>{T.closing}</p>
             </div>
         </div>
     );

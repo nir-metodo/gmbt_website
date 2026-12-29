@@ -4,6 +4,7 @@ import React, { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { cardErrorReason } from './cardErrors';
+import useEnglishTitle from '@/lib/useEnglishTitle';
 import './PaymentFailure.css';
 
 const PaymentFailureInner = () => {
@@ -11,6 +12,7 @@ const PaymentFailureInner = () => {
   const searchParams = useSearchParams();
   const { language } = useLanguage();
   const isRTL = language === 'he';
+  useEnglishTitle(!isRTL, 'Payment failed | Gambot'); // the route's static title is Hebrew
   
   // Extract error message from URL if available
   const errorCode = searchParams.get('code');

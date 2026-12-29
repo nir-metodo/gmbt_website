@@ -127,3 +127,27 @@
   color: #0d5bcc;
   text-decoration: underline;
 }
+
+/* Meta finished the signup but its window was closed before "Finish" - no code came back, so Gambot has no token yet */
+.fb-incomplete {
+  background: #fdecea;
+  border: 1px solid #f1948a;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  text-align: start;
+  color: #7b1c14;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.fb-incomplete-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #7b1c14;
+}
+
+.fb-incomplete-text {
+  margin: 0;
+}
