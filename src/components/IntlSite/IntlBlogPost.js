@@ -8,6 +8,7 @@ import { IntlPageView, IntlSignupCta } from './IntlClient';
 import { INTL_LANGS, INTL_CODES, intlMetadata } from '@/lib/intlSite/langs';
 import { getContent } from '@/lib/intlSite/content';
 import { getIntlPost, TRANSLATED_POST_IDS } from '@/lib/intlSite/blogData';
+import { localizePath } from '@/lib/intlSite/localize';
 import { SITE_ORIGIN, INTL_ORIGIN } from '@/lib/enSite/site';
 
 const UI = {
@@ -64,7 +65,10 @@ export default function IntlBlogPost({ lang, id }) {
   const path = postPath(lang, id);
   const url = `${INTL_ORIGIN}${path}`;
   const page = `blog/${id}/${enSlug(id)}`;
-  const content = String(entry.content || '').replace(/<img\b[^>]*>/gi, '');
+  // links inside the article point to the translated page of the same topic (solution pages, contact, pricing, other translated guides)
+  const content = String(entry.content || '')
+    .replace(/<img\b[^>]*>/gi, '')
+    .replace(/(href=")([^"]+)(")/g, (m, a, url, z) => `${a}${localizePath(lang, url)}${z}`);
   const crumbs = [
     { name: 'Gambot', path: `/${lang}/` },
     { name: ui.blog, path: `/${lang}/blog/` },

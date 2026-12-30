@@ -14,7 +14,8 @@
  * Server components only (it reads the dictionaries and expands components); never import it from a client component.
  */
 import React from 'react';
-import { INTL_LANGS, INTL_PAGES } from './langs.js';
+import { INTL_LANGS, INTL_PAGES, INTL_SOLUTION_SLUGS } from './langs.js';
+import { EN_PAGES } from '../enPages.js';
 import { TRANSLATED_POST_IDS } from './blogData.js';
 import es from './pages/es.json';
 import pt from './pages/pt.json';
@@ -30,7 +31,26 @@ const EN_PATH = /^(https:\/\/gambot\.co\.il)?\/en\/(?:([a-z0-9-]+)\/)?([#?].*)?$
 /** "/en/pricing/" -> "/es/pricing/" (also absolute URLs and #anchors) when that page is translated; anything else is returned unchanged. */
 const POST_PATH = /^(https:\/\/gambot\.co\.il)?\/blog\/(\d+)\/([^/#?]+)\/([#?].*)?$/;
 
+// root-level links of the Hebrew / English site that have a translated counterpart: solution pages (English or Hebrew slug), contact / demo, pricing
+const ROOT_PATH = /^(https:\/\/gambot\.co\.il)?\/([^/?#]+)\/?([#?].*)?$/;
+const HE_TO_EN = Object.fromEntries(Object.entries(EN_PAGES).map(([en, p]) => [p.heSlug, en]));
+const ROOT_ALIASES = { ContactUs: 'contact', demo: 'contact', PriceList: 'pricing', pricing: 'pricing' };
+// hand-made / machine-made links to the localized pricing page of the old drafts ("/es/precios/")
+const BROKEN_LOCALIZED = /^(https:\/\/gambot\.app)?\/(es|pt|ar)\/(precios|precos|preços|الأسعار)\/?([#?].*)?$/;
+
 export function localizePath(lang, value) {
+  const broken = BROKEN_LOCALIZED.exec(value);
+  if (broken) return `${broken[1] || ''}/${broken[2]}/pricing/${broken[4] || ''}`;
+  if (/^\/OnboardingProcess\/?$/.test(value)) return `/OnboardingProcess/?lang=en&market=intl&ui=${lang}`;
+  if (/^(https:\/\/gambot\.co\.il)?\/PriceList\/(MetaPricing|WhatsAppMessagingPricingBlog)\/?$/.test(value)) return `/${lang}/whatsapp-api-pricing/`;
+  const root = ROOT_PATH.exec(value);
+  if (root) {
+    let seg = root[2];
+    try { seg = decodeURIComponent(seg); } catch (e) { /* keep */ }
+    const slug = HE_TO_EN[seg] || seg;
+    if (INTL_SOLUTION_SLUGS.includes(slug)) return `/${lang}/${slug}/${root[3] || ''}`;
+    if (ROOT_ALIASES[seg]) return `/${lang}/${ROOT_ALIASES[seg]}/${root[3] || ''}`;
+  }
   // an English guide that has a translation: /blog/<id>/<slug>/ -> /<lang>/blog/<id>/<slug>/
   const post = POST_PATH.exec(value);
   if (post) return TRANSLATED_POST_IDS.includes(Number(post[2])) ? `${post[1] || ''}/${lang}/blog/${post[2]}/${post[3]}/${post[4] || ''}` : value;

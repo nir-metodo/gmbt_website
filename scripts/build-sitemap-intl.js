@@ -32,6 +32,17 @@ for (const page of PAGES) {
   }
 }
 
+// translated solution pages: /<lang>/<slug>/ for every English solution page of src/lib/enPages.js (the English page is the root URL on the main domain)
+const enPagesSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'enPages.js'), 'utf8');
+const solutionBlock = enPagesSrc.slice(enPagesSrc.indexOf('export const EN_PAGES'), enPagesSrc.indexOf('export const EN_SLUGS'));
+const SOLUTIONS = [...solutionBlock.matchAll(/^  '([a-z0-9-]+)': \{/gm)].map((m) => m[1]);
+for (const slug of SOLUTIONS) {
+  const alts = [`    <xhtml:link rel="alternate" hreflang="en" href="${HE_ORIGIN}/${slug}/"/>`]
+    .concat(LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}/${slug}/"/>`))
+    .concat([`    <xhtml:link rel="alternate" hreflang="x-default" href="${HE_ORIGIN}/${slug}/"/>`]);
+  for (const l of LANGS) urls.push(`  <url>\n    <loc>${ORIGIN}/${l}/${slug}/</loc>\n    <lastmod>${LASTMOD}</lastmod>\n${alts.join('\n')}\n  </url>`);
+}
+
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(__dirname, '..', 'public', 'sitemap-intl.xml'), xml, 'utf8');
 console.log(`public/sitemap-intl.xml written: ${urls.length} URLs (lastmod ${LASTMOD})`);

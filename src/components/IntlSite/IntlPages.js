@@ -5,7 +5,7 @@ import {
 import { IntlPageView, IntlSignupCta, IntlLinkCta } from './IntlClient';
 import ContactFormIntl from './ContactFormIntl';
 import { SITE_ORIGIN, CONTACT_EMAIL, TRIAL_LIMITS_URL } from '@/lib/enSite/site';
-import { INTL_LANGS, intlPath, intlCanonical, intlMetadata } from '@/lib/intlSite/langs';
+import { INTL_LANGS, intlPath, intlCanonical, intlMetadata, isSolutionSlug } from '@/lib/intlSite/langs';
 import { getContent, fill, commonVars } from '@/lib/intlSite/content';
 import {
   USD_PLANS, INCLUDED_ROWS, formatUsd, annualMonthlyDisplayUsd,
@@ -21,6 +21,9 @@ const FEATURE_HREFS = [
   '/whatsapp-shared-inbox/', '/whatsapp-broadcast/', '/whatsapp-bot-builder/', '/whatsapp-ai-bot/',
   '/whatsapp-automation/', '/whatsapp-lead-management/', '/whatsapp-appointment-booking/', '/whatsapp-business-api/',
 ];
+
+// a feature card links to its translated solution page when there is one (the rest stay English)
+const featureHref = (lang, href) => { const slug = href.replace(/\//g, ''); return isSolutionSlug(slug) ? intlPath(lang, slug) : href; };
 
 function ctx(lang) {
   const c = getContent(lang);
@@ -160,7 +163,7 @@ export function IntlHomePage({ lang }) {
           <Card track tag={h.two.teams.tag} title={h.two.teams.title}>
             <p>{h.two.teams.text}</p>
             <Link href={intlPath(lang, 'pricing')} className={enStyles.cardLink}>{h.two.teams.link1} →</Link>
-            <Link href="/whatsapp-business/" className={enStyles.cardLink}>{h.two.teams.link2} →</Link>
+            <Link href={intlPath(lang, 'whatsapp-business')} className={enStyles.cardLink}>{h.two.teams.link2} →</Link>
           </Card>
           <Card track tag={h.two.agents.tag} title={h.two.agents.title}>
             <p>{h.two.agents.text}</p>
@@ -173,7 +176,7 @@ export function IntlHomePage({ lang }) {
       <Section title={h.features.title} intro={h.features.intro}>
         <Grid cols={4}>
           {h.features.items.map((f, i) => (
-            <Card key={f.title} title={f.title} href={FEATURE_HREFS[i]} linkLabel={c.ui.learnMore}>{f.text}</Card>
+            <Card key={f.title} title={f.title} href={featureHref(lang, FEATURE_HREFS[i])} linkLabel={c.ui.learnMore}>{f.text}</Card>
           ))}
         </Grid>
       </Section>
@@ -182,7 +185,7 @@ export function IntlHomePage({ lang }) {
         <Callout title={h.official.calloutTitle}>
           <p>
             {h.official.calloutText}{' '}
-            <Link href="/en/whatsapp-coexistence/">{h.official.calloutLink} →</Link>
+            <Link href={intlPath(lang, 'whatsapp-coexistence')}>{h.official.calloutLink} →</Link>
           </p>
         </Callout>
       </Section>

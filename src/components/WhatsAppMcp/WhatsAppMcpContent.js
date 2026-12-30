@@ -382,8 +382,8 @@ export default function WhatsAppMcpContent() {
         .wm-h2 { font-size:30px; font-weight:700; margin:0 0 10px; }
         .wm-card { background:${CARD}; border:1px solid ${BORDER}; border-radius:14px; padding:22px; }
         .wm-badge { border:1px solid ${BORDER}; border-radius:999px; padding:8px 16px; color:${TEXT}; font-weight:500; font-size:14px; background:#0f1a21; }
-        .wm-cmd { display:inline-flex; align-items:center; gap:14px; background:#0f1a21; border:1px solid ${GREEN}; border-radius:12px; padding:12px 14px 12px 20px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:20px; color:#cfe9d8; max-width:100%; }
-        .wm-cmd code { white-space:nowrap; overflow:auto; }
+        .wm-cmd { display:inline-flex; align-items:center; gap:14px; background:#0f1a21; border:1px solid ${GREEN}; border-radius:12px; padding:12px 14px 12px 20px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:20px; color:#cfe9d8; width:520px; max-width:100%; box-sizing:border-box; justify-content:space-between; }
+        .wm-cmd code { white-space:nowrap; overflow:auto; min-width:0; }
         .wm-cmd button { background:${GREEN}; color:#04220f; border:0; border-radius:8px; padding:8px 14px; font-weight:700; font-size:14px; cursor:pointer; font-family:inherit; }
         .wm-table { width:100%; border-collapse:collapse; background:${CARD}; border:1px solid ${BORDER}; border-radius:14px; overflow:hidden; }
         .wm-table th { color:${MUTED}; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }

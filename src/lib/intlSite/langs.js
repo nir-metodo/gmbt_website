@@ -8,7 +8,8 @@
  * To add a language: add it to INTL_LANGS, create src/lib/intlSite/content/<code>.js, src/app/<code>/** (copy of /es/**),
  * and add the segment to INTL_SEGMENTS in src/lib/globalEnPaths.js and to scripts/set-html-lang.js.
  */
-import { INTL_ORIGIN, SITE_NAME, OG_IMAGE } from '../enSite/site.js';
+import { INTL_ORIGIN, SITE_NAME, OG_IMAGE, originFor } from '../enSite/site.js';
+import { EN_PAGES } from '../enPages.js';
 
 export const INTL_LANGS = {
   es: { code: 'es', dir: 'ltr', locale: 'es_ES', native: 'Español', flag: '🇪🇸' },
@@ -21,16 +22,24 @@ export const INTL_CODES = Object.keys(INTL_LANGS);
 /** Pages that exist in every translated language (same slugs as /en/). */
 export const INTL_PAGES = ['home', 'pricing', 'about', 'contact', 'whatsapp-coexistence', 'whatsapp-message-templates', 'click-to-whatsapp-ads', 'whatsapp-api-pricing', 'integrations', 'blog'];
 
+/** The solution pages (/whatsapp-shared-inbox/ ...): English at the root of the Hebrew domain, translated at /<lang>/<slug>/ (see solutions.js). */
+export const INTL_SOLUTION_SLUGS = Object.keys(EN_PAGES);
+export const isSolutionSlug = (page) => INTL_SOLUTION_SLUGS.includes(page);
+/** A page that exists in every translated language: a marketing page or a solution page. */
+export const isIntlPage = (page) => INTL_PAGES.includes(page) || isSolutionSlug(page);
+
 export function intlPath(lang, page) {
   return page === 'home' ? `/${lang}/` : `/${lang}/${page}/`;
 }
 
 export function enPathFor(page) {
+  if (isSolutionSlug(page)) return `/${page}/`;
   return page === 'home' ? '/en/' : `/en/${page}/`;
 }
 
 export function pageFromEnPath(path) {
   const segs = String(path || '').split(/[?#]/)[0].split('/').filter(Boolean);
+  if (segs.length === 1 && isSolutionSlug(segs[0])) return segs[0];
   if (segs[0] !== 'en') return null;
   if (segs.length === 1) return 'home';
   return segs.length === 2 && INTL_PAGES.includes(segs[1]) ? segs[1] : null;
@@ -42,10 +51,10 @@ export function parseIntlPath(path) {
   const lang = segs[0];
   if (!INTL_CODES.includes(lang)) return null;
   if (segs.length === 1) return { lang, page: 'home' };
-  return segs.length === 2 && INTL_PAGES.includes(segs[1]) ? { lang, page: segs[1] } : { lang, page: null };
+  return segs.length === 2 && isIntlPage(segs[1]) ? { lang, page: segs[1] } : { lang, page: null };
 }
 
-const abs = (p) => `${INTL_ORIGIN}${p}`;
+const abs = (p) => `${originFor(p)}${p}`;
 
 /** hreflang alternates of one page: English + every translation (+ x-default = English). Hebrew is a different, Israel-targeted page. */
 export function intlAlternates(page) {

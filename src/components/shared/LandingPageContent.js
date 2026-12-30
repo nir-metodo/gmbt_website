@@ -64,7 +64,8 @@ function VideoCard({ v }) {
   );
 }
 
-export default function LandingPageContent({ content, forceLang, skipFaqSchema = false }) {
+// intl (only the translated /es /pt /ar versions): { lang, dir, ui: { <English UI text>: <translation> }, signupHref, contactHref }. The content itself is translated by the route.
+export default function LandingPageContent({ content, forceLang, skipFaqSchema = false, intl = null }) {
   const [openFaq, setOpenFaq] = useState(null);
   const { currentLanguage } = useLanguage();
   // English-alias routes pass forceLang="en" so the STATIC HTML renders English (for non-JS crawlers),
@@ -107,11 +108,17 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
     ? (isEn ? content.en : content.he)
     : content;
 
-  const dir = isEn ? 'ltr' : 'rtl';
+  const dir = intl ? intl.dir : (isEn ? 'ltr' : 'rtl');
+  // The built-in texts: English as written, or their translation on the translated pages ({name} = the page title).
+  const U = (en, name) => {
+    const t = (intl && intl.ui && intl.ui[en]) || en;
+    return name === undefined ? t : t.replace('{name}', name);
+  };
+  const signupLink = intl ? intl.signupHref : '/OnboardingProcess/';
 
   const handleCTA = () => {
     const msg = isEn
-      ? 'Hi, I am interested in a Gambot demo 🚀'
+      ? U('Hi, I am interested in a Gambot demo 🚀')
       : 'היי, אני מעוניין/ת בהדגמה של Gambot 🚀';
     window.open('https://wa.me/97233768997?text=' + encodeURIComponent(msg), '_blank');
   };
@@ -146,11 +153,11 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
           </h1>
           <p className={styles.heroDesc}>{c.hero.desc}</p>
           <div className={styles.heroCta}>
-            <Link href="/OnboardingProcess/" className={styles.btnPrimary}>
-              {isEn ? '🚀 Start Free Trial — 1 Month' : '🚀 התחילו ניסיון חינם — חודש'}
+            <Link href={signupLink} className={styles.btnPrimary}>
+              {isEn ? U('🚀 Start Free Trial — 1 Month') : '🚀 התחילו ניסיון חינם — חודש'}
             </Link>
             <button className={styles.btnSecondary} onClick={handleCTA}>
-              {isEn ? '📞 Book a Personal Demo' : '📞 הזמינו הדגמה אישית'}
+              {isEn ? U('📞 Book a Personal Demo') : '📞 הזמינו הדגמה אישית'}
             </button>
           </div>
           {c.hero.stats && (
@@ -171,11 +178,11 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
         <section className={styles.section}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>
-              {isEn ? '🧩 Try the Drag-and-Drop Bot Builder' : '🧩 נסו את בונה הבוטים — גרור ושחרר'}
+              {isEn ? U('🧩 Try the Drag-and-Drop Bot Builder') : '🧩 נסו את בונה הבוטים — גרור ושחרר'}
             </h2>
             <p className={styles.sectionDesc}>
               {isEn
-                ? 'A live mini demo — drag blocks onto the canvas and connect a flow, exactly like in Gambot.'
+                ? U('A live mini demo — drag blocks onto the canvas and connect a flow, exactly like in Gambot.')
                 : 'דמו חי מוקטן — גררו בלוקים אל הקנבס ובנו זרימה, בדיוק כמו בגמבוט.'}
             </p>
             <div className={styles.demoWrap}>
@@ -190,7 +197,7 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
         <section className={styles.section}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>
-              {isEn ? `🌟 What You Get with ${c.pageTitle}?` : `🌟 מה תקבלו עם ${c.pageTitle}?`}
+              {isEn ? U('🌟 What You Get with {name}?', c.pageTitle) : `🌟 מה תקבלו עם ${c.pageTitle}?`}
             </h2>
             <div className={styles.grid}>
               {c.features.map((f, i) => (
@@ -210,10 +217,10 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
         <section className={`${styles.section} ${styles.bgLight}`}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>
-              {isEn ? '⚡ How Does It Work?' : '⚡ איך זה עובד?'}
+              {isEn ? U('⚡ How Does It Work?') : '⚡ איך זה עובד?'}
             </h2>
             <p className={styles.sectionDesc}>
-              {isEn ? 'Simple start — immediate results' : 'התחלה פשוטה — תוצאות מיידיות'}
+              {isEn ? U('Simple start — immediate results') : 'התחלה פשוטה — תוצאות מיידיות'}
             </p>
             <div className={styles.stepsGrid}>
               {c.steps.map((s, i) => (
@@ -234,11 +241,11 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
         <section className={styles.section}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>
-              {isEn ? '🎬 Video Tutorials — Do It Yourself' : '🎬 סרטוני הדרכה — עשו זאת בעצמכם'}
+              {isEn ? U('🎬 Video Tutorials — Do It Yourself') : '🎬 סרטוני הדרכה — עשו זאת בעצמכם'}
             </h2>
             <p className={styles.sectionDesc}>
               {isEn
-                ? 'Open an account and get going — step by step.'
+                ? U('Open an account and get going — step by step.')
                 : 'פותחים חשבון ומתחילים לבד — שלב אחר שלב.'}
             </p>
             <div className={styles.videoGrid}>
@@ -255,7 +262,7 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
         <section className={`${styles.section} ${c.steps ? '' : styles.bgLight}`}>
           <div className={styles.container}>
             <h2 className={styles.sectionTitle}>
-              {isEn ? `🏢 Who Uses ${c.pageTitle}?` : `🏢 מי משתמש ב${c.pageTitle}?`}
+              {isEn ? U('🏢 Who Uses {name}?', c.pageTitle) : `🏢 מי משתמש ב${c.pageTitle}?`}
             </h2>
             <div className={styles.gridSmall}>
               {c.useCases.map((uc, i) => (
@@ -275,11 +282,11 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
         <div className={styles.container}>
           <div className={styles.midCtaInner}>
             <div>
-              <h3>{isEn ? '💡 Want to See How It Works for You?' : '💡 רוצים לראות איך זה עובד עבורכם?'}</h3>
-              <p>{isEn ? 'Free demo within 24 hours — no commitment' : 'הדגמה חינמית תוך 24 שעות — ללא התחייבות'}</p>
+              <h3>{isEn ? U('💡 Want to See How It Works for You?') : '💡 רוצים לראות איך זה עובד עבורכם?'}</h3>
+              <p>{isEn ? U('Free demo within 24 hours — no commitment') : 'הדגמה חינמית תוך 24 שעות — ללא התחייבות'}</p>
             </div>
             <button className={styles.btnPrimarySmall} onClick={handleCTA}>
-              {isEn ? '📞 Get a Demo Now' : '📞 קבלו הדגמה עכשיו'}
+              {isEn ? U('📞 Get a Demo Now') : '📞 קבלו הדגמה עכשיו'}
             </button>
           </div>
         </div>
@@ -289,7 +296,7 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
       {c.faq && (
         <section className={styles.section}>
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>{isEn ? '❓ Frequently Asked Questions' : '❓ שאלות נפוצות'}</h2>
+            <h2 className={styles.sectionTitle}>{isEn ? U('❓ Frequently Asked Questions') : '❓ שאלות נפוצות'}</h2>
             <div className={styles.faqList}>
               {c.faq.map((item, i) => (
                 <div
@@ -332,17 +339,17 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
       {c.related && c.related.length > 0 && (
         <section className={styles.section}>
           <div className={styles.container}>
-            <h2 className={styles.sectionTitle}>{isEn ? '🔗 Related Solutions' : '🔗 פתרונות קשורים'}</h2>
+            <h2 className={styles.sectionTitle}>{isEn ? U('🔗 Related Solutions') : '🔗 פתרונות קשורים'}</h2>
             <div className={styles.relatedGrid}>
               {c.related.map((r, i) => (
                 <Link key={i} href={r.href} className={styles.relatedCard}>
                   <span>{r.label}</span>
-                  <span className={styles.relatedArrow}>{isEn ? '→' : '←'}</span>
+                  <span className={styles.relatedArrow}>{dir === 'ltr' ? '→' : '←'}</span>
                 </Link>
               ))}
-              <Link href="/OnboardingProcess/" className={`${styles.relatedCard} ${styles.relatedPrimary}`}>
-                <span>{isEn ? '🚀 Create a Free Account' : '🚀 צרו חשבון חינם'}</span>
-                <span className={styles.relatedArrow}>{isEn ? '→' : '←'}</span>
+              <Link href={signupLink} className={`${styles.relatedCard} ${styles.relatedPrimary}`}>
+                <span>{isEn ? U('🚀 Create a Free Account') : '🚀 צרו חשבון חינם'}</span>
+                <span className={styles.relatedArrow}>{dir === 'ltr' ? '→' : '←'}</span>
               </Link>
             </div>
           </div>
@@ -352,13 +359,19 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
       {/* Lead Form + CTA */}
       <section className={`${styles.section} ${styles.bgGreen}`}>
         <div className={styles.container}>
-          <h2 className={styles.ctaTitle}>{isEn ? '🚀 Ready to Get Started?' : '🚀 מוכנים להתחיל?'}</h2>
+          <h2 className={styles.ctaTitle}>{isEn ? U('🚀 Ready to Get Started?') : '🚀 מוכנים להתחיל?'}</h2>
           <p className={styles.ctaDesc}>
             {isEn
-              ? 'Free 1-month trial, no credit card required — set up in 5 minutes.'
+              ? U('Free 1-month trial, no credit card required — set up in 5 minutes.')
               : 'ניסיון חינם חודש ללא כרטיס אשראי — יוצרים חשבון תוך 5 דקות.'}
           </p>
-          <LeadForm source={c.pageTitle} />
+          {intl ? (
+            <div style={{ marginTop: 20 }}>
+              <Link href={intl.contactHref} className={styles.btnPrimary}>{U('📩 Contact us')}</Link>
+            </div>
+          ) : (
+            <LeadForm source={c.pageTitle} />
+          )}
         </div>
       </section>
     </div>

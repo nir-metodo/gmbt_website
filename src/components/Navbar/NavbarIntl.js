@@ -6,7 +6,7 @@ import base from './Navbar.module.css';
 import styles from './NavbarIntl.module.css';
 import { signupHref, LOGIN_PATH } from '@/lib/enSite/site';
 import { trackFunnel } from '@/lib/track';
-import { INTL_LANGS, INTL_CODES, INTL_PAGES, parseIntlPath, intlPath, counterpartHref } from '@/lib/intlSite/langs';
+import { INTL_LANGS, INTL_CODES, isIntlPage, parseIntlPath, intlPath, counterpartHref } from '@/lib/intlSite/langs';
 import { getContent } from '@/lib/intlSite/content';
 
 // Header of the translated marketing site (/es/**, /pt/**, /ar/**). Always in the page's own language and direction, every link goes
@@ -20,7 +20,7 @@ export default function NavbarIntl({ lang: forcedLang }) {
   const pathname = usePathname() || '/';
   const parsed = forcedLang ? { lang: forcedLang, page: 'home' } : (parseIntlPath(pathname) || { lang: 'es', page: 'home' });
   const lang = parsed.lang;
-  const page = parsed.page && INTL_PAGES.includes(parsed.page) ? parsed.page : 'home';
+  const page = parsed.page && isIntlPage(parsed.page) ? parsed.page : 'home';
   const t = getContent(lang).ui;
   const dir = INTL_LANGS[lang].dir;
   const [isOpen, setIsOpen] = useState(false);

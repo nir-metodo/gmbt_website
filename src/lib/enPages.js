@@ -274,7 +274,11 @@ export function buildEnMetadata(slug) {
     keywords: p.keywords,
     alternates: {
       canonical,
-      languages: { he, en: canonical, 'x-default': canonical },
+      languages: {
+        he, en: canonical, 'x-default': canonical,
+        // the translated versions (src/lib/intlSite/solutions.js) live on the international domain
+        es: `https://gambot.app/es/${slug}/`, pt: `https://gambot.app/pt/${slug}/`, ar: `https://gambot.app/ar/${slug}/`,
+      },
     },
     openGraph: {
       title: p.title,

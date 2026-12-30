@@ -6,7 +6,7 @@ import { FaLinkedinIn, FaWhatsapp } from 'react-icons/fa';
 import styles from './FooterEn.module.css';
 import { signupHref } from '@/lib/enSite/site';
 import { trackFunnel } from '@/lib/track';
-import { INTL_LANGS, INTL_PAGES, parseIntlPath, intlPath, counterpartHref } from '@/lib/intlSite/langs';
+import { INTL_LANGS, isIntlPage, parseIntlPath, intlPath, counterpartHref } from '@/lib/intlSite/langs';
 import { getContent } from '@/lib/intlSite/content';
 
 // Footer of the translated marketing site (/es/**, /pt/**, /ar/**): the page's own language and direction, links to pages of the same
@@ -16,7 +16,7 @@ export default function FooterIntl({ lang: forcedLang }) {
   const pathname = usePathname() || '/';
   const parsed = forcedLang ? { lang: forcedLang, page: 'home' } : (parseIntlPath(pathname) || { lang: 'es', page: 'home' });
   const lang = parsed.lang;
-  const page = parsed.page && INTL_PAGES.includes(parsed.page) ? parsed.page : 'home';
+  const page = parsed.page && isIntlPage(parsed.page) ? parsed.page : 'home';
   const c = getContent(lang);
   const t = c.ui;
   const f = t.footer;
@@ -39,10 +39,10 @@ export default function FooterIntl({ lang: forcedLang }) {
     {
       title: f.product,
       items: [
-        { href: '/whatsapp-shared-inbox/', label: f.sharedInbox },
-        { href: '/whatsapp-bot-builder/', label: f.botBuilder },
-        { href: '/whatsapp-ai-bot/', label: f.aiBot },
-        { href: '/whatsapp-broadcast/', label: f.broadcast },
+        { href: intlPath(lang, 'whatsapp-shared-inbox'), label: f.sharedInbox },
+        { href: intlPath(lang, 'whatsapp-bot-builder'), label: f.botBuilder },
+        { href: intlPath(lang, 'whatsapp-ai-bot'), label: f.aiBot },
+        { href: intlPath(lang, 'whatsapp-broadcast'), label: f.broadcast },
       ],
     },
     {
