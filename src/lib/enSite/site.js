@@ -4,6 +4,17 @@
  * no imports, so scripts/regression can load it directly.
  */
 export const SITE_ORIGIN = 'https://gambot.co.il';
+/**
+ * The international site (English /en/**, and the es / pt / ar translations) lives on its own domain; Hebrew stays on SITE_ORIGIN.
+ * One static export serves both domains, so the canonical / hreflang / sitemap URLs of the international pages are built here.
+ */
+export const INTL_ORIGIN = 'https://gambot.app';
+/** Paths whose first segment is one of these belong to the international site. */
+const INTL_SEGMENTS = ['en', 'es', 'pt', 'ar'];
+export function originFor(path) {
+  const first = String(path || '/').split(/[?#]/)[0].split('/').filter(Boolean)[0];
+  return INTL_SEGMENTS.includes(first) ? INTL_ORIGIN : SITE_ORIGIN;
+}
 export const SITE_NAME = 'Gambot';
 export const OG_IMAGE = `${SITE_ORIGIN}/og/gambot-en-platform.jpg`;
 export const OG_IMAGE_ALT = 'Gambot - the WhatsApp Business platform for teams and AI agents';
@@ -57,7 +68,7 @@ export function signupHref(placement, path) {
 
 /** Absolute canonical URL with a trailing slash. */
 export function canonicalUrl(path) {
-  return `${SITE_ORIGIN}${normalizeEnPath(path)}`;
+  return `${originFor(path)}${normalizeEnPath(path)}`;
 }
 
 /**

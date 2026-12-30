@@ -39,3 +39,9 @@ export function trInline(en, args) {
   if (args) out = out.replace(/\{(\d+)\}/g, (m, i) => (args[i] !== undefined ? String(args[i]) : m));
   return out;
 }
+
+/** Translation of an English string into a given language, independent of the current one (components outside the wizard, e.g. the cookie banner). */
+export function trFor(lang, en) {
+  const hit = lang && DICTS[lang] ? DICTS[lang][en] : null;
+  return typeof hit === 'string' && hit ? hit : en;
+}

@@ -89,7 +89,7 @@ const GLOBAL_EN = [
 // crawlers and international visitors get English content on the English URL, while the Hebrew
 // URLs keep serving Hebrew. This is the routing half of the hreflang pairs.
 // Pages of the sign-up / payment flow that keep the translated UI language chosen with ?ui=.
-const WIZARD_SEGMENTS = ['OnboardingProcess', 'addpayment', 'payment-success', 'payment-failure', 'complete-waba', 'wa-connect', 'oauth-success'];
+const WIZARD_SEGMENTS = ['login', 'OnboardingProcess', 'addpayment', 'payment-success', 'payment-failure', 'complete-waba', 'wa-connect', 'oauth-success'];
 
 const EN_PATHS = new Set([...GLOBAL_EN, ...EN_SLUGS]);
 

@@ -11,6 +11,19 @@ function getNestedValue(obj, path) {
   return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : undefined), obj);
 }
 
+// The English / translated wizard states add-on prices in shekels (en.json is a copy of the Hebrew plan texts). Outside Hebrew every
+// price is shown in US dollars at the same 3.5 rate as the plan prices (179 -> $51 ...), for the plan / number / pricing texts only.
+const USD_KEYS = /^(planSelection|simSelection|pricing|onboarding)\./;
+const toUsd = (n) => {
+  const v = n / 3.5;
+  if (v >= 10) return `$${Math.round(v).toLocaleString('en-US')}`;
+  if (v >= 1) return `$${v.toFixed(2).replace(/\.00$/, '')}`;
+  return `$${v.toFixed(3)}`;
+};
+const shekelToUsd = (v) => {
+  if (typeof v === 'string') return v.replace(/₪\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?₪/g, (_, a, b) => toUsd(Number(String(a || b).replace(/,/g, ''))));
+  return Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? shekelToUsd(x) : x)) : v;
+};
 export function LanguageProvider({ children, defaultLanguage = 'he' }) {
   const [currentLanguage, setCurrentLanguage] = useState(defaultLanguage);
   // Optional translated UI (es / pt / ar) on top of the English UI - set from ?ui= by LangSync. null = plain Hebrew / English.
@@ -36,10 +49,11 @@ export function LanguageProvider({ children, defaultLanguage = 'he' }) {
 
   const t = (key, params) => {
     const value = getNestedValue(translations, key);
-    if (value !== undefined && (typeof value === 'string' || Array.isArray(value))) return interpolate(localize(value), params);
+    const money = (v) => (currentLanguage !== 'he' && USD_KEYS.test(key) ? shekelToUsd(v) : v);
+    if (value !== undefined && (typeof value === 'string' || Array.isArray(value))) return interpolate(money(localize(value)), params);
     // fallback to English (global default)
     const enFallback = getNestedValue(enTranslations, key);
-    if (enFallback !== undefined && (typeof enFallback === 'string' || Array.isArray(enFallback))) return interpolate(localize(enFallback), params);
+    if (enFallback !== undefined && (typeof enFallback === 'string' || Array.isArray(enFallback))) return interpolate(money(localize(enFallback)), params);
     return key;
   };
 

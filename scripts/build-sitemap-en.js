@@ -20,7 +20,7 @@ function build() {
   ];
   for (const p of pages) {
     lines.push('  <url>');
-    lines.push(`    <loc>${reg.origin}${p.path}</loc>`);
+    lines.push(`    <loc>${p.path.startsWith('/en/') || p.path === '/en' ? 'https://gambot.app' : reg.origin}${p.path}</loc>`);
     lines.push(`    <lastmod>${p.lastmod}</lastmod>`);
     lines.push('  </url>');
   }

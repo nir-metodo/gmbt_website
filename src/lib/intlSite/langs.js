@@ -8,7 +8,7 @@
  * To add a language: add it to INTL_LANGS, create src/lib/intlSite/content/<code>.js, src/app/<code>/** (copy of /es/**),
  * and add the segment to INTL_SEGMENTS in src/lib/globalEnPaths.js and to scripts/set-html-lang.js.
  */
-import { SITE_ORIGIN, SITE_NAME, OG_IMAGE } from '../enSite/site.js';
+import { INTL_ORIGIN, SITE_NAME, OG_IMAGE } from '../enSite/site.js';
 
 export const INTL_LANGS = {
   es: { code: 'es', dir: 'ltr', locale: 'es_ES', native: 'Español', flag: '🇪🇸' },
@@ -45,7 +45,7 @@ export function parseIntlPath(path) {
   return segs.length === 2 && INTL_PAGES.includes(segs[1]) ? { lang, page: segs[1] } : { lang, page: null };
 }
 
-const abs = (p) => `${SITE_ORIGIN}${p}`;
+const abs = (p) => `${INTL_ORIGIN}${p}`;
 
 /** hreflang alternates of one page: English + every translation (+ x-default = English). Hebrew is a different, Israel-targeted page. */
 export function intlAlternates(page) {

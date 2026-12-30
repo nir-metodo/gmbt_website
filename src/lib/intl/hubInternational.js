@@ -17,18 +17,18 @@
  */
 import { USD_PLANS, ANNUAL_DISCOUNT, INCLUDED_ROWS, formatUsd } from '../pricing/usdPlans.js';
 import { TRIAL_TERMS, META_FEES_NOTE, OFFICIAL_PARTNER, API_INCLUDED_NOTE } from '../enSite/content.js';
-import { SITE_ORIGIN, SIGNUP_PATH } from '../enSite/site.js';
+import { SITE_ORIGIN, INTL_ORIGIN, SIGNUP_PATH } from '../enSite/site.js';
 
 export const INTL_URLS = {
-  home: `${SITE_ORIGIN}/en/`,
-  pricing: `${SITE_ORIGIN}/en/pricing/`,
-  coexistence: `${SITE_ORIGIN}/en/whatsapp-coexistence/`,
-  integrations: `${SITE_ORIGIN}/en/integrations/`,
-  templates: `${SITE_ORIGIN}/en/whatsapp-message-templates/`,
-  ctwa: `${SITE_ORIGIN}/en/click-to-whatsapp-ads/`,
-  apiPricing: `${SITE_ORIGIN}/en/whatsapp-api-pricing/`,
-  about: `${SITE_ORIGIN}/en/about/`,
-  contact: `${SITE_ORIGIN}/en/contact/`,
+  home: `${INTL_ORIGIN}/en/`,
+  pricing: `${INTL_ORIGIN}/en/pricing/`,
+  coexistence: `${INTL_ORIGIN}/en/whatsapp-coexistence/`,
+  integrations: `${INTL_ORIGIN}/en/integrations/`,
+  templates: `${INTL_ORIGIN}/en/whatsapp-message-templates/`,
+  ctwa: `${INTL_ORIGIN}/en/click-to-whatsapp-ads/`,
+  apiPricing: `${INTL_ORIGIN}/en/whatsapp-api-pricing/`,
+  about: `${INTL_ORIGIN}/en/about/`,
+  contact: `${INTL_ORIGIN}/en/contact/`,
   israelPriceList: `${SITE_ORIGIN}/PriceList/`,
 };
 

@@ -61,6 +61,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="he" dir="rtl" suppressHydrationWarning>
       <head>
+        {/* gambot.app is the international domain: its home is the English site (same static export as gambot.co.il). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var h=location.hostname;if((h==='gambot.app'||h==='www.gambot.app')&&location.pathname==='/'){location.replace('/en/'+location.search+location.hash);}}catch(e){}})();`,
+          }}
+        />
         {/* English global MCP/API pages: set <html lang/dir> before first paint (the static HTML ships
             lang="he" for every route; the page body itself is server-rendered in English). Mirrors the
             explicit-language priorities in ClientLayout/LangSync. Hebrew pages are untouched. */}

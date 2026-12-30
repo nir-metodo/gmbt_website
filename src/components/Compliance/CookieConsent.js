@@ -12,7 +12,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { trFor } from '@/i18n/inline';
 import styles from './Compliance.module.css';
 
 const STORAGE_KEY = 'gambot_consent';
@@ -118,9 +120,13 @@ function applyConsent({ analytics, marketing }) {
 }
 
 export default function CookieConsent() {
-  const { currentLanguage } = useLanguage();
-  const t = T[currentLanguage === 'en' ? 'en' : 'he'];
-  const isRtl = currentLanguage !== 'en';
+  const { currentLanguage, uiLang } = useLanguage();
+  const pathname = usePathname() || '';
+  // translated site (/es /pt /ar) or sign-up / login opened from it (?ui=): the banner speaks that language
+  const seg = pathname.split('/').filter(Boolean)[0];
+  const ui = ['es', 'pt', 'ar'].includes(seg) ? seg : uiLang;
+  const t = ui ? Object.fromEntries(Object.entries(T.en).map(([k, v]) => [k, trFor(ui, v)])) : T[currentLanguage === 'en' ? 'en' : 'he'];
+  const isRtl = ui ? ui === 'ar' : currentLanguage !== 'en';
   const [open, setOpen] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -173,13 +179,13 @@ export default function CookieConsent() {
       aria-labelledby="gb-consent-title"
       aria-describedby="gb-consent-text"
       dir={isRtl ? 'rtl' : 'ltr'}
-      lang={isRtl ? 'he' : 'en'}
+      lang={ui || (isRtl ? 'he' : 'en')}
       onKeyDown={(e) => { if (e.key === 'Escape' && showDetails) setShowDetails(false); }}
     >
       <h2 id="gb-consent-title" className={styles.consentTitle}>{t.title}</h2>
       <p id="gb-consent-text" className={styles.consentText}>
         {t.text}{' '}
-        <Link href={isRtl ? '/privacy/' : '/privacy/en/'}>{t.policy}</Link>
+        <Link href={isRtl && !ui ? '/privacy/' : '/privacy/en/'}>{t.policy}</Link>
       </p>
 
       {showDetails && (

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# second dev server (NEXT_DIST_DIR)
+/.next-*/

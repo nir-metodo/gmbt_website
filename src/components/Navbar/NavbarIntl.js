@@ -34,6 +34,8 @@ export default function NavbarIntl({ lang: forcedLang }) {
   useEffect(() => { setIsOpen(false); }, [pathname]);
 
   const signup = signupHref('nav', forcedLang ? intlPath(forcedLang, 'home') : pathname);
+  // the login page opens in the page's own language (?ui=, see LangSync)
+  const loginHref = `${LOGIN_PATH}?lang=en&ui=${lang}`;
   const onSignup = (placement) => trackFunnel('cta_click', {
     cta_id: `${placement}_signup`, placement, destination_group: 'signup', page_group: 'intl', page_id: `${lang}-${page}`,
   });
@@ -99,7 +101,7 @@ export default function NavbarIntl({ lang: forcedLang }) {
               </a>
             ))}
           </div>
-          <Link href={LOGIN_PATH} className={base.loginBtn}>{t.login}</Link>
+          <Link href={loginHref} className={base.loginBtn}>{t.login}</Link>
           <Link href={signup} className={base.ctaBtn} onClick={() => onSignup('nav')}>{t.trial}</Link>
         </div>
 
@@ -126,7 +128,7 @@ export default function NavbarIntl({ lang: forcedLang }) {
           })}
           <div className={base.mobileCta}>
             <Link href={signup} className={base.ctaBtn} onClick={() => { setIsOpen(false); onSignup('nav_mobile'); }}>{t.trial}</Link>
-            <Link href={LOGIN_PATH} className={base.loginBtn} onClick={() => setIsOpen(false)}>{t.login}</Link>
+            <Link href={loginHref} className={base.loginBtn} onClick={() => setIsOpen(false)}>{t.login}</Link>
           </div>
           <div className={base.mobileLangRow}>
             {options.filter((o) => o.code !== lang).map((o) => (

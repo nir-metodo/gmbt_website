@@ -15,6 +15,7 @@
  */
 import React from 'react';
 import { INTL_LANGS, INTL_PAGES } from './langs.js';
+import { TRANSLATED_POST_IDS } from './blogData.js';
 import es from './pages/es.json';
 import pt from './pages/pt.json';
 import ar from './pages/ar.json';
@@ -27,7 +28,12 @@ const DICTS = { es, pt, ar };
 const EN_PATH = /^(https:\/\/gambot\.co\.il)?\/en\/(?:([a-z0-9-]+)\/)?([#?].*)?$/;
 
 /** "/en/pricing/" -> "/es/pricing/" (also absolute URLs and #anchors) when that page is translated; anything else is returned unchanged. */
+const POST_PATH = /^(https:\/\/gambot\.co\.il)?\/blog\/(\d+)\/([^/#?]+)\/([#?].*)?$/;
+
 export function localizePath(lang, value) {
+  // an English guide that has a translation: /blog/<id>/<slug>/ -> /<lang>/blog/<id>/<slug>/
+  const post = POST_PATH.exec(value);
+  if (post) return TRANSLATED_POST_IDS.includes(Number(post[2])) ? `${post[1] || ''}/${lang}/blog/${post[2]}/${post[3]}/${post[4] || ''}` : value;
   const m = EN_PATH.exec(value);
   if (!m) return value;
   const slug = m[2] || 'home';

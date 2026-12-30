@@ -3,7 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const ORIGIN = 'https://gambot.co.il';
+const ORIGIN = 'https://gambot.app';         // the international site (es / pt / ar / en pages)
+const HE_ORIGIN = 'https://gambot.co.il';    // the English blog posts (shared with the Hebrew blog) stay on the main domain
 const LANGS = ['es', 'pt', 'ar'];
 const PAGES = ['home', 'pricing', 'about', 'contact', 'whatsapp-coexistence', 'whatsapp-message-templates', 'click-to-whatsapp-ads', 'whatsapp-api-pricing', 'integrations', 'blog'];
 const LASTMOD = process.env.SITEMAP_LASTMOD || new Date().toISOString().slice(0, 10);
@@ -12,6 +13,16 @@ const en = (p) => (p === 'home' ? '/en/' : `/en/${p}/`);
 const loc = (l, p) => (p === 'home' ? `/${l}/` : `/${l}/${p}/`);
 
 const urls = [];
+// translated guides: /<lang>/blog/<id>/<english-slug>/ (ids in src/lib/intlSite/blog/index.json, slugs written by scripts/translate-blog-posts.mjs)
+const BLOG = path.join(__dirname, '..', 'src', 'lib', 'intlSite', 'blog');
+const guides = fs.existsSync(path.join(BLOG, 'slugs.json')) ? JSON.parse(fs.readFileSync(path.join(BLOG, 'slugs.json'), 'utf8')) : [];
+for (const g of guides) {
+  const rel = `blog/${g.id}/${g.slug}`;
+  const alts = [`    <xhtml:link rel="alternate" hreflang="en" href="${HE_ORIGIN}/blog/${g.id}/${g.slug}/"/>`]
+    .concat(LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}/${rel}/"/>`))
+    .concat([`    <xhtml:link rel="alternate" hreflang="x-default" href="${HE_ORIGIN}/blog/${g.id}/${g.slug}/"/>`]);
+  for (const l of LANGS) urls.push(`  <url>\n    <loc>${ORIGIN}/${l}/${rel}/</loc>\n    <lastmod>${g.lastmod || LASTMOD}</lastmod>\n${alts.join('\n')}\n  </url>`);
+}
 for (const page of PAGES) {
   const alts = [`    <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${en(page)}"/>`]
     .concat(LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${loc(l, page)}"/>`))

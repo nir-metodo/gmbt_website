@@ -48,6 +48,21 @@ const CONTENT = {
         invoicesSelfService: 'כל החשבוניות זמינות בכל עת בתוך המערכת, בהגדרות ← תשלומים, ושם ניתן לצפות בהן, להוריד אותן או לשלוח אותן למייל לבחירה. מי שמעוניין בחשבונית (או בעותק נוסף שלה) מפיק אותה בעצמו משם. גמבוט אינה אחראית לספק חשבוניות, או להשיב לפניות ולבקשות לשליחת חשבוניות במייל (בדוא"ל, בוואטסאפ, בטלפון או בפנייה לתמיכה).',
         vatHeading: 'מע"מ:',
         vat: 'המחירים המוצגים באתר אינם כוללים מע"מ. המע"מ יתווסף למחיר בהתאם לשיעור המע"מ הנכון ביום החיוב בישראל.',
+        upfrontHeading: 'תמיכה טכנית ובנקי שעות - תשלום מראש (קדימה):',
+        supportUpfrontLabel: 'תמיכה טכנית:',
+        supportUpfront: (
+            <>
+                תמיכה טכנית היא שירות חודשי שהתשלום עבורו הוא <strong>לחודש קדימה</strong>: החיוב מכסה את החודש הבא ולא את החודש שחלף, והסעיף בחשבונית מצוין תמיד &quot;לחודש קדימה&quot;.
+                תמיכה שבוטלה תמשיך לפעול עד תום החודש ששולם, ולא יינתן החזר כספי בגין חודש ששולם ולא נוצל, בהתאם לפרק אי-ההחזר.
+            </>
+        ),
+        hoursBankLabel: 'בנק שעות:',
+        hoursBank: (
+            <>
+                בנק שעות (שעות עבודה, פיתוח או הטמעה) נרכש <strong>מראש</strong>: התשלום נגבה <strong>קדימה</strong> עבור השעות שנרכשו, ולא לאחר ביצוע העבודה.
+                התשלום עבור בנק שעות אינו ניתן להחזר, ושעות שלא נוצלו אינן מוחזרות בכסף, בהתאם לפרק אי-ההחזר ובכפוף למוסכם בכתב בין הצדדים.
+            </>
+        ),
         annualHeading: 'מנוי שנתי וחידוש אוטומטי:',
         annualRenewLabel: 'חידוש אוטומטי:',
         annualRenew: (
@@ -158,6 +173,21 @@ const CONTENT = {
         invoicesSelfService: 'All invoices are available at any time inside the system, under Settings → Payments, where you can view them, download them or send them to an e-mail address of your choice. Anyone who needs an invoice (or an additional copy of it) can produce it there on their own. Gambot is not responsible for supplying invoices, or for responding to inquiries and requests to send invoices by e-mail (by e-mail, WhatsApp, phone or a message to support).',
         vatHeading: 'VAT:',
         vat: 'Prices shown on the website do not include VAT. VAT will be added to the price according to the VAT rate in effect in Israel on the day of the charge.',
+        upfrontHeading: 'Technical Support & Hours Banks - Paid in Advance:',
+        supportUpfrontLabel: 'Technical support:',
+        supportUpfront: (
+            <>
+                Technical support is a monthly service paid <strong>one month in advance</strong>: the charge covers the coming month, not the month that has just ended, and the invoice line always says &quot;for the coming month&quot;.
+                Support that is cancelled continues until the end of the paid month, and no refund is given for a month that was paid and not used, as set out in the No Refunds section.
+            </>
+        ),
+        hoursBankLabel: 'Hours bank:',
+        hoursBank: (
+            <>
+                An hours bank (hours of work, development or implementation) is purchased <strong>in advance</strong>: payment is charged <strong>up front</strong> for the hours purchased, not after the work is done.
+                Payment for an hours bank is non-refundable, and unused hours are not refunded in money, as set out in the No Refunds section and subject to anything agreed in writing between the parties.
+            </>
+        ),
         annualHeading: 'Annual Subscription & Automatic Renewal:',
         annualRenewLabel: 'Automatic renewal:',
         annualRenew: (
@@ -280,6 +310,18 @@ const TermOfPayments = ({ lang }) => {
             <section>
                 <h2>{c.vatHeading}</h2>
                 <p>{c.vat}</p>
+            </section>
+
+            <section>
+                <h2>{c.upfrontHeading}</h2>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.supportUpfrontLabel}</h3>
+                    <p>{c.supportUpfront}</p>
+                </div>
+                <div className="TermOfUse-subsection">
+                    <h3>{c.hoursBankLabel}</h3>
+                    <p>{c.hoursBank}</p>
+                </div>
             </section>
 
             <section>

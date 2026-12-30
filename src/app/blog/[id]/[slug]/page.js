@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import posts, { getSeoUrl } from '@/lib/posts';
 import BlogPostContent from '@/components/blog/BlogPostContent';
+import { TRANSLATED_POST_IDS } from '@/lib/intlSite/blogData';
 
 const SITE = 'https://gambot.co.il';
 
@@ -55,6 +56,10 @@ export async function generateMetadata({ params }) {
   const languages = { 'he': `${SITE}/blog/${post.id}/${heSlug}/` };
   if (enSlug !== heSlug) languages['en'] = `${SITE}/blog/${post.id}/${enSlug}/`;
   languages['x-default'] = `${SITE}/blog/${post.id}/${heSlug}/`;
+  // Guides that have a translation (es / pt / ar) declare it, so the pairing is reciprocal with the translated pages.
+  if (TRANSLATED_POST_IDS.includes(post.id) && enSlug !== heSlug) {
+    ['es', 'pt', 'ar'].forEach((l) => { languages[l] = `https://gambot.app/${l}/blog/${post.id}/${enSlug}/`; });
+  }
 
   return {
     // Root title template already appends " | Gambot"; strip a trailing brand to avoid "… | Gambot | Gambot".
