@@ -104,9 +104,9 @@ async function checkSignupFunnel(rep) {
   };
   const a = sa.composeAttribution({ market: 'intl', lang: 'en', cta: 'hero_home' }, ft);
   const keys = Object.keys(a || {});
-  rep.check(keys.length === 12, `attribution is cut at 12 keys (${keys.length})`, `attribution has ${keys.length} keys (server keeps 12)`);
+  rep.check(keys.length >= 14 && keys.length <= 24, `attribution stays within the 24 keys the server keeps (${keys.length})`, `attribution has ${keys.length} keys (server keeps 24)`);
   rep.check(keys.slice(0, 3).join() === 'market,lang,cta', 'attribution: market, lang, cta come first (they survive the cut)', `attribution key order: ${keys.join()}`);
-  rep.check(!('timezone' in (a || {})), 'attribution: the least useful keys are the ones cut', 'attribution cut the wrong keys');
+  rep.check(a && a.channel === 'ai_chatgpt' && a.timezone === 'America/New_York', 'attribution: carries the readable channel and the timezone', `attribution channel = ${a && a.channel}`);
   rep.check(a && a.referrer === 'www.google.com', 'attribution: referrer is the host only (no path, no search words)', `attribution referrer = ${a && a.referrer}`);
   rep.check(a && a.landing_page === '/en/pricing/' && a.utm_campaign === ft.utm_campaign, 'attribution: landing page is a path, long campaign names survive', 'attribution altered landing_page or utm_campaign');
   rep.check(Object.values(a || {}).every((v) => typeof v === 'string' && v.length <= 200), 'attribution: flat strings of at most 200 characters', 'attribution has a non-string or an over-long value');
@@ -115,6 +115,15 @@ async function checkSignupFunnel(rep) {
   rep.check(dirty && !('utm_source' in dirty) && !('utm_medium' in dirty) && !('utm_campaign' in dirty), 'attribution: an address, a bare number or a link in a value is dropped', `attribution kept a sensitive value: ${JSON.stringify(dirty)}`);
   rep.check(dirty && dirty.utm_term === 'fine' && !('referrer' in dirty) && !('landing_page' in dirty), 'attribution: "(direct)" and a non-path landing page are dropped, clean values stay', `attribution: ${JSON.stringify(dirty)}`);
   rep.check(dirty && dirty.locale && dirty.locale.length === 200, 'attribution: values are cut at 200 characters', 'attribution did not cut a long value');
+  const day = 86400000;
+  const fbFirst = { landing_page: '/', referrer: 'https://l.facebook.com/', click_source: 'facebook', utm_source: 'facebook', utm_medium: 'paid_social', utm_campaign: 'muse_whatsapp', first_visit: '2026-12-28T10:00:00Z' };
+  const fb = sa.composeAttribution({}, fbFirst, { journey: { sessions: 2, pages: 7, path: ['/', '/pricing/', '/muse-whatsapp/'] }, now: Date.parse('2026-12-31T10:00:00Z') });
+  rep.check(fb && fb.channel === 'paid_facebook' && fb.click_source === 'facebook', 'attribution: an ad click id marks the account as paid_facebook', `fb attribution: ${JSON.stringify(fb)}`);
+  rep.check(fb && fb.sessions === '2' && fb.pages_viewed === '7' && fb.days_since_first_visit === '3' && fb.journey === '/ > /pricing/ > /muse-whatsapp/', 'attribution: sessions, pages viewed, days since first visit and the pages read', `fb journey: ${JSON.stringify(fb)}`);
+  const goog = sa.composeAttribution({}, { landing_page: '/en/pricing/', referrer: 'https://www.google.com/', first_visit: '2026-12-31T10:00:00Z' }, { lastTouch: { click_source: 'google', utm_campaign: 'brand', landing_page: '/' }, now: Date.parse('2026-12-31T10:00:00Z') });
+  rep.check(goog && goog.channel === 'organic_google' && goog.last_channel === 'paid_google' && goog.last_utm_campaign === 'brand', 'attribution: first touch organic google, last touch a Google ad', `goog attribution: ${JSON.stringify(goog)}`);
+  const same = sa.composeAttribution({}, { referrer: '(direct)', utm_source: 'x', first_visit: '2026-12-31T10:00:00Z' }, { lastTouch: { utm_source: 'x' } });
+  rep.check(same && !('last_channel' in same) && same.channel === 'utm_x', 'attribution: last touch is omitted when it equals the first touch', `same attribution: ${JSON.stringify(same)}`);
   rep.check(sa.composeAttribution({}, {}) === undefined && sa.composeAttribution(null, null) === undefined && sa.composeAttribution('x', 5) === undefined, 'attribution: nothing known -> undefined (JSON.stringify omits the key)', 'attribution returned something for empty input');
   rep.check(JSON.stringify({ a: 1, attribution: undefined }) === '{"a":1}', 'an undefined attribution leaves the payload byte-identical', 'JSON.stringify keeps an undefined key');
 

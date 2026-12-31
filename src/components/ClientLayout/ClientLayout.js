@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
 import { isGlobalEnSsrPath, INTL_SEGMENTS } from '@/lib/globalEnPaths';
 import { EN_SLUGS } from '@/lib/enPages';
+import { recordVisit } from '@/lib/track';
 
 // Best-effort, client-side guess of whether the visitor is physically in Israel — the SYNCHRONOUS
 // fallback used for the very first paint and whenever the IP lookup below is blocked/offline.
@@ -167,6 +168,14 @@ function LangSync() {
   return null;
 }
 
+// Remembers, per browser, the last campaign click, the number of visits/pages and the last sales pages read, so the sign-up
+// can say where the account came from (see src/lib/signupAttribution.js). Writes to localStorage only.
+function VisitRecorder() {
+  const pathname = usePathname() || '';
+  useEffect(() => { recordVisit(pathname); }, [pathname]);
+  return null;
+}
+
 export default function ClientLayout({ children }) {
   // Server-render the English global MCP/API pages in English (the pathname is available during the
   // static prerender), so crawlers that don't execute JS get English content under the English title.
@@ -175,6 +184,7 @@ export default function ClientLayout({ children }) {
   return (
     <LanguageProvider defaultLanguage={isGlobalEnSsrPath(pathname) ? 'en' : 'he'}>
       <LangSync />
+      <VisitRecorder />
       {children}
     </LanguageProvider>
   );

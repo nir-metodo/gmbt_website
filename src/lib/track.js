@@ -65,6 +65,20 @@ export function classifyAiChannel({ utm_source = '', ref = '', referrer = '' } =
   return '';
 }
 
+// Ad-platform click ids -> the platform that sent the click. ONLY the platform name is kept, never the id itself.
+const CLICK_ID_PLATFORMS = [
+  ['fbclid', 'facebook'], ['gclid', 'google'], ['gbraid', 'google'], ['wbraid', 'google'],
+  ['ttclid', 'tiktok'], ['msclkid', 'bing'], ['li_fat_id', 'linkedin'], ['twclid', 'twitter'],
+];
+
+/** "facebook" | "google" | ... when the URL carries an ad click id (fbclid / gclid ...), otherwise ''. */
+export function clickSourceFromParams(params) {
+  try {
+    for (const [key, platform] of CLICK_ID_PLATFORMS) if (params.get(key)) return platform;
+  } catch { /* no params */ }
+  return '';
+}
+
 /** Read (and lazily persist on first visit) the first-touch attribution context. */
 export function getAttribution() {
   if (typeof window === 'undefined') return {};
@@ -75,6 +89,7 @@ export function getAttribution() {
     const attribution = {
       landing_page: window.location.pathname,
       referrer: document.referrer || '(direct)',
+      click_source: clickSourceFromParams(params),
       utm_source: params.get('utm_source') || '',
       utm_medium: params.get('utm_medium') || '',
       utm_campaign: params.get('utm_campaign') || '',
@@ -154,4 +169,64 @@ export function trackFunnel(name, props = {}) {
   } catch {
     /* analytics must never break the page */
   }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Visit journey + last touch (sign-up attribution). First touch alone answers "how did they first find us"; these two answer
+// "what brought them back / which ad did they click last" and "which sales pages did they read before signing up".
+// Everything stays in this browser (localStorage) until the sign-up payload picks it up. Never throws, no-op on the server.
+// ---------------------------------------------------------------------------------------------------------------
+
+const LAST_TOUCH_KEY = 'gmbt_last_touch';
+const JOURNEY_KEY = 'gmbt_journey';
+const SESSION_KEY = 'gmbt_sess';
+const WIZARD_PATHS = /^\/(login|onboardingprocess|addpayment|payment-success|payment-failure|complete-waba|wa-connect|oauth-success)(\/|$)/i;
+
+/** Called on every page view (ClientLayout): keeps the last campaign touch, the page count, the session count and the last pages read. */
+export function recordVisit(pathname) {
+  if (typeof window === 'undefined') return;
+  try {
+    getAttribution(); // make sure the first touch exists from the very first page
+    const params = new URLSearchParams(window.location.search);
+    const click = clickSourceFromParams(params);
+    if (['utm_source', 'utm_medium', 'utm_campaign'].some((k) => params.get(k)) || click) {
+      window.localStorage.setItem(LAST_TOUCH_KEY, JSON.stringify({
+        utm_source: params.get('utm_source') || '',
+        utm_medium: params.get('utm_medium') || '',
+        utm_campaign: params.get('utm_campaign') || '',
+        utm_content: params.get('utm_content') || '',
+        click_source: click,
+        landing_page: pathname || window.location.pathname,
+        at: new Date().toISOString(),
+      }));
+    }
+
+    let journey = {};
+    try { journey = JSON.parse(window.localStorage.getItem(JOURNEY_KEY) || '{}') || {}; } catch { journey = {}; }
+    journey.pages = (Number(journey.pages) || 0) + 1;
+    if (!window.sessionStorage.getItem(SESSION_KEY)) {
+      window.sessionStorage.setItem(SESSION_KEY, '1');
+      journey.sessions = (Number(journey.sessions) || 0) + 1;
+    }
+    journey.sessions = journey.sessions || 1;
+    const path = String(pathname || window.location.pathname || '').slice(0, 50);
+    const list = Array.isArray(journey.path) ? journey.path : [];
+    if (path && !WIZARD_PATHS.test(path) && list[list.length - 1] !== path) list.push(path);
+    journey.path = list.slice(-10); // the last 10 sales pages read
+    window.localStorage.setItem(JOURNEY_KEY, JSON.stringify(journey));
+  } catch {
+    /* tracking must never break the page */
+  }
+}
+
+/** { utm_source, utm_medium, utm_campaign, utm_content, click_source, landing_page, at } of the latest campaign click, or {}. */
+export function getLastTouch() {
+  if (typeof window === 'undefined') return {};
+  try { return JSON.parse(window.localStorage.getItem(LAST_TOUCH_KEY) || '{}') || {}; } catch { return {}; }
+}
+
+/** { pages, sessions, path: [..] } - page views and sessions in this browser, and the last sales pages read. */
+export function getJourney() {
+  if (typeof window === 'undefined') return {};
+  try { return JSON.parse(window.localStorage.getItem(JOURNEY_KEY) || '{}') || {}; } catch { return {}; }
 }
