@@ -15,12 +15,12 @@ export const data = {
       'Let AI agents send, receive, schedule, automate and analyze WhatsApp through the official WhatsApp Business API — via MCP or REST API. Structured, machine-readable states so agents recover intelligently and never guess.',
     keywords:
       'WhatsApp API for AI agents, WhatsApp Business API for AI, AI WhatsApp API, WhatsApp MCP for agents, agentic WhatsApp, WhatsApp API automation, WhatsApp for ChatGPT Claude Gemini',
-    canonical: 'https://gambot.co.il/whatsapp-api-for-ai-agents/',
+    canonical: 'https://gambot.app/whatsapp-api-for-ai-agents/',
     ogTitle: 'WhatsApp Business API for AI Agents',
     ogDescription:
       'Send, receive, schedule, automate and analyze WhatsApp from any AI agent through MCP or REST API — with structured states agents can reason about.',
   },
-  breadcrumbs: [HOME, CRUMB_DEV, { name: 'WhatsApp API for AI Agents', item: 'https://gambot.co.il/whatsapp-api-for-ai-agents/' }],
+  breadcrumbs: [HOME, CRUMB_DEV, { name: 'WhatsApp API for AI Agents', item: 'https://gambot.app/whatsapp-api-for-ai-agents/' }],
   hero: {
     badge: 'MCP + REST API · Official WhatsApp Business API',
     h1: 'WhatsApp Business API for AI Agents',
@@ -84,7 +84,7 @@ export const data = {
       bullets: [
         '<strong style="color:#e9edef">MCP (Model Context Protocol)</strong> — the fastest path for AI clients. <a href="' + MCP + '" style="color:#25D366">Add the Gambot MCP server</a> to ChatGPT, Claude, Gemini or Cursor and the agent gets WhatsApp tools instantly.',
         '<strong style="color:#e9edef">REST API</strong> — build your own agent or backend against <a href="' + DEVELOPERS + '" style="color:#25D366">the WhatsApp Business API for developers</a>. Same business logic, machine-readable states and error codes.',
-        'Wondering whether to build on Meta\u2019s Cloud API yourself? See <a href="https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">Gambot vs building on Meta\u2019s Cloud API directly</a> \u2014 same official API, none of the infrastructure to build.',
+        'Wondering whether to build on Meta\u2019s Cloud API yourself? See <a href="https://gambot.app/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">Gambot vs building on Meta\u2019s Cloud API directly</a> \u2014 same official API, none of the infrastructure to build.',
       ],
     },
     {
@@ -162,7 +162,7 @@ export const data = {
         bullets: [
           '<strong style="color:#e9edef">MCP (Model Context Protocol)</strong> \u2014 \u05d4\u05d3\u05e8\u05da \u05d4\u05de\u05d4\u05d9\u05e8\u05d4 \u05dc\u05dc\u05e7\u05d5\u05d7\u05d5\u05ea AI. <a href="' + MCP + '" style="color:#25D366">\u05d4\u05d5\u05e1\u05d9\u05e4\u05d5 \u05d0\u05ea \u05e9\u05e8\u05ea \u05d4\u2011MCP \u05e9\u05dc \u05d2\u05de\u05d1\u05d5\u05d8</a> \u05dc\u2011ChatGPT, Claude, Gemini \u05d0\u05d5 Cursor \u05d5\u05d4\u05e1\u05d5\u05db\u05df \u05de\u05e7\u05d1\u05dc \u05db\u05dc\u05d9 \u05d5\u05d5\u05d0\u05d8\u05e1\u05d0\u05e4 \u05de\u05d9\u05d3.',
           '<strong style="color:#e9edef">REST API</strong> \u2014 \u05d1\u05e0\u05d5 \u05e1\u05d5\u05db\u05df \u05d0\u05d5 \u05e9\u05e8\u05ea \u05de\u05e9\u05dc\u05db\u05dd \u05de\u05d5\u05dc <a href="' + DEVELOPERS + '" style="color:#25D366">\u05d4\u2011WhatsApp Business API \u05dc\u05de\u05e4\u05ea\u05d7\u05d9\u05dd</a>. \u05d0\u05d5\u05ea\u05d4 \u05dc\u05d5\u05d2\u05d9\u05e7\u05d4 \u05e2\u05e1\u05e7\u05d9\u05ea, \u05de\u05e6\u05d1\u05d9\u05dd \u05e7\u05e8\u05d9\u05d0\u05d9\u05dd \u05dc\u05de\u05db\u05d5\u05e0\u05d4 \u05d5\u05e7\u05d5\u05d3\u05d9 \u05e9\u05d2\u05d9\u05d0\u05d4.',
-          '\u05de\u05ea\u05dc\u05d1\u05d8\u05d9\u05dd \u05d0\u05dd \u05dc\u05d1\u05e0\u05d5\u05ea \u05e2\u05dc Cloud API \u05e9\u05dc Meta \u05d1\u05e2\u05e6\u05de\u05db\u05dd? \u05e8\u05d0\u05d5 <a href="https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">\u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d5\u05dc \u05d1\u05e0\u05d9\u05d9\u05d4 \u05d9\u05e9\u05d9\u05e8\u05d4 \u05e2\u05dc Cloud API \u05e9\u05dc Meta</a> \u2014 \u05d0\u05d5\u05ea\u05d5 API \u05e8\u05e9\u05de\u05d9, \u05d1\u05dc\u05d9 \u05db\u05dc \u05d4\u05ea\u05e9\u05ea\u05d9\u05ea \u05dc\u05d1\u05e0\u05d5\u05ea.',
+          '\u05de\u05ea\u05dc\u05d1\u05d8\u05d9\u05dd \u05d0\u05dd \u05dc\u05d1\u05e0\u05d5\u05ea \u05e2\u05dc Cloud API \u05e9\u05dc Meta \u05d1\u05e2\u05e6\u05de\u05db\u05dd? \u05e8\u05d0\u05d5 <a href="https://gambot.app/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">\u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d5\u05dc \u05d1\u05e0\u05d9\u05d9\u05d4 \u05d9\u05e9\u05d9\u05e8\u05d4 \u05e2\u05dc Cloud API \u05e9\u05dc Meta</a> \u2014 \u05d0\u05d5\u05ea\u05d5 API \u05e8\u05e9\u05de\u05d9, \u05d1\u05dc\u05d9 \u05db\u05dc \u05d4\u05ea\u05e9\u05ea\u05d9\u05ea \u05dc\u05d1\u05e0\u05d5\u05ea.',
         ],
       },
       {

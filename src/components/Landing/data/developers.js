@@ -13,12 +13,12 @@ export const data = {
       'Add WhatsApp to your application without building the WhatsApp infrastructure yourself. A clean REST API (and MCP) on the official WhatsApp Business API: messaging, templates, contacts, campaigns, scheduling, webhooks and analytics.',
     keywords:
       'WhatsApp API for developers, WhatsApp Business API, WhatsApp API integration, WhatsApp REST API, WhatsApp Cloud API, WhatsApp webhooks, WhatsApp API automation, send WhatsApp from code',
-    canonical: 'https://gambot.co.il/whatsapp-api-for-developers/',
+    canonical: 'https://gambot.app/whatsapp-api-for-developers/',
     ogTitle: 'WhatsApp Business API for Developers',
     ogDescription:
       'Add WhatsApp to your app with a clean REST API + MCP on the official WhatsApp Business API. Messaging, templates, campaigns, webhooks, analytics.',
   },
-  breadcrumbs: [HOME, CRUMB_DEV, { name: 'WhatsApp API for Developers', item: 'https://gambot.co.il/whatsapp-api-for-developers/' }],
+  breadcrumbs: [HOME, CRUMB_DEV, { name: 'WhatsApp API for Developers', item: 'https://gambot.app/whatsapp-api-for-developers/' }],
   hero: {
     badge: 'REST API + MCP · Official WhatsApp Business API',
     h1: 'WhatsApp Business API for Developers',

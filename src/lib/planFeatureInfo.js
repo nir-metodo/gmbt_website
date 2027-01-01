@@ -14,12 +14,12 @@ const BLOG = {
 
 const TEXT = {
     conversations: {
-        en: '1 conversation = all messaging with a single person within a 24-hour window. From the moment someone reaches out, the entire exchange with them during those 24 hours counts as a single conversation.',
-        he: 'שיחה 1 נחשבת התקשרות עם אדם אחד למשך 24 שעות. כלומר, מהרגע שמישהו פונה — כל ההתכתבות איתו במסגרת אותן 24 שעות נחשבת שיחה אחת.',
+        en: '1 conversation = all messaging with a single person within a 24-hour window. From the moment someone reaches out, the entire exchange with them during those 24 hours counts as a single conversation. Please note: Meta’s WhatsApp message fees are paid separately, directly to Meta, in addition to the subscription.',
+        he: 'שיחה 1 נחשבת התקשרות עם אדם אחד למשך 24 שעות. כלומר, מהרגע שמישהו פונה — כל ההתכתבות איתו במסגרת אותן 24 שעות נחשבת שיחה אחת. שימו לב: עלויות ההודעות של Meta משולמות בנפרד, ישירות ל-Meta, במקביל למנוי.',
     },
     broadcast: {
-        en: 'Broadcast messages = bulk mailing to many recipients. E.g. you upload an Excel and send one message to 100 people, then two weeks later to another 200 — that counts as 300 broadcast messages. The quota applies to each channel separately (WhatsApp and/or Email) — e.g. up to 5,000 on each channel.',
-        he: 'הודעות דיוור = שליחה בתפוצה רחבה לנמענים רבים. לדוגמה: העליתם אקסל ושלחתם הודעה אחת ל-100 איש, וכעבור שבועיים עוד 200 — זה נחשב 300 הודעות דיוור. המכסה חלה על כל ערוץ בנפרד (וואטסאפ ו/או מייל) — למשל עד 5,000 בכל ערוץ.',
+        en: 'Broadcast messages = bulk mailing to many recipients. E.g. you upload an Excel and send one message to 100 people, then two weeks later to another 200 — that counts as 300 broadcast messages. The quota applies to each channel separately (WhatsApp and/or Email) — e.g. up to 5,000 on each channel. Please note: Meta’s WhatsApp message fees are paid separately, directly to Meta, in addition to the subscription.',
+        he: 'הודעות דיוור = שליחה בתפוצה רחבה לנמענים רבים. לדוגמה: העליתם אקסל ושלחתם הודעה אחת ל-100 איש, וכעבור שבועיים עוד 200 — זה נחשב 300 הודעות דיוור. המכסה חלה על כל ערוץ בנפרד (וואטסאפ ו/או מייל) — למשל עד 5,000 בכל ערוץ. שימו לב: עלויות ההודעות של Meta משולמות בנפרד, ישירות ל-Meta, במקביל למנוי.',
     },
     aiResponses: {
         en: 'AI responses = replies your AI bot generates to customers. Each reply consumes credits by the model used and the amount of context/knowledge involved — heavier replies cost more.',
@@ -34,12 +34,12 @@ const TEXT = {
         he: 'קרדיטים AI הם מאגר אחד מאוחד לכל שימושי ה‑AI — תשובות הבוט וגם הודעות פרואקטיביות, דוחות, ניתוח וסיכומים. כל פעולה צורכת קרדיטים לפי המודל והגודל; שימוש כבד/מודל יקר עולה יותר. תוספת: ₪39 לכל 500 קרדיטים.',
     },
     apiMcp: {
-        en: 'API/MCP credits are a separate pool for external-interface usage: an outgoing message = 1 credit, API broadcast = 1 credit per recipient, 4 incoming messages forwarded to you = 1 credit (so are 4 messages sent from the WhatsApp Business app that are forwarded to you); status updates and management calls are free. The quota of your billing cycle (charge day to charge day) is included in your plan; overage is billed by plan - a whole credit as a whole credit, a quarter as a quarter: ₪0.08 / ₪0.04 / ₪0.02 per credit (Growth / Pro / Business).',
-        he: 'קרדיטים API/MCP הם מאגר נפרד לשימוש בממשק החיצוני: הודעה יוצאת = קרדיט אחד, דיוור דרך ה‑API = קרדיט לנמען, 4 הודעות נכנסות שהועברו אליכם = קרדיט אחד (וכך גם 4 הודעות שנשלחו מאפליקציית WhatsApp Business והועברו אליכם); עדכוני סטטוס וקריאות ניהול חינם. המכסה של מחזור החיוב (מיום החיוב ליום החיוב הבא) כלולה בחבילה; חריגה מחויבת לפי החבילה — קרדיט שלם כקרדיט שלם ורבע כרבע: ₪0.08 / ₪0.04 / ₪0.02 לקרדיט (Growth / Pro / Business).',
+        en: 'API/MCP credits are a separate pool for external-interface usage: an outgoing message = 1 credit, API broadcast = 1 credit per recipient, 4 incoming messages forwarded to you = 1 credit (so are 4 messages sent from the WhatsApp Business app that are forwarded to you); status updates and management calls are free. The quota of your billing cycle (charge day to charge day) is included in your plan; overage is billed by plan - a whole credit as a whole credit, a quarter as a quarter: ₪0.08 / ₪0.04 / ₪0.02 per credit (Growth / Pro / Business). Please note: Meta’s WhatsApp message fees are paid separately, directly to Meta, in addition to the subscription.',
+        he: 'קרדיטים API/MCP הם מאגר נפרד לשימוש בממשק החיצוני: הודעה יוצאת = קרדיט אחד, דיוור דרך ה‑API = קרדיט לנמען, 4 הודעות נכנסות שהועברו אליכם = קרדיט אחד (וכך גם 4 הודעות שנשלחו מאפליקציית WhatsApp Business והועברו אליכם); עדכוני סטטוס וקריאות ניהול חינם. המכסה של מחזור החיוב (מיום החיוב ליום החיוב הבא) כלולה בחבילה; חריגה מחויבת לפי החבילה — קרדיט שלם כקרדיט שלם ורבע כרבע: ₪0.08 / ₪0.04 / ₪0.02 לקרדיט (Growth / Pro / Business). שימו לב: עלויות ההודעות של Meta משולמות בנפרד, ישירות ל-Meta, במקביל למנוי.',
     },
     channels: {
-        en: 'Connect several sources to the same chats inbox: WhatsApp, Facebook Messenger and Instagram DMs. Gambot can also auto-reply to comments on your Facebook / Instagram posts. Available from the Pro plan and up. AI replies on these channels are deducted from your monthly AI credits.',
-        he: 'אפשר לחבר כמה מקורות לאותם צ׳אטים: וואטסאפ, Facebook Messenger והודעות Instagram. גמבוט יכול גם לענות אוטומטית לתגובות בפוסטים בפייסבוק ובאינסטגרם. זמין מחבילת Pro ומעלה. מענה ה‑AI בערוצים אלה יורד מקרדיטי ה‑AI החודשיים.',
+        en: 'Connect several sources to the same chats inbox: WhatsApp, Facebook Messenger and Instagram DMs. Gambot can also auto-reply to comments on your Facebook / Instagram posts. Available from the Pro plan and up. AI replies on these channels are deducted from your monthly AI credits. Please note: Meta’s WhatsApp message fees are paid separately, directly to Meta, in addition to the subscription.',
+        he: 'אפשר לחבר כמה מקורות לאותם צ׳אטים: וואטסאפ, Facebook Messenger והודעות Instagram. גמבוט יכול גם לענות אוטומטית לתגובות בפוסטים בפייסבוק ובאינסטגרם. זמין מחבילת Pro ומעלה. מענה ה‑AI בערוצים אלה יורד מקרדיטי ה‑AI החודשיים. שימו לב: עלויות ההודעות של Meta משולמות בנפרד, ישירות ל-Meta, במקביל למנוי.',
     },
     // Condensed version of the "Paprika" section (#paprika) in blog post 44 — keep the numbers in sync with the article.
     meetingAgent: {

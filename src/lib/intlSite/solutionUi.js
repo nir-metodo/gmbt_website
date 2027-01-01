@@ -23,5 +23,5 @@ export const SOLUTION_UI_STRINGS = [
   '🚀 Ready to Get Started?',
   'Free 1-month trial, no credit card required — set up in 5 minutes.',
   '📩 Contact us',
-  'Hi, I am interested in a Gambot demo 🚀',
+  'Hi, I\'m interested in Gambot 🚀',
 ];

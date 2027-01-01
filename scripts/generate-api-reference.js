@@ -93,3 +93,83 @@ if (endpointCount < 50) throw new Error(`api-reference: only ${endpointCount} en
 const file = path.join(root, 'public', 'api-reference.json');
 fs.writeFileSync(file, JSON.stringify(out));
 console.log(`api-reference.json: ${sections.length} sections, ${endpointCount} endpoints, ${(fs.statSync(file).size / 1024).toFixed(0)} KB`);
+
+// OpenAPI 3.1 view of the same data (https://gambot.co.il/openapi.json) for tools and agents that import a spec.
+// Request bodies describe the documented fields only; additional fields are allowed.
+const schemaOf = (type) => {
+  const t = String(type || 'string');
+  if (/[|\/]/.test(t) || t === 'mixed') return {}; // documented as "one of several" - leave it open, the description says which
+  if (t.endsWith('[]')) return { type: 'array', items: { type: t.startsWith('object') ? 'object' : 'string' } };
+  if (/^(int|integer)$/.test(t)) return { type: 'integer' };
+  if (t === 'number') return { type: 'number' };
+  if (/^bool/.test(t)) return { type: 'boolean' };
+  if (t === 'object') return { type: 'object' };
+  if (t === 'array') return { type: 'array', items: {} };
+  return { type: 'string' };
+};
+const paths = {};
+for (const section of sections) {
+  for (const e of section.endpoints) {
+    const inPath = [...e.path.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+    const documented = new Map(e.params.filter((p) => p.in === 'path').map((p) => [p.name, p]));
+    const parameters = [
+      ...inPath.map((name) => ({ name, in: 'path', required: true, schema: { type: 'string' }, description: documented.get(name)?.desc?.en })),
+      ...e.params.filter((p) => p.in === 'query').map((p) => ({ name: p.name, in: 'query', required: p.required, schema: schemaOf(p.type), description: p.desc?.en })),
+    ];
+    const bodyParams = e.params.filter((p) => p.in === 'body');
+    const op = {
+      operationId: (e.method + e.path).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/_+$/, ''),
+      tags: [section.title?.en || section.id],
+      summary: cut((e.summary?.en || '').split(/(?<=\.)\s/)[0], 120),
+      description: e.summary?.en + (e.scope ? '\n\nRequired token scope: `' + e.scope + '`.' : ''),
+      parameters,
+      responses: {
+        200: { description: 'Success envelope: { success, message, data }' },
+        default: { description: 'Error', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+      },
+    };
+    if (bodyParams.length) {
+      const required = bodyParams.filter((p) => p.required).map((p) => p.name);
+      op.requestBody = {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: Object.fromEntries(bodyParams.map((p) => [p.name, { ...schemaOf(p.type), description: p.desc?.en }])),
+              ...(required.length ? { required } : {}),
+            },
+          },
+        },
+      };
+    }
+    (paths[e.path] = paths[e.path] || {})[e.method.toLowerCase()] = op;
+  }
+}
+const openapi = {
+  openapi: '3.1.0',
+  info: {
+    title: 'Gambot WhatsApp Business API',
+    version: '1',
+    summary: 'REST API on the official WhatsApp Business (Cloud) API. Not WhatsApp Web automation.',
+    description: out.auth.summary.en + '\n\nMCP server: ' + out.mcpUrl + ' . Full guide: ' + out.guideUrl + '?lang=en',
+  },
+  externalDocs: { url: out.guideUrl + '?lang=en' },
+  servers: [{ url: out.baseUrl }],
+  security: [{ bearer: [] }],
+  tags: sections.map((x) => ({ name: x.title?.en || x.id, description: x.description?.en })),
+  paths,
+  components: {
+    securitySchemes: { bearer: { type: 'http', scheme: 'bearer', description: 'Gambot Token (gmbt_...), from the app: Settings > General.' } },
+    schemas: {
+      Error: {
+        type: 'object',
+        description: 'Known codes: ' + [...new Set(out.errors.map((r) => r.code).filter(Boolean))].join(', '),
+        properties: { success: { const: false }, error: { type: 'string' }, message: { type: 'string' }, code: { type: 'string' }, data: { type: 'object' } },
+      },
+    },
+  },
+};
+const specFile = path.join(root, 'public', 'openapi.json');
+fs.writeFileSync(specFile, JSON.stringify(openapi));
+console.log(`openapi.json: ${Object.keys(paths).length} paths, ${(fs.statSync(specFile).size / 1024).toFixed(0)} KB`);

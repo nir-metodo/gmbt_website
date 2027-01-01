@@ -39,8 +39,9 @@ async function main() {
   const english = [];
   for (const [route, page] of Object.entries(base.pages)) {
     const eng = paths.isEnglishChromePath(route);
-    if (eng) english.push(route);
+    if (eng && !paths.isEnglishBlogPath(route)) english.push(route); // English blog posts are English by design
     const first = paths.pathSegments(route)[0] || '';
+    if (paths.isEnglishBlogPath(route)) continue;
     if (/[^\x00-\x7F]/.test(first) || route === '/') rep.check(!eng, `Hebrew/home route keeps the Hebrew chrome: ${route}`, `Hebrew route would switch to the English chrome: ${route}`);
     if (paths.GLOBAL_EN_SSR_SEGMENTS.includes(first) && !paths.EN_ALIAS_SEGMENTS.includes(first)) rep.check(!eng, `MCP/API cluster keeps its chrome: ${route}`, `MCP/API cluster page would switch chrome: ${route}`);
     if (page.ogLocale === 'he_IL' && !/\/en\/$/.test(route)) rep.check(!eng, `he_IL page keeps the Hebrew chrome: ${route}`, `he_IL page would switch to the English chrome: ${route}`);
@@ -116,6 +117,9 @@ async function main() {
         rep.check(!bad.fails.some((x) => x.id === 'hebrew'), `${route}: nav/footer have no Hebrew`, `${route}: nav/footer contain Hebrew text`);
         const linkRoutes = f.internalLinks.map(norm);
         for (const lr of new Set(linkRoutes)) if (!outRoutes.has(lr) && !exists(path.join(args.out, lr))) rep.fail(`${route}: link to a page missing from the export: ${lr}`);
+      } else if (paths.GLOBAL_EN_SSR_SEGMENTS.includes(paths.firstPathSegment(route))) {
+        // The English MCP/API cluster: English <html>; it keeps the shared header/footer, whose English links changed.
+        rep.check(f.htmlLang === 'en' && f.htmlDir === 'ltr', `${route}: <html lang=en dir=ltr>`, `${route}: <html lang=${f.htmlLang} dir=${f.htmlDir}> (expected en/ltr)`);
       } else if (base.pages[route]) {
         const b = base.pages[route];
         rep.check(f.navSha === b.navSha && f.footerSha === b.footerSha, `${route}: nav/footer fingerprints unchanged`, `${route}: nav/footer changed vs baseline`);

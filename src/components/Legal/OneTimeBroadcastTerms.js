@@ -156,7 +156,7 @@ const SECTIONS_EN = [
   {
     title: '7. Payment, Prices and Scheduling',
     items: [
-      `The price is calculated according to the number of valid recipients and their destinations, and is shown before and after VAT. Payment is made in advance, through secure payment processing, and a tax invoice/receipt is sent separately.`,
+      `The price is calculated according to the number of valid recipients and their destinations, and is shown before you pay: in shekels plus VAT for customers in Israel, in US dollars without VAT for customers abroad. Payment is made in advance, through secure payment processing, and a tax invoice/receipt is sent separately.`,
       `There is no refund for recipients to whom the message was not delivered for reasons beyond Gambot's control, including numbers that are inactive, blocked or not WhatsApp users, and the Meta charges derived from this.`,
       `The sending time is at least 25 hours after the order, in order for Meta to approve the template. The actual sending time may vary due to infrastructure limits.`,
       `After payment and scheduling, the recipient list cannot be changed; the wording can be edited until it is sent, subject to Meta's approval.`,

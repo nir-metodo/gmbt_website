@@ -12,7 +12,7 @@ import { INTL_URLS, PLANS_SENTENCE, segmentsToHtml } from './hubInternational.js
 export const INTL_HE = {
   title: 'גמבוט מחוץ לישראל',
   items: [
-    ['האתר, תהליך ההרשמה ותיעוד ה־API זמינים גם באנגלית: ', { href: INTL_URLS.home, label: 'gambot.co.il/en/' }, '.'],
+    ['האתר, תהליך ההרשמה ותיעוד ה־API זמינים גם באנגלית: ', { href: INTL_URLS.home, label: 'gambot.app/en/' }, '.'],
     [`באתר באנגלית המחירים מוצגים בדולרים: ${PLANS_SENTENCE.replace(' and ', ' ו־')} לחודש. המחירון לעסקים בישראל נשאר כפי שהוא: `, { href: INTL_URLS.israelPriceList, label: 'מחירון גמבוט' }, '.'],
   ],
 };

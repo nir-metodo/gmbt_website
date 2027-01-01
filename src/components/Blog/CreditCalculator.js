@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { AI_MODELS, AI_PLANS, AI_CREDIT_TIERS, CREDITS_BATCH, recommendPlan } from '@/lib/aiCreditTiers';
+import { CALCULATOR_I18N } from './creditCalculatorI18n';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Gambot Credit Calculator — token-based credit model: a bot message costs credits according to the
@@ -95,9 +96,12 @@ const ACTIONS = [
 // mirroring the pricing page and the backend billing. The recommendation compares the TRUE monthly cost of each
 // plan (base + tiered extra credits) and falls back to a custom package when even Business can't cover it.
 const PLANS = AI_PLANS;
-const tierTail = AI_CREDIT_TIERS.slice(1).map((x) => x.price).join(' / '); // "25 / 15 / 10"
-
 const fmt = (n) => Number(n).toLocaleString();
+
+// gambot.app guides (es / pt / ar) show what a US dollar account pays: the plan's dollar price, add-ons at ILS / 3.5, no VAT.
+const USD_PLAN_PRICE = { growth: 51, pro: 103, business: 184 };
+const ILS_PER_USD = 3.5;
+const dollars = (v) => `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 0 : 2 })}`;
 
 // Average bot messages per month for a model in a plan (rounded for display, same as the blog table).
 function avgMessages(credits, perMsg) {
@@ -108,8 +112,21 @@ function avgMessages(credits, perMsg) {
 }
 
 export default function CreditCalculator({ lang = 'he' }) {
-  const he = lang !== 'en';
-  const t = (h, e) => (he ? h : e);
+  const dict = CALCULATOR_I18N[lang];
+  const he = !dict && lang !== 'en';
+  const usd = !!dict;
+  const t = (h, e, vars) => {
+    const text = he ? h : (dict?.[e] || e);
+    return vars ? text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : text;
+  };
+  // an amount that is priced in shekels
+  const money = (ils) => (usd ? dollars(ils / ILS_PER_USD) : `₪${fmt(ils)}`);
+  // "ChatGPT · GPT-6 Luna — recommended" -> the note after the dash is translated
+  const modelLabel = (m) => {
+    if (he) return m.he;
+    const [name, note] = m.en.split(' — ');
+    return note ? `${name} — ${t('', note)}` : name;
+  };
 
   const [qty, setQty] = useState(() =>
     Object.fromEntries(ACTIONS.map((a) => [a.key, a.defaultQty]))
@@ -136,7 +153,12 @@ export default function CreditCalculator({ lang = 'he' }) {
   const setQtyFor = (key, v) =>
     setQty((prev) => ({ ...prev, [key]: v === '' ? '' : Math.max(0, Number(v)) }));
 
-  const dir = he ? 'rtl' : 'ltr';
+  const dir = he || lang === 'ar' ? 'rtl' : 'ltr';
+  const align = dir === 'rtl' ? 'right' : 'left';
+  const planCost = recommended.plan && (usd
+    ? (USD_PLAN_PRICE[recommended.plan.key] + recommended.addonPrice / ILS_PER_USD)
+    : recommended.cost);
+  const costText = usd ? dollars(planCost) : `₪${fmt(planCost)}`;
 
   return (
     <div dir={dir} style={S.wrap}>
@@ -185,7 +207,7 @@ export default function CreditCalculator({ lang = 'he' }) {
                 >
                   {MODELS.map((m) => (
                     <option key={m.value} value={m.value}>
-                      {he ? m.he : m.en}
+                      {modelLabel(m)}
                     </option>
                   ))}
                 </select>
@@ -229,13 +251,10 @@ export default function CreditCalculator({ lang = 'he' }) {
             ) : (
               <>
                 <div style={S.planCredits}>
-                  {t(
-                    `${fmt(recommended.plan.credits)} קרדיטים כלולים`,
-                    `${fmt(recommended.plan.credits)} credits included`
-                  )}
+                  {t('{credits} קרדיטים כלולים', '{credits} credits included', { credits: fmt(recommended.plan.credits) })}
                 </div>
                 <div style={S.planCost}>
-                  {t(`≈ ₪${fmt(recommended.cost)}/חודש`, `≈ ₪${fmt(recommended.cost)}/mo`)}
+                  {t('≈ {cost}/חודש', '≈ {cost}/mo', { cost: costText })}
                 </div>
               </>
             )}
@@ -246,8 +265,9 @@ export default function CreditCalculator({ lang = 'he' }) {
         {recommended.enterprise && (
           <div style={S.extra}>
             {t(
-              `הצריכה גבוהה מהתקרה העצמית של Business (חבילה + קרדיטים נוספים ≈ ₪${fmt(recommended.cost)}/חודש). לכמויות כאלה נבנה חבילה מותאמת אישית.`,
-              `Usage is above the self-serve limit of Business (plan + extra credits ≈ ₪${fmt(recommended.cost)}/mo). For volumes like this we build a custom package.`
+              'הצריכה גבוהה מהתקרה העצמית של Business (חבילה + קרדיטים נוספים ≈ {cost}/חודש). לכמויות כאלה נבנה חבילה מותאמת אישית.',
+              'Usage is above the self-serve limit of Business (plan + extra credits ≈ {cost}/mo). For volumes like this we build a custom package.',
+              { cost: costText }
             )}
           </div>
         )}
@@ -256,12 +276,21 @@ export default function CreditCalculator({ lang = 'he' }) {
         {!recommended.enterprise && recommended.extra > 0 && (
           <div style={S.extra}>
             {t(
-              `חריגה של ${fmt(recommended.extra)} קרדיטים מעבר ל‑${recommended.plan.name} — תוספת ≈ ₪${fmt(recommended.addonPrice)}/חודש לפי מחיר מדרגות (₪${AI_CREDIT_TIERS[0].price} לכל ${CREDITS_BATCH} הראשונים, ואז ₪${tierTail} לכל ${CREDITS_BATCH} ככל שהכמות גדלה).`,
-              `${fmt(recommended.extra)} credits over ${recommended.plan.name} — extra ≈ ₪${fmt(recommended.addonPrice)}/month at volume-tier pricing (₪${AI_CREDIT_TIERS[0].price} per ${CREDITS_BATCH} for the first batches, then ₪${tierTail} per ${CREDITS_BATCH} as volume grows).`
+              'חריגה של {extra} קרדיטים מעבר ל‑{plan} — תוספת ≈ {price}/חודש לפי מחיר מדרגות ({first} לכל {batch} הראשונים, ואז {tail} לכל {batch} ככל שהכמות גדלה).',
+              '{extra} credits over {plan} — extra ≈ {price}/month at volume-tier pricing ({first} per {batch} for the first batches, then {tail} per {batch} as volume grows).',
+              {
+                extra: fmt(recommended.extra),
+                plan: recommended.plan.name,
+                price: money(recommended.addonPrice),
+                first: money(AI_CREDIT_TIERS[0].price),
+                batch: CREDITS_BATCH,
+                tail: AI_CREDIT_TIERS.slice(1).map((x) => money(x.price)).join(' / '),
+              }
             )}
             {recommended.charge.flat > recommended.addonPrice && t(
-              ` חיסכון של ₪${fmt(recommended.charge.flat - recommended.addonPrice)} לעומת מחיר קבוע.`,
-              ` You save ₪${fmt(recommended.charge.flat - recommended.addonPrice)} vs. a flat price.`
+              ' חיסכון של {amount} לעומת מחיר קבוע.',
+              ' You save {amount} vs. a flat price.',
+              { amount: money(recommended.charge.flat - recommended.addonPrice) }
             )}
           </div>
         )}
@@ -284,7 +313,7 @@ export default function CreditCalculator({ lang = 'he' }) {
               <table style={S.table}>
                 <thead>
                   <tr>
-                    <th style={{ ...S.th, textAlign: he ? 'right' : 'left' }}>{t('מודל', 'Model')}</th>
+                    <th style={{ ...S.th, textAlign: align }}>{t('מודל', 'Model')}</th>
                     {PLANS.map((p) => (
                       <th key={p.name} style={S.th}>
                         {p.name}
@@ -296,7 +325,7 @@ export default function CreditCalculator({ lang = 'he' }) {
                 <tbody>
                   {MODELS.map((m) => (
                     <tr key={m.value}>
-                      <td style={{ ...S.td, textAlign: he ? 'right' : 'left' }}>{he ? m.he : m.en}</td>
+                      <td style={{ ...S.td, textAlign: align }}>{modelLabel(m)}</td>
                       {PLANS.map((p) => (
                         <td key={p.name} style={S.td}>≈{fmt(avgMessages(p.credits, m.credits))}</td>
                       ))}
@@ -314,9 +343,11 @@ export default function CreditCalculator({ lang = 'he' }) {
           )}
         </div>
 
-        <a href="/OnboardingProcess" style={S.cta}>
-          {t('התחילו ניסיון חינם ←', 'Start a free trial →')}
-        </a>
+        {!usd && (
+          <a href="/OnboardingProcess" style={S.cta}>
+            {t('התחילו ניסיון חינם ←', 'Start a free trial →')}
+          </a>
+        )}
       </div>
 
       <style

@@ -51,9 +51,9 @@ export const related = (current) => ({
       ['replit', 'Replit'], ['lovable', 'Lovable'], ['base44', 'Base44'], ['muse', 'Meta Muse'],
       ['instinct', 'Instinct'], ['poke', 'Poke'], ['town', 'Town'], ['grok', 'Grok'], ['manus', 'Manus'], ['perplexity', 'Perplexity'],
       ['openclaw', 'OpenClaw'], ['n8n', 'n8n'], ['make', 'Make'], ['zapier', 'Zapier'], ['copilot-studio', 'Copilot Studio'],
-    ].filter(([s]) => s !== current).map(([s, n]) => link(`https://gambot.co.il/whatsapp-mcp/${s}/`, n)).join(', ') + '.',
-    link('https://gambot.co.il/whatsapp-mcp/agent-skill/', 'Gambot Agent Skill') + ' \u2014 teach any compatible agent the whole WhatsApp integration path.',
-    link('https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/', 'Official API vs WhatsApp Web automation') + ' \u2014 why production should use the official API.',
+    ].filter(([s]) => s !== current).map(([s, n]) => link(`https://gambot.app/whatsapp-mcp/${s}/`, n)).join(', ') + '.',
+    link('https://gambot.app/whatsapp-mcp/agent-skill/', 'Gambot Agent Skill') + ' \u2014 teach any compatible agent the whole WhatsApp integration path.',
+    link('https://gambot.app/whatsapp-mcp-vs-whatsapp-web/', 'Official API vs WhatsApp Web automation') + ' \u2014 why production should use the official API.',
     link(DOCS + '?lang=en', 'REST API docs') + ' \u00B7 ' + link(GITHUB, 'gambot-mcp on GitHub') + ' \u00B7 ' + link(NPM, 'npm'),
   ],
 });
@@ -66,11 +66,11 @@ export const base = ({ key, slug, platform, h1, title, description, keywords, ba
     appName: `Gambot WhatsApp MCP for ${platform}`,
     description,
     keywords,
-    canonical: `https://gambot.co.il/whatsapp-mcp/${slug}/`,
+    canonical: `https://gambot.app/whatsapp-mcp/${slug}/`,
     ogTitle: h1,
     ogDescription: ogDescription || description,
   },
-  breadcrumbs: [HOME, CRUMB_MCP, { name: platform, item: `https://gambot.co.il/whatsapp-mcp/${slug}/` }],
+  breadcrumbs: [HOME, CRUMB_MCP, { name: platform, item: `https://gambot.app/whatsapp-mcp/${slug}/` }],
   hero: { badge, h1, subhead, primary, secondary: ctaCreate, chips },
 });
 
@@ -467,7 +467,7 @@ export const muse = {
       'This page describes the Gambot side: the endpoints, the steps and the limits. It does not describe Muse\u2019s own menus or settings, which Meta controls and may change.',
     ] },
     { type: 'bullets', title: 'Business owner, not a developer?', bullets: [
-      'A separate page is written for business owners: a short video, ready-to-copy requests for Muse and the five-step connection flow \u2014 ' + link('https://gambot.co.il/muse-whatsapp/en/', 'Connect Muse to your business WhatsApp') + '.',
+      'A separate page is written for business owners: a short video, ready-to-copy requests for Muse and the five-step connection flow \u2014 ' + link('https://gambot.app/muse-whatsapp/en/', 'Connect Muse to your business WhatsApp') + '.',
       'This page stays the technical reference: the endpoints, the flow and the limits.',
     ] },
     { type: 'bullets', title: 'What the agent can do \u2014 and what needs a person', bullets: [
@@ -486,7 +486,7 @@ export const muse = {
     { type: 'code', title: 'Gambot remote MCP endpoints', code: MUSE_ENDPOINTS },
     { type: 'bullets', title: 'WhatsApp Coexistence \u2014 keep using the WhatsApp Business app', bullets: [
       'Gambot supports WhatsApp Coexistence: you can keep using the WhatsApp Business app on your phone while the same number is connected to the official API.',
-      'Coexistence is a Meta feature, and the Meta connection step is the same one-time browser step described above. ' + link('https://gambot.co.il/en/whatsapp-coexistence/', 'Read the Coexistence guide') + '.',
+      'Coexistence is a Meta feature, and the Meta connection step is the same one-time browser step described above. ' + link('https://gambot.app/en/whatsapp-coexistence/', 'Read the Coexistence guide') + '.',
     ] },
     { type: 'prompts', title: 'Example requests', note: 'These are suggestions for what to ask your agent, not recorded conversations.', prompts: [
       { user: 'Set up WhatsApp for my business with Gambot. Use the onboarding endpoint ' + ONBOARDING_MCP + '.' },
@@ -500,7 +500,7 @@ export const muse = {
     ] },
     { type: 'bullets', title: 'Trial and pricing', bullets: [
       'A 30-day free trial (no credit card) when you connect your own number or use WhatsApp Coexistence; plans start from ' + FROM_PRICE + '/month. A new number bought from Gambot is prepaid, with no trial.',
-      link('https://gambot.co.il/en/pricing/', 'See current pricing') + '.',
+      link('https://gambot.app/en/pricing/', 'See current pricing') + '.',
     ] },
     agentReaderBlock,
     related('muse'),
@@ -592,7 +592,7 @@ export const muse = {
         title: 'קישורים קשורים',
         bullets: [
           '<a href="' + MCP + '" style="color:#25D366">סקירת WhatsApp MCP</a> — השרת המלא, הכלים והאפשרות המתארחת.',
-          '<a href="https://gambot.co.il/whatsapp-mcp/chatgpt/" style="color:#25D366">ChatGPT</a>, <a href="https://gambot.co.il/whatsapp-mcp/claude/" style="color:#25D366">Claude</a>, <a href="https://gambot.co.il/whatsapp-mcp/cursor/" style="color:#25D366">Cursor</a> ועוד — מדריכי התקנה לעוד לקוחות MCP.',
+          '<a href="https://gambot.app/whatsapp-mcp/chatgpt/" style="color:#25D366">ChatGPT</a>, <a href="https://gambot.app/whatsapp-mcp/claude/" style="color:#25D366">Claude</a>, <a href="https://gambot.app/whatsapp-mcp/cursor/" style="color:#25D366">Cursor</a> ועוד — מדריכי התקנה לעוד לקוחות MCP.',
           '<a href="' + DOCS + '" style="color:#25D366">תיעוד ה‑API</a> · <a href="' + GITHUB + '" style="color:#25D366">gambot-mcp ב‑GitHub</a>',
         ],
       },

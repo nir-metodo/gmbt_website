@@ -118,7 +118,7 @@ const WhatsAppApiPricing = () => {
                 </div>
               </div>
               
-              <button className="cta-button" onClick={() => window.open('https://wa.me/97233768997?text=' + encodeURIComponent(currentLanguage === 'he' ? 'היי, אני מעוניין/ת בהדגמה של Gambot 🚀' : 'Hi, I\'d like a demo of Gambot 🚀'), '_blank')}>התחל עכשיו</button>
+              <button className="cta-button" onClick={() => window.location.assign('/OnboardingProcess/')}>התחל עכשיו</button>
             </div>
 
             {/* Pro Plan */}
@@ -153,7 +153,7 @@ const WhatsAppApiPricing = () => {
                 </div>
               </div>
               
-              <button className="cta-button" onClick={() => window.open('https://wa.me/97233768997?text=' + encodeURIComponent(currentLanguage === 'he' ? 'היי, אני מעוניין/ת בהדגמה של Gambot 🚀' : 'Hi, I\'d like a demo of Gambot 🚀'), '_blank')}>התחל עכשיו</button>
+              <button className="cta-button" onClick={() => window.location.assign('/OnboardingProcess/')}>התחל עכשיו</button>
             </div>
 
             {/* Business Plan */}
@@ -233,7 +233,7 @@ const WhatsAppApiPricing = () => {
             <h2>מוכן להתחיל עם WhatsApp API?</h2>
             <p>קבל ניסיון חינם ל-30 יום וגלה איך WhatsApp API יכול לשדרג את העסק שלך</p>
             <div className="cta-buttons">
-              <button className="primary-cta" onClick={() => window.open('https://wa.me/97233768997?text=' + encodeURIComponent(currentLanguage === 'he' ? 'היי, אני מעוניין/ת בהדגמה של Gambot 🚀' : 'Hi, I\'d like a demo of Gambot 🚀'), '_blank')}>התחל ניסיון חינם</button>
+              <button className="primary-cta" onClick={() => window.location.assign('/OnboardingProcess/')}>התחל ניסיון חינם</button>
               <button className="secondary-cta" onClick={() => window.open('https://wa.me/97233768997?text=' + encodeURIComponent('היי, אני מעוניין בייעוץ לגבי WhatsApp API 🚀'), '_blank')}>צור קשר לייעוץ</button>
             </div>
           </div>

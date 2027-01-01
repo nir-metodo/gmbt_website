@@ -66,7 +66,9 @@ function checkPage(rep, entry, rendered, known) {
   const alt = (md.alternates || {});
   rep.check(alt.canonical === canonical, `${tag} canonical is self`, `${tag} canonical must be ${canonical} (is ${alt.canonical})`);
   const langs = alt.languages || {};
-  rep.check(Object.keys(langs).every((k) => ['en', 'x-default'].includes(k)) && Object.values(langs).every((v) => v === canonical), `${tag} hreflang is en + x-default, self-referencing`, `${tag} hreflang must be self-referencing en/x-default only (is ${JSON.stringify(langs)})`);
+  const isMarket = known.reg.pages.some((p) => p.path === urlPath && p.group === 'country');
+  if (isMarket) rep.check(Object.values(langs).includes(alt.canonical), `${tag} market hreflang cluster includes itself`, `${tag} market hreflang cluster lacks the page itself`);
+  else rep.check(Object.keys(langs).every((k) => ['en', 'x-default'].includes(k)) && Object.values(langs).every((v) => v === canonical), `${tag} hreflang is en + x-default, self-referencing`, `${tag} hreflang must be self-referencing en/x-default only (is ${JSON.stringify(langs)})`);
   const og = md.openGraph || {};
   rep.check(og.url === canonical && og.locale === 'en_US' && og.title === title, `${tag} Open Graph matches`, `${tag} Open Graph url/locale/title mismatch`);
   const ogImage = og.images && og.images[0] && og.images[0].url;

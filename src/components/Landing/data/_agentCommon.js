@@ -69,7 +69,7 @@ export const trialBlock = {
   title: 'Trial and pricing',
   bullets: [
     'A 30-day free trial (no credit card) when you connect your own number or use WhatsApp Coexistence; plans start from ' + FROM_PRICE + '/month. A new number bought from Gambot is prepaid, with no trial. Gambot does not provide free or test numbers.',
-    link('https://gambot.co.il/en/pricing/', 'See current pricing') + ' \u00B7 ' + link('https://gambot.co.il/en/whatsapp-coexistence/', 'WhatsApp Coexistence guide') + '.',
+    link('https://gambot.app/en/pricing/', 'See current pricing') + ' \u00B7 ' + link('https://gambot.app/en/whatsapp-coexistence/', 'WhatsApp Coexistence guide') + '.',
   ],
 };
 export const trialBlockHe = {
@@ -112,7 +112,7 @@ export const relatedHe = {
   title: 'קישורים קשורים',
   bullets: [
     link(MCP, 'סקירת WhatsApp MCP') + ' \u2014 השרת המלא, הכלים והאפשרות המתארחת.',
-    link('https://gambot.co.il/whatsapp-mcp/chatgpt/', 'ChatGPT') + ', ' + link('https://gambot.co.il/whatsapp-mcp/claude/', 'Claude') + ', ' + link('https://gambot.co.il/whatsapp-mcp/cursor/', 'Cursor') + ' ועוד \u2014 מדריכי התקנה לעוד לקוחות MCP.',
+    link('https://gambot.app/whatsapp-mcp/chatgpt/', 'ChatGPT') + ', ' + link('https://gambot.app/whatsapp-mcp/claude/', 'Claude') + ', ' + link('https://gambot.app/whatsapp-mcp/cursor/', 'Cursor') + ' ועוד \u2014 מדריכי התקנה לעוד לקוחות MCP.',
     link(DOCS, 'תיעוד ה‑API') + ' \u00B7 ' + link(GITHUB, 'gambot-mcp ב‑GitHub'),
   ],
 };

@@ -103,8 +103,10 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
                 <strong>{he ? 'שים לב לפני שממשיכים:' : trInline('Please note before continuing:')}</strong>
                 <p style={{ margin: '8px 0 0' }}>
                     {he
-                        ? `רכישת מספר מאיתנו מחויבת מיידית בסך ${simLabel} + מע״מ (חודש ראשון של ה-SIM). זה נעשה כי אנחנו משלמים על המספר מיד עם הקצאתו.`
-                        : trInline('Buying a number from us is charged immediately: {0} + VAT (the first month of the SIM). We pay for the number as soon as it is assigned to you.', [simLabel])}
+                        ? `רכישת מספר מאיתנו מחויבת מיידית בסך ${simLabel}${currency === 'ILS' ? ' + מע״מ' : ''} (חודש ראשון של ה-SIM). זה נעשה כי אנחנו משלמים על המספר מיד עם הקצאתו.`
+                        : trInline(currency === 'ILS'
+                            ? 'Buying a number from us is charged immediately: {0} + VAT (the first month of the SIM). We pay for the number as soon as it is assigned to you.'
+                            : 'Buying a number from us is charged immediately: {0} (the first month of the SIM). We pay for the number as soon as it is assigned to you.', [simLabel])}
                 </p>
                 <p style={{ margin: '8px 0 0' }}>
                     {he
@@ -124,8 +126,8 @@ const SimPayment = ({ companyInfo, simPaymentRef, setSimPaymentRef, onPaid, prev
                         <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} style={{ marginTop: 4 }} />
                         <span>
                             {he
-                                ? `אני מאשר/ת חיוב מיידי של ${simLabel} + מע״מ עבור ה-SIM`
-                                : trInline('I approve an immediate charge of {0} + VAT for the SIM', [simLabel])}
+                                ? `אני מאשר/ת חיוב מיידי של ${simLabel}${currency === 'ILS' ? ' + מע״מ' : ''} עבור ה-SIM`
+                                : trInline(currency === 'ILS' ? 'I approve an immediate charge of {0} + VAT for the SIM' : 'I approve an immediate charge of {0} for the SIM', [simLabel])}
                         </span>
                     </label>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginTop: 16 }}>

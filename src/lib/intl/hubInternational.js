@@ -45,7 +45,7 @@ export const ANNUAL_OFF = `${Math.round(ANNUAL_DISCOUNT * 100)}%`;
 export const INTL_EN = {
   title: 'Gambot outside Israel',
   items: [
-    [`Gambot is an ${OFFICIAL_PARTNER}. The website, the sign-up flow and the API documentation are available in English at `, { href: INTL_URLS.home, label: 'gambot.co.il/en/' }, '.'],
+    [`Gambot is an ${OFFICIAL_PARTNER}. The website, the sign-up flow and the API documentation are available in English at `, { href: INTL_URLS.home, label: 'gambot.app/en/' }, '.'],
     [`The English price list is in US dollars: ${PLANS_SENTENCE} per month, with ${ANNUAL_OFF} off when billed annually. ${API_INCLUDED_NOTE} `, { href: INTL_URLS.pricing, label: 'See the English price list' }, '.'],
     [`${TRIAL_TERMS} ${META_FEES_NOTE}`],
     [{ href: INTL_URLS.coexistence, label: 'WhatsApp Coexistence' }, ' lets you keep using the WhatsApp Business app on the same number while Gambot runs on the official API, in the countries where Meta offers it.'],

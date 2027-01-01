@@ -22,22 +22,22 @@ export const SITE = 'https://gambot.co.il';
 
 export const PAGES = {
   he: { lang: 'he', path: '/muse-whatsapp/', url: `${SITE}/muse-whatsapp/` },
-  en: { lang: 'en', path: '/muse-whatsapp/en/', url: `${SITE}/muse-whatsapp/en/` },
+  en: { lang: 'en', path: '/muse-whatsapp/en/', url: `https://gambot.app/muse-whatsapp/en/` },
 };
 
 /** Page key used in analytics events (`page` param) - same value as PageViewTracker. */
 export const PAGE_KEY = 'muse-whatsapp';
 
 export const URLS = {
-  technical: `${SITE}/whatsapp-mcp/muse/`,
-  hub: `${SITE}/whatsapp-mcp/`,
+  technical: `https://gambot.app/whatsapp-mcp/muse/`,
+  hub: `https://gambot.app/whatsapp-mcp/`,
   onboardingMcp: 'https://mcp.gambot.co.il/mcp/onboarding',
   hostedMcp: 'https://mcp.gambot.co.il/mcp',
   priceList: `${SITE}/PriceList/`,
-  priceListEn: `${SITE}/en/pricing/`,
+  priceListEn: `https://gambot.app/en/pricing/`,
   coexistenceGuide: `${SITE}/guide/whatsapp-coexistence`,
-  coexistenceGuideEn: `${SITE}/en/whatsapp-coexistence/`,
-  blogGuide: `${SITE}/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/`,
+  coexistenceGuideEn: `https://gambot.app/en/whatsapp-coexistence/`,
+  blogGuide: `https://gambot.app/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/`,
   github: 'https://github.com/gambot-ai/gambot-mcp',
   npm: 'https://www.npmjs.com/package/gambot-mcp',
   skill: 'https://github.com/gambot-ai/gambot-mcp/tree/main/skills/gambot-whatsapp',
@@ -258,7 +258,7 @@ const he = {
     manual: {
       title: 'מעדיפים להתחבר ידנית, כמו בסרטון?',
       text:
-        'מדביקים ב-Muse את כתובת השרת `https://mcp.gambot.co.il/mcp` ומעתיקים טוקן מגמבוט (הגדרות ← כללי), או מתחברים עם OAuth. הפרטים המלאים ב[דף ההתקנה הטכני](https://gambot.co.il/whatsapp-mcp/muse/) וב[מדריך המפורט בבלוג](https://gambot.co.il/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/).',
+        'מדביקים ב-Muse את כתובת השרת `https://mcp.gambot.co.il/mcp` ומעתיקים טוקן מגמבוט (הגדרות ← כללי), או מתחברים עם OAuth. הפרטים המלאים ב[דף ההתקנה הטכני](https://gambot.app/whatsapp-mcp/muse/) וב[מדריך המפורט בבלוג](https://gambot.co.il/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/).',
     },
   },
 
@@ -322,7 +322,7 @@ const he = {
     items: [
       {
         q: 'איך מחברים את Muse לוואטסאפ עסקי?',
-        a: 'מבקשים מ-Muse ליצור חשבון בגמבוט (או פותחים חשבון בעצמכם), מקבלים קישור מאובטח ומאשרים בדפדפן את חיבור המספר העסקי מול Meta. אחר כך מחברים את Muse לשרת ה-MCP של גמבוט (OAuth או טוקן) ומתחילים לבקש ממנו פעולות. חמשת הצעדים מפורטים בדף זה, והפרטים הטכניים ב[דף ההתקנה הטכני](https://gambot.co.il/whatsapp-mcp/muse/).',
+        a: 'מבקשים מ-Muse ליצור חשבון בגמבוט (או פותחים חשבון בעצמכם), מקבלים קישור מאובטח ומאשרים בדפדפן את חיבור המספר העסקי מול Meta. אחר כך מחברים את Muse לשרת ה-MCP של גמבוט (OAuth או טוקן) ומתחילים לבקש ממנו פעולות. חמשת הצעדים מפורטים בדף זה, והפרטים הטכניים ב[דף ההתקנה הטכני](https://gambot.app/whatsapp-mcp/muse/).',
       },
       {
         q: 'האם Muse יכול לקרוא הודעות WhatsApp Business?',
@@ -366,7 +366,7 @@ const he = {
       },
       {
         q: 'האם ניתן לחבר גם סוכני AI אחרים?',
-        a: 'כן. שרת ה-MCP של גמבוט הוא שרת מרוחק סטנדרטי, ולכן אפשר לחבר אליו כל סוכן שתומך ב-MCP, למשל ChatGPT, Claude, Cursor ו-Gemini. לכל פלטפורמה יש [מדריך חיבור ייעודי](https://gambot.co.il/whatsapp-mcp/). התפריטים בכל פלטפורמה נקבעים על ידי הספק שלה ועשויים להשתנות.',
+        a: 'כן. שרת ה-MCP של גמבוט הוא שרת מרוחק סטנדרטי, ולכן אפשר לחבר אליו כל סוכן שתומך ב-MCP, למשל ChatGPT, Claude, Cursor ו-Gemini. לכל פלטפורמה יש [מדריך חיבור ייעודי](https://gambot.app/whatsapp-mcp/). התפריטים בכל פלטפורמה נקבעים על ידי הספק שלה ועשויים להשתנות.',
       },
       {
         q: 'כיצד מנהלים ומבטלים את הרשאות הסוכן?',
@@ -550,7 +550,7 @@ const en = {
     manual: {
       title: 'Prefer to connect manually, like in the video?',
       text:
-        'Paste the server address `https://mcp.gambot.co.il/mcp` into Muse and copy a token from Gambot (Settings → General), or sign in with OAuth. Full details on the [technical setup page](https://gambot.co.il/whatsapp-mcp/muse/) and in the [step-by-step guide on the blog](https://gambot.co.il/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/).',
+        'Paste the server address `https://mcp.gambot.co.il/mcp` into Muse and copy a token from Gambot (Settings → General), or sign in with OAuth. Full details on the [technical setup page](https://gambot.app/whatsapp-mcp/muse/) and in the [step-by-step guide on the blog](https://gambot.co.il/blog/56/how-to-send-whatsapp-messages-to-customers-with-meta-muse-account-connection-and-a-token/).',
     },
   },
 
@@ -614,7 +614,7 @@ const en = {
     items: [
       {
         q: 'How do I connect Muse to a business WhatsApp number?',
-        a: 'Ask Muse to create a Gambot account (or open one yourself), get a secure link and approve the connection of your business number with Meta in your browser. Then connect Muse to Gambot’s MCP server (OAuth or a token) and start asking it for actions. The five steps are on this page, and the technical details are on the [technical setup page](https://gambot.co.il/whatsapp-mcp/muse/).',
+        a: 'Ask Muse to create a Gambot account (or open one yourself), get a secure link and approve the connection of your business number with Meta in your browser. Then connect Muse to Gambot’s MCP server (OAuth or a token) and start asking it for actions. The five steps are on this page, and the technical details are on the [technical setup page](https://gambot.app/whatsapp-mcp/muse/).',
       },
       {
         q: 'Can Muse read WhatsApp Business messages?',
@@ -638,7 +638,7 @@ const en = {
       },
       {
         q: 'Can I keep using the WhatsApp Business app?',
-        a: 'Yes. With Coexistence the number keeps working in the app on your phone, in parallel with the API connection, and your existing chat history stays in the app. More details on the [Coexistence page](https://gambot.co.il/en/whatsapp-coexistence/).',
+        a: 'Yes. With Coexistence the number keeps working in the app on your phone, in parallel with the API connection, and your existing chat history stays in the app. More details on the [Coexistence page](https://gambot.app/en/whatsapp-coexistence/).',
       },
       {
         q: 'Is the connection based on Meta’s official API?',
@@ -650,7 +650,7 @@ const en = {
       },
       {
         q: 'How much does the connection cost?',
-        a: 'The cost depends on the Gambot plan you choose and on WhatsApp’s message rates. All current prices, in US dollars, and terms are on the [pricing page](https://gambot.co.il/en/pricing/).',
+        a: 'The cost depends on the Gambot plan you choose and on WhatsApp’s message rates. All current prices, in US dollars, and terms are on the [pricing page](https://gambot.app/en/pricing/).',
       },
       {
         q: 'Is there a free trial?',
@@ -658,7 +658,7 @@ const en = {
       },
       {
         q: 'Can I connect other AI agents too?',
-        a: 'Yes. Gambot’s MCP server is a standard remote server, so you can connect any agent that supports MCP, for example ChatGPT, Claude, Cursor and Gemini. Each platform has its own [connection guide](https://gambot.co.il/whatsapp-mcp/). The menus in each platform are set by its vendor and may change.',
+        a: 'Yes. Gambot’s MCP server is a standard remote server, so you can connect any agent that supports MCP, for example ChatGPT, Claude, Cursor and Gemini. Each platform has its own [connection guide](https://gambot.app/whatsapp-mcp/). The menus in each platform are set by its vendor and may change.',
       },
       {
         q: 'How do I manage and revoke the agent’s permissions?',

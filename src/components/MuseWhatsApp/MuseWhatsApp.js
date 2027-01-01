@@ -389,7 +389,7 @@ function MusePage({ language, pinned }) {
           <ul className={styles.agentRow} role="list">
             {OTHER_AGENTS.map((agent) => (
               <li key={agent.slug}>
-                <SmartLink className={styles.agentLink} href={`${SITE}/whatsapp-mcp/${agent.slug}/`} onLink={linkTracker('other_agents')}>
+                <SmartLink className={styles.agentLink} href={`https://gambot.app/whatsapp-mcp/${agent.slug}/`} onLink={linkTracker('other_agents')}>
                   <b>{agent.name}</b>
                   <span>{t.agents.linkLabel}</span>
                 </SmartLink>

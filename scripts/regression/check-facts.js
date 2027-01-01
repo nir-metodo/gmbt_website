@@ -290,7 +290,7 @@ function checkBlog(rep) {
   const loaded = load(path.join(ROOT, 'src', 'lib', 'posts.js'));
   if (loaded.error) { rep.fail(`src/lib/posts.js: cannot be loaded (${String(loaded.error.message).split('\n')[0]})`); return; }
   const posts = loaded.mod.default;
-  const sitemap = fs.readFileSync(path.join(ROOT, 'public', 'sitemap-blog.xml'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'public', 'sitemap-en-pages.xml'), 'utf8'); // English posts live on gambot.app
 
   const ids = mod.FEATURED_POST_IDS;
   rep.check(ids.length >= 1 && new Set(ids).size === ids.length, `${rel}: ${ids.length} posts, each listed once`, `${rel}: a post is listed twice or no post is listed`);
@@ -303,7 +303,7 @@ function checkBlog(rep) {
     const tag = `${rel}: post ${e.id}`;
     const heSlug = loaded.mod.getSeoUrl(post.title.he || '');
     rep.check(e.path === `/blog/${e.id}/${loaded.mod.getSeoUrl(post.title.en)}/` && !e.path.endsWith(`/${heSlug}/`), `${tag}: links its English-slug URL`, `${tag}: ${e.path} is not the English-slug URL of the post`);
-    rep.check(sitemap.includes(`<loc>https://gambot.co.il${e.path}</loc>`), `${tag}: ${e.path} is in sitemap-blog.xml`, `${tag}: ${e.path} is not in public/sitemap-blog.xml`);
+    rep.check(sitemap.includes(`<loc>https://gambot.app${e.path}</loc>`), `${tag}: ${e.path} is in sitemap-en-pages.xml`, `${tag}: ${e.path} is not in public/sitemap-en-pages.xml`);
     const body = post.content && typeof post.content === 'object' ? post.content.en : '';
     const words = htmlText(body).split(' ').filter(Boolean).length;
     rep.check(words >= 300, `${tag}: English body has ${words} words`, `${tag}: the English body has only ${words} words (a thin or stub translation is not listed)`);
@@ -405,10 +405,10 @@ function checkKit(rep) {
   const live = new Set(reg.pages.filter((p) => p.live).map((p) => p.path));
   const inSitemaps = new Set();
   for (const n of fs.readdirSync(path.join(ROOT, 'public')).filter((x) => /^sitemap.*\.xml$/.test(x))) {
-    for (const m of fs.readFileSync(path.join(ROOT, 'public', n), 'utf8').matchAll(/<loc>https:\/\/gambot\.co\.il([^<]*)<\/loc>/g)) inSitemaps.add(m[1]);
+    for (const m of fs.readFileSync(path.join(ROOT, 'public', n), 'utf8').matchAll(/<loc>https:\/\/gambot\.(?:co\.il|app)([^<]*)<\/loc>/g)) inSitemaps.add(m[1]);
   }
   const paths = new Set();
-  for (const m of raw.matchAll(/https:\/\/gambot\.co\.il(\/[^\s)`"'<>]*)?/g)) {
+  for (const m of raw.matchAll(/https:\/\/gambot\.(?:co\.il|app)(\/[^\s)`"'<>]*)?/g)) {
     const p = (m[1] || '/').replace(/[.,;:]+$/, '').split('?')[0];
     paths.add(p);
   }

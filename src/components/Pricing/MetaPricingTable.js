@@ -52,7 +52,7 @@ const pricingData = [
   { country: "China", iso: "CN", code: "86", marketing: 0.0842, utility: 0.0113, authentication: 0.0113, internationalAuth: null },
   { country: "Christmas Island", iso: "CX", code: "61", marketing: 0.0604, utility: 0.0077, authentication: 0.0077, internationalAuth: null },
   { country: "Cocos Islands", iso: "CC", code: "61", marketing: 0.0604, utility: 0.0077, authentication: 0.0077, internationalAuth: null },
-  { country: "Colombia", iso: "CO", code: "57", marketing: 0.0125, utility: 0.0008, authentication: 0.0008, internationalAuth: null },
+  { country: "Colombia", iso: "CO", code: "57", marketing: 0.0125, utility: 0.002, authentication: 0.002, internationalAuth: null },
   { country: "Comoros", iso: "KM", code: "269", marketing: 0.0604, utility: 0.0077, authentication: 0.0077, internationalAuth: null },
   { country: "Cook Islands", iso: "CK", code: "682", marketing: 0.0604, utility: 0.0077, authentication: 0.0077, internationalAuth: null },
   { country: "Costa Rica", iso: "CR", code: "506", marketing: 0.074, utility: 0.0113, authentication: 0.0113, internationalAuth: null },
@@ -100,8 +100,8 @@ const pricingData = [
   { country: "Hong Kong", iso: "HK", code: "852", marketing: 0.0732, utility: 0.026, authentication: 0.026, internationalAuth: null },
   { country: "Hungary", iso: "HU", code: "36", marketing: 0.086, utility: 0.035, authentication: 0.035, internationalAuth: null },
   { country: "Iceland", iso: "IS", code: "354", marketing: 0.0604, utility: 0.0077, authentication: 0.0077, internationalAuth: null },
-  { country: "India", iso: "IN", code: "91", marketing: 0.0118, utility: 0.0014, authentication: 0.0014, internationalAuth: 0.0304 },
-  { country: "Indonesia", iso: "ID", code: "62", marketing: 0.0411, utility: 0.025, authentication: 0.025, internationalAuth: 0.136 },
+  { country: "India", iso: "IN", code: "91", marketing: 0.009, utility: 0.0012, authentication: 0.0012, internationalAuth: 0.026 },
+  { country: "Indonesia", iso: "ID", code: "62", marketing: 0.0327, utility: 0.0199, authentication: 0.0199, internationalAuth: 0.1081 },
   { country: "Iran", iso: "IR", code: "98", marketing: 0.0604, utility: 0.0077, authentication: 0.0077, internationalAuth: null },
   { country: "Iraq", iso: "IQ", code: "964", marketing: 0.0341, utility: 0.0079, authentication: 0.0079, internationalAuth: 0.128 },
   { country: "Ireland", iso: "IE", code: "353", marketing: 0.0592, utility: 0.0171, authentication: 0.0171, internationalAuth: null },
@@ -296,8 +296,8 @@ export default function MetaPricingTable() {
         </h1>
         <p className="meta-pricing-subtitle">
           {isHe
-            ? 'עלות הודעה בדולר לפי מדינה – עודכן ב-1 באוקטובר 2026'
-            : 'Cost per message in USD by country. Updated October 1, 2026'}
+            ? 'עלות הודעה בדולר לפי מדינה – עודכן ב-1 בינואר 2027'
+            : 'Cost per message in USD by country. Updated January 1, 2027'}
         </p>
         <div className="pricing-notes">
           <div className="note-item">

@@ -118,8 +118,8 @@ export default function LandingPageContent({ content, forceLang, skipFaqSchema =
 
   const handleCTA = () => {
     const msg = isEn
-      ? U('Hi, I am interested in a Gambot demo 🚀')
-      : 'היי, אני מעוניין/ת בהדגמה של Gambot 🚀';
+      ? U('Hi, I\'m interested in Gambot 🚀')
+      : 'היי, אני מתעניין/ת ב-Gambot 🚀';
     window.open('https://wa.me/97233768997?text=' + encodeURIComponent(msg), '_blank');
   };
 

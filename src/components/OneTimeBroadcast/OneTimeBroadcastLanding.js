@@ -283,7 +283,7 @@ export default function OneTimeBroadcastLanding() {
             <li><Link href="/דיוור-קבוע-בוואטסאפ/">דיוור קבוע, חוזר ומתוזמן בוואטסאפ — מדריך עם דוגמאות</Link></li>
             <li><Link href="/דיוור-בוואטסאפ/">דיוור בוואטסאפ — מה זה וחוקיות</Link></li>
             <li><Link href="/מערכת-דיוור-וואטסאפ/">מערכת דיוור וואטסאפ לדיוורים קבועים</Link></li>
-            <li><a href="https://gambot.co.il/one-time-whatsapp-broadcast/" hrefLang="en">English version: One-time WhatsApp broadcast</a></li>
+            <li><a href="https://gambot.app/one-time-whatsapp-broadcast/" hrefLang="en">English version: One-time WhatsApp broadcast</a></li>
             {/* DISABLED for now (managed one-time broadcast): <li><Link href="/PriceList/ManagedBroadcast/">שירות דיוור מנוהל</Link></li> */}
           </ul>
         </div>

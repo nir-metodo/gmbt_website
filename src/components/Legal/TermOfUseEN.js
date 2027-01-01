@@ -704,7 +704,7 @@ const TermOfUseEN = ({ paymentsHref = '/TermOfPayments' }) => {
         <h2 className="TermOfUse-privacy-header">Privacy Terms</h2>
 
         <p className="TermOfUse-privacy-paragraph">
-          Full details on the collection and use of information, sub-processors, retention and deletion appear in the <a href="https://gambot.co.il/privacy/en/" className="TermOfUse-link">Privacy Policy</a>, and deletion requests can be submitted through the <a href="https://gambot.co.il/data-deletion/" className="TermOfUse-link">Data Deletion</a> page. In the event of a conflict regarding the processing of personal data, the Privacy Policy and the section "Processing of Personal Data - Roles of the Parties" prevail.
+          Full details on the collection and use of information, sub-processors, retention and deletion appear in the <a href="https://gambot.app/privacy/en/" className="TermOfUse-link">Privacy Policy</a>, and deletion requests can be submitted through the <a href="https://gambot.co.il/data-deletion/" className="TermOfUse-link">Data Deletion</a> page. In the event of a conflict regarding the processing of personal data, the Privacy Policy and the section "Processing of Personal Data - Roles of the Parties" prevail.
         </p>
 
         <div className="TermOfUse-privacy-subsection">

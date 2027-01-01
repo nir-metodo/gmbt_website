@@ -1,6 +1,6 @@
 import OneTimeBroadcastLandingEn from '@/components/OneTimeBroadcast/OneTimeBroadcastLandingEn';
 
-const CANONICAL = 'https://gambot.co.il/one-time-whatsapp-broadcast/';
+const CANONICAL = 'https://gambot.app/one-time-whatsapp-broadcast/';
 const HE = 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/';
 const TITLE = 'One-Time WhatsApp Broadcast — No Number, No Meta Verification | From ₪59 (Israel only)';
 const DESCRIPTION =

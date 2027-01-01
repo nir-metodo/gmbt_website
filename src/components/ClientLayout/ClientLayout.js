@@ -2,7 +2,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { LanguageProvider, useLanguage } from '@/contexts/LanguageContext';
-import { isGlobalEnSsrPath, INTL_SEGMENTS } from '@/lib/globalEnPaths';
+import { isGlobalEnSsrPath, isEnglishBlogPath, INTL_SEGMENTS } from '@/lib/globalEnPaths';
 import { EN_SLUGS } from '@/lib/enPages';
 import { recordVisit } from '@/lib/track';
 
@@ -146,6 +146,8 @@ function LangSync() {
 
     // Priorities 1–3 are explicit and final — no geo lookup needed.
     if (qLang === 'he' || qLang === 'en') { applyLang(qLang); return; }
+    // An English blog post is a URL of its own: the slug decides the language.
+    if (isEnglishBlogPath(path)) { applyLang('en'); return; }
     if (saved === 'he' || saved === 'en') { applyLang(saved); return; }
     if (EN_PATHS.has(firstSegment(path))) { applyLang('en'); return; }
 

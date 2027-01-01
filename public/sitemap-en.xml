@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://gambot.app/en/uae/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/south-africa/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/one-time-broadcast/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/one-time-broadcast/event-reminders/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/one-time-broadcast/address-change/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/one-time-broadcast/appointment-updates/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://gambot.app/en/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://gambot.app/en/pricing/</loc>
@@ -15,6 +39,10 @@
   <url>
     <loc>https://gambot.app/en/contact/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/whatsapp-api-capabilities/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://gambot.app/en/whatsapp-coexistence/</loc>
@@ -31,6 +59,26 @@
   <url>
     <loc>https://gambot.app/en/whatsapp-api-pricing/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/compare/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/compare/wati-alternative/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/compare/360dialog-alternative/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/compare/respond-io-alternative/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gambot.app/en/compare/aisensy-alternative/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://gambot.app/en/integrations/</loc>

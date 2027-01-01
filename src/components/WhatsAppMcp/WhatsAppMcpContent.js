@@ -114,8 +114,8 @@ const CONTENT = {
       <>
         Add it as <code>GAMBOT_TOKEN</code> (<code>gmbt_…</code> from Settings → General) to unlock the full tool set. Prefer a
         remote connector? Use the hosted MCP server (Streamable HTTP + OAuth) — see the{' '}
-        <a href="https://gambot.co.il/whatsapp-mcp/chatgpt/" style={{ color: GREEN }}>ChatGPT</a> and{' '}
-        <a href="https://gambot.co.il/whatsapp-mcp/claude/" style={{ color: GREEN }}>Claude</a> guides.
+        <a href="https://gambot.app/whatsapp-mcp/chatgpt/" style={{ color: GREEN }}>ChatGPT</a> and{' '}
+        <a href="https://gambot.app/whatsapp-mcp/claude/" style={{ color: GREEN }}>Claude</a> guides.
       </>
     ),
     installBtn: 'Add to Cursor (one click)',
@@ -155,36 +155,36 @@ const CONTENT = {
     setupH2: 'Set up your AI client',
     setupIntro: 'Step-by-step guides for each MCP client, plus developer resources.',
     setupCards: [
-      { t: 'WhatsApp MCP for ChatGPT', d: 'Hosted connector (Streamable HTTP + OAuth).', href: 'https://gambot.co.il/whatsapp-mcp/chatgpt/' },
-      { t: 'WhatsApp MCP for Claude', d: 'Claude Desktop (npx) or remote connector.', href: 'https://gambot.co.il/whatsapp-mcp/claude/' },
-      { t: 'WhatsApp MCP for Cursor', d: 'One-click install or .cursor/mcp.json.', href: 'https://gambot.co.il/whatsapp-mcp/cursor/' },
-      { t: 'WhatsApp MCP for Gemini', d: 'Register in the Gemini CLI settings.', href: 'https://gambot.co.il/whatsapp-mcp/gemini/' },
-      { t: 'WhatsApp MCP for Claude Code', d: 'One claude mcp add command, local or hosted.', href: 'https://gambot.co.il/whatsapp-mcp/claude-code/' },
-      { t: 'WhatsApp MCP for OpenAI Codex', d: 'One entry in ~/.codex/config.toml.', href: 'https://gambot.co.il/whatsapp-mcp/codex/' },
-      { t: 'WhatsApp MCP for VS Code & Copilot', d: '.vscode/mcp.json with Copilot agent mode.', href: 'https://gambot.co.il/whatsapp-mcp/vscode-copilot/' },
-      { t: 'WhatsApp MCP for Windsurf', d: 'Add to Cascade\u2019s mcp_config.json.', href: 'https://gambot.co.il/whatsapp-mcp/windsurf/' },
-      { t: 'WhatsApp API for Replit', d: 'Agent MCP for setup, REST + Secrets in the app.', href: 'https://gambot.co.il/whatsapp-mcp/replit/' },
-      { t: 'WhatsApp API for Lovable', d: 'Custom MCP connector + backend function.', href: 'https://gambot.co.il/whatsapp-mcp/lovable/' },
-      { t: 'WhatsApp API for Base44', d: 'MCP connection + backend function with secrets.', href: 'https://gambot.co.il/whatsapp-mcp/base44/' },
-      { t: 'WhatsApp MCP for Meta Muse', d: 'Agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
-      { t: 'Meta Muse for business owners', d: 'Video, example requests and the five-step connection.', href: 'https://gambot.co.il/muse-whatsapp/en/' },
-      { t: 'WhatsApp MCP for Instinct', d: 'Personal agent sets up the account; you connect Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
-      { t: 'WhatsApp MCP for Poke', d: 'Custom integration by URL, CLI or prefilled link.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
-      { t: 'WhatsApp MCP for Town', d: 'Custom MCP integration over Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },
-      { t: 'WhatsApp MCP for Grok', d: 'App connector, grok mcp add, or the API.', href: 'https://gambot.co.il/whatsapp-mcp/grok/' },
-      { t: 'WhatsApp MCP for Manus', d: 'Connectors \u2192 Add MCP by URL.', href: 'https://gambot.co.il/whatsapp-mcp/manus/' },
-      { t: 'WhatsApp MCP for Perplexity', d: 'Custom remote MCP connector.', href: 'https://gambot.co.il/whatsapp-mcp/perplexity/' },
-      { t: 'WhatsApp MCP for OpenClaw', d: 'One openclaw mcp add command.', href: 'https://gambot.co.il/whatsapp-mcp/openclaw/' },
-      { t: 'WhatsApp MCP for n8n', d: 'MCP Client Tool node or HTTP Request.', href: 'https://gambot.co.il/whatsapp-mcp/n8n/' },
-      { t: 'WhatsApp MCP for Make', d: 'MCP Client app or the HTTP module.', href: 'https://gambot.co.il/whatsapp-mcp/make/' },
-      { t: 'WhatsApp API for Zapier', d: 'Webhooks by Zapier + the REST API.', href: 'https://gambot.co.il/whatsapp-mcp/zapier/' },
-      { t: 'WhatsApp MCP for Copilot Studio', d: 'MCP onboarding wizard on the agent Tools page.', href: 'https://gambot.co.il/whatsapp-mcp/copilot-studio/' },
-      { t: 'Gambot Agent Skill', d: 'Teach any compatible agent the whole integration.', href: 'https://gambot.co.il/whatsapp-mcp/agent-skill/' },
-      { t: 'WhatsApp Business API explained', d: 'The official API vs the app vs Web automation.', href: 'https://gambot.co.il/whatsapp-business-api/' },
-      { t: 'WhatsApp Cloud API explained', d: 'Building blocks and where Gambot fits.', href: 'https://gambot.co.il/whatsapp-cloud-api/' },
-      { t: 'WhatsApp API for AI Agents', d: 'Send, receive, schedule, automate & analyze.', href: 'https://gambot.co.il/whatsapp-api-for-ai-agents/' },
-      { t: 'WhatsApp API for Developers', d: 'REST API on the official WhatsApp Business API.', href: 'https://gambot.co.il/whatsapp-api-for-developers/' },
-      { t: 'MCP vs WhatsApp Web', d: 'Business API vs Web automation, compared.', href: 'https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/' },
+      { t: 'WhatsApp MCP for ChatGPT', d: 'Hosted connector (Streamable HTTP + OAuth).', href: 'https://gambot.app/whatsapp-mcp/chatgpt/' },
+      { t: 'WhatsApp MCP for Claude', d: 'Claude Desktop (npx) or remote connector.', href: 'https://gambot.app/whatsapp-mcp/claude/' },
+      { t: 'WhatsApp MCP for Cursor', d: 'One-click install or .cursor/mcp.json.', href: 'https://gambot.app/whatsapp-mcp/cursor/' },
+      { t: 'WhatsApp MCP for Gemini', d: 'Register in the Gemini CLI settings.', href: 'https://gambot.app/whatsapp-mcp/gemini/' },
+      { t: 'WhatsApp MCP for Claude Code', d: 'One claude mcp add command, local or hosted.', href: 'https://gambot.app/whatsapp-mcp/claude-code/' },
+      { t: 'WhatsApp MCP for OpenAI Codex', d: 'One entry in ~/.codex/config.toml.', href: 'https://gambot.app/whatsapp-mcp/codex/' },
+      { t: 'WhatsApp MCP for VS Code & Copilot', d: '.vscode/mcp.json with Copilot agent mode.', href: 'https://gambot.app/whatsapp-mcp/vscode-copilot/' },
+      { t: 'WhatsApp MCP for Windsurf', d: 'Add to Cascade\u2019s mcp_config.json.', href: 'https://gambot.app/whatsapp-mcp/windsurf/' },
+      { t: 'WhatsApp API for Replit', d: 'Agent MCP for setup, REST + Secrets in the app.', href: 'https://gambot.app/whatsapp-mcp/replit/' },
+      { t: 'WhatsApp API for Lovable', d: 'Custom MCP connector + backend function.', href: 'https://gambot.app/whatsapp-mcp/lovable/' },
+      { t: 'WhatsApp API for Base44', d: 'MCP connection + backend function with secrets.', href: 'https://gambot.app/whatsapp-mcp/base44/' },
+      { t: 'WhatsApp MCP for Meta Muse', d: 'Agent sets up the account; you connect Meta.', href: 'https://gambot.app/whatsapp-mcp/muse/' },
+      { t: 'Meta Muse for business owners', d: 'Video, example requests and the five-step connection.', href: 'https://gambot.app/muse-whatsapp/en/' },
+      { t: 'WhatsApp MCP for Instinct', d: 'Personal agent sets up the account; you connect Meta.', href: 'https://gambot.app/whatsapp-mcp/instinct/' },
+      { t: 'WhatsApp MCP for Poke', d: 'Custom integration by URL, CLI or prefilled link.', href: 'https://gambot.app/whatsapp-mcp/poke/' },
+      { t: 'WhatsApp MCP for Town', d: 'Custom MCP integration over Streamable HTTP.', href: 'https://gambot.app/whatsapp-mcp/town/' },
+      { t: 'WhatsApp MCP for Grok', d: 'App connector, grok mcp add, or the API.', href: 'https://gambot.app/whatsapp-mcp/grok/' },
+      { t: 'WhatsApp MCP for Manus', d: 'Connectors \u2192 Add MCP by URL.', href: 'https://gambot.app/whatsapp-mcp/manus/' },
+      { t: 'WhatsApp MCP for Perplexity', d: 'Custom remote MCP connector.', href: 'https://gambot.app/whatsapp-mcp/perplexity/' },
+      { t: 'WhatsApp MCP for OpenClaw', d: 'One openclaw mcp add command.', href: 'https://gambot.app/whatsapp-mcp/openclaw/' },
+      { t: 'WhatsApp MCP for n8n', d: 'MCP Client Tool node or HTTP Request.', href: 'https://gambot.app/whatsapp-mcp/n8n/' },
+      { t: 'WhatsApp MCP for Make', d: 'MCP Client app or the HTTP module.', href: 'https://gambot.app/whatsapp-mcp/make/' },
+      { t: 'WhatsApp API for Zapier', d: 'Webhooks by Zapier + the REST API.', href: 'https://gambot.app/whatsapp-mcp/zapier/' },
+      { t: 'WhatsApp MCP for Copilot Studio', d: 'MCP onboarding wizard on the agent Tools page.', href: 'https://gambot.app/whatsapp-mcp/copilot-studio/' },
+      { t: 'Gambot Agent Skill', d: 'Teach any compatible agent the whole integration.', href: 'https://gambot.app/whatsapp-mcp/agent-skill/' },
+      { t: 'WhatsApp Business API explained', d: 'The official API vs the app vs Web automation.', href: 'https://gambot.app/whatsapp-business-api/' },
+      { t: 'WhatsApp Cloud API explained', d: 'Building blocks and where Gambot fits.', href: 'https://gambot.app/whatsapp-cloud-api/' },
+      { t: 'WhatsApp API for AI Agents', d: 'Send, receive, schedule, automate & analyze.', href: 'https://gambot.app/whatsapp-api-for-ai-agents/' },
+      { t: 'WhatsApp API for Developers', d: 'REST API on the official WhatsApp Business API.', href: 'https://gambot.app/whatsapp-api-for-developers/' },
+      { t: 'MCP vs WhatsApp Web', d: 'Business API vs Web automation, compared.', href: 'https://gambot.app/whatsapp-mcp-vs-whatsapp-web/' },
       { t: 'API documentation', d: 'Auth, scopes, endpoints & error codes.', href: DOCS },
     ],
     faqH2: 'Frequently asked questions',
@@ -250,8 +250,8 @@ const CONTENT = {
       <>
         הוסיפו אותו כ־<code>GAMBOT_TOKEN</code> (‏<code>gmbt_…</code> מהגדרות ← כללי) כדי לפתוח את כל סט הכלים. מעדיפים מחבר
         מרוחק? השתמשו בשרת ה־MCP המתארח (Streamable HTTP + OAuth) — ראו את המדריכים ל־
-        <a href="https://gambot.co.il/whatsapp-mcp/chatgpt/" style={{ color: GREEN }}>ChatGPT</a> ול־
-        <a href="https://gambot.co.il/whatsapp-mcp/claude/" style={{ color: GREEN }}>Claude</a>.
+        <a href="https://gambot.app/whatsapp-mcp/chatgpt/" style={{ color: GREEN }}>ChatGPT</a> ול־
+        <a href="https://gambot.app/whatsapp-mcp/claude/" style={{ color: GREEN }}>Claude</a>.
       </>
     ),
     installBtn: 'הוסף ל־Cursor (בלחיצה אחת)',
@@ -291,26 +291,26 @@ const CONTENT = {
     setupH2: 'הגדירו את לקוח ה־AI שלכם',
     setupIntro: 'מדריכים שלב־אחר־שלב לכל לקוח MCP, בתוספת משאבים למפתחים.',
     setupCards: [
-      { t: 'WhatsApp MCP ל־ChatGPT', d: 'מחבר מתארח (Streamable HTTP + OAuth).', href: 'https://gambot.co.il/whatsapp-mcp/chatgpt/' },
-      { t: 'WhatsApp MCP ל־Claude', d: 'Claude Desktop (npx) או מחבר מרוחק.', href: 'https://gambot.co.il/whatsapp-mcp/claude/' },
-      { t: 'WhatsApp MCP ל־Cursor', d: 'התקנה בלחיצה אחת או .cursor/mcp.json.', href: 'https://gambot.co.il/whatsapp-mcp/cursor/' },
-      { t: 'WhatsApp MCP ל־Gemini', d: 'רישום בהגדרות ה־Gemini CLI.', href: 'https://gambot.co.il/whatsapp-mcp/gemini/' },
-      { t: 'WhatsApp MCP ל־Meta Muse', d: 'הסוכן מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.co.il/whatsapp-mcp/muse/' },
+      { t: 'WhatsApp MCP ל־ChatGPT', d: 'מחבר מתארח (Streamable HTTP + OAuth).', href: 'https://gambot.app/whatsapp-mcp/chatgpt/' },
+      { t: 'WhatsApp MCP ל־Claude', d: 'Claude Desktop (npx) או מחבר מרוחק.', href: 'https://gambot.app/whatsapp-mcp/claude/' },
+      { t: 'WhatsApp MCP ל־Cursor', d: 'התקנה בלחיצה אחת או .cursor/mcp.json.', href: 'https://gambot.app/whatsapp-mcp/cursor/' },
+      { t: 'WhatsApp MCP ל־Gemini', d: 'רישום בהגדרות ה־Gemini CLI.', href: 'https://gambot.app/whatsapp-mcp/gemini/' },
+      { t: 'WhatsApp MCP ל־Meta Muse', d: 'הסוכן מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.app/whatsapp-mcp/muse/' },
       { t: 'Meta Muse לבעלי עסקים', d: 'סרטון, בקשות לדוגמה וחיבור בחמישה צעדים.', href: 'https://gambot.co.il/muse-whatsapp/' },
-      { t: 'WhatsApp MCP ל־Instinct', d: 'הסוכן האישי מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.co.il/whatsapp-mcp/instinct/' },
-      { t: 'WhatsApp MCP ל־Poke', d: 'אינטגרציה מותאמת לפי כתובת, CLI או קישור ממולא.', href: 'https://gambot.co.il/whatsapp-mcp/poke/' },
-      { t: 'WhatsApp MCP ל־Town', d: 'אינטגרציית MCP מותאמת ב־Streamable HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/town/' },
-      { t: 'WhatsApp MCP ל־Grok', d: 'מחבר באפליקציה, grok mcp add או ה־API.', href: 'https://gambot.co.il/whatsapp-mcp/grok/' },
-      { t: 'WhatsApp MCP ל־Manus', d: 'Connectors ← Add MCP by URL.', href: 'https://gambot.co.il/whatsapp-mcp/manus/' },
-      { t: 'WhatsApp MCP ל־Perplexity', d: 'מחבר MCP מרוחק מותאם.', href: 'https://gambot.co.il/whatsapp-mcp/perplexity/' },
-      { t: 'WhatsApp MCP ל־OpenClaw', d: 'פקודת openclaw mcp add אחת.', href: 'https://gambot.co.il/whatsapp-mcp/openclaw/' },
-      { t: 'WhatsApp MCP ל־n8n', d: 'צומת MCP Client Tool או HTTP Request.', href: 'https://gambot.co.il/whatsapp-mcp/n8n/' },
-      { t: 'WhatsApp MCP ל־Make', d: 'אפליקציית MCP Client או מודול HTTP.', href: 'https://gambot.co.il/whatsapp-mcp/make/' },
-      { t: 'WhatsApp API ל־Zapier', d: 'Webhooks by Zapier + ה־REST API.', href: 'https://gambot.co.il/whatsapp-mcp/zapier/' },
-      { t: 'WhatsApp MCP ל־Copilot Studio', d: 'אשף ה־MCP בדף Tools של הסוכן.', href: 'https://gambot.co.il/whatsapp-mcp/copilot-studio/' },
-      { t: 'WhatsApp API לסוכני AI', d: 'שליחה, קבלה, תזמון, אוטומציה וניתוח.', href: 'https://gambot.co.il/whatsapp-api-for-ai-agents/' },
-      { t: 'WhatsApp API למפתחים', d: 'REST API על ה־WhatsApp Business API הרשמי.', href: 'https://gambot.co.il/whatsapp-api-for-developers/' },
-      { t: 'MCP מול WhatsApp Web', d: 'Business API מול אוטומציית Web, בהשוואה.', href: 'https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/' },
+      { t: 'WhatsApp MCP ל־Instinct', d: 'הסוכן האישי מגדיר את החשבון; אתם מחברים ל־Meta.', href: 'https://gambot.app/whatsapp-mcp/instinct/' },
+      { t: 'WhatsApp MCP ל־Poke', d: 'אינטגרציה מותאמת לפי כתובת, CLI או קישור ממולא.', href: 'https://gambot.app/whatsapp-mcp/poke/' },
+      { t: 'WhatsApp MCP ל־Town', d: 'אינטגרציית MCP מותאמת ב־Streamable HTTP.', href: 'https://gambot.app/whatsapp-mcp/town/' },
+      { t: 'WhatsApp MCP ל־Grok', d: 'מחבר באפליקציה, grok mcp add או ה־API.', href: 'https://gambot.app/whatsapp-mcp/grok/' },
+      { t: 'WhatsApp MCP ל־Manus', d: 'Connectors ← Add MCP by URL.', href: 'https://gambot.app/whatsapp-mcp/manus/' },
+      { t: 'WhatsApp MCP ל־Perplexity', d: 'מחבר MCP מרוחק מותאם.', href: 'https://gambot.app/whatsapp-mcp/perplexity/' },
+      { t: 'WhatsApp MCP ל־OpenClaw', d: 'פקודת openclaw mcp add אחת.', href: 'https://gambot.app/whatsapp-mcp/openclaw/' },
+      { t: 'WhatsApp MCP ל־n8n', d: 'צומת MCP Client Tool או HTTP Request.', href: 'https://gambot.app/whatsapp-mcp/n8n/' },
+      { t: 'WhatsApp MCP ל־Make', d: 'אפליקציית MCP Client או מודול HTTP.', href: 'https://gambot.app/whatsapp-mcp/make/' },
+      { t: 'WhatsApp API ל־Zapier', d: 'Webhooks by Zapier + ה־REST API.', href: 'https://gambot.app/whatsapp-mcp/zapier/' },
+      { t: 'WhatsApp MCP ל־Copilot Studio', d: 'אשף ה־MCP בדף Tools של הסוכן.', href: 'https://gambot.app/whatsapp-mcp/copilot-studio/' },
+      { t: 'WhatsApp API לסוכני AI', d: 'שליחה, קבלה, תזמון, אוטומציה וניתוח.', href: 'https://gambot.app/whatsapp-api-for-ai-agents/' },
+      { t: 'WhatsApp API למפתחים', d: 'REST API על ה־WhatsApp Business API הרשמי.', href: 'https://gambot.app/whatsapp-api-for-developers/' },
+      { t: 'MCP מול WhatsApp Web', d: 'Business API מול אוטומציית Web, בהשוואה.', href: 'https://gambot.app/whatsapp-mcp-vs-whatsapp-web/' },
       { t: 'תיעוד API', d: 'אימות, הרשאות, נקודות קצה וקודי שגיאה.', href: DOCS },
     ],
     faqH2: 'שאלות נפוצות',
@@ -508,7 +508,7 @@ export default function WhatsAppMcpContent() {
             </table>
           </div>
           <p style={{ marginTop: 14 }}>
-            <TrackedLink href="https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/" event="mcp_cta_click" eventParams={{ target: 'compare' }} style={{ color: GREEN, fontWeight: 600 }}>{c.compareLink}</TrackedLink>
+            <TrackedLink href="https://gambot.app/whatsapp-mcp-vs-whatsapp-web/" event="mcp_cta_click" eventParams={{ target: 'compare' }} style={{ color: GREEN, fontWeight: 600 }}>{c.compareLink}</TrackedLink>
           </p>
         </div>
       </section>

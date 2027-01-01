@@ -1,9 +1,9 @@
 /** Shared, REAL Gambot resources + CTA definitions for the developer/MCP/AI-agent landing pages. */
 export const SIGNUP = 'https://gambot.co.il/OnboardingProcess/';
 export const DOCS = 'https://gambot.co.il/developers/';
-export const MCP = 'https://gambot.co.il/whatsapp-mcp/';
-export const AI_AGENTS = 'https://gambot.co.il/whatsapp-api-for-ai-agents/';
-export const DEVELOPERS = 'https://gambot.co.il/whatsapp-api-for-developers/';
+export const MCP = 'https://gambot.app/whatsapp-mcp/';
+export const AI_AGENTS = 'https://gambot.app/whatsapp-api-for-ai-agents/';
+export const DEVELOPERS = 'https://gambot.app/whatsapp-api-for-developers/';
 export const GITHUB = 'https://github.com/gambot-ai/gambot-mcp';
 export const NPM = 'https://www.npmjs.com/package/gambot-mcp';
 export const API_BASE = 'https://api.gambot.co.il/api/v1';

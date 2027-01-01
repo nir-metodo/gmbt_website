@@ -51,7 +51,7 @@ function landingRoutes() {
 }
 
 const norm = (h) => {
-  const u = String(h).trim().replace(/^https?:\/\/(www\.)?gambot\.co\.il/i, '');
+  const u = String(h).trim().replace(/^https?:\/\/(www\.)?gambot\.(co\.il|app)/i, '');
   return u.startsWith('/') ? u.split('#')[0].split('?')[0] : null;
 };
 

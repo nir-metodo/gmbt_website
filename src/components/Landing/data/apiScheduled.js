@@ -12,11 +12,11 @@ export const data = {
       'Schedule WhatsApp messages and campaigns \u2014 one-time or recurring \u2014 via API or MCP. Gambot runs them automatically at the scheduled time, with clear timezone semantics and delivery results.',
     keywords:
       'WhatsApp scheduled messages API, schedule WhatsApp message, recurring WhatsApp API, WhatsApp reminder API, WhatsApp scheduler, schedule WhatsApp campaign',
-    canonical: 'https://gambot.co.il/whatsapp-api/scheduled-messages/',
+    canonical: 'https://gambot.app/whatsapp-api/scheduled-messages/',
     ogTitle: 'WhatsApp Scheduled Messages API',
     ogDescription: 'Schedule one-time or recurring WhatsApp campaigns via API/MCP; Gambot runs them automatically.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Scheduled Messages', item: 'https://gambot.co.il/whatsapp-api/scheduled-messages/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Scheduled Messages', item: 'https://gambot.app/whatsapp-api/scheduled-messages/' }],
   hero: {
     badge: 'REST API + MCP · WhatsApp Business API',
     h1: 'WhatsApp Scheduled Messages API',

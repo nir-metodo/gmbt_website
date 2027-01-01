@@ -25,6 +25,7 @@ const FEATURED_POST_IDS = [...FEATURED, ...posts.map((p) => p.id).filter((id) =>
 
 // Shekel prices of Gambot Israel -> US dollars at the rate the site already uses (ILS / 3.5: 179 -> $51, 359 -> $103, 645 -> $184).
 const ILS_PER_USD = 3.5;
+const API_USD = { '08': '$0.02', '04': '$0.01', '02': '$0.005', '01': '$0.0025', '005': '$0.00125' };
 function usd(n) {
   const v = n / ILS_PER_USD;
   if (v >= 10) return `$${Math.round(v).toLocaleString('en-US')}`;
@@ -35,6 +36,9 @@ function usdify(s) {
   if (!s) return s;
   return s
     .replace(/<div[^>]*>\s*(?:\u{1F4A1}\s*)?<strong>Israel only:[\s\S]*?<\/div>/u, '<div style="background:#f0fdf4;border-inline-start:4px solid #128C7E;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#14532d;">\u{1F4A1} <strong>Prices in US dollars:</strong> the amounts in this article are converted from the Gambot Israel price list at 3.5 shekels to the dollar and are indicative. See the <a href="/en/pricing/">pricing page</a> for the plan prices.</div>')
+    // API/MCP credits are billed to a dollar account at their own rates (ApiCreditRules), not ILS / 3.5
+    .replace(/\u20aa0\.(08|04|02|01|005)(?!\d)/g, (m, d) => API_USD[d])
+    .replace(/\u20aa220(?!\d)/g, '$55').replace(/\u20aa48(?!\d)/g, '$12').replace(/\u20aa400(?=[^0-9]{0,40}cap)/g, '$100')
     .replace(/\u20aa\s?(\d[\d,]*(?:\.\d+)?)/g, (_, n) => usd(Number(n.replace(/,/g, ''))))
     .replace(/\(Israel only: /g, '(')
     .replace(/ ?\(Israel only\)/g, '')

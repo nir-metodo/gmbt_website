@@ -3,7 +3,7 @@ import WhatsAppBusinessPage from '@/components/WhatsAppBusinessPage/WhatsAppBusi
 export const metadata = {
   alternates: {
     canonical: 'https://gambot.co.il/מערכת-וואטסאפ-לעסקים/',
-    languages: { he: 'https://gambot.co.il/מערכת-וואטסאפ-לעסקים/', en: 'https://gambot.co.il/whatsapp-business-system/', 'x-default': 'https://gambot.co.il/whatsapp-business-system/' },
+    languages: { he: 'https://gambot.co.il/מערכת-וואטסאפ-לעסקים/', en: 'https://gambot.app/whatsapp-business-system/', 'x-default': 'https://gambot.app/whatsapp-business-system/' },
   },
   title: 'ריבוי נציגים בוואטסאפ | מערכת וואטסאפ לעסקים עם CRM',
   description: 'ריבוי נציגים על מספר וואטסאפ אחד: כל השיחות במקום אחד, שיוך לנציגים, סטטוסים וסינון, לידים, פניות והצעות מחיר — עם בוט AI ואפליקציה לנייד. ניסיון חינם.',

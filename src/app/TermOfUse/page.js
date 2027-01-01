@@ -7,7 +7,8 @@ export const metadata = {
     canonical: 'https://gambot.co.il/TermOfUse/',
     languages: {
       he: 'https://gambot.co.il/TermOfUse/',
-      en: 'https://gambot.co.il/TermOfUse/en/',
+      en: 'https://gambot.app/TermOfUse/en/',
+      'x-default': 'https://gambot.app/TermOfUse/en/',
     },
   },
 };

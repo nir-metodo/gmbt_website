@@ -11,11 +11,11 @@ export const data = {
       'A factual comparison of two ways to let software and AI agents use WhatsApp: the official WhatsApp Business API (via MCP) versus WhatsApp Web automation. Authentication, sessions, webhooks, templates, scalability and production use.',
     keywords:
       'WhatsApp MCP vs WhatsApp Web, WhatsApp Business API vs WhatsApp Web, WhatsApp Web automation, official WhatsApp API, WhatsApp MCP server, WhatsApp automation architecture',
-    canonical: 'https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/',
+    canonical: 'https://gambot.app/whatsapp-mcp-vs-whatsapp-web/',
     ogTitle: 'WhatsApp MCP: Business API vs WhatsApp Web Automation',
     ogDescription: 'Authentication, sessions, webhooks, templates, scalability and production use \u2014 compared factually.',
   },
-  breadcrumbs: [HOME, CRUMB_MCP, { name: 'MCP vs WhatsApp Web', item: 'https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/' }],
+  breadcrumbs: [HOME, CRUMB_MCP, { name: 'MCP vs WhatsApp Web', item: 'https://gambot.app/whatsapp-mcp-vs-whatsapp-web/' }],
   hero: {
     badge: 'Explainer · Architecture',
     h1: 'WhatsApp MCP: Business API vs WhatsApp Web Automation',
@@ -60,7 +60,7 @@ export const data = {
       paragraphs: [
         'AI agents need predictable, machine-readable signals. On the official API, Gambot returns states like <code>CONVERSATION_WINDOW_CLOSED</code> with flags (<code>canSendTemplate: true</code>), and the MCP layer turns those into a recommended next action. Agents recover intelligently instead of failing on brittle UI automation.',
         'For anything customer-facing or at scale \u2014 campaigns, reminders, notifications, support \u2014 the official Business API is the production-grade path. See <a href="' + AI_AGENTS + '" style="color:#25D366">WhatsApp API for AI agents</a> for how agents operate it safely.',
-        'Already decided on the official API? The next question is build-vs-buy: <a href="https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">Gambot vs building on Meta\u2019s Cloud API directly</a> compares running on Gambot\u2019s ready infrastructure against wiring the raw Meta Cloud API yourself.',
+        'Already decided on the official API? The next question is build-vs-buy: <a href="https://gambot.app/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">Gambot vs building on Meta\u2019s Cloud API directly</a> compares running on Gambot\u2019s ready infrastructure against wiring the raw Meta Cloud API yourself.',
       ],
     },
     {
@@ -119,7 +119,7 @@ export const data = {
         paragraphs: [
           '\u05e1\u05d5\u05db\u05e0\u05d9 AI \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05d0\u05d5\u05ea\u05d5\u05ea \u05e6\u05e4\u05d5\u05d9\u05d9\u05dd \u05d5\u05e7\u05e8\u05d9\u05d0\u05d9\u05dd \u05dc\u05de\u05db\u05d5\u05e0\u05d4. \u05e2\u05dc \u05d4\u2011API \u05d4\u05e8\u05e9\u05de\u05d9, \u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d7\u05d6\u05d9\u05e8\u05d4 \u05de\u05e6\u05d1\u05d9\u05dd \u05db\u05de\u05d5 <code>CONVERSATION_WINDOW_CLOSED</code> \u05e2\u05dd \u05d3\u05d2\u05dc\u05d9\u05dd (<code>canSendTemplate: true</code>), \u05d5\u05e9\u05db\u05d1\u05ea \u05d4\u2011MCP \u05d4\u05d5\u05e4\u05db\u05ea \u05d0\u05d5\u05ea\u05dd \u05dc\u05e6\u05e2\u05d3 \u05d4\u05d1\u05d0 \u05d4\u05de\u05d5\u05de\u05dc\u05e5. \u05e1\u05d5\u05db\u05e0\u05d9\u05dd \u05de\u05ea\u05d0\u05d5\u05e9\u05e9\u05d9\u05dd \u05d1\u05d7\u05d5\u05db\u05de\u05d4 \u05d1\u05de\u05e7\u05d5\u05dd \u05dc\u05d4\u05d9\u05db\u05e9\u05dc \u05e2\u05dc \u05d0\u05d5\u05d8\u05d5\u05de\u05e6\u05d9\u05d9\u05ea \u05de\u05de\u05e9\u05e7 \u05e9\u05d1\u05e8\u05d9\u05e8\u05d9\u05ea.',
           '\u05dc\u05db\u05dc \u05de\u05d4 \u05e9\u05e4\u05d5\u05e0\u05d4 \u05dc\u05dc\u05e7\u05d5\u05d7 \u05d0\u05d5 \u05d1\u05e7\u05e0\u05d4 \u05de\u05d9\u05d3\u05d4 \u2014 \u05e7\u05de\u05e4\u05d9\u05d9\u05e0\u05d9\u05dd, \u05ea\u05d6\u05db\u05d5\u05e8\u05d5\u05ea, \u05d4\u05ea\u05e8\u05d0\u05d5\u05ea, \u05ea\u05de\u05d9\u05db\u05d4 \u2014 \u05d4\u2011Business API \u05d4\u05e8\u05e9\u05de\u05d9 \u05d4\u05d5\u05d0 \u05d4\u05d3\u05e8\u05da \u05d1\u05d3\u05e8\u05d2\u05ea \u05d9\u05d9\u05e6\u05d5\u05e8. \u05e8\u05d0\u05d5 <a href="' + AI_AGENTS + '" style="color:#25D366">WhatsApp API \u05dc\u05e1\u05d5\u05db\u05e0\u05d9 AI</a> \u05dc\u05d0\u05d5\u05e4\u05df \u05e9\u05d1\u05d5 \u05e1\u05d5\u05db\u05e0\u05d9\u05dd \u05de\u05e4\u05e2\u05d9\u05dc\u05d9\u05dd \u05d0\u05d5\u05ea\u05d5 \u05d1\u05d1\u05d8\u05d7\u05d4.',
-          '\u05db\u05d1\u05e8 \u05d4\u05d7\u05dc\u05d8\u05ea\u05dd \u05e2\u05dc \u05d4\u2011API \u05d4\u05e8\u05e9\u05de\u05d9? \u05d4\u05e9\u05d0\u05dc\u05d4 \u05d4\u05d1\u05d0\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d1\u05e0\u05d5\u05ea \u05d0\u05d5 \u05dc\u05e7\u05e0\u05d5\u05ea: <a href="https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">\u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d5\u05dc \u05d1\u05e0\u05d9\u05d9\u05d4 \u05d9\u05e9\u05d9\u05e8\u05d4 \u05e2\u05dc Cloud API \u05e9\u05dc Meta</a> \u05de\u05e9\u05d5\u05d5\u05d4 \u05d4\u05e8\u05e6\u05d4 \u05e2\u05dc \u05ea\u05e9\u05ea\u05d9\u05ea \u05de\u05d5\u05db\u05e0\u05d4 \u05e9\u05dc \u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d5\u05dc \u05d7\u05d9\u05d1\u05d5\u05e8 \u05e2\u05e6\u05de\u05d9 \u05e9\u05dc Cloud API \u05d4\u05d2\u05d5\u05dc\u05de\u05d9 \u05e9\u05dc Meta.',
+          '\u05db\u05d1\u05e8 \u05d4\u05d7\u05dc\u05d8\u05ea\u05dd \u05e2\u05dc \u05d4\u2011API \u05d4\u05e8\u05e9\u05de\u05d9? \u05d4\u05e9\u05d0\u05dc\u05d4 \u05d4\u05d1\u05d0\u05d4 \u05d4\u05d9\u05d0 \u05dc\u05d1\u05e0\u05d5\u05ea \u05d0\u05d5 \u05dc\u05e7\u05e0\u05d5\u05ea: <a href="https://gambot.app/whatsapp-api-vs-meta-cloud-api/" style="color:#25D366">\u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d5\u05dc \u05d1\u05e0\u05d9\u05d9\u05d4 \u05d9\u05e9\u05d9\u05e8\u05d4 \u05e2\u05dc Cloud API \u05e9\u05dc Meta</a> \u05de\u05e9\u05d5\u05d5\u05d4 \u05d4\u05e8\u05e6\u05d4 \u05e2\u05dc \u05ea\u05e9\u05ea\u05d9\u05ea \u05de\u05d5\u05db\u05e0\u05d4 \u05e9\u05dc \u05d2\u05de\u05d1\u05d5\u05d8 \u05de\u05d5\u05dc \u05d7\u05d9\u05d1\u05d5\u05e8 \u05e2\u05e6\u05de\u05d9 \u05e9\u05dc Cloud API \u05d4\u05d2\u05d5\u05dc\u05de\u05d9 \u05e9\u05dc Meta.',
         ],
       },
       {

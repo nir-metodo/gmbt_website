@@ -10,6 +10,8 @@ const { ROOT, BASELINE_DIR, Report, readText, readJson, parseArgs, exists } = re
 const { loadOut } = require('./lib/out');
 
 const SITE = 'https://gambot.co.il';
+const INTL_SITE = 'https://gambot.app';
+const siteOf = (file) => (/^sitemap-(en|en-pages|intl)\.xml$/.test(file) ? INTL_SITE : SITE);
 const PUBLIC = path.join(ROOT, 'public');
 // Hygiene defects that existed BEFORE Phase 1 and are consciously left for Phase 2 (reported as warnings, not failures):
 // /אודות/ is listed in sitemap-pages.xml although its canonical is /about/ (GSC_INDEXING_CHECKLIST.md: 23 of 274 pages not indexable).
@@ -54,7 +56,7 @@ function main() {
     const set = new Set();
     rep.check(list.length <= 50000, `${f}: ${list.length} URLs (<=50k)`, `${f}: too many URLs`);
     for (const u of list) {
-      if (u.startsWith(SITE + '/') === false) { rep.fail(`${f}: not on the site origin: ${u}`); continue; }
+      if (u.startsWith(siteOf(f) + '/') === false) { rep.fail(`${f}: not on the site origin: ${u}`); continue; }
       if (set.has(u)) { rep.fail(`${f}: duplicate <loc> ${u}`); continue; }
       set.add(u);
       seenAcross.set(u, (seenAcross.get(u) || []).concat(f));
@@ -62,7 +64,7 @@ function main() {
       if (f === 'video-sitemap.xml' && /\.(mp4|jpg|png|webp)$/i.test(p)) continue;
       const hasSlash = p.endsWith('/') || /\.[a-z0-9]+$/i.test(p);
       if (!hasSlash) { rep.fail(`${f}: missing canonical trailing slash: ${u}`); continue; }
-      const page = routes.get(p);
+      const page = routes.get(p) || (exists(path.join(ROOT, 'src', 'app', p, 'page.js')) ? {} : undefined); // a page newer than the baseline
       const reg1 = regLive.get(p);
       if (!page && !reg1) { rep.fail(`${f}: points to a page that does not exist (would 404): ${u}`); continue; }
       const robots = page ? page.robots : (reg1.indexable ? 'index, follow' : 'noindex');
@@ -85,7 +87,7 @@ function main() {
     for (const g of inEn) rep.check(want.has(g), `sitemap-en.xml entry is registered: ${g}`, `sitemap-en.xml lists an unregistered / not-live page: ${g}`);
     rep.check(indexed.includes('sitemap-en.xml') === false, 'sitemap.xml (index) does NOT list sitemap-en.xml (kept separate in GSC, robots.txt only)', 'sitemap.xml must stay unchanged in Phase 1');
     const robots = readText(path.join(PUBLIC, 'robots.txt'));
-    rep.check(/^Sitemap:\s*https:\/\/gambot\.co\.il\/sitemap-en\.xml\s*$/m.test(robots), 'robots.txt declares sitemap-en.xml', 'robots.txt lacks the sitemap-en.xml line');
+    rep.check(/^Sitemap:\s*https:\/\/gambot\.app\/sitemap-en\.xml\s*$/m.test(robots), 'robots.txt declares sitemap-en.xml', 'robots.txt lacks the sitemap-en.xml line');
   }
   process.exit(rep.finish());
 }

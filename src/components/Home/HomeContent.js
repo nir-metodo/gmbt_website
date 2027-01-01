@@ -9,8 +9,8 @@ import styles from '@/app/page.module.css';
 const DATA = {
   he: {
     badge: '🏆 שותף מטא רשמי לישראל',
-    heroTitle: ['גמבוט — מערכת וואטסאפ לעסקים: ', 'בוט, דיוור, CRM', ' וריבוי נציגים'],
-    heroDesc: 'גמבוט (Gambot) — שותף מטא רשמי. בוט תפריטים ובוט AI לעסק, דיוור והודעות המוניות בוואטסאפ ובמייל, CRM, ריבוי נציגים ואפליקציה לנייד — הכול במקום אחד, ללא קוד, עם ממשק עברי מלא ותמיכה ישראלית. הבוט עונה ללקוחות בכל הערוצים: בוואטסאפ, בטלפון, בפייסבוק ובאינסטגרם — וכל השיחות באותה תיבה',
+    heroTitle: ['פלטפורמת ', 'WhatsApp Business API', ' לעסקים ולסוכני AI'],
+    heroDesc: 'WhatsApp API בישראל מגמבוט (Gambot), שותף Meta רשמי: בוט לוואטסאפ, דיוור ותפוצה, אוטומציות וריבוי נציגים לעסקים — ו-MCP, REST API ו-Webhooks לסוכני AI ולמפתחים. ממשק ותמיכה בעברית.',
     heroChannelsLabel: 'כל ערוצי התקשורת שהעסק צריך — במקום אחד, ובוט AI בכל אחד מהם:',
     heroChannels: [
       { icon: '💬', label: 'וואטסאפ' },
@@ -26,28 +26,38 @@ const DATA = {
       { value: '95%', label: 'אחוזי פתיחה להודעות' },
       { value: '24/7', label: 'מענה אוטומטי ללקוחות' },
       { value: '80%', label: 'חיסכון בזמן שירות' },
-      { value: '#1', label: 'WhatsApp API בישראל' },
+      { value: 'API + MCP', label: 'לעסקים, למפתחים ולסוכני AI' },
     ],
-    solutionsTitle: '🌟 הפתרונות שלנו',
-    solutionsDesc: 'כל מה שצריך כדי לנהל, לשווק ולמכור דרך WhatsApp — במקום אחד',
+    solutionsTitle: 'פתרונות WhatsApp',
+    solutionsDesc: 'כל הפתרונות בנויים על WhatsApp Business API הרשמי של Meta',
     solutions: [
-      { href: '/בוט-וואטסאפ', icon: '🤖', title: 'בוט לוואטסאפ', desc: 'Workflow Designer חזותי — בנו בוטים מורכבים ללא קוד' },
-      { href: '/בוט-לידים-וואטסאפ', icon: '🎯', title: 'בוט לידים AI', desc: 'הסמכת לידים אוטומטית, שליחת הצעות ועדכון CRM' },
-      { href: '/שיווק-בוואטסאפ', icon: '📈', title: 'שיווק בוואטסאפ', desc: 'קמפיינים שיווקיים עם אחוזי פתיחה של 95%' },
-      { href: '/אוטומציה-בוואטסאפ', icon: '⚙️', title: 'אוטומציה', desc: 'תהליכים עסקיים אוטומטיים עם API, CRM ו-Google Sheets' },
-      { href: '/וואטסאפ-crm', icon: '🗂️', title: 'WhatsApp CRM', desc: 'ניהול לידים, משימות, פניות, הצעות מחיר וקשרי לקוחות' },
-      { href: '/צאטבוט-וואטסאפ', icon: '💬', title: 'צ׳אטבוט AI', desc: 'שירות לקוחות 24/7 — מענה מיידי בכל שעה' },
-      { href: '/דיוור-בוואטסאפ', icon: '📨', title: 'דיוור המוני', desc: 'שלחו ניוזלטר וקמפיינים לאלפי לקוחות בלחיצה' },
-      { href: '/זימון-תורים-וואטסאפ', icon: '📅', title: 'זימון תורים', desc: 'לוח שנה חכם, אישורים ותזכורות אוטומטיות' },
-      { href: '/בוט-שירות-לקוחות-וואטסאפ', icon: '🎧', title: 'שירות לקוחות', desc: 'ניתוב חכם, CSAT גבוה ו-80% אוטומטי' },
-      { href: '/הצעות-מחיר', icon: '💰', title: 'הצעות מחיר', desc: 'יצרו ושלחו הצעות מחיר מקצועיות ישירות בוואטסאפ' },
-      { href: '/חתימה-דיגיטלית', icon: '✍️', title: 'חתימה דיגיטלית', desc: 'חתימה על מסמכים ישירות בוואטסאפ — מהירה וחוקית' },
-      { href: '/ניהול-מדיה', icon: '🗄️', title: 'ניהול מדיה', desc: 'ארגון ושיתוף קבצים כמו Google Drive — ישירות בוואטסאפ' },
-      { href: '/ניהול-משימות', icon: '📋', title: 'ניהול משימות', desc: 'צרו, שייכו ועקבו אחר משימות — ישירות מהוואטסאפ' },
-      { href: '/חשבוניות-דיגיטליות', icon: '🧾', title: 'חשבוניות דיגיטליות', desc: 'הפקת חשבוניות מס מאושרות רשות המסים — ישירות בוואטסאפ' },
-      { href: '/דיווח-שעות-עובדים', icon: '⏱️', title: 'דיווח שעות', desc: 'עובדים מדווחים כניסה/יציאה בוואטסאפ — מעקב ודוחות חודשיים' },
-      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: 'בוט AI בטלפון + וואטסאפ', desc: 'הבוט עונה לשיחות נכנסות בקול טבעי. לא ענו? הודעת וואטסאפ אוטומטית. הקלטות ומעקב שיחות' },
+      { href: '/וואטסאפ-עסקי', icon: '✅', title: "WhatsApp Business API", desc: "חיבור המספר העסקי ל-API הרשמי של Meta" },
+      { href: 'https://gambot.app/whatsapp-cloud-api/', icon: '☁️', title: "WhatsApp Cloud API", desc: "העבודה מול ה-Cloud API של Meta דרך גמבוט (עמוד באנגלית)" },
+      { href: '/בוט-וואטסאפ', icon: '🤖', title: "בוט לוואטסאפ לעסק", desc: "בוט תפריטים בעורך גרפי, ללא קוד" },
+      { href: '/בוט-ai-וואטסאפ', icon: '🧠', title: "בוט AI לוואטסאפ", desc: "בוט שעונה לפי מאגר הידע של העסק ומעביר לנציג" },
+      { href: '/דיוור-בוואטסאפ', icon: '📨', title: "דיוור ותפוצה", desc: "הודעות תבנית מאושרות לרשימות תפוצה, עם תזמון וסינון קהל" },
+      { href: '/שיווק-בוואטסאפ', icon: '📈', title: "שיווק וקמפיינים", desc: "קמפיינים ממוקדים ומעקב אחרי תוצאות" },
+      { href: '/אוטומציה-בוואטסאפ', icon: '⚙️', title: "אוטומציות והודעות אוטומטיות", desc: "תהליכים אוטומטיים עם API, CRM ו-Google Sheets" },
+      { href: '/מערכת-שיווק-בוואטסאפ', icon: '👥', title: "ריבוי נציגים", desc: "כמה נציגים על מספר אחד, בתיבת שיחות משותפת" },
+      { href: '/guide/whatsapp-coexistence', icon: '🔁', title: "Coexistence", desc: "אותו מספר באפליקציית WhatsApp Business וב-API במקביל" },
+      { href: '/זימון-תורים-וואטסאפ', icon: '📅', title: "זימון תורים", desc: "קביעת תורים, אישורים ותזכורות בוואטסאפ" },
+      { href: '/בוט-שירות-לקוחות-וואטסאפ', icon: '🎧', title: "שירות לקוחות", desc: "מענה 24/7 וניתוב לנציג המתאים" },
+      { href: '/בוט-לידים-וואטסאפ', icon: '🎯', title: "בוט לידים AI", desc: "סינון לידים אוטומטי ושיוך לנציג" },
     ],
+    toolsTitle: 'כלים משלימים באותה מערכת',
+    toolsDesc: 'CRM, משימות, מסמכים וטלפוניה — לצד השיחות בוואטסאפ',
+    tools: [
+      { href: '/וואטסאפ-crm', icon: '🗂️', title: "CRM", desc: "אנשי קשר, תגיות והיסטוריית שיחות" },
+      { href: '/ניהול-לידים', icon: '📊', title: "ניהול לידים", desc: "מעקב אחרי לידים וסטטוסים" },
+      { href: '/ניהול-משימות', icon: '📋', title: "משימות", desc: "שיוך משימות לנציגים ותזכורות" },
+      { href: '/הצעות-מחיר', icon: '💰', title: "הצעות מחיר", desc: "יצירה ושליחה של הצעות מחיר בוואטסאפ" },
+      { href: '/חשבוניות-דיגיטליות', icon: '🧾', title: "חשבוניות דיגיטליות", desc: "הפקת חשבוניות מס ושליחה ללקוח" },
+      { href: '/חתימה-דיגיטלית', icon: '✍️', title: "חתימה דיגיטלית", desc: "חתימה על מסמכים מהנייד" },
+      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: "טלפוניה ובוט קולי", desc: "שיחות נכנסות ויוצאות, הקלטות וסיכום AI" },
+      { href: '/ניהול-מדיה', icon: '🗄️', title: "ניהול מדיה", desc: "קבצים ומדיה במקום אחד" },
+      { href: '/דיווח-שעות-עובדים', icon: '⏱️', title: "דיווח שעות", desc: "כניסה ויציאה של עובדים בוואטסאפ" },
+    ],
+    tracks: {"title":"שני מסלולים לעבוד עם WhatsApp API","items":[{"icon":"🏢","title":"לעסקים","desc":"מערכת וואטסאפ מוכנה, בלי לכתוב קוד:","points":["בוט תפריטים ובוט AI","דיוור ותפוצה","אוטומציות והודעות אוטומטיות","ריבוי נציגים על מספר אחד"],"links":[["/OnboardingProcess/","פתחו חשבון וחברו מספר"],["/וואטסאפ-עסקי/","איך מתחברים ל-API"],["/PriceList/","מחירים בשקלים"]]},{"icon":"🧑‍💻","title":"לסוכני AI ומפתחים","desc":"חיבור WhatsApp לסוכן או למוצר שלכם, על ה-API הרשמי:","points":["MCP Server: https://mcp.gambot.co.il/mcp","חבילת npm: npx -y gambot-mcp","REST API: https://api.gambot.co.il/api/v1","Webhooks להודעות נכנסות וסטטוסים"],"links":[["/חיבור-סוכן-ai-לוואטסאפ/","הוראות חיבור לסוכן AI"],["/developers/","תיעוד REST API ו-Webhooks"],["https://gambot.app/whatsapp-mcp/","WhatsApp MCP Server (English)"]]}]},
     channelsTitle: '🧩 בוט AI בכל ערוץ — וואטסאפ, טלפון, פייסבוק, אינסטגרם ועוד, באותה תיבה',
     channelsDesc: 'אותו בוט, אותו מאגר ידע, אותו CRM ואותן אוטומציות — בכל ערוצי התקשורת שהעסק צריך, במקום אחד',
     channels: [
@@ -77,9 +87,11 @@ const DATA = {
     faqTitle: '❓ שאלות נפוצות',
     faq: [
       { q: 'מה זה WhatsApp Business API?', a: 'WhatsApp Business API הוא הגרסה העסקית של WhatsApp שמאפשרת שליחת הודעות אוטומטיות, ניהול שיחות עם אלפי לקוחות ובניית בוטים — עם אישור רשמי של Meta.' },
+      { q: 'איך מחברים מספר ל-WhatsApp Business API?', a: 'פותחים חשבון בגמבוט ומשלימים בדפדפן את תהליך ההרשמה של Meta (Embedded Signup). אפשר לחבר מספר חדש, או מספר שכבר פעיל באפליקציית WhatsApp Business ולהמשיך להשתמש בה (Coexistence).' },
+      { q: 'איך מחברים סוכן AI לוואטסאפ?', a: 'מוסיפים לסוכן את שרת ה-MCP של גמבוט (https://mcp.gambot.co.il/mcp או npx -y gambot-mcp), או קוראים ל-REST API עם טוקן. אדם צריך להשלים פעם אחת את חיבור המספר מול Meta.' },
       { q: 'האם גמבוט שותף רשמי של Meta?', a: 'כן! גמבוט הוא Business Solution Provider (BSP) מורשה של Meta לישראל — מה שמבטיח גישה לכל היכולות ועמידה בתנאי השירות.' },
       { q: 'האם ניתן לנסות בחינם?', a: 'כן! יש ניסיון חינם של חודש שלם ללא כרטיס אשראי. יוצרים חשבון תוך 5 דקות.' },
-      { q: 'כמה עולה השירות?', a: 'התוכניות מתחילות מ-₪179/חודש. מחיר סופי תלוי בפיצ׳רים ובנפח ההודעות. דברו איתנו להצעה אישית.' },
+      { q: 'כמה עולה WhatsApp API?', a: 'התוכניות מתחילות מ-₪179/חודש. המחיר הסופי תלוי בתוכנית. על הודעות תבנית Meta גובה תשלום נפרד לפי קטגוריה ומדינה. הפירוט בעמוד המחירים.' },
       { q: 'כמה זמן לוקח להקים את המערכת?', a: 'יצירת חשבון — 5 דקות. בוט מלא ואוטומציות — יום עד שבוע. אנחנו מלווים לאורך כל הדרך.' },
       { q: 'האם יש תמיכה בעברית?', a: 'כן! כל הממשק בעברית, תמיכה טכנית בעברית ומדריכים מפורטים.' },
       { q: 'האם גמבוט עובד רק עם וואטסאפ?', a: 'וואטסאפ הוא הלב של גמבוט, ובנוסף אפשר להפעיל באותה מערכת בוט AI בטלפון (עונה לשיחות נכנסות ומעביר לנציג), הודעות SMS, הודעות ותגובות ב-Facebook וב-Instagram עם מענה AI ואוטומציות, וצ׳אט בוט באתר. כל הערוצים מגיעים לאותה תיבת שיחות, לאותו CRM ולאותן אוטומציות. חיבור Facebook ו-Instagram זמין מחבילת Pro ומעלה.' },
@@ -110,8 +122,8 @@ const DATA = {
   },
   en: {
     badge: '🏆 Official Meta Partner in Israel',
-    heroTitle: ['Gambot — Leading ', 'WhatsApp API', ' Platform in Israel'],
-    heroDesc: 'Gambot is Israel\'s #1 WhatsApp Business API platform. AI Bot, Automation, Campaigns & 24/7 Customer Service — all without code. The bot answers your customers on every channel — WhatsApp, phone calls, Facebook and Instagram — and every conversation lands in the same inbox. Official Meta Partner.',
+    heroTitle: ['The ', 'WhatsApp Business API', ' platform for businesses and AI agents'],
+    heroDesc: 'Gambot, an official Meta Partner: bots, broadcasting, automations and multiple agents for businesses — and MCP, REST API and Webhooks for AI agents and developers.',
     heroChannelsLabel: 'Every communication channel your business needs — in one place, with an AI bot on each:',
     heroChannels: [
       { icon: '💬', label: 'WhatsApp' },
@@ -127,28 +139,38 @@ const DATA = {
       { value: '95%', label: 'Message Open Rate' },
       { value: '24/7', label: 'Automated Customer Support' },
       { value: '80%', label: 'Time Saved on Service' },
-      { value: '#1', label: 'WhatsApp API in Israel' },
+      { value: 'API + MCP', label: 'For businesses, developers and AI agents' },
     ],
-    solutionsTitle: '🌟 Our Solutions',
-    solutionsDesc: 'Everything you need to manage, market, and sell via WhatsApp — in one place',
+    solutionsTitle: 'WhatsApp solutions',
+    solutionsDesc: 'All built on Meta’s official WhatsApp Business API',
     solutions: [
-      { href: '/בוט-וואטסאפ', icon: '🤖', title: 'WhatsApp Bot', desc: 'Visual Workflow Designer — build complex bots without code' },
-      { href: '/בוט-לידים-וואטסאפ', icon: '🎯', title: 'AI Lead Bot', desc: 'Automatic lead qualification, sending proposals and CRM updates' },
-      { href: '/שיווק-בוואטסאפ', icon: '📈', title: 'WhatsApp Marketing', desc: 'Marketing campaigns with 95% open rates' },
-      { href: '/אוטומציה-בוואטסאפ', icon: '⚙️', title: 'Automation', desc: 'Automated business processes with API, CRM and Google Sheets' },
-      { href: '/וואטסאפ-crm', icon: '🗂️', title: 'WhatsApp CRM', desc: 'Manage leads, tasks, inquiries, quotes and customer relations' },
-      { href: '/צאטבוט-וואטסאפ', icon: '💬', title: 'AI Chatbot', desc: '24/7 Customer service — instant response at any hour' },
-      { href: '/דיוור-בוואטסאפ', icon: '📨', title: 'Mass Messaging', desc: 'Send newsletters and campaigns to thousands of customers with one click' },
-      { href: '/הצעות-מחיר', icon: '💰', title: 'Price Quotes', desc: 'Create and send professional price quotes directly via WhatsApp' },
-      { href: '/חתימה-דיגיטלית', icon: '✍️', title: 'Digital Signature', desc: 'Sign documents directly in WhatsApp — fast and legally valid' },
-      { href: '/ניהול-מדיה', icon: '🗄️', title: 'Media Management', desc: 'Organize and share files like Google Drive — directly in WhatsApp' },
-      { href: '/זימון-תורים-וואטסאפ', icon: '📅', title: 'Appointment Scheduling', desc: 'Smart calendar, automatic confirmations and reminders' },
-      { href: '/בוט-שירות-לקוחות-וואטסאפ', icon: '🎧', title: 'Customer Service', desc: 'Smart routing, high CSAT and 80% automated' },
-      { href: '/ניהול-משימות', icon: '📋', title: 'Task Management', desc: 'Create, assign and track tasks — directly from WhatsApp' },
-      { href: '/חשבוניות-דיגיטליות', icon: '🧾', title: 'Digital Invoices', desc: 'Generate Tax Authority approved invoices — send via WhatsApp' },
-      { href: '/דיווח-שעות-עובדים', icon: '⏱️', title: 'Time Tracking', desc: 'Employees clock in/out on WhatsApp — monthly reports included' },
-      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: 'AI Phone Bot + WhatsApp', desc: 'The bot answers inbound calls in natural voice. Missed call? Auto WhatsApp message. Call recording & tracking' },
+      { href: '/וואטסאפ-עסקי', icon: '✅', title: "WhatsApp Business API", desc: "Connect your business number to Meta’s official API" },
+      { href: 'https://gambot.app/whatsapp-cloud-api/', icon: '☁️', title: "WhatsApp Cloud API", desc: "Use Meta’s Cloud API through Gambot" },
+      { href: '/בוט-וואטסאפ', icon: '🤖', title: "WhatsApp Bot", desc: "Visual menu-bot builder, no code" },
+      { href: '/בוט-ai-וואטסאפ', icon: '🧠', title: "WhatsApp AI Bot", desc: "Answers from your knowledge base and hands off to an agent" },
+      { href: '/דיוור-בוואטסאפ', icon: '📨', title: "Broadcasting", desc: "Approved template messages to opted-in audiences" },
+      { href: '/שיווק-בוואטסאפ', icon: '📈', title: "Marketing & Campaigns", desc: "Targeted campaigns with results tracking" },
+      { href: '/אוטומציה-בוואטסאפ', icon: '⚙️', title: "Automation", desc: "Automated processes with API, CRM and Google Sheets" },
+      { href: '/מערכת-שיווק-בוואטסאפ', icon: '👥', title: "Multiple agents", desc: "A shared inbox for your whole team on one number" },
+      { href: '/guide/whatsapp-coexistence', icon: '🔁', title: "Coexistence", desc: "One number in the WhatsApp Business app and on the API" },
+      { href: '/זימון-תורים-וואטסאפ', icon: '📅', title: "Appointment booking", desc: "Bookings, confirmations and reminders" },
+      { href: '/בוט-שירות-לקוחות-וואטסאפ', icon: '🎧', title: "Customer service", desc: "24/7 answers and smart routing" },
+      { href: '/בוט-לידים-וואטסאפ', icon: '🎯', title: "AI lead bot", desc: "Automatic lead qualification and assignment" },
     ],
+    toolsTitle: 'Complementary tools',
+    toolsDesc: 'CRM, tasks, documents and telephony next to your WhatsApp conversations',
+    tools: [
+      { href: '/וואטסאפ-crm', icon: '🗂️', title: "CRM", desc: "Contacts, tags and conversation history" },
+      { href: '/ניהול-לידים', icon: '📊', title: "Lead management", desc: "Track leads and statuses" },
+      { href: '/ניהול-משימות', icon: '📋', title: "Tasks", desc: "Assign tasks with reminders" },
+      { href: '/הצעות-מחיר', icon: '💰', title: "Price quotes", desc: "Create and send quotes on WhatsApp" },
+      { href: '/חשבוניות-דיגיטליות', icon: '🧾', title: "Digital invoices", desc: "Israeli tax invoices sent to the customer" },
+      { href: '/חתימה-דיגיטלית', icon: '✍️', title: "Digital signature", desc: "Sign documents from a phone" },
+      { href: '/טלפוניה-וואטסאפ', icon: '📞', title: "Telephony & voice bot", desc: "Inbound and outbound calls, recordings, AI summary" },
+      { href: '/ניהול-מדיה', icon: '🗄️', title: "Media library", desc: "Files and media in one place" },
+      { href: '/דיווח-שעות-עובדים', icon: '⏱️', title: "Time tracking", desc: "Clock in and out on WhatsApp" },
+    ],
+    tracks: {"title":"Two ways to use the WhatsApp API","items":[{"icon":"🏢","title":"For Businesses","desc":"A ready WhatsApp system, no code:","points":["Menu bots and AI bot","Broadcasting","Automations","Multiple agents on one number"],"links":[["/OnboardingProcess/?lang=en","Sign up and connect a number"],["/וואטסאפ-עסקי/","How the API connection works"],["/PriceList/","Israel pricing"]]},{"icon":"🧑‍💻","title":"For AI Agents & Developers","desc":"Give your agent or product WhatsApp on the official API:","points":["MCP Server: https://mcp.gambot.co.il/mcp","npm: npx -y gambot-mcp","REST API: https://api.gambot.co.il/api/v1","Webhooks for inbound messages and statuses"],"links":[["https://gambot.app/whatsapp-mcp/","MCP setup instructions"],["/developers/?lang=en","REST API & Webhooks docs"]]}]},
     channelsTitle: '🧩 An AI bot on every channel — WhatsApp, phone, Facebook, Instagram and more, in one inbox',
     channelsDesc: 'The same bot, knowledge base, CRM and automations — across every communication channel your business needs, in one place',
     channels: [
@@ -251,7 +273,7 @@ const SCHEMA = {
       '@id': 'https://gambot.co.il/#website',
       url: 'https://gambot.co.il',
       name: 'Gambot',
-      description: 'Gambot — WhatsApp Business API Platform for businesses in Israel',
+      description: 'Gambot — WhatsApp Business API platform for businesses and AI agents in Israel',
       inLanguage: ['he', 'en'],
       publisher: { '@id': 'https://gambot.co.il/#organization' },
     },
@@ -263,8 +285,8 @@ const SCHEMA = {
       operatingSystem: 'Web, iOS, Android',
       url: 'https://gambot.co.il',
       offers: { '@type': 'Offer', price: '179', priceCurrency: 'ILS', priceValidUntil: '2026-12-31' },
-      description: 'Gambot — WhatsApp Business API platform with AI chatbot, automation, campaigns, CRM and customer service.',
-      featureList: 'WhatsApp AI Bot, Automation, Campaigns, CRM, Lead Management, Appointment Scheduling, Digital Invoices, AI phone bot (telephony), SMS, Facebook and Instagram DMs and comments with AI bot, Website chatbot, Shared omnichannel inbox',
+      description: 'Gambot — WhatsApp Business API platform for businesses and AI agents: bots, broadcasting, automations, multiple agents, MCP server, REST API and Webhooks.',
+      featureList: 'WhatsApp Business API, MCP server, REST API, Webhooks, WhatsApp AI Bot, Broadcasting, Automation, Campaigns, CRM, Lead Management, Appointment Scheduling, Digital Invoices, AI phone bot (telephony), SMS, Facebook and Instagram DMs and comments with AI bot, Website chatbot, Shared omnichannel inbox',
     },
   ],
 };
@@ -296,7 +318,7 @@ export default function HomeContent() {
             <a href="https://gambot.co.il/OnboardingProcess" className={styles.btnPrimary} target="_blank" rel="noopener noreferrer">
               {d.ctaPrimary}
             </a>
-            <a href="https://wa.me/97233768997?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91%D7%94%D7%93%D7%92%D7%9E%D7%94%20%F0%9F%9A%80" className={styles.btnSecondary} target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/97233768997?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91-Gambot%20%F0%9F%9A%80" className={styles.btnSecondary} target="_blank" rel="noopener noreferrer">
               {d.ctaSecondary}
             </a>
           </div>
@@ -311,6 +333,30 @@ export default function HomeContent() {
         </div>
       </section>
 
+      {/* Two tracks: businesses / AI agents and developers */}
+      <section className={`${styles.section} ${styles.bgLight}`}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>{d.tracks.title}</h2>
+          <div className={styles.featuresGrid}>
+            {d.tracks.items.map((t) => (
+              <div key={t.title} className={styles.featureCard}>
+                <div className={styles.featureIcon} aria-hidden="true">{t.icon}</div>
+                <h3>{t.title}</h3>
+                <p>{t.desc}</p>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0' }}>
+                  {t.points.map((p) => <li key={p} style={{ margin: '4px 0' }}><bdi>{p}</bdi></li>)}
+                </ul>
+                {t.links.map(([href, label], i) => (
+                  <p key={href} style={{ margin: '8px 0 0' }}>
+                    <Link href={href} className={i === 0 ? styles.btnPrimary : undefined}>{label}</Link>
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Solutions */}
       <section className={styles.section}>
         <div className={styles.container}>
@@ -319,6 +365,24 @@ export default function HomeContent() {
           <div className={styles.solutionsGrid}>
             {d.solutions.map((s, i) => (
               <Link key={i} href={s.href} className={styles.solutionCard}>
+                <span className={styles.solutionIcon}>{s.icon}</span>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                <span className={styles.arrow}>{isHe ? '←' : '→'}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Complementary business tools */}
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>{d.toolsTitle}</h2>
+          <p className={styles.sectionDesc}>{d.toolsDesc}</p>
+          <div className={styles.solutionsGrid}>
+            {d.tools.map((s) => (
+              <Link key={s.href} href={s.href} className={styles.solutionCard}>
                 <span className={styles.solutionIcon}>{s.icon}</span>
                 <h3>{s.title}</h3>
                 <p>{s.desc}</p>

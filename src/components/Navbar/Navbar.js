@@ -11,40 +11,70 @@ const NAV_LINKS_HE = [
     label: 'פתרונות',
     groups: [
       {
-        title: '🤖 בוטים ו-AI',
+        title: '✅ WhatsApp API ובוטים',
         items: [
-          { href: '/יצירת-בוטים-וואטסאפ/', label: '🧩 יצירת בוטים (Drag&Drop)' },
-          { href: '/בוט-וואטסאפ/', label: '🤖 בוטים לוואטסאפ' },
-          { href: '/בוט-ai-וואטסאפ/', label: '🧠 בוט AI לוואטסאפ' },
-          { href: '/צאטבוט-וואטסאפ/', label: '💬 צ׳אטבוט AI' },
-          { href: '/בוט-לידים-וואטסאפ/', label: '🎯 בוט לידים וואטסאפ' },
-          { href: '/בוט-שירות-לקוחות-וואטסאפ/', label: '🎧 בוט שירות לקוחות' },
-          { href: '/בוט-מכירות-וואטסאפ/', label: '💰 בוט מכירות' },
+          { href: '/וואטסאפ-עסקי/', label: 'WhatsApp Business API' },
+          { href: 'https://gambot.app/whatsapp-cloud-api/', label: 'WhatsApp Cloud API (אנגלית)' },
+          { href: '/בוט-וואטסאפ/', label: 'בוט לוואטסאפ לעסק' },
+          { href: '/בוט-ai-וואטסאפ/', label: 'בוט AI לוואטסאפ' },
+          { href: '/יצירת-בוטים-וואטסאפ/', label: 'יצירת בוטים (Drag&Drop)' },
+          { href: '/צאטבוט-וואטסאפ/', label: 'צ׳אטבוט AI' },
+          { href: '/בוט-שירות-לקוחות-וואטסאפ/', label: 'שירות לקוחות' },
+          { href: '/בוט-לידים-וואטסאפ/', label: 'בוט לידים' },
+          { href: '/בוט-מכירות-וואטסאפ/', label: 'בוט מכירות' },
         ],
       },
       {
-        title: '📣 אוטומציה ודיוור',
+        title: '📣 דיוור, אוטומציה ונציגים',
         items: [
-          { href: '/מערכת-אוטומציה-וואטסאפ/', label: '⚙️ מערכת אוטומציה' },
-          { href: '/אוטומציה-בוואטסאפ/', label: '⚡ אוטומציות וואטסאפ' },
-          { href: '/מערכת-דיוור-וואטסאפ/', label: '📣 מערכת דיוור' },
-          { href: '/one-time-broadcast/', label: '🚀 דיוור חד־פעמי — עשה זאת בעצמך' },
-          // DISABLED for now (managed one-time broadcast): { href: '/PriceList/ManagedBroadcast/', label: '📤 דיוור חד־פעמי (שירות מנוהל)' },
-          { href: '/שיווק-בוואטסאפ/', label: '📢 שיווק וקמפיינים' },
+          { href: '/מערכת-דיוור-וואטסאפ/', label: 'דיוור ותפוצה' },
+          { href: '/one-time-broadcast/', label: 'דיוור חד־פעמי — עשה זאת בעצמך' },
+          { href: '/שיווק-בוואטסאפ/', label: 'שיווק וקמפיינים' },
+          { href: '/אוטומציה-בוואטסאפ/', label: 'אוטומציות וואטסאפ' },
+          { href: '/מערכת-אוטומציה-וואטסאפ/', label: 'מערכת אוטומציה' },
+          { href: '/מערכת-שיווק-בוואטסאפ/', label: 'ריבוי נציגים ותיבת שיחות' },
+          { href: '/guide/whatsapp-coexistence/', label: 'Coexistence — אותו מספר באפליקציה וב-API' },
+          { href: '/זימון-תורים-וואטסאפ/', label: 'זימון תורים' },
         ],
       },
       {
-        title: '📋 CRM וניהול עסק',
+        title: '📋 כלים משלימים',
         items: [
-          { href: '/מערכת-שיווק-בוואטסאפ/', label: '💬 מערכת התכתבות' },
-          { href: '/וואטסאפ-crm/', label: '📋 WhatsApp CRM' },
-          { href: '/חתימה-דיגיטלית/', label: '✍️ חתימה דיגיטלית' },
-          { href: '/הצעות-מחיר/', label: '📄 הצעות מחיר' },
-          { href: '/ניהול-מדיה/', label: '📊 דוחות שיווק' },
-          { href: '/ניהול-משימות/', label: '📋 ניהול משימות' },
-          { href: '/חשבוניות-דיגיטליות/', label: '🧾 חשבוניות דיגיטליות' },
-          { href: '/דיווח-שעות-עובדים/', label: '⏱️ דיווח שעות' },
-          { href: '/טלפוניה-וואטסאפ/', label: '📞 טלפוניה + וואטסאפ' },
+          { href: '/וואטסאפ-crm/', label: 'CRM' },
+          { href: '/ניהול-לידים/', label: 'ניהול לידים' },
+          { href: '/ניהול-משימות/', label: 'ניהול משימות' },
+          { href: '/הצעות-מחיר/', label: 'הצעות מחיר' },
+          { href: '/חשבוניות-דיגיטליות/', label: 'חשבוניות דיגיטליות' },
+          { href: '/חתימה-דיגיטלית/', label: 'חתימה דיגיטלית' },
+          { href: '/טלפוניה-וואטסאפ/', label: 'טלפוניה + וואטסאפ' },
+          { href: '/ניהול-מדיה/', label: 'ניהול מדיה' },
+          { href: '/דיווח-שעות-עובדים/', label: 'דיווח שעות' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'מפתחים ו-AI',
+    groups: [
+      {
+        title: '🤖 סוכני AI (MCP)',
+        items: [
+          { href: '/חיבור-סוכן-ai-לוואטסאפ/', label: 'חיבור סוכן AI לוואטסאפ' },
+          { href: 'https://gambot.app/whatsapp-mcp/', label: 'WhatsApp MCP Server' },
+          { href: 'https://gambot.app/whatsapp-api-for-ai-agents/', label: 'WhatsApp API for AI Agents' },
+          { href: 'https://gambot.app/whatsapp-mcp/claude/', label: 'חיבור Claude' },
+          { href: 'https://gambot.app/whatsapp-mcp/chatgpt/', label: 'חיבור ChatGPT' },
+          { href: 'https://gambot.app/whatsapp-mcp/cursor/', label: 'חיבור Cursor' },
+        ],
+      },
+      {
+        title: '🧑‍💻 API ואינטגרציות',
+        items: [
+          { href: '/developers/', label: 'REST API ו-Webhooks' },
+          { href: 'https://gambot.app/whatsapp-api-for-developers/', label: 'מדריך למפתחים ודוגמאות קוד' },
+          { href: 'https://gambot.app/whatsapp-mcp/n8n/', label: 'n8n' },
+          { href: 'https://gambot.app/whatsapp-mcp/make/', label: 'Make' },
+          { href: 'https://gambot.app/whatsapp-mcp/zapier/', label: 'Zapier' },
         ],
       },
     ],
@@ -52,61 +82,69 @@ const NAV_LINKS_HE = [
   { href: '/PriceList/', label: 'מחירים' },
   { href: '/blog/', label: 'בלוג' },
   { href: '/guide/', label: 'מדריך' },
-  { href: '/developers/', label: 'מפתחים' },
   { href: '/about/', label: 'אודות' },
   { href: '/ContactUs/', label: 'צור קשר' },
 ];
 
 const NAV_LINKS_EN = [
-  { href: '/', label: 'Home' },
+  { href: '/en/', label: 'Home' },
   {
     label: 'Solutions',
     groups: [
       {
+        title: '✅ WhatsApp API',
+        items: [
+          { href: '/whatsapp-business-api/', label: 'WhatsApp Business API' },
+          { href: '/whatsapp-cloud-api/', label: 'WhatsApp Cloud API' },
+          { href: '/whatsapp-mcp/', label: 'WhatsApp MCP Server' },
+          { href: '/whatsapp-api-for-ai-agents/', label: 'API for AI Agents' },
+        ],
+      },
+      {
         title: '🤖 Bots & AI',
         items: [
-          { href: '/יצירת-בוטים-וואטסאפ/', label: '🧩 Bot Builder (Drag&Drop)' },
-          { href: '/בוט-וואטסאפ/', label: '🤖 WhatsApp Bots' },
-          { href: '/בוט-ai-וואטסאפ/', label: '🧠 WhatsApp AI Bot' },
-          { href: '/צאטבוט-וואטסאפ/', label: '💬 AI Chatbot' },
-          { href: '/בוט-לידים-וואטסאפ/', label: '🎯 WhatsApp Leads Bot' },
-          { href: '/בוט-שירות-לקוחות-וואטסאפ/', label: '🎧 Customer Service Bot' },
-          { href: '/בוט-מכירות-וואטסאפ/', label: '💰 Sales Bot' },
+          { href: '/whatsapp-bot-builder/', label: '🧩 Bot Builder (Drag&Drop)' },
+          { href: '/bot-whatsapp/', label: '🤖 WhatsApp Bots' },
+          { href: '/whatsapp-ai-bot/', label: '🧠 WhatsApp AI Bot' },
+          { href: '/whatsapp-chatbot/', label: '💬 AI Chatbot' },
+          { href: '/whatsapp-ai-lead-bot/', label: '🎯 WhatsApp Leads Bot' },
+          { href: '/whatsapp-customer-service-bot/', label: '🎧 Customer Service Bot' },
+          { href: '/whatsapp-sales-bot/', label: '💰 Sales Bot' },
         ],
       },
       {
         title: '📣 Automation & Broadcast',
         items: [
-          { href: '/מערכת-אוטומציה-וואטסאפ/', label: '⚙️ Automation System' },
-          { href: '/אוטומציה-בוואטסאפ/', label: '⚡ WhatsApp Automations' },
-          { href: '/מערכת-דיוור-וואטסאפ/', label: '📣 Broadcasting System' },
-          { href: '/one-time-broadcast/', label: '🚀 One-time Broadcast (Self-serve)' },
+          { href: '/whatsapp-automation-guide/', label: '⚙️ Automation System' },
+          { href: '/whatsapp-automation/', label: '⚡ WhatsApp Automations' },
+          { href: '/whatsapp-broadcast/', label: '📣 Broadcasting System' },
+          { href: '/one-time-whatsapp-broadcast/', label: '🚀 One-time Broadcast (Self-serve)' },
           // DISABLED for now (managed one-time broadcast): { href: '/PriceList/ManagedBroadcast/', label: '📤 One-time Broadcast (Managed)' },
-          { href: '/שיווק-בוואטסאפ/', label: '📢 Marketing & Campaigns' },
+          { href: '/whatsapp-marketing/', label: '📢 Marketing & Campaigns' },
         ],
       },
       {
-        title: '📋 CRM & Business',
+        title: '📋 Complementary tools',
         items: [
-          { href: '/מערכת-שיווק-בוואטסאפ/', label: '💬 Messaging System' },
-          { href: '/וואטסאפ-crm/', label: '📋 WhatsApp CRM' },
-          { href: '/חתימה-דיגיטלית/', label: '✍️ Digital Signature' },
-          { href: '/הצעות-מחיר/', label: '📄 Price Quotes' },
-          { href: '/ניהול-מדיה/', label: '📊 Marketing Reports' },
-          { href: '/ניהול-משימות/', label: '📋 Task Management' },
-          { href: '/חשבוניות-דיגיטליות/', label: '🧾 Digital Invoices' },
-          { href: '/דיווח-שעות-עובדים/', label: '⏱️ Time Tracking' },
-          { href: '/טלפוניה-וואטסאפ/', label: '📞 Telephony + WhatsApp' },
+          { href: '/whatsapp-shared-inbox/', label: '💬 Messaging System' },
+          { href: '/crm-for-business/', label: '📋 WhatsApp CRM' },
+          { href: 'https://gambot.co.il/חתימה-דיגיטלית/', label: '✍️ Digital Signature (Hebrew)' },
+          { href: 'https://gambot.co.il/הצעות-מחיר/', label: '📄 Price Quotes (Hebrew)' },
+          { href: '/whatsapp-marketing-reports/', label: '📊 Marketing Reports' },
+          { href: '/whatsapp-task-management/', label: '📋 Task Management' },
+          { href: '/whatsapp-invoices/', label: '🧾 Digital Invoices' },
+          { href: '/whatsapp-time-tracking/', label: '⏱️ Time Tracking' },
+          { href: '/whatsapp-telephony/', label: '📞 Telephony + WhatsApp' },
         ],
       },
     ],
   },
-  { href: '/PriceList/', label: 'Pricing' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/en/pricing/', label: 'Pricing' },
+  { href: '/en/blog/', label: 'Blog' },
   { href: '/guide/', label: 'Guide' },
   { href: '/developers/', label: 'Developers' },
   { href: '/about/', label: 'About' },
-  { href: '/ContactUs/', label: 'Contact' },
+  { href: '/en/contact/', label: 'Contact' },
 ];
 
 const LANG_OPTIONS = [
@@ -121,7 +159,7 @@ const LANG_OPTIONS = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
-  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(null);
   const [mobileOpenCat, setMobileOpenCat] = useState(null);
   const [langDropOpen, setLangDropOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -138,7 +176,7 @@ export default function Navbar() {
   useEffect(() => {
     setIsOpen(false);
     setOpenDropdown(null);
-    setMobileSolutionsOpen(false);
+    setMobileSolutionsOpen(null);
     setMobileOpenCat(null);
     setLangDropOpen(false);
   }, [pathname]);
@@ -269,7 +307,7 @@ export default function Navbar() {
               </div>
             )}
           </div>
-          <Link href="/OnboardingProcess/" className={styles.ctaBtn}>
+          <Link href={lang === 'he' ? '/OnboardingProcess/' : '/OnboardingProcess/?lang=en'} className={styles.ctaBtn}>
             {lang === 'he' ? 'צור חשבון' : 'Sign Up'}
           </Link>
           <Link href="/login" className={styles.loginBtn}>
@@ -299,15 +337,15 @@ export default function Navbar() {
                 <button
                   type="button"
                   className={styles.mobileAccordionBtn}
-                  aria-expanded={mobileSolutionsOpen}
-                  onClick={() => setMobileSolutionsOpen(v => !v)}
+                  aria-expanded={mobileSolutionsOpen === i}
+                  onClick={() => setMobileSolutionsOpen(v => (v === i ? null : i))}
                 >
                   <span>{link.label}</span>
-                  <span className={`${styles.mobileAccordionArrow} ${mobileSolutionsOpen ? styles.mobileAccordionArrowOpen : ''}`}>
+                  <span className={`${styles.mobileAccordionArrow} ${mobileSolutionsOpen === i ? styles.mobileAccordionArrowOpen : ''}`}>
                     ▾
                   </span>
                 </button>
-                {mobileSolutionsOpen && (
+                {mobileSolutionsOpen === i && (
                   <div className={styles.mobileAccordionBody}>
                     {link.groups.map((group, gi) => (
                       <div key={gi} className={styles.mobileCategory}>
@@ -345,7 +383,7 @@ export default function Navbar() {
 
           {/* Mobile bottom: CTA + lang */}
           <div className={styles.mobileCta}>
-            <Link href="/OnboardingProcess/" className={styles.ctaBtn} onClick={() => setIsOpen(false)}>
+            <Link href={lang === 'he' ? '/OnboardingProcess/' : '/OnboardingProcess/?lang=en'} className={styles.ctaBtn} onClick={() => setIsOpen(false)}>
               {lang === 'he' ? 'צור חשבון' : 'Sign Up'}
             </Link>
             <Link href="/login" className={styles.loginBtn} onClick={() => setIsOpen(false)}>

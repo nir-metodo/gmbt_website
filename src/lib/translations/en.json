@@ -5024,7 +5024,7 @@
       "header": { "badge": "Step 3", "title": "Company Information", "subtitle": "Fill in your company details to continue with the registration process" },
       "fields": {
         "companyName": { "label": "Company Name / Business for Invoice", "placeholder": "Enter company name", "description": "Company name as it will appear on the invoice", "required": "Company name is required." },
-        "idNumber": { "label": "Company Number or ID Number", "placeholder": "9 digits", "description": "Official company number or authorized business ID", "invalid": "Please enter a valid company number or ID (9 digits)." },
+        "idNumber": { "label": "Company registration or tax ID number", "placeholder": "e.g. tax ID / VAT number", "description": "Your official business registration or tax number", "invalid": "Please enter your business registration or tax ID number (at least 4 digits, up to 20 characters)." },
         "organizationName": { "label": "Organization Name (English, no spaces)", "placeholder": "Example: MyCompany", "description": "Unique English name for organization identification in the system", "invalid": "Organization name must be in English with no spaces." },
         "companyUrl": { "label": "Company Website", "placeholder": "Example: https://example.com", "description": "Official company website address", "invalid": "Please enter a valid website address." },
         "contactFullName": { "label": "Primary Contact Full Name", "placeholder": "Example: John Doe", "description": "Primary contact person for the company", "required": "Contact full name is required." },
@@ -5212,7 +5212,7 @@
       "smartPricingBadge": "💡 Smart Pricing",
       "title": "Message Costs",
       "titleSuffix": " - What You Need to Know",
-      "description": "Meta charges based on message type and destination country. Gambot shows you transparent and accurate prices.",
+      "description": "Plan prices do not include Meta's message fees, which are paid separately, directly to Meta. Meta charges by message type and destination country, and each number gets a free monthly tier of 1,000 service messages. Beyond it, and for template (broadcast) messages, a payment method is required on your Meta account. Gambot shows you transparent and accurate prices.",
       "learnMoreButton": "Read more about pricing",
       "viewPricingTable": "View pricing table"
     }

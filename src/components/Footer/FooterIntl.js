@@ -1,4 +1,5 @@
 'use client';
+import { BROADCAST_CONTENT } from '@/lib/intlBroadcast/content';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -8,6 +9,7 @@ import { signupHref } from '@/lib/enSite/site';
 import { trackFunnel } from '@/lib/track';
 import { INTL_LANGS, isIntlPage, parseIntlPath, intlPath, counterpartHref } from '@/lib/intlSite/langs';
 import { getContent } from '@/lib/intlSite/content';
+import { MARKETS } from '@/lib/countries/markets';
 
 // Footer of the translated marketing site (/es/**, /pt/**, /ar/**): the page's own language and direction, links to pages of the same
 // language (plus the English-only documents that exist: privacy, MCP / API pages). Same look as FooterEn (dark panel).
@@ -26,6 +28,7 @@ export default function FooterIntl({ lang: forcedLang }) {
     cta_id: 'footer_signup', placement: 'footer', destination_group: 'signup', page_group: 'intl', page_id: `${lang}-${page}`,
   });
 
+  const markets = Object.values(MARKETS).filter((m) => m.lang === lang).map((m) => ({ href: m.path, label: m.name }));
   const columns = [
     {
       title: f.company,
@@ -34,6 +37,7 @@ export default function FooterIntl({ lang: forcedLang }) {
         { href: intlPath(lang, 'pricing'), label: t.pricing },
         { href: intlPath(lang, 'about'), label: t.about },
         { href: intlPath(lang, 'contact'), label: t.contact },
+        ...markets,
       ],
     },
     {
@@ -43,6 +47,7 @@ export default function FooterIntl({ lang: forcedLang }) {
         { href: intlPath(lang, 'whatsapp-bot-builder'), label: f.botBuilder },
         { href: intlPath(lang, 'whatsapp-ai-bot'), label: f.aiBot },
         { href: intlPath(lang, 'whatsapp-broadcast'), label: f.broadcast },
+        { href: `/${lang}/one-time-broadcast/`, label: BROADCAST_CONTENT[lang].h1 },
       ],
     },
     {

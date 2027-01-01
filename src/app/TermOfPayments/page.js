@@ -7,7 +7,8 @@ export const metadata = {
     canonical: 'https://gambot.co.il/TermOfPayments/',
     languages: {
       he: 'https://gambot.co.il/TermOfPayments/',
-      en: 'https://gambot.co.il/TermOfPayments/en/',
+      en: 'https://gambot.app/TermOfPayments/en/',
+      'x-default': 'https://gambot.app/TermOfPayments/en/',
     },
   },
 };

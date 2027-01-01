@@ -20,8 +20,10 @@ const toUsd = (n) => {
   if (v >= 1) return `$${v.toFixed(2).replace(/\.00$/, '')}`;
   return `$${v.toFixed(3)}`;
 };
+// "1,000 ₪149": a number followed by "₪<digits>" is a quantity, not a price - only the number after ₪ is converted.
+const SHEKEL_PRICE = /₪\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?₪(?!\s?\d)/g;
 const shekelToUsd = (v) => {
-  if (typeof v === 'string') return v.replace(/₪\s?(\d[\d,]*(?:\.\d+)?)|(\d[\d,]*(?:\.\d+)?)\s?₪/g, (_, a, b) => toUsd(Number(String(a || b).replace(/,/g, ''))));
+  if (typeof v === 'string') return v.replace(SHEKEL_PRICE, (_, a, b) => toUsd(Number(String(a || b).replace(/,/g, ''))));
   return Array.isArray(v) ? v.map((x) => (typeof x === 'string' ? shekelToUsd(x) : x)) : v;
 };
 export function LanguageProvider({ children, defaultLanguage = 'he' }) {

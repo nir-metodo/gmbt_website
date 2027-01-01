@@ -4,7 +4,7 @@ import './OneTimeBroadcastLanding.css';
 
 // English version of the one-time broadcast landing page (the Hebrew one lives at /דיוור-חד-פעמי/).
 // Same facts and prices (single source: lib/oneTimeBroadcastPricing); keep the two pages in sync.
-export const OTB_LANDING_URL_EN = 'https://gambot.co.il/one-time-whatsapp-broadcast/';
+export const OTB_LANDING_URL_EN = 'https://gambot.app/one-time-whatsapp-broadcast/';
 const OTB_LANDING_URL_HE = 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/';
 const ORDER_URL = 'https://gambot.co.il/one-time-broadcast/';
 const BLOG_WHO_PATH = '/blog/55/who-is-one-time-whatsapp-broadcast-for-group-invites-webinars-conferences-and-a-test-before-whatsapp-api/';
@@ -65,7 +65,7 @@ const FAQ = [
   { q: 'What kinds of messages can I send in a one-time broadcast?', a: 'Service messages only, meaning messages about something the recipient already did or asked for: a received attendance confirmation and reminders for those who confirmed, joining groups and channels, conference and webinar details for registrants, reminders and updates. Promotional messages and sales cannot be sent with this service. Invitations to an event (especially private ones such as a wedding, bar/bat mitzvah or a party) and requests to confirm attendance sent to people who have not confirmed yet are classified by Meta as marketing, so they cannot be sent here either. The system checks the text you write, offers a service-style rewrite in one click, and does not let you continue to the order until the message qualifies as a service message. Meta makes the final classification based on the content.' },
   { q: 'Can I send a link to join a WhatsApp group to a list of people?', a: 'Yes. It is one of the most common uses. Write a short message with a link button that leads to the group (or channel) and send it to the whole list. Recipients join in one tap. A ready template is available in the library.' },
   { q: 'Do I need a dedicated phone number or Meta business verification?', a: 'No. The broadcast is sent through Gambot\'s verified WhatsApp Business API account, so you do not have to set up a number, pass business verification or open your own account.' },
-  { q: 'How much does it cost?', a: `Prices are for Israel only. Graduated pricing: ${OTB_TIERS.map((t) => `${rangeLabel(t)} messages — ${fmt(t.price)} per message`).join('; ')}. Minimum order ${fmt(OTB_MIN_ORDER)}. All prices are before VAT (${Math.round(OTB_VAT * 100)}%), include WhatsApp/Meta fees and apply to recipients in Israel — for other destinations Meta's rate may be higher and the calculator shows it.` },
+  { q: 'How much does it cost?', a: `Prices are for Israel only. Graduated pricing: ${OTB_TIERS.map((t) => `${rangeLabel(t)} messages — ${fmt(t.price)} per message`).join('; ')}. Minimum order ${fmt(OTB_MIN_ORDER)}. All prices are before VAT (${Math.round(OTB_VAT * 100)}%), include WhatsApp/Meta fees and apply to recipients in Israel — for other destinations Meta's rate may be higher and the calculator shows it. Businesses outside Israel order in US dollars at gambot.app/en/one-time-broadcast.` },
   { q: 'When are the messages sent — can it be immediate?', a: `Ordering takes minutes and needs no advance setup. The send itself is scheduled at least ${OTB_MIN_LEAD_HOURS} hours ahead because every message template is approved by Meta (usually within 24 hours). You receive an email as soon as the template is approved.` },
   { q: 'What happens if Meta rejects the message?', a: 'If the template is rejected we come back to you to fix it at no extra charge, and the broadcast is rescheduled.' },
   { q: 'What do recipients see, and where do replies go?', a: 'The message is sent from Gambot\'s number, and the footer “Sent by Gambot for [your business name] - Reply STOP to unsubscribe” is added automatically at the bottom of the message. Recipients\' replies do not reach you, so add a website or call button that sends people to you directly.' },
@@ -133,6 +133,7 @@ export default function OneTimeBroadcastLandingEn() {
             Need to send one message to a list — a reminder for those who confirmed attendance, joining a WhatsApp group, conference or webinar details, or an update? Upload an Excel file, write the message, pay and schedule.
             Prices (Israel only) start at {fmt(OTB_MIN_ORDER)} before VAT, with no dedicated number and no business verification with Meta.
           </p>
+          <p>Your business is outside Israel? <a href="https://gambot.app/en/one-time-broadcast/">Order in US dollars on gambot.app</a>.</p>
           <div className="otbl-cta-row">
             <Link href="/one-time-broadcast/" className="otbl-btn primary">Order a one-time broadcast</Link>
             <a href="#pricing" className="otbl-btn ghost">Pricing</a>
@@ -248,7 +249,7 @@ export default function OneTimeBroadcastLandingEn() {
             </table>
           </div>
           <p className="otbl-note">
-            Each range is charged at its own rate. These prices are Israel only: they apply to recipients in Israel and are charged in Israeli shekels (₪); for other countries Meta&apos;s rate is higher and the calculator in the order flow shows the exact price before you pay.
+            Each range is charged at its own rate. These prices are Israel only: they apply to recipients in Israel and are charged in Israeli shekels (₪); for other countries Meta&apos;s rate is higher and the calculator in the order flow shows the exact price before you pay. Businesses outside Israel can <a href="https://gambot.app/en/one-time-broadcast/">order in US dollars on gambot.app</a>.
             You only send to, and pay for, valid mobile numbers.{/* DISABLED for now (managed one-time broadcast): For more than {OTB_MAX_MESSAGES.toLocaleString('en-US')} messages see the <Link href="/PriceList/ManagedBroadcast/">managed broadcast service</Link>. */}
           </p>
         </div>

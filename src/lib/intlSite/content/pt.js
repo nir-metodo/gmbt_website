@@ -92,6 +92,7 @@ const pt = {
     },
     faqTitle: 'Perguntas frequentes',
     faq: [
+      { q: 'Quais idiomas são atendidos?', a: 'A IA responde em todos os idiomas. O atendimento humano é em inglês e, se necessário, tentaremos traduzir para você.' },
       { q: 'O que é a Gambot?', a: 'A Gambot é uma plataforma de WhatsApp Business construída sobre a API oficial do WhatsApp Business. As equipes usam como caixa de entrada compartilhada, para transmissões e campanhas, bots sem código, agentes de IA e gestão de leads. Desenvolvedores e agentes de IA usam os mesmos números de WhatsApp por uma API REST e um servidor MCP.' },
       { q: 'A Gambot é parceira oficial da Meta?', a: 'Sim. A Gambot é Parceira oficial da Meta. Ela se conecta ao WhatsApp pela plataforma de negócios da própria Meta, não por automação do WhatsApp Web nem por sessões com QR code.' },
       { q: 'Posso continuar usando o aplicativo WhatsApp Business no meu celular?', a: 'Em muitos países, sim. Com o WhatsApp Coexistence, o mesmo número funciona ao mesmo tempo no aplicativo WhatsApp Business e na Gambot. A disponibilidade é decidida pela Meta e depende do país, por isso é confirmada quando você conecta o seu número.' },

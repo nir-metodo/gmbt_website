@@ -11,11 +11,11 @@ export const data = {
       'Should you build on Meta\u2019s WhatsApp Cloud API yourself, or use a ready platform? A factual comparison of DIY Meta Cloud API vs Gambot\u2019s managed WhatsApp Business API + MCP: Business verification, number registration, templates, webhooks, media, messaging tiers, compliance, campaigns and AI-agent support.',
     keywords:
       'WhatsApp Cloud API vs BSP, build on WhatsApp Cloud API, Meta WhatsApp API directly, WhatsApp Business Solution Provider, WhatsApp API infrastructure, Gambot vs Meta Cloud API, managed WhatsApp Business API, WhatsApp API for AI agents vs Meta',
-    canonical: 'https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/',
+    canonical: 'https://gambot.app/whatsapp-api-vs-meta-cloud-api/',
     ogTitle: 'Gambot vs Building on Meta\u2019s WhatsApp Cloud API Directly',
     ogDescription: 'A factual comparison: what you build and maintain on the raw Meta Cloud API vs what a ready WhatsApp Business API platform (with MCP for AI agents) gives you out of the box.',
   },
-  breadcrumbs: [HOME, CRUMB_DEV, { name: 'Gambot vs Meta Cloud API', item: 'https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/' }],
+  breadcrumbs: [HOME, CRUMB_DEV, { name: 'Gambot vs Meta Cloud API', item: 'https://gambot.app/whatsapp-api-vs-meta-cloud-api/' }],
   hero: {
     badge: 'Explainer · Build vs Buy',
     h1: 'WhatsApp Business API: Gambot vs Building on Meta\u2019s Cloud API Directly',

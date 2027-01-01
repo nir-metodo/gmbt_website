@@ -16,11 +16,11 @@ export const data = {
       'Connect WhatsApp to Cursor with the Gambot MCP server. Add it to .cursor/mcp.json (or one-click install), paste your Gambot token, and let Cursor send WhatsApp messages, templates, campaigns and manage CRM via the official WhatsApp Business API.',
     keywords:
       'WhatsApp MCP Cursor, Cursor WhatsApp MCP, Cursor MCP server WhatsApp, connect WhatsApp to Cursor, WhatsApp API Cursor, gambot-mcp Cursor',
-    canonical: 'https://gambot.co.il/whatsapp-mcp/cursor/',
+    canonical: 'https://gambot.app/whatsapp-mcp/cursor/',
     ogTitle: 'WhatsApp MCP for Cursor',
     ogDescription: 'Add the Gambot WhatsApp MCP server to Cursor and send WhatsApp from your editor.',
   },
-  breadcrumbs: [HOME, CRUMB_MCP, { name: 'Cursor', item: 'https://gambot.co.il/whatsapp-mcp/cursor/' }],
+  breadcrumbs: [HOME, CRUMB_MCP, { name: 'Cursor', item: 'https://gambot.app/whatsapp-mcp/cursor/' }],
   hero: {
     badge: 'Model Context Protocol · Cursor',
     h1: 'WhatsApp MCP for Cursor',
@@ -91,7 +91,7 @@ export const data = {
       title: 'Related',
       bullets: [
         '<a href="' + MCP + '" style="color:#25D366">WhatsApp MCP overview</a> \u2014 the full server, tools and hosted option.',
-        '<a href="https://gambot.co.il/whatsapp-mcp/claude/" style="color:#25D366">Claude</a>, <a href="https://gambot.co.il/whatsapp-mcp/chatgpt/" style="color:#25D366">ChatGPT</a> and <a href="https://gambot.co.il/whatsapp-mcp/gemini/" style="color:#25D366">Gemini</a> setup guides.',
+        '<a href="https://gambot.app/whatsapp-mcp/claude/" style="color:#25D366">Claude</a>, <a href="https://gambot.app/whatsapp-mcp/chatgpt/" style="color:#25D366">ChatGPT</a> and <a href="https://gambot.app/whatsapp-mcp/gemini/" style="color:#25D366">Gemini</a> setup guides.',
         '<a href="' + DOCS + '" style="color:#25D366">API docs</a> \u2014 REST reference, auth, scopes and error codes.',
         '<a href="' + GITHUB + '" style="color:#25D366">gambot-mcp on GitHub</a>.',
       ],
@@ -171,7 +171,7 @@ export const data = {
         title: '\u05e7\u05d9\u05e9\u05d5\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d9\u05dd',
         bullets: [
           '<a href="' + MCP + '" style="color:#25D366">\u05e1\u05e7\u05d9\u05e8\u05ea WhatsApp MCP</a> \u2014 \u05d4\u05e9\u05e8\u05ea \u05d4\u05de\u05dc\u05d0, \u05d4\u05db\u05dc\u05d9\u05dd \u05d5\u05d4\u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d4\u05de\u05ea\u05d0\u05e8\u05d7\u05ea.',
-          '\u05de\u05d3\u05e8\u05d9\u05db\u05d9 \u05d4\u05d2\u05d3\u05e8\u05d4 \u05dc\u2011<a href="https://gambot.co.il/whatsapp-mcp/claude/" style="color:#25D366">Claude</a>, <a href="https://gambot.co.il/whatsapp-mcp/chatgpt/" style="color:#25D366">ChatGPT</a> \u05d5\u2011<a href="https://gambot.co.il/whatsapp-mcp/gemini/" style="color:#25D366">Gemini</a>.',
+          '\u05de\u05d3\u05e8\u05d9\u05db\u05d9 \u05d4\u05d2\u05d3\u05e8\u05d4 \u05dc\u2011<a href="https://gambot.app/whatsapp-mcp/claude/" style="color:#25D366">Claude</a>, <a href="https://gambot.app/whatsapp-mcp/chatgpt/" style="color:#25D366">ChatGPT</a> \u05d5\u2011<a href="https://gambot.app/whatsapp-mcp/gemini/" style="color:#25D366">Gemini</a>.',
           '<a href="' + DOCS + '" style="color:#25D366">\u05ea\u05d9\u05e2\u05d5\u05d3 API</a> \u2014 \u05e8\u05e4\u05e8\u05e0\u05e1 REST, \u05d0\u05d9\u05de\u05d5\u05ea, \u05d4\u05e8\u05e9\u05d0\u05d5\u05ea \u05d5\u05e7\u05d5\u05d3\u05d9 \u05e9\u05d2\u05d9\u05d0\u05d4.',
           '<a href="' + GITHUB + '" style="color:#25D366">gambot-mcp \u05d1\u2011GitHub</a>.',
         ],

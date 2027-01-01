@@ -10,10 +10,10 @@ export const metadata = {
     apple: '/apple-icon.png',
   },
   title: {
-    default: 'Gambot | WhatsApp Business API Platform Israel | גמבוט',
+    default: 'Gambot | WhatsApp Business API, AI Agents & MCP Platform',
     template: '%s | Gambot',
   },
-  description: 'Gambot (גמבוט) — Israel\'s #1 WhatsApp Business API platform. Official Meta Partner. AI chatbot, automation, campaigns, CRM & customer service. Free trial.',
+  description: 'Gambot (גמבוט) — WhatsApp Business API platform and official Meta Partner: bots, broadcasting, automations and multiple agents for businesses; MCP server, REST API and Webhooks for AI agents and developers.',
   keywords: [
     'Gambot', 'gambot', 'גמבוט', 'Gambot WhatsApp', 'Gambot Israel',
     'WhatsApp API Israel', 'WhatsApp Business API', 'WhatsApp bot Israel',
@@ -100,7 +100,7 @@ export default function RootLayout({ children }) {
                     width: 180,
                     height: 180,
                   },
-                  description: 'Gambot is Israel\'s leading WhatsApp Business API platform. Official Meta Partner providing AI chatbots, automation, campaigns, and CRM solutions.',
+                  description: 'Gambot is a WhatsApp Business API platform and official Meta Partner: bots, broadcasting and automations for businesses, and an MCP server, REST API and Webhooks for AI agents and developers.',
                   foundingDate: '2020',
                   founder: { '@type': 'Person', name: 'Nir Segas', alternateName: 'ניר סגס' },
                   // Serves Israel plus a global developer/business audience (WhatsApp API, MCP, AI agents).
@@ -123,21 +123,9 @@ export default function RootLayout({ children }) {
                   '@id': 'https://gambot.co.il/#website',
                   url: 'https://gambot.co.il',
                   name: 'Gambot',
-                  description: 'Gambot — WhatsApp Business API Platform for Israel',
+                  description: 'Gambot — WhatsApp Business API platform for businesses and AI agents',
                   publisher: { '@id': 'https://gambot.co.il/#organization' },
                   inLanguage: ['he-IL', 'en'],
-                  potentialAction: {
-                    '@type': 'SearchAction',
-                    target: { '@type': 'EntryPoint', urlTemplate: 'https://gambot.co.il/?s={search_term_string}' },
-                    'query-input': 'required name=search_term_string',
-                  },
-                },
-                {
-                  '@type': 'BreadcrumbList',
-                  '@id': 'https://gambot.co.il/#breadcrumb',
-                  itemListElement: [
-                    { '@type': 'ListItem', position: 1, name: 'Gambot', item: 'https://gambot.co.il/' },
-                  ],
                 },
               ],
             }),

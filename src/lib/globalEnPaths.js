@@ -67,11 +67,29 @@ export const EN_ALIAS_SEGMENTS = [
   'whatsapp-time-tracking',
 ];
 
+/**
+ * English-only campaign pages (dedicated English components). Same rule as the alias pages: English <html>, canonical on
+ * gambot.app. Read by scripts/set-html-lang.js too - keep it a plain array literal.
+ */
+export const EN_CAMPAIGN_SEGMENTS = [
+  'data-deletion', 'crm-for-business',
+  'whatsapp-bot-campaign',
+  'whatsapp-bot-types',
+  'whatsapp-business-system',
+  'whatsapp-marketing',
+];
+
 /** All non-empty, decoded path segments: "/privacy/en/" -> ["privacy", "en"]. */
 export function pathSegments(path) {
   let p = path || '';
   try { p = decodeURIComponent(p); } catch { /* keep raw */ }
   return p.split(/[?#]/)[0].split('/').filter(Boolean);
+}
+
+/** True for an English blog post: /blog/<id>/<latin-slug>/ (the Hebrew post of the same id has a Hebrew slug). */
+export function isEnglishBlogPath(path) {
+  const segs = pathSegments(path);
+  return segs.length === 3 && segs[0] === 'blog' && /^[\x21-\x7e]+$/.test(segs[2]);
 }
 
 /** True for the new English marketing site: /en and everything under /en/. */
@@ -90,6 +108,7 @@ export function isEnglishChromePath(path) {
   const segs = pathSegments(path);
   if (!segs.length) return false;
   if (segs[0] === 'en') return true;
+  if (isEnglishBlogPath(path)) return true;
   if (EN_ALIAS_SEGMENTS.includes(segs[0])) return true;
   return segs.length === 2 && segs[1] === 'en';
 }
@@ -107,5 +126,5 @@ export function isIntlSitePath(path) {
 
 export function isGlobalEnSsrPath(path) {
   // The translated pages server-render the shared widgets (cookie banner, WhatsApp widget ...) in English, not in the Hebrew default.
-  return GLOBAL_EN_SSR_SEGMENTS.includes(firstPathSegment(path)) || isEnglishChromePath(path) || isIntlSitePath(path);
+  return GLOBAL_EN_SSR_SEGMENTS.includes(firstPathSegment(path)) || EN_CAMPAIGN_SEGMENTS.includes(firstPathSegment(path)) || isEnglishChromePath(path) || isIntlSitePath(path);
 }

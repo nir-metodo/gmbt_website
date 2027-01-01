@@ -513,3 +513,9 @@
   color: #128C7E;
   font-weight: 700;
 }
+
+/* menu labels stay on one line */
+.link,
+.dropBtn {
+  white-space: nowrap;
+}

@@ -23,7 +23,8 @@ const BASE = 'https://gambot.co.il';
 const OG_IMAGE = `${BASE}/og-image.jpg`;
 
 const heUrl = (heSlug) => `${BASE}/${encodeURI(heSlug)}/`;
-const enUrl = (slug) => `${BASE}/${slug}/`;
+// The English versions live on the international domain (same static export as gambot.co.il).
+const enUrl = (slug) => `https://gambot.app/${slug}/`;
 
 export const EN_PAGES = {
   'bot-whatsapp': {

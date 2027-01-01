@@ -8,18 +8,31 @@ import { USD_PLANS } from './pricing/usdPlans';
  */
 export const PAGE_META = {
   home: {
-    title: 'גמבוט | בוט לוואטסאפ לעסק, מערכת דיוור, CRM וריבוי נציגים',
-    description: 'גמבוט (Gambot) — מערכת וואטסאפ עסקי מובילה בישראל: בוט תפריטים ובוט AI לעסק, דיוור והודעות המוניות, CRM וריבוי נציגים באפליקציה אחת, ובוט AI שעונה בכל הערוצים: וואטסאפ, טלפון, Facebook ו-Instagram, ובנוסף SMS וצ׳אט באתר — באותה תיבה. שותף Meta רשמי. ניסיון חינם.',
-    keywords: 'Gambot, gambot, גמבוט, WhatsApp API Israel, WhatsApp Business API, WhatsApp bot, WhatsApp automation, WhatsApp CRM, WhatsApp marketing Israel, Gambot WhatsApp, Gambot AI',
+    title: 'גמבוט | WhatsApp API ישראל – בוט לוואטסאפ, דיוור ואוטומציה',
+    absoluteTitle: true, // brand already leads the title: skip the "%s | Gambot" template
+    description: 'WhatsApp API ישראל מגמבוט, שותף Meta רשמי: WhatsApp Business API לעסקים ולסוכני AI — בוט לוואטסאפ, דיוור, אוטומציות וריבוי נציגים, וחיבור ב-MCP, REST API ו-Webhooks.',
+    keywords: 'WhatsApp API ישראל, WhatsApp Business API, WhatsApp Cloud API, בוט לוואטסאפ, דיוור בוואטסאפ, אוטומציה בוואטסאפ, WhatsApp MCP, WhatsApp API for AI agents, גמבוט, Gambot',
     canonical: 'https://gambot.co.il/',
-    og: { title: 'גמבוט — בוט לוואטסאפ, דיוור, CRM וריבוי נציגים | WhatsApp Business API', description: 'שותף Meta רשמי. בוט תפריטים ובוט AI לעסק, דיוור המוני, CRM וריבוי נציגים, אפליקציה לנייד. ניסיון חינם.' },
+    og: { title: 'גמבוט | WhatsApp API ישראל – בוט לוואטסאפ, דיוור ואוטומציה', description: 'שותף Meta רשמי. WhatsApp Business API לעסקים ולסוכני AI: בוטים, דיוור, אוטומציות, ריבוי נציגים, MCP ו-REST API.' },
+  },
+  whatsappFlowsHe: {
+    title: 'WhatsApp Flows בעברית: טפסים בתוך וואטסאפ | גמבוט',
+    description: 'WhatsApp Flows לעסקים: טופס ליד, קביעת תור וסקר בתוך השיחה בוואטסאפ, שליחה מבוט, מאוטומציה או מה-API הרשמי.',
+    keywords: 'WhatsApp Flows, טפסים בוואטסאפ, טופס לידים בוואטסאפ, קביעת תור בוואטסאפ',
+    canonical: 'https://gambot.co.il/וואטסאפ-flows/',
+  },
+  aiAgentHe: {
+    title: 'חיבור סוכן AI לוואטסאפ ב-API וב-MCP | גמבוט',
+    description: 'איך מחברים את Claude, ChatGPT, Cursor או קוד משלכם לוואטסאפ: WhatsApp MCP Server ו-REST API על ה-WhatsApp Business API הרשמי, עם דוגמאות והוראות התקנה.',
+    keywords: 'חיבור סוכן AI לוואטסאפ, WhatsApp MCP Server, WhatsApp API for AI Agents, שליחת וואטסאפ מ-Claude, WhatsApp API למפתחים',
+    canonical: 'https://gambot.co.il/חיבור-סוכן-ai-לוואטסאפ/',
   },
   whatsappBot: {
     title: 'בוט וואטסאפ לעסק | בוט תפריטים ובוט AI ללא קוד | גמבוט',
     description: 'בוט וואטסאפ לעסק: בוט תפריטים, בוט AI וסוכן חכם — בונים בוט לוואטסאפ ללא קוד, עם ריבוי נציגים, CRM ושירות לקוחות 24/7. שותף Meta רשמי. ניסיון חינם חודש.',
     keywords: 'בוט וואטסאפ, בוט וואטסאפ לעסק, בוט לוואטסאפ, בוט לוואטסאפ לעסק, בוט לעסק בוואטסאפ, בוט תפריטים בוואטסאפ, בוט וואטסאפ ישראל, WhatsApp bot, אוטומציה וואטסאפ, workflow designer, בוט ללא קוד, Gambot',
     canonical: 'https://gambot.co.il/בוט-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/בוט-וואטסאפ/', en: 'https://gambot.co.il/bot-whatsapp/', 'x-default': 'https://gambot.co.il/bot-whatsapp/' },
+    hreflang: { he: 'https://gambot.co.il/בוט-וואטסאפ/', en: 'https://gambot.app/bot-whatsapp/', 'x-default': 'https://gambot.app/bot-whatsapp/' },
     schema: {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
@@ -49,32 +62,31 @@ export const PAGE_META = {
     canonical: 'https://gambot.co.il/מדריך-בוט-לוואטסאפ-לעסק/',
   },
   whatsappBusiness: {
-    title: 'וואטסאפ עסקי | WhatsApp Business API ישראל | גמבוט 2026',
+    title: 'וואטסאפ עסקי: איך מתחברים ל-WhatsApp Business API | גמבוט',
     description: 'וואטסאפ עסקי לעסק שלך - WhatsApp Business API רשמי. ניהול לקוחות, קמפיינים, בוטים ואוטומציה. שותף מטא רשמי בישראל.',
     keywords: 'וואטסאפ עסקי, WhatsApp Business, WhatsApp Business API ישראל, מערכת וואטסאפ עסקי, WhatsApp CRM',
     canonical: 'https://gambot.co.il/וואטסאפ-עסקי/',
-    hreflang: { he: 'https://gambot.co.il/וואטסאפ-עסקי/', en: 'https://gambot.co.il/whatsapp-business/', 'x-default': 'https://gambot.co.il/whatsapp-business/' },
+    hreflang: { he: 'https://gambot.co.il/וואטסאפ-עסקי/', en: 'https://gambot.app/whatsapp-business/', 'x-default': 'https://gambot.app/whatsapp-business/' },
   },
   whatsappMarketing: {
     title: 'שיווק בוואטסאפ | קמפיינים שיווקיים | גמבוט ישראל 2026',
     description: 'שיווק בוואטסאפ עם אחוזי פתיחה של 95%! שלחו קמפיינים ממוקדים, דיוור המוני וסגמנטציה חכמה. ניסיון חינם.',
     keywords: 'שיווק בוואטסאפ, קמפיינים וואטסאפ, דיוור בוואטסאפ, WhatsApp marketing ישראל, שיווק דיגיטלי',
     canonical: 'https://gambot.co.il/שיווק-בוואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/שיווק-בוואטסאפ/', en: 'https://gambot.co.il/whatsapp-marketing/', 'x-default': 'https://gambot.co.il/whatsapp-marketing/' },
   },
   whatsappAutomation: {
     title: 'אוטומציה בוואטסאפ | Botomation - מערכת אוטומציה חכמה | גמבוט',
     description: 'אוטומציה בוואטסאפ מתקדמת ללא קוד. בנו תהליכים עסקיים אוטומטיים, אינטגרציות עם CRM, API ו-Google Sheets. 24/7.',
     keywords: 'אוטומציה בוואטסאפ, WhatsApp automation, botomation, אוטומציה עסקית, workflow וואטסאפ, ישראל',
     canonical: 'https://gambot.co.il/אוטומציה-בוואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/אוטומציה-בוואטסאפ/', en: 'https://gambot.co.il/whatsapp-automation/', 'x-default': 'https://gambot.co.il/whatsapp-automation/' },
+    hreflang: { he: 'https://gambot.co.il/אוטומציה-בוואטסאפ/', en: 'https://gambot.app/whatsapp-automation/', 'x-default': 'https://gambot.app/whatsapp-automation/' },
   },
   whatsappChatbot: {
     title: 'צ׳אטבוט וואטסאפ | AI Chatbot לעסקים | גמבוט ישראל 2026',
     description: 'צ׳אטבוט לוואטסאפ מבוסס AI - מענה אוטומטי 24/7, ניהול לידים, שירות לקוחות חכם ואינטגרציות. ללא קוד. ניסיון חינם.',
     keywords: 'צאטבוט וואטסאפ, chatbot WhatsApp, בוט שיחה, AI chatbot ישראל, מענה אוטומטי וואטסאפ',
     canonical: 'https://gambot.co.il/צאטבוט-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/צאטבוט-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-chatbot/', 'x-default': 'https://gambot.co.il/whatsapp-chatbot/' },
+    hreflang: { he: 'https://gambot.co.il/צאטבוט-וואטסאפ/', en: 'https://gambot.app/whatsapp-chatbot/', 'x-default': 'https://gambot.app/whatsapp-chatbot/' },
   },
   oneTimeBroadcast: {
     title: 'דיוור חד־פעמי בוואטסאפ — בלי מספר, בלי אימות מול Meta | החל מ־₪59',
@@ -83,8 +95,8 @@ export const PAGE_META = {
     canonical: 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/',
     hreflang: {
       he: 'https://gambot.co.il/%D7%93%D7%99%D7%95%D7%95%D7%A8-%D7%97%D7%93-%D7%A4%D7%A2%D7%9E%D7%99/',
-      en: 'https://gambot.co.il/one-time-whatsapp-broadcast/',
-      'x-default': 'https://gambot.co.il/one-time-whatsapp-broadcast/',
+      en: 'https://gambot.app/one-time-whatsapp-broadcast/',
+      'x-default': 'https://gambot.app/one-time-whatsapp-broadcast/',
     },
   },
   whatsappNewsletter: {
@@ -94,21 +106,21 @@ export const PAGE_META = {
     description: 'מדריך לדיוור בוואטסאפ: מה זה דיוור והודעות המוניות, איך שולחים ניוזלטר חוקי עם תבניות מאושרות Meta, הסכמה והסרה (opt-out), ומה ההבדל מאימייל ו-SMS. שותף Meta רשמי.',
     keywords: 'דיוור בוואטסאפ, מה זה דיוור בוואטסאפ, דיוור המוני בוואטסאפ, ניוזלטר וואטסאפ, הודעות המוניות בוואטסאפ, דיוור וואטסאפ חוקי, WhatsApp newsletter, bulk messaging',
     canonical: 'https://gambot.co.il/דיוור-בוואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/דיוור-בוואטסאפ/', en: 'https://gambot.co.il/whatsapp-newsletter/', 'x-default': 'https://gambot.co.il/whatsapp-newsletter/' },
+    hreflang: { he: 'https://gambot.co.il/דיוור-בוואטסאפ/', en: 'https://gambot.app/whatsapp-newsletter/', 'x-default': 'https://gambot.app/whatsapp-newsletter/' },
   },
   whatsappCampaigns: {
     title: 'קמפיינים בוואטסאפ | ניהול קמפיינים שיווקיים | גמבוט 2026',
     description: 'קמפיינים בוואטסאפ עם סגמנטציה חכמה, תזמון אוטומטי ודוחות ביצועים. הגדילו מכירות עם אחוזי המרה גבוהים.',
     keywords: 'קמפיינים בוואטסאפ, WhatsApp campaigns, שיווק וואטסאפ, קמפיין SMS וואטסאפ, שליחת הודעות המוניות',
     canonical: 'https://gambot.co.il/קמפיינים-בוואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/קמפיינים-בוואטסאפ/', en: 'https://gambot.co.il/whatsapp-campaigns/', 'x-default': 'https://gambot.co.il/whatsapp-campaigns/' },
+    hreflang: { he: 'https://gambot.co.il/קמפיינים-בוואטסאפ/', en: 'https://gambot.app/whatsapp-campaigns/', 'x-default': 'https://gambot.app/whatsapp-campaigns/' },
   },
   whatsappAiBot: {
     title: 'בוט AI לוואטסאפ | Gambot AI Agent | שיחות חכמות 24/7 | ישראל 2026',
     description: 'בוט AI לוואטסאפ מבוסס GPT-4 — מנהל שיחות טבעיות, שולח תמונות, סורק את האתר שלכם, מתאם פגישות ביומן ומשיג מטרות. הגדרה תוך 5 דקות, ללא קוד.',
     keywords: 'בוט AI לוואטסאפ, בוט AI וואטסאפ, chatbot AI וואטסאפ, gambot AI, סוכן AI וואטסאפ, GPT וואטסאפ, בוט חכם לעסקים',
     canonical: 'https://gambot.co.il/בוט-ai-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/בוט-ai-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-ai-bot/', 'x-default': 'https://gambot.co.il/whatsapp-ai-bot/' },
+    hreflang: { he: 'https://gambot.co.il/בוט-ai-וואטסאפ/', en: 'https://gambot.app/whatsapp-ai-bot/', 'x-default': 'https://gambot.app/whatsapp-ai-bot/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -140,49 +152,49 @@ export const PAGE_META = {
     description: 'בוט לידים AI לוואטסאפ — מנהל שיחת מכירה, קובע פגישה ביומן ושולח סיכום AI עם פרטי הלקוח. אוטומטי לחלוטין, 24/7.',
     keywords: 'בוט לידים וואטסאפ, AI lead bot, ניהול לידים, קביעת פגישות אוטומטית, סיכום AI, WhatsApp CRM',
     canonical: 'https://gambot.co.il/בוט-לידים-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/בוט-לידים-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-ai-lead-bot/', 'x-default': 'https://gambot.co.il/whatsapp-ai-lead-bot/' },
+    hreflang: { he: 'https://gambot.co.il/בוט-לידים-וואטסאפ/', en: 'https://gambot.app/whatsapp-ai-lead-bot/', 'x-default': 'https://gambot.app/whatsapp-ai-lead-bot/' },
   },
   whatsappAppointment: {
     title: 'זימון תורים וואטסאפ | הזמנות אוטומטיות | גמבוט ישראל 2026',
     description: 'זימון תורים אוטומטי בוואטסאפ - לוח שנה חכם, אישורים ותזכורות אוטומטיות. מושלם לקליניקות, ספרים ועסקי שירות.',
     keywords: 'זימון תורים וואטסאפ, הזמנות אוטומטיות, WhatsApp appointment, לוח שנה חכם, תזכורות אוטומטיות',
     canonical: 'https://gambot.co.il/זימון-תורים-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/זימון-תורים-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-appointment-booking/', 'x-default': 'https://gambot.co.il/whatsapp-appointment-booking/' },
+    hreflang: { he: 'https://gambot.co.il/זימון-תורים-וואטסאפ/', en: 'https://gambot.app/whatsapp-appointment-booking/', 'x-default': 'https://gambot.app/whatsapp-appointment-booking/' },
   },
   customerServiceBot: {
     title: 'בוט שירות לקוחות וואטסאפ | שירות 24/7 אוטומטי | גמבוט 2026',
     description: 'בוט שירות לקוחות לוואטסאפ - מענה מיידי 24/7, ניתוב שיחות חכם והעברה לנציג אנושי בעת הצורך. שפרו CSAT.',
     keywords: 'בוט שירות לקוחות וואטסאפ, customer service bot, WhatsApp support, שירות לקוחות אוטומטי',
     canonical: 'https://gambot.co.il/בוט-שירות-לקוחות-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/בוט-שירות-לקוחות-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-customer-service-bot/', 'x-default': 'https://gambot.co.il/whatsapp-customer-service-bot/' },
+    hreflang: { he: 'https://gambot.co.il/בוט-שירות-לקוחות-וואטסאפ/', en: 'https://gambot.app/whatsapp-customer-service-bot/', 'x-default': 'https://gambot.app/whatsapp-customer-service-bot/' },
   },
   salesBot: {
     title: 'בוט מכירות וואטסאפ | AI Sales Bot | גמבוט ישראל 2026',
     description: 'בוט מכירות AI לוואטסאפ - ניהול תהליך מכירה מלא, הצגת מוצרים, קבלת הזמנות ועיבוד תשלומים אוטומטית.',
     keywords: 'בוט מכירות וואטסאפ, sales bot WhatsApp, AI מכירות, e-commerce וואטסאפ, הזמנות אוטומטיות',
     canonical: 'https://gambot.co.il/בוט-מכירות-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/בוט-מכירות-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-sales-bot/', 'x-default': 'https://gambot.co.il/whatsapp-sales-bot/' },
+    hreflang: { he: 'https://gambot.co.il/בוט-מכירות-וואטסאפ/', en: 'https://gambot.app/whatsapp-sales-bot/', 'x-default': 'https://gambot.app/whatsapp-sales-bot/' },
   },
   mediaManagement: {
     title: 'דוחות שיווק וואטסאפ | ניתוח לידים וקמפיינים אוטומטי | גמבוט 2026',
     description: 'דוחות שיווק שבועיים/חודשיים אוטומטיים לוואטסאפ. ניתוח לידים, ביצועי קמפיינים, ROI ונציגים — הכל בדוח אחד. ניסיון חינם.',
     keywords: 'דוחות שיווק וואטסאפ, WhatsApp marketing reports, ניתוח לידים, דוח לידים, ROI וואטסאפ, marketing analytics WhatsApp',
     canonical: 'https://gambot.co.il/ניהול-מדיה/',
-    hreflang: { he: 'https://gambot.co.il/ניהול-מדיה/', en: 'https://gambot.co.il/whatsapp-marketing-reports/', 'x-default': 'https://gambot.co.il/whatsapp-marketing-reports/' },
+    hreflang: { he: 'https://gambot.co.il/ניהול-מדיה/', en: 'https://gambot.app/whatsapp-marketing-reports/', 'x-default': 'https://gambot.app/whatsapp-marketing-reports/' },
   },
   marketingSystem: {
-    title: 'מערכת התכתבות וואטסאפ | ניהול שיחות ונציגים | גמבוט 2026',
+    title: 'ריבוי נציגים בוואטסאפ | מערכת התכתבות משותפת | גמבוט',
     description: 'מערכת התכתבות מרכזית לוואטסאפ — תיבת דואר משותפת, הקצאה לנציגים, תיוגים ומעקב. כל השיחות במקום אחד. ניסיון חינם.',
     keywords: 'מערכת התכתבות וואטסאפ, WhatsApp inbox, ניהול שיחות וואטסאפ, shared inbox, WhatsApp helpdesk, תיבת דואר נכנס וואטסאפ',
     canonical: 'https://gambot.co.il/מערכת-שיווק-בוואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/מערכת-שיווק-בוואטסאפ/', en: 'https://gambot.co.il/whatsapp-shared-inbox/', 'x-default': 'https://gambot.co.il/whatsapp-shared-inbox/' },
+    hreflang: { he: 'https://gambot.co.il/מערכת-שיווק-בוואטסאפ/', en: 'https://gambot.app/whatsapp-shared-inbox/', 'x-default': 'https://gambot.app/whatsapp-shared-inbox/' },
   },
   leadsManagement: {
     title: 'מערכת ניהול לידים | וואטסאפ אוטומטי לכל ליד | גמבוט 2026',
     description: 'מערכת ניהול לידים עם וואטסאפ אוטומטי — כל ליד מקבל תגובה תוך שניות. חיבור מפייסבוק, דפי נחיתה, CTWA ו-API. קנבן פייפליין, משימות, הצעות מחיר ודוחות. ניסיון חינם 30 יום.',
     keywords: 'מערכת ניהול לידים, ניהול לידים, ניהול לידים ישראל, lead management, לידים וואטסאפ, CRM לידים, ניהול לידים אוטומטי, פייפליין לידים, ניהול לידים מדף נחיתה, ניהול לידים פייסבוק',
     canonical: 'https://gambot.co.il/ניהול-לידים/',
-    hreflang: { he: 'https://gambot.co.il/ניהול-לידים/', en: 'https://gambot.co.il/whatsapp-lead-management/', 'x-default': 'https://gambot.co.il/whatsapp-lead-management/' },
+    hreflang: { he: 'https://gambot.co.il/ניהול-לידים/', en: 'https://gambot.app/whatsapp-lead-management/', 'x-default': 'https://gambot.app/whatsapp-lead-management/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -216,7 +228,7 @@ export const PAGE_META = {
     description: 'חברו כל דף נחיתה לגמבוט — כל שליחת טופס שולחת הודעת וואטסאפ אישית תוך שניות ונכנסת ל-CRM. עובד עם Wix, Webflow, WordPress ועוד. ניסיון חינם 30 יום.',
     keywords: 'דפי נחיתה לידים, דף נחיתה וואטסאפ, ניהול לידים מדפי נחיתה, landing page webhook, לידים מדף נחיתה, Wix לידים וואטסאפ, Webflow לידים, וואטסאפ אוטומטי מדף נחיתה',
     canonical: 'https://gambot.co.il/דפי-נחיתה-לידים/',
-    hreflang: { he: 'https://gambot.co.il/דפי-נחיתה-לידים/', en: 'https://gambot.co.il/whatsapp-landing-page-leads/', 'x-default': 'https://gambot.co.il/whatsapp-landing-page-leads/' },
+    hreflang: { he: 'https://gambot.co.il/דפי-נחיתה-לידים/', en: 'https://gambot.app/whatsapp-landing-page-leads/', 'x-default': 'https://gambot.app/whatsapp-landing-page-leads/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -248,7 +260,7 @@ export const PAGE_META = {
     description: 'מערכת CRM חכמה לעסקים — לידים מפייסבוק CTWA ודפי נחיתה, קנבן ויזואלי, ניהול לקוחות, התכתבות בוואטסאפ, משימות, הצעות מחיר עם חתימה דיגיטלית ודוחות. ניסיון חינם 30 יום.',
     keywords: 'CRM לעסקים, מערכת CRM ישראל, ניהול לידים, ניהול לקוחות, WhatsApp CRM, CRM וואטסאפ, גמבוט CRM, CRM קטן ובינוני, מערכת ניהול לקוחות, CRM עברית',
     canonical: 'https://gambot.co.il/crm-לעסקים/',
-    hreflang: { he: 'https://gambot.co.il/crm-לעסקים/', en: 'https://gambot.co.il/crm-for-business/', 'x-default': 'https://gambot.co.il/crm-for-business/' },
+    hreflang: { he: 'https://gambot.co.il/crm-לעסקים/', en: 'https://gambot.app/crm-for-business/', 'x-default': 'https://gambot.app/crm-for-business/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -284,11 +296,11 @@ export const PAGE_META = {
     title: 'CRM for Business | Leads · WhatsApp · AI Bot | Gambot 2026',
     description: 'Smart CRM for businesses — leads from Facebook CTWA & landing pages, visual kanban, WhatsApp messaging, task management, digital-signature quotes, and advanced reports. 30-day free trial.',
     keywords: 'CRM for business, WhatsApp CRM, CRM Israel, lead management, customer management, Gambot CRM, small business CRM, CRM software',
-    canonical: 'https://gambot.co.il/crm-for-business/',
-    hreflang: { he: 'https://gambot.co.il/crm-לעסקים/', en: 'https://gambot.co.il/crm-for-business/', 'x-default': 'https://gambot.co.il/crm-for-business/' },
+    canonical: 'https://gambot.app/crm-for-business/',
+    hreflang: { he: 'https://gambot.co.il/crm-לעסקים/', en: 'https://gambot.app/crm-for-business/', 'x-default': 'https://gambot.app/crm-for-business/' },
   },
   pricing: {
-    title: 'מחירי WhatsApp API | תוכניות ומחירים | גמבוט ישראל 2026',
+    title: 'כמה עולה WhatsApp API? מחירים ותוכניות בשקלים | גמבוט',
     description: 'מחירי WhatsApp API ישראל - תוכניות גמישות החל מ-₪179/חודש. כולל הגדרה, תמיכה ו-API מטא רשמי. נסו בחינם.',
     keywords: 'מחיר WhatsApp API ישראל, תמחור וואטסאפ עסקי, WhatsApp Business pricing, עלות API וואטסאפ',
     canonical: 'https://gambot.co.il/PriceList/',
@@ -376,7 +388,7 @@ export const PAGE_META = {
     description: 'ניהול משימות בוואטסאפ — צרו משימות מתוך שיחות, שייכו לנציגים, הגדירו דדליינים ותזכורות. משולב עם CRM, לידים ופניות. ניסיון חינם.',
     keywords: 'ניהול משימות בוואטסאפ, משימות וואטסאפ, task management WhatsApp, ניהול משימות לעסקים, משימות CRM, ניהול צוות וואטסאפ',
     canonical: 'https://gambot.co.il/ניהול-משימות/',
-    hreflang: { he: 'https://gambot.co.il/ניהול-משימות/', en: 'https://gambot.co.il/whatsapp-task-management/', 'x-default': 'https://gambot.co.il/whatsapp-task-management/' },
+    hreflang: { he: 'https://gambot.co.il/ניהול-משימות/', en: 'https://gambot.app/whatsapp-task-management/', 'x-default': 'https://gambot.app/whatsapp-task-management/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -407,7 +419,7 @@ export const PAGE_META = {
     description: 'חשבוניות דיגיטליות מאושרות רשות המסים — הפקת חשבוניות מס, קבלות וחשבוניות עסקה ישירות מגמבוט. שליחה בוואטסאפ, חיבור ל-CRM והצעות מחיר.',
     keywords: 'חשבוניות דיגיטליות, חשבוניות בוואטסאפ, מאושר רשות המסים, חשבונית מס דיגיטלית, חשבונית אונליין, הפקת חשבוניות, חשבוניות לעסקים',
     canonical: 'https://gambot.co.il/חשבוניות-דיגיטליות/',
-    hreflang: { he: 'https://gambot.co.il/חשבוניות-דיגיטליות/', en: 'https://gambot.co.il/whatsapp-invoices/', 'x-default': 'https://gambot.co.il/whatsapp-invoices/' },
+    hreflang: { he: 'https://gambot.co.il/חשבוניות-דיגיטליות/', en: 'https://gambot.app/whatsapp-invoices/', 'x-default': 'https://gambot.app/whatsapp-invoices/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -438,7 +450,7 @@ export const PAGE_META = {
     description: 'דיווח שעות עובדים בוואטסאפ — כניסה/יציאה בהודעה, הפסקות, שעות נוספות, דוחות חודשיים וחיבור למערכת שכר. ללא אפליקציה נוספת.',
     keywords: 'דיווח שעות עובדים, דיווח שעות בוואטסאפ, שעון נוכחות וואטסאפ, מעקב שעות עובדים, דיווח נוכחות, שעות נוספות, דיווח שעות לעסקים',
     canonical: 'https://gambot.co.il/דיווח-שעות-עובדים/',
-    hreflang: { he: 'https://gambot.co.il/דיווח-שעות-עובדים/', en: 'https://gambot.co.il/whatsapp-time-tracking/', 'x-default': 'https://gambot.co.il/whatsapp-time-tracking/' },
+    hreflang: { he: 'https://gambot.co.il/דיווח-שעות-עובדים/', en: 'https://gambot.app/whatsapp-time-tracking/', 'x-default': 'https://gambot.app/whatsapp-time-tracking/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -469,7 +481,7 @@ export const PAGE_META = {
     description: 'טלפוניה משולבת וואטסאפ — שיחות מהדפדפן, הקלטות, סיכום AI. שיחה לא נענתה? הודעת וואטסאפ אוטומטית. הכל מחובר ל-CRM.',
     keywords: 'טלפוניה וואטסאפ, טלפוניה + וואטסאפ, מערכת טלפון וואטסאפ, שיחות מהדפדפן, הקלטת שיחות, סיכום AI שיחה, VoIP וואטסאפ, טלפוניה לעסקים',
     canonical: 'https://gambot.co.il/טלפוניה-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/טלפוניה-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-telephony/', 'x-default': 'https://gambot.co.il/whatsapp-telephony/' },
+    hreflang: { he: 'https://gambot.co.il/טלפוניה-וואטסאפ/', en: 'https://gambot.app/whatsapp-telephony/', 'x-default': 'https://gambot.app/whatsapp-telephony/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -500,7 +512,7 @@ export const PAGE_META = {
     description: 'Gambot (גמבוט) — Israel\'s leading WhatsApp Business API platform. Founded by Nir Segas. Official Meta Business Solution Provider. AI chatbots, automation, campaigns, CRM & WhatsApp marketing.',
     keywords: 'Gambot, gambot, about Gambot, Gambot WhatsApp, Gambot Israel, Nir Segas, ניר סגס, גמבוט, Gambot founder, Gambot CEO, WhatsApp API Israel, WhatsApp Business API platform',
     canonical: 'https://gambot.co.il/about/',
-    hreflang: { he: 'https://gambot.co.il/אודות/', en: 'https://gambot.co.il/about/', 'x-default': 'https://gambot.co.il/about/' },
+    hreflang: { he: 'https://gambot.co.il/about/', 'x-default': 'https://gambot.co.il/about/' },
     og: {
       title: 'About Gambot — Israel\'s #1 WhatsApp Business API Platform',
       description: 'Gambot — Founded by Nir Segas. Official Meta Partner. Leading WhatsApp API platform in Israel with AI bots, automation & CRM.',
@@ -513,7 +525,7 @@ export const PAGE_META = {
     description: 'מערכת דיוור לוואטסאפ מהמובילות בישראל — דיוור מאותו מספר עסקי, מאושר מטא. יוצרים תבניות, מדוורים לאקסל או אנשי קשר, מתזמנים דיוור קבוע (כל רביעי, כל 5 בחודש) וברכות חג עם AI. ניסיון חינם.',
     keywords: 'מערכת דיוור בוואטסאפ, מערכת דיוור לוואטסאפ, מערכת דיוור וואטסאפ, תוכנת דיוור וואטסאפ, דיוור מתוזמן וואטסאפ, דיוור קבוע בוואטסאפ, מערכת שיווק וואטסאפ, WhatsApp broadcast, WhatsApp broadcasting system, מורשה מטא, תבניות וואטסאפ, גמבוט',
     canonical: 'https://gambot.co.il/מערכת-דיוור-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/מערכת-דיוור-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-broadcast/', 'x-default': 'https://gambot.co.il/whatsapp-broadcast/' },
+    hreflang: { he: 'https://gambot.co.il/מערכת-דיוור-וואטסאפ/', en: 'https://gambot.app/whatsapp-broadcast/', 'x-default': 'https://gambot.app/whatsapp-broadcast/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -546,7 +558,7 @@ export const PAGE_META = {
     description: 'איך מגדירים דיוור קבוע בוואטסאפ: דיוור חוזר כל יום רביעי או כל 5 בחודש, עם דילוג אוטומטי על שבתות וחגים, תנאי סיום ודוח אחרי כל שליחה. דוגמאות: קצבייה, רואה חשבון, חדר כושר. חודש ניסיון חינם.',
     keywords: 'דיוור קבוע בוואטסאפ, דיוור חוזר בוואטסאפ, דיוור מתוזמן בוואטסאפ, תזמון הודעות וואטסאפ, שליחת הודעות וואטסאפ אוטומטית כל שבוע, תזכורת חודשית בוואטסאפ ללקוחות, דיוור וואטסאפ כל חודש, recurring WhatsApp broadcast, scheduled WhatsApp broadcast',
     canonical: 'https://gambot.co.il/דיוור-קבוע-בוואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/דיוור-קבוע-בוואטסאפ/', en: 'https://gambot.co.il/recurring-whatsapp-broadcast/', 'x-default': 'https://gambot.co.il/recurring-whatsapp-broadcast/' },
+    hreflang: { he: 'https://gambot.co.il/דיוור-קבוע-בוואטסאפ/', en: 'https://gambot.app/recurring-whatsapp-broadcast/', 'x-default': 'https://gambot.app/recurring-whatsapp-broadcast/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -577,7 +589,7 @@ export const PAGE_META = {
     description: 'מדריך: איך מייצרים אוטומציה בוואטסאפ בדרך המהירה ביותר — אישור הזמנה, תזכורות, פולואפים ובקשות ביקורת. אינטגרציית Webhook ו-HTTP Request ותזמון תהליכים. חודש ניסיון חינם.',
     keywords: 'איך מייצרים אוטומציה בוואטסאפ, איך ליצור אוטומציה בוואטסאפ, אוטומציה בוואטסאפ, מערכת אוטומציה בוואטסאפ, WhatsApp automation, botomation, אוטומציה עסקית, webhook וואטסאפ, HTTP request וואטסאפ, אישור הזמנה אוטומטי, תזכורות וואטסאפ, גמבוט',
     canonical: 'https://gambot.co.il/מערכת-אוטומציה-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/מערכת-אוטומציה-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-automation-guide/', 'x-default': 'https://gambot.co.il/whatsapp-automation-guide/' },
+    hreflang: { he: 'https://gambot.co.il/מערכת-אוטומציה-וואטסאפ/', en: 'https://gambot.app/whatsapp-automation-guide/', 'x-default': 'https://gambot.app/whatsapp-automation-guide/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -609,7 +621,7 @@ export const PAGE_META = {
     description: 'מדריך: איך ליצור בוט תפריטים בוואטסאפ ברבע שעה, ללא קוד — בגרירה ושחרור. כולל פתיחת חשבון ואימות מטא (כחצי שעה מקצה לקצה). בוט על הטלפון (Coexistence), תזכורות ודוחות. חודש ניסיון חינם.',
     keywords: 'איך ליצור בוט בוואטסאפ, איך ליצור בוט תפריטים בוואטסאפ, איך לבנות בוט וואטסאפ, בוט תפריטים בוואטסאפ, יצירת בוטים בוואטסאפ, בניית בוט וואטסאפ, בוט וואטסאפ, כלי יצירת בוטים, תכנון בוטים, drag and drop bot, בוט AI וואטסאפ, coexistence וואטסאפ, WhatsApp bot builder, גמבוט',
     canonical: 'https://gambot.co.il/יצירת-בוטים-וואטסאפ/',
-    hreflang: { he: 'https://gambot.co.il/יצירת-בוטים-וואטסאפ/', en: 'https://gambot.co.il/whatsapp-bot-builder/', 'x-default': 'https://gambot.co.il/whatsapp-bot-builder/' },
+    hreflang: { he: 'https://gambot.co.il/יצירת-בוטים-וואטסאפ/', en: 'https://gambot.app/whatsapp-bot-builder/', 'x-default': 'https://gambot.app/whatsapp-bot-builder/' },
     schema: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -640,8 +652,8 @@ export const PAGE_META = {
     title: 'WhatsApp Business MCP Server for AI Agents | Gambot',
     description: 'WhatsApp Business MCP server for AI agents. Connect Claude, ChatGPT & Cursor to the official WhatsApp Business API — not WhatsApp Web. Start: npx -y gambot-mcp',
     keywords: 'WhatsApp MCP, WhatsApp MCP server, WhatsApp Business MCP, WhatsApp Business MCP server, WhatsApp API MCP, WhatsApp MCP for AI agents, WhatsApp MCP for Claude, WhatsApp MCP for ChatGPT, WhatsApp MCP for Cursor, WhatsApp API for AI agents, official WhatsApp Business API MCP, Gambot MCP',
-    canonical: 'https://gambot.co.il/whatsapp-mcp/',
-    hreflang: { en: 'https://gambot.co.il/whatsapp-mcp/', 'x-default': 'https://gambot.co.il/whatsapp-mcp/' },
+    canonical: 'https://gambot.app/whatsapp-mcp/',
+    hreflang: { en: 'https://gambot.app/whatsapp-mcp/', 'x-default': 'https://gambot.app/whatsapp-mcp/' },
     og: {
       locale: 'en_US',
       title: 'Gambot — WhatsApp Business MCP for AI Agents',
@@ -652,7 +664,7 @@ export const PAGE_META = {
       '@graph': [
         {
           '@type': 'SoftwareApplication',
-          '@id': 'https://gambot.co.il/whatsapp-mcp/#software',
+          '@id': 'https://gambot.app/whatsapp-mcp/#software',
           name: 'Gambot — WhatsApp Business MCP for AI Agents',
           alternateName: ['Gambot WhatsApp MCP Server', 'WhatsApp Business MCP Server', 'gambot-mcp'],
           sameAs: ['https://github.com/gambot-ai/gambot-mcp', 'https://www.npmjs.com/package/gambot-mcp'],
@@ -660,7 +672,7 @@ export const PAGE_META = {
           applicationCategory: 'DeveloperApplication',
           applicationSubCategory: 'MCP Server',
           operatingSystem: 'Windows, macOS, Linux (Node.js 18+)',
-          url: 'https://gambot.co.il/whatsapp-mcp/',
+          url: 'https://gambot.app/whatsapp-mcp/',
           downloadUrl: 'https://www.npmjs.com/package/gambot-mcp',
           softwareVersion: '1.0.0',
           inLanguage: 'en',
@@ -679,7 +691,7 @@ export const PAGE_META = {
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Gambot', item: 'https://gambot.co.il/' },
             { '@type': 'ListItem', position: 2, name: 'Developers', item: 'https://gambot.co.il/developers/' },
-            { '@type': 'ListItem', position: 3, name: 'WhatsApp MCP Server', item: 'https://gambot.co.il/whatsapp-mcp/' },
+            { '@type': 'ListItem', position: 3, name: 'WhatsApp MCP Server', item: 'https://gambot.app/whatsapp-mcp/' },
           ],
         },
       ],
@@ -698,7 +710,9 @@ export function buildMetadata(pageKey, overrides = {}) {
   const keywords = overrides.keywords || meta.keywords || '';
   // The root layout title template appends " | Gambot"; drop a trailing brand from the page title so the
   // rendered <title> doesn't read "… | Gambot | Gambot". OG/Twitter keep the full title.
-  const title = fullTitle.replace(/\s*[|\-–—]\s*(Gambot|גמבוט)\s*$/i, '');
+  const title = meta.absoluteTitle
+    ? { absolute: fullTitle }
+    : fullTitle.replace(/\s*[|\-–—]\s*(Gambot|גמבוט)\s*$/i, '');
 
   return {
     title,

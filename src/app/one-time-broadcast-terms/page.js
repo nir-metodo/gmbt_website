@@ -7,7 +7,8 @@ export const metadata = {
     canonical: 'https://gambot.co.il/one-time-broadcast-terms/',
     languages: {
       he: 'https://gambot.co.il/one-time-broadcast-terms/',
-      en: 'https://gambot.co.il/one-time-broadcast-terms/en/',
+      en: 'https://gambot.app/one-time-broadcast-terms/en/',
+      'x-default': 'https://gambot.app/one-time-broadcast-terms/en/',
     },
   },
 };

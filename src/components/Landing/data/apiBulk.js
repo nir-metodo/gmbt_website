@@ -12,11 +12,11 @@ export const data = {
       'Send WhatsApp at scale the right way via API or MCP: use campaigns (not send loops), personalize templates per recipient, respect Meta messaging limits, and exclude opted-out contacts automatically.',
     keywords:
       'WhatsApp bulk messaging API, WhatsApp bulk send API, send WhatsApp at scale, WhatsApp mass messaging, WhatsApp broadcast API, WhatsApp bulk template API',
-    canonical: 'https://gambot.co.il/whatsapp-api/bulk-messaging/',
+    canonical: 'https://gambot.app/whatsapp-api/bulk-messaging/',
     ogTitle: 'WhatsApp Bulk Messaging API',
     ogDescription: 'Send WhatsApp at scale with campaigns \u2014 personalized, compliant, and within Meta limits.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Bulk Messaging', item: 'https://gambot.co.il/whatsapp-api/bulk-messaging/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Bulk Messaging', item: 'https://gambot.app/whatsapp-api/bulk-messaging/' }],
   hero: {
     badge: 'REST API + MCP · WhatsApp Business API',
     h1: 'WhatsApp Bulk Messaging API',

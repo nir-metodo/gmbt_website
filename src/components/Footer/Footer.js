@@ -65,8 +65,8 @@ export default function Footer() {
           </div>
           <p className={styles.brandDesc}>
             {isEn
-              ? 'Israel\'s leading WhatsApp Business API platform. Smart bots, automations and marketing — all in one place.'
-              : 'פלטפורמת WhatsApp Business API המובילה בישראל. בוטים חכמים, אוטומציות ושיווק - הכל במקום אחד.'}
+              ? 'WhatsApp Business API platform for businesses and AI agents: bots, broadcasting, automations, MCP and REST API.'
+              : 'פלטפורמת WhatsApp Business API לעסקים ולסוכני AI: בוטים, דיוור, אוטומציות, ריבוי נציגים, MCP ו-REST API.'}
           </p>
           <div className={styles.metaBadge}>
             <FaWhatsapp /> <span>{isEn ? 'Official Meta Partner' : 'שותף מטא רשמי'}</span>
@@ -76,28 +76,47 @@ export default function Footer() {
         <div className={styles.col}>
           <h3>{isEn ? 'Get Started' : 'צעדים ראשונים'}</h3>
           <ul>
-            <li><a href="https://gambot.co.il/OnboardingProcess">{isEn ? 'Create Account' : 'צור חשבון'}</a></li>
+            <li><a href={isEn ? '/OnboardingProcess/?lang=en' : 'https://gambot.co.il/OnboardingProcess'}>{isEn ? 'Create Account' : 'צור חשבון'}</a></li>
             <li><Link href="/guide/">{isEn ? 'User Guide' : 'מדריך למשתמש'}</Link></li>
-            <li><Link href="/PriceList/">{isEn ? 'Pricing' : 'מחירים'}</Link></li>
-            <li><Link href="/blog/">{isEn ? 'Blog' : 'בלוג'}</Link></li>
+            <li><Link href={isEn ? '/en/pricing/' : '/PriceList/'}>{isEn ? 'Pricing' : 'מחירים'}</Link></li>
+            <li><Link href={isEn ? '/en/blog/' : '/blog/'}>{isEn ? 'Blog' : 'בלוג'}</Link></li>
           </ul>
         </div>
 
         <div className={styles.col}>
-          <h3>{isEn ? 'Solutions' : 'פתרונות'}</h3>
+          <h3>{isEn ? 'WhatsApp solutions' : 'פתרונות WhatsApp'}</h3>
           <ul>
-            <li><Link href="/בוט-וואטסאפ/">{isEn ? 'WhatsApp Bots' : 'בוטים לוואטסאפ'}</Link></li>
-            <li><Link href="/בוט-לידים-וואטסאפ/">{isEn ? 'AI Leads Bot' : 'בוט לידים AI'}</Link></li>
-            <li><Link href="/בוט-שירות-לקוחות-וואטסאפ/">{isEn ? 'Customer Service Bot' : 'בוט שירות לקוחות'}</Link></li>
-            <li><Link href="/בוט-מכירות-וואטסאפ/">{isEn ? 'Sales Bot' : 'בוט מכירות'}</Link></li>
-            <li><Link href="/אוטומציה-בוואטסאפ/">{isEn ? 'WhatsApp Automations' : 'אוטומציות וואטסאפ'}</Link></li>
-            <li><Link href="/שיווק-בוואטסאפ/">{isEn ? 'Marketing & Campaigns' : 'שיווק וקמפיינים'}</Link></li>
-            <li><Link href="/מערכת-שיווק-בוואטסאפ/">{isEn ? 'Messaging System' : 'מערכת התכתבות'}</Link></li>
-            <li><Link href="/וואטסאפ-crm/">{isEn ? 'WhatsApp CRM' : 'WhatsApp CRM'}</Link></li>
-            <li><Link href="/חתימה-דיגיטלית/">{isEn ? 'Digital Signature' : 'חתימה דיגיטלית'}</Link></li>
-            <li><Link href="/הצעות-מחיר/">{isEn ? 'Price Quotes' : 'הצעות מחיר'}</Link></li>
-            <li><Link href="/multi-number-whatsapp/">{isEn ? 'Multi-Number Management' : 'ניהול כמה מספרים'}</Link></li>
-            <li><Link href="/ניהול-מדיה/">{isEn ? 'Marketing Reports' : 'דוחות שיווק'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-business-api/' : '/וואטסאפ-עסקי/'}>{isEn ? 'WhatsApp Business API' : 'WhatsApp Business API'}</Link></li>
+            <li><Link href={isEn ? '/bot-whatsapp/' : '/בוט-וואטסאפ/'}>{isEn ? 'WhatsApp Bots' : 'בוטים לוואטסאפ'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-ai-bot/' : '/בוט-ai-וואטסאפ/'}>{isEn ? 'WhatsApp AI Bot' : 'בוט AI לוואטסאפ'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-broadcast/' : '/מערכת-דיוור-וואטסאפ/'}>{isEn ? 'Broadcasting' : 'דיוור ותפוצה'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-marketing/' : '/שיווק-בוואטסאפ/'}>{isEn ? 'Marketing & Campaigns' : 'שיווק וקמפיינים'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-automation/' : '/אוטומציה-בוואטסאפ/'}>{isEn ? 'WhatsApp Automations' : 'אוטומציות וואטסאפ'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-shared-inbox/' : '/מערכת-שיווק-בוואטסאפ/'}>{isEn ? 'Shared team inbox' : 'ריבוי נציגים'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-customer-service-bot/' : '/בוט-שירות-לקוחות-וואטסאפ/'}>{isEn ? 'Customer Service Bot' : 'שירות לקוחות'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-appointment-booking/' : '/זימון-תורים-וואטסאפ/'}>{isEn ? 'Appointment booking' : 'זימון תורים'}</Link></li>
+            <li><Link href={isEn ? '/multi-number-whatsapp/' : '/multi-number-whatsapp/'}>{isEn ? 'Multi-Number Management' : 'ניהול כמה מספרים'}</Link></li>
+          </ul>
+        </div>
+
+        <div className={styles.col}>
+          <h3>{isEn ? 'AI agents & developers' : 'מפתחים וסוכני AI'}</h3>
+          <ul>
+            <li><Link href={isEn ? '/whatsapp-api-for-ai-agents/' : 'https://gambot.co.il/חיבור-סוכן-ai-לוואטסאפ/'}>{isEn ? 'WhatsApp API for AI agents' : 'חיבור סוכן AI לוואטסאפ'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-mcp/' : 'https://gambot.app/whatsapp-mcp/'}>{isEn ? 'WhatsApp MCP Server' : 'WhatsApp MCP Server'}</Link></li>
+            <li><Link href={isEn ? '/en/whatsapp-api-capabilities/' : '/וואטסאפ-flows/'}>{isEn ? 'API capabilities' : 'WhatsApp Flows'}</Link></li>
+            <li><Link href={isEn ? '/developers/?lang=en' : '/developers/'}>{isEn ? 'REST API & Webhooks' : 'REST API ו-Webhooks'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-cloud-api/' : 'https://gambot.app/whatsapp-cloud-api/'}>{isEn ? 'WhatsApp Cloud API' : 'WhatsApp Cloud API'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-mcp/claude/' : 'https://gambot.app/whatsapp-mcp/claude/'}>{isEn ? 'Connect Claude' : 'חיבור Claude'}</Link></li>
+          </ul>
+          <h3 style={{ marginTop: '24px' }}>{isEn ? 'Complementary tools' : 'כלים משלימים'}</h3>
+          <ul>
+            <li><Link href={isEn ? 'https://gambot.co.il/וואטסאפ-crm/' : '/וואטסאפ-crm/'}>{isEn ? 'CRM' : 'CRM'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-lead-management/' : '/ניהול-לידים/'}>{isEn ? 'Lead management' : 'ניהול לידים'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-task-management/' : '/ניהול-משימות/'}>{isEn ? 'Tasks' : 'משימות'}</Link></li>
+            <li><Link href={isEn ? 'https://gambot.co.il/הצעות-מחיר/' : '/הצעות-מחיר/'}>{isEn ? 'Price Quotes (Hebrew)' : 'הצעות מחיר'}</Link></li>
+            <li><Link href={isEn ? 'https://gambot.co.il/חתימה-דיגיטלית/' : '/חתימה-דיגיטלית/'}>{isEn ? 'Digital Signature (Hebrew)' : 'חתימה דיגיטלית'}</Link></li>
+            <li><Link href={isEn ? '/whatsapp-invoices/' : '/חשבוניות-דיגיטליות/'}>{isEn ? 'Digital Invoices' : 'חשבוניות דיגיטליות'}</Link></li>
           </ul>
         </div>
 
@@ -122,7 +141,7 @@ export default function Footer() {
           <h3 style={{ marginTop: '24px' }}>{isEn ? 'Contact Us' : 'צור קשר'}</h3>
           <ul>
             <li><Link href="/about/">{isEn ? 'About — Nir Segas' : 'אודות — ניר סגס'}</Link></li>
-            <li><Link href="/ContactUs/">{isEn ? 'Contact Us' : 'צור קשר'}</Link></li>
+            <li><Link href={isEn ? '/en/contact/' : '/ContactUs/'}>{isEn ? 'Contact Us' : 'צור קשר'}</Link></li>
             <li><a href="tel:0559859052">055-985-9052</a></li>
             <li><a href="https://wa.me/97233768997" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>

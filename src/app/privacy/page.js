@@ -7,7 +7,8 @@ export const metadata = {
     canonical: 'https://gambot.co.il/privacy/',
     languages: {
       he: 'https://gambot.co.il/privacy/',
-      en: 'https://gambot.co.il/privacy/en/',
+      en: 'https://gambot.app/privacy/en/',
+      'x-default': 'https://gambot.app/privacy/en/',
     },
   },
 };

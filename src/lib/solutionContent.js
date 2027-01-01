@@ -1507,7 +1507,7 @@ export const SOLUTIONS = {
     he: {
       hero: {
         badge: '💼 וואטסאפ עסקי',
-        titleText: 'וואטסאפ עסקי — הפלטפורמה שמשנה את כללי המשחק',
+        titleText: 'וואטסאפ עסקי: איך מתחברים ל-WhatsApp Business API',
         desc: 'חיבור ל-WhatsApp Business API הרשמי של מטא. נהלו שיחות, קמפיינים ואוטומציה בפלטפורמה אחת.',
         stats: [
           { value: '2B+', label: 'משתמשי וואטסאפ בעולם' }, { value: '95%', label: 'אחוזי פתיחה' },

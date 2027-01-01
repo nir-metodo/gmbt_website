@@ -11,6 +11,27 @@ import AiVolumePricing from '@/components/Pricing/AiVolumePricing';
 import MeetingAgentPricing from '@/components/Pricing/MeetingAgentPricing';
 
 
+// Internal links per topic, matched on the English title: [pattern, Hebrew link, English link].
+const NEXT_STEPS = [
+  [/MCP|AI Agent|Claude|Muse|API/i, ['/חיבור-סוכן-ai-לוואטסאפ/', 'חיבור סוכן AI לוואטסאפ ב-API וב-MCP'], ['https://gambot.app/whatsapp-mcp/', 'Gambot WhatsApp MCP server']],
+  [/bot/i, ['/בוט-וואטסאפ/', 'בוט לוואטסאפ לעסק'], ['https://gambot.app/bot-whatsapp/', 'WhatsApp bots']],
+  [/broadcast|campaign|marketing|spam|consent|template/i, ['/מערכת-דיוור-וואטסאפ/', 'מערכת דיוור ותפוצה בוואטסאפ'], ['https://gambot.app/whatsapp-broadcast/', 'WhatsApp broadcasting']],
+  [/cost|credit|price|pricing/i, ['/PriceList/MetaPricing/', 'מחירי ההודעות של Meta'], ['https://gambot.app/en/whatsapp-api-pricing/', 'WhatsApp API pricing']],
+  [/lead|CRM|sales|customer/i, ['/מערכת-שיווק-בוואטסאפ/', 'ריבוי נציגים ותיבת שיחות'], ['https://gambot.app/whatsapp-shared-inbox/', 'Shared team inbox']],
+];
+
+function nextSteps(post, lang) {
+  const en = lang === 'en';
+  const title = (post.title && (post.title.en || post.title.he)) || '';
+  const topical = NEXT_STEPS.filter(([re]) => re.test(title)).slice(0, 2).map(([, he, eng]) => (en ? eng : he));
+  return [
+    ...topical,
+    en ? ['https://gambot.app/whatsapp-business-api/', 'The official WhatsApp Business API'] : ['/וואטסאפ-עסקי/', 'איך מתחברים ל-WhatsApp Business API'],
+    en ? ['/developers/?lang=en', 'API documentation'] : ['/developers/', 'תיעוד ה-API למפתחים'],
+    en ? ['/OnboardingProcess/?lang=en', 'Create an account'] : ['/OnboardingProcess/', 'פתיחת חשבון'],
+  ];
+}
+
 export default function BlogPostContent({ post }) {
   const { currentLanguage } = useLanguage();
   const router = useRouter();
@@ -53,7 +74,8 @@ export default function BlogPostContent({ post }) {
   const description = loc(post.description);
   // Strip all <img> tags from content — images slow down page load and hurt Core Web Vitals
   const rawContent = loc(post.content);
-  const content = rawContent ? rawContent.replace(/<img\b[^>]*>/gi, '') : rawContent;
+  // The page title is the only h1: headings written as h1 inside a post body render as h2.
+  const content = rawContent ? rawContent.replace(/<img\b[^>]*>/gi, '').replace(/<(\/?)h1\b/gi, '<$1h2') : rawContent;
   const category = loc(post.category);
   const faq = post.faq
     ? (Array.isArray(post.faq) ? post.faq : (post.faq[lang] || post.faq.he || post.faq.en || []))
@@ -79,7 +101,7 @@ export default function BlogPostContent({ post }) {
 
   const slug = getSeoUrl(title);
 
-  const SITE = 'https://gambot.co.il';
+  const SITE = lang === 'en' ? 'https://gambot.app' : 'https://gambot.co.il';
   const image = post.image || '/new_logo.png';
   const pageUrl = `${SITE}/blog/${post.id}/${slug}/`;
 
@@ -219,6 +241,16 @@ export default function BlogPostContent({ post }) {
             </div>
           )}
 
+          {/* Where to go next: the matching solution, the docs and sign-up */}
+          <nav className={styles.faqSection} aria-label={lang === 'en' ? 'Next steps' : 'הצעד הבא'}>
+            <h2>{lang === 'en' ? 'Next steps' : 'הצעד הבא'}</h2>
+            <ul>
+              {nextSteps(post, lang).map(([href, label]) => (
+                <li key={href}><Link href={href}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
           {/* Author Bio */}
           <div className={styles.authorBox}>
             <Link href="/about/" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -231,8 +263,8 @@ export default function BlogPostContent({ post }) {
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#64748b', lineHeight: 1.5, marginTop: 4 }}>
                   {lang === 'en'
-                    ? 'Founder & CEO of Gambot — Israel\'s leading WhatsApp Business API platform.'
-                    : 'מייסד ומנכ"ל גמבוט — פלטפורמת WhatsApp Business API המובילה בישראל.'}
+                    ? 'Founder & CEO of Gambot, a WhatsApp Business API platform.'
+                    : 'מייסד ומנכ"ל גמבוט — פלטפורמת WhatsApp Business API.'}
                 </div>
               </div>
             </Link>

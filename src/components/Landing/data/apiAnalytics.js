@@ -12,11 +12,11 @@ export const data = {
       'Query your WhatsApp operation via API or MCP: messages received/sent, conversations waiting for a reply, leads, cases, tasks and campaign performance \u2014 with clear time-period and timezone semantics for AI agents.',
     keywords:
       'WhatsApp analytics API, WhatsApp reporting API, WhatsApp metrics API, WhatsApp conversation analytics, WhatsApp campaign analytics, AI-readable WhatsApp analytics',
-    canonical: 'https://gambot.co.il/whatsapp-api/analytics/',
+    canonical: 'https://gambot.app/whatsapp-api/analytics/',
     ogTitle: 'WhatsApp Analytics API',
     ogDescription: 'Query messages, conversations, leads, cases and campaign performance via API/MCP \u2014 built for AI interpretation.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Analytics', item: 'https://gambot.co.il/whatsapp-api/analytics/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Analytics', item: 'https://gambot.app/whatsapp-api/analytics/' }],
   hero: {
     badge: 'REST API + MCP · WhatsApp Business API',
     h1: 'WhatsApp Analytics API',

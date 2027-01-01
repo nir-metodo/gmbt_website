@@ -10,10 +10,10 @@ import { TRIAL_TERMS, META_FEES_NOTE, FROM_PRICE, OFFICIAL_PARTNER } from '@/lib
 
 const PATH = '/en/';
 
-export const HOME_TITLE = 'Gambot: WhatsApp Business Platform for Teams and AI Agents';
+export const HOME_TITLE = 'Gambot | WhatsApp Business API, AI Agents & MCP Platform';
 export const HOME_DESCRIPTION =
-  'Shared inbox, broadcasts, bots and AI agents on the official WhatsApp Business API, with a REST API and MCP server. '
-  + 'Official Meta Partner. Plans in USD.';
+  'Official WhatsApp Business API for businesses and AI agents: bots, broadcasts, shared inbox, MCP server, REST API and webhooks. '
+  + 'Plans in USD.';
 
 const FEATURES = [
   { title: 'Shared team inbox', text: 'Route, assign and track every WhatsApp conversation as a team, from one screen.', href: '/whatsapp-shared-inbox/' },
@@ -43,6 +43,7 @@ const FAQ = [
     q: 'How much does Gambot cost?',
     a: `Plans are priced in US dollars: ${USD_PLANS.map((p) => `${p.name} ${formatUsd(p.monthly)}`).join(', ')} per month, with 20% off for annual billing. ${META_FEES_NOTE}`,
   },
+  { q: 'Which languages are supported?', a: 'The AI replies in all languages. Human support is in English, and if needed we will try to translate for you.' },
   {
     q: 'Is there a free trial?',
     a: `${TRIAL_TERMS} Trial limits are listed in the sign-up flow and in the public trial-limits endpoint of the API.`,
@@ -97,7 +98,7 @@ export default function HomePage() {
     >
       <Hero
         eyebrow={OFFICIAL_PARTNER}
-        title="The WhatsApp Business platform for your team, and for your AI agents"
+        title="The WhatsApp Business API platform for businesses and AI agents"
         lead="Gambot runs on the official WhatsApp Business API. Your team gets a shared inbox, broadcasts, no-code bots and AI agents in one place. Your developers and AI agents get a REST API and an MCP server for the same WhatsApp numbers."
         actions={(
           <>
@@ -123,19 +124,22 @@ export default function HomePage() {
 
       <Section
         tone="tint"
-        title="Two ways to use Gambot"
+        title="Two ways to use the WhatsApp Business API"
         intro="The same platform, the same WhatsApp numbers. Use it with your team, with your AI agents, or both."
       >
         <Grid cols={2}>
-          <Card track tag="For teams" title="Run WhatsApp for your business">
+          <Card track tag="For Businesses" title="Run WhatsApp for your business">
             <p>Answer customers together in a shared inbox, send campaigns to your contacts, automate replies with no-code bots or an AI agent, and follow every lead from the first message to a closed deal.</p>
             {pricingLive && <Link href="/en/pricing/" className={enStyles.cardLink}>See plans and pricing &rarr;</Link>}
             <Link href="/whatsapp-business/" className={enStyles.cardLink}>Explore the platform &rarr;</Link>
+            <p><SignupCta placement="track-business" path={PATH} /></p>
           </Card>
-          <Card track tag="For AI agents and developers" title="Give your agent the official WhatsApp API">
+          <Card track tag="For AI Agents &amp; Developers" title="Give your agent the official WhatsApp API">
             <p>Connect Claude, ChatGPT, Cursor or your own app to WhatsApp through MCP or the REST API. An agent can create a free-trial account on its own; only a person completes the Meta connection step, in a browser.</p>
+            <p>Hosted MCP: <code>https://mcp.gambot.co.il/mcp</code><br />npm: <code>npx -y gambot-mcp</code><br />REST: <code>https://api.gambot.co.il/api/v1</code></p>
             <Link href="/whatsapp-mcp/" className={enStyles.cardLink}>WhatsApp MCP server &rarr;</Link>
             <Link href="/whatsapp-api-for-ai-agents/" className={enStyles.cardLink}>WhatsApp API for AI agents &rarr;</Link>
+            <Link href="/developers/?lang=en" className={enStyles.cardLink}>REST API and webhooks documentation &rarr;</Link>
           </Card>
         </Grid>
       </Section>

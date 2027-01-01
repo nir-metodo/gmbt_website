@@ -104,6 +104,10 @@ const PriceListPage = () => {
                         {L('חיבור Facebook ו-Instagram (הודעות ותגובות) וסוכן ה-AI בפגישות Zoom זמינים מחבילת Pro ומעלה',
                             'Facebook & Instagram (DMs and comments) and the AI agent in Zoom meetings are available from the Pro plan and up')}
                     </p>
+                    <p className="pl-channels-note">
+                        <strong>{L('שימו לב: המחירים אינם כוללים את עלויות ההודעות של Meta. אלה משולמות בנפרד, ישירות ל-Meta.',
+                            'Please note: prices do not include Meta’s WhatsApp message fees. Those are paid separately, directly to Meta.')}</strong>
+                    </p>
                 </div>
             </header>
 

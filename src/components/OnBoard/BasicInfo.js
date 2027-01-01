@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Select from 'react-select';
-import PhoneInputWithModal from './PhoneInputWithModal';
+import PhoneInputWithModal, { defaultPhoneCountry } from './PhoneInputWithModal';
 import TutorialVideoButton from './TutorialVideoButton';
 import './BasicInfo.css';
 import Swal from 'sweetalert2';
@@ -118,10 +118,10 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
                 'basicInfo.fields.companyName.placeholder': currentLanguage === 'he' ? 'הזן את שם החברה' : trInline('Enter company name'),
                 'basicInfo.fields.companyName.description': currentLanguage === 'he' ? 'שם החברה כפי שיופיע בחשבונית' : trInline('Company name as it will appear on the invoice'),
                 'basicInfo.fields.companyName.required': currentLanguage === 'he' ? 'שם החברה הוא שדה חובה.' : trInline('Company name is required.'),
-                'basicInfo.fields.idNumber.label': currentLanguage === 'he' ? 'מספר ח.פ או תעודת זהות' : trInline('Company Number or ID Number'),
-                'basicInfo.fields.idNumber.placeholder': currentLanguage === 'he' ? '9 ספרות' : trInline('9 digits'),
-                'basicInfo.fields.idNumber.description': currentLanguage === 'he' ? 'מספר החברה הרשמי או תעודת זהות של עוסק מורשה' : trInline('Official company number or authorized business ID'),
-                'basicInfo.fields.idNumber.invalid': currentLanguage === 'he' ? 'אנא הזן מספר ח.פ או תעודת זהות תקינים (9 ספרות).' : trInline('Please enter a valid company number or ID (9 digits).'),
+                'basicInfo.fields.idNumber.label': currentLanguage === 'he' ? 'מספר ח.פ או תעודת זהות' : trInline('Company registration or tax ID number'),
+                'basicInfo.fields.idNumber.placeholder': currentLanguage === 'he' ? '9 ספרות' : trInline('e.g. tax ID / VAT number'),
+                'basicInfo.fields.idNumber.description': currentLanguage === 'he' ? 'מספר החברה הרשמי או תעודת זהות של עוסק מורשה' : trInline('Your official business registration or tax number'),
+                'basicInfo.fields.idNumber.invalid': currentLanguage === 'he' ? 'אנא הזן מספר ח.פ או תעודת זהות תקינים (9 ספרות).' : trInline('Please enter your business registration or tax ID number (at least 4 digits, up to 20 characters).'),
                 'basicInfo.fields.organizationName.label': currentLanguage === 'he' ? 'שם ארגון (באנגלית ללא רווחים)' : trInline('Organization Name (English, no spaces)'),
                 'basicInfo.fields.organizationName.placeholder': currentLanguage === 'he' ? 'לדוגמה: MyCompany' : trInline('Example: MyCompany'),
                 'basicInfo.fields.organizationName.description': currentLanguage === 'he' ? 'שם ייחודי באנגלית לזיהוי הארגון במערכת' : trInline('Unique English name for organization identification in the system'),
@@ -162,7 +162,9 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
 
     const orgNameRegex = /^[a-zA-Z0-9]+$/; 
     const urlRegex = /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+\.)+[a-zA-Z0-9]{2,}(\/.*)?$/;
-    const idRegex = /^[0-9]{9}$/; 
+    const idRegex = /^[0-9]{9}$/; // Hebrew sign-up: an Israeli ח.פ / ת.ז
+    // Other languages: business numbers differ per country (letters, dashes, other lengths) and the server only needs digits.
+    const intlIdRegex = /^(?=(?:.*\d){4})[A-Za-z0-9 ./-]{4,20}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
 
     const showAlert = (title, text, icon = "warning") => {
@@ -216,7 +218,7 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
             case 'companyName':
                 return value ? '' : getBasicInfoText('basicInfo.fields.companyName.required');
             case 'idNumber':
-                return idRegex.test(value) ? '' : getBasicInfoText('basicInfo.fields.idNumber.invalid');
+                return (currentLanguage === 'he' ? idRegex : intlIdRegex).test(value) ? '' : getBasicInfoText('basicInfo.fields.idNumber.invalid');
             // ❌ organizationName validation removed - auto-generated now
             case 'companyUrl':
                 return urlRegex.test(value) ? '' : getBasicInfoText('basicInfo.fields.companyUrl.invalid');
@@ -558,7 +560,7 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
             name: "idNumber", 
             type: "text", 
             placeholder: getBasicInfoText('basicInfo.fields.idNumber.placeholder'), 
-            maxLength: 9,
+            maxLength: currentLanguage === 'he' ? 9 : 20,
             icon: FaIdCard,
             description: getBasicInfoText('basicInfo.fields.idNumber.description')
         },
@@ -662,7 +664,7 @@ const BasicInfo = ({ companyInfo, setCompanyInfo, nextStep, prevStep }) => {
                         <label className="field-label">{getBasicInfoText('basicInfo.fields.contactPhoneNumber.label')}</label>
                         <div className={`input-wrapper phone-input-wrapper ${errors.contactPhoneNumber ? 'has-error' : ''}`}>
                             <PhoneInputWithModal
-                                country="il"
+                                country={defaultPhoneCountry(currentLanguage)}
                                 value={companyInfo?.contactPhoneNumber || ''}
                                 onChange={handlePhoneNumberChange}
                                 onBlur={handlePhoneNumberBlur}

@@ -13,7 +13,7 @@ export { SOLUTION_SLUGS };
 
 /** hreflang set of a solution page: the English page (Israel-hosted root URL) + every translation. */
 export function intlSolutionAlternates(slug) {
-  const languages = { en: `${SITE_ORIGIN}/${slug}/` };
+  const languages = { en: `${INTL_ORIGIN}/${slug}/` };
   for (const code of INTL_CODES) languages[code] = `${INTL_ORIGIN}/${code}/${slug}/`;
   languages['x-default'] = languages.en;
   return languages;

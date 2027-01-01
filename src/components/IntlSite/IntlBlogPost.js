@@ -7,6 +7,7 @@ import blogStyles from '@/components/blog/BlogPostContent.module.css';
 import { IntlPageView, IntlSignupCta } from './IntlClient';
 import { INTL_LANGS, INTL_CODES, intlMetadata } from '@/lib/intlSite/langs';
 import { getContent } from '@/lib/intlSite/content';
+import CreditCalculator from '@/components/Blog/CreditCalculator';
 import { getIntlPost, TRANSLATED_POST_IDS } from '@/lib/intlSite/blogData';
 import { localizePath } from '@/lib/intlSite/localize';
 import { SITE_ORIGIN, INTL_ORIGIN } from '@/lib/enSite/site';
@@ -46,8 +47,8 @@ export function intlPostMetadata(lang, id) {
   });
   const languages = {
     he: `${SITE_ORIGIN}/blog/${id}/${heSlug(id)}/`,
-    en: `${SITE_ORIGIN}/blog/${id}/${enSlug(id)}/`,
-    'x-default': `${SITE_ORIGIN}/blog/${id}/${enSlug(id)}/`,
+    en: `${INTL_ORIGIN}/blog/${id}/${enSlug(id)}/`,
+    'x-default': `${INTL_ORIGIN}/blog/${id}/${enSlug(id)}/`,
   };
   INTL_CODES.forEach((l) => { languages[l] = `${INTL_ORIGIN}${postPath(l, id)}`; });
   meta.alternates = { canonical: `${INTL_ORIGIN}${postPath(lang, id)}`, languages };
@@ -67,7 +68,7 @@ export default function IntlBlogPost({ lang, id }) {
   const page = `blog/${id}/${enSlug(id)}`;
   // links inside the article point to the translated page of the same topic (solution pages, contact, pricing, other translated guides)
   const content = String(entry.content || '')
-    .replace(/<img\b[^>]*>/gi, '')
+    .replace(/<img\b[^>]*>/gi, '').replace(/<(\/?)h1\b/gi, '<$1h2')
     .replace(/(href=")([^"]+)(")/g, (m, a, url, z) => `${a}${localizePath(lang, url)}${z}`);
   const crumbs = [
     { name: 'Gambot', path: `/${lang}/` },
@@ -112,6 +113,7 @@ export default function IntlBlogPost({ lang, id }) {
       />
       <Section narrow>
         <div className={blogStyles.content} dangerouslySetInnerHTML={{ __html: content }} />
+        {id === 44 && <CreditCalculator lang={lang} />}
       </Section>
       {faq.length > 0 && (
         <Section tone="tint" title={ui.faq} narrow>

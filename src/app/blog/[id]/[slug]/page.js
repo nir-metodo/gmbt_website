@@ -4,6 +4,7 @@ import BlogPostContent from '@/components/blog/BlogPostContent';
 import { TRANSLATED_POST_IDS } from '@/lib/intlSite/blogData';
 
 const SITE = 'https://gambot.co.il';
+const INTL_SITE = 'https://gambot.app'; // English posts
 
 function getPost(id) {
   return posts.find(p => String(p.id) === String(id));
@@ -43,18 +44,20 @@ export async function generateMetadata({ params }) {
   const enSlug = enTitle ? getSeoUrl(enTitle) : heSlug;
 
   // Detect language from slug
-  const lang = slug === enSlug && enSlug !== heSlug ? 'en' : 'he';
+  // A renamed post keeps its old slugs: an old English (latin) slug is still the English page.
+  const oldEnglish = (post.legacySlugs || []).includes(slug) && !/[\u0590-\u05FF]/.test(decodeURIComponent(slug));
+  const lang = (slug === enSlug || oldEnglish) && enSlug !== heSlug ? 'en' : 'he';
   const currentSlug = lang === 'en' ? enSlug : heSlug;
 
   const seoTitle  = loc(post.seoTitle, lang)      || loc(post.title, lang);
   const metaDesc  = loc(post.metaDescription, lang) || loc(post.description, lang);
   const keywords  = loc(post.keywords, lang)       || '';
   const image     = post.image || '/new_logo.png';
-  const canonical = `${SITE}/blog/${post.id}/${currentSlug}/`;
+  const canonical = `${lang === 'en' ? INTL_SITE : SITE}/blog/${post.id}/${currentSlug}/`;
 
   // hreflang alternates for bilingual posts
   const languages = { 'he': `${SITE}/blog/${post.id}/${heSlug}/` };
-  if (enSlug !== heSlug) languages['en'] = `${SITE}/blog/${post.id}/${enSlug}/`;
+  if (enSlug !== heSlug) languages['en'] = `${INTL_SITE}/blog/${post.id}/${enSlug}/`;
   languages['x-default'] = `${SITE}/blog/${post.id}/${heSlug}/`;
   // Guides that have a translation (es / pt / ar) declare it, so the pairing is reciprocal with the translated pages.
   if (TRANSLATED_POST_IDS.includes(post.id) && enSlug !== heSlug) {

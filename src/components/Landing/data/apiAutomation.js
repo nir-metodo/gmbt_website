@@ -12,11 +12,11 @@ export const data = {
       'Build WhatsApp automations programmatically: keyword auto-replies, template-button flows and menu bots via API or MCP. Wire WhatsApp into your app\u2019s logic on the official WhatsApp Business API.',
     keywords:
       'WhatsApp automation API, WhatsApp bot API, WhatsApp auto-reply API, WhatsApp keyword bot, WhatsApp menu bot API, WhatsApp workflow automation',
-    canonical: 'https://gambot.co.il/whatsapp-api/automation/',
+    canonical: 'https://gambot.app/whatsapp-api/automation/',
     ogTitle: 'WhatsApp Automation API',
     ogDescription: 'Create keyword auto-replies, template-button flows and menu bots via API/MCP.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Automation', item: 'https://gambot.co.il/whatsapp-api/automation/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Automation', item: 'https://gambot.app/whatsapp-api/automation/' }],
   hero: {
     badge: 'REST API + MCP · WhatsApp Business API',
     h1: 'WhatsApp Automation API',

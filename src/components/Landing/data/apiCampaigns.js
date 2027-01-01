@@ -12,11 +12,11 @@ export const data = {
       'Launch WhatsApp broadcast campaigns via API or MCP: target tags, lists, CRM segments or a spreadsheet, personalize template variables per recipient, and get delivery results \u2014 with opt-out and consent handled automatically.',
     keywords:
       'WhatsApp campaign API, WhatsApp broadcast API, send WhatsApp campaign programmatically, WhatsApp bulk campaign, WhatsApp template campaign API, WhatsApp marketing API',
-    canonical: 'https://gambot.co.il/whatsapp-api/campaigns/',
+    canonical: 'https://gambot.app/whatsapp-api/campaigns/',
     ogTitle: 'WhatsApp Campaign API',
     ogDescription: 'Launch personalized WhatsApp campaigns via API/MCP with automatic opt-out & consent and delivery results.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Campaigns', item: 'https://gambot.co.il/whatsapp-api/campaigns/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Campaigns', item: 'https://gambot.app/whatsapp-api/campaigns/' }],
   hero: {
     badge: 'REST API + MCP · WhatsApp Business API',
     h1: 'WhatsApp Campaign API',

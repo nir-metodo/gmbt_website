@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import './SimSelection.css';
 import './SimSelectionWizard.css';
 import PhoneNumbersList from './PhoneNumbersList';
-import PhoneInputWithModal from './PhoneInputWithModal';
+import PhoneInputWithModal, { defaultPhoneCountry } from './PhoneInputWithModal';
 import { cleanIsraeliPhoneNumber } from '@/utils/phoneUtils';
 import FreeNumberWarningModal from './FreeNumberWarningModal';
 import ExistingSimWarningModal from './ExistingSimWarningModal';
@@ -20,7 +20,7 @@ const SimSelection = ({
     isPhoneNumberSelected, setIsPhoneNumberSelected, nextStep, prevStep,
     setForwardingPhoneNumber, forwardingPhoneNumber, useCoexisting, setUseCoexisting
 }) => {
-    const { t, currentLanguage, isRTL, getCurrencySymbol, getPlanPrices } = useLanguage();
+    const { t, currentLanguage, isRTL, getCurrency, getCurrencySymbol, getPlanPrices } = useLanguage();
     const simChargeLabel = `${getCurrencySymbol()}${getPlanPrices().sim}`;
     const [isValidPhoneNumber, setIsValidPhoneNumber] = useState(true);
     const [isValidForwardingNumber, setIsValidForwardingNumber] = useState(false); // ✅ Validation for forwarding number
@@ -375,8 +375,10 @@ const SimSelection = ({
                             </div>
                             <p style={{ margin: '10px 0 0', fontSize: '0.85em', fontWeight: 600, color: '#b45309' }}>
                                 {currentLanguage === 'he'
-                                    ? `⚠️ רכישת מספר מאיתנו מחויבת מיידית: ${simChargeLabel} + מע״מ (החשבון עצמו נשאר בתקופת ניסיון חינם)`
-                                    : trInline('⚠️ Buying a number from us is charged immediately: {0} + VAT (your account itself stays on a free trial)', [simChargeLabel])}
+                                    ? `⚠️ רכישת מספר מאיתנו מחויבת מיידית: ${simChargeLabel}${getCurrency() === 'ILS' ? ' + מע״מ' : ''} (החשבון עצמו נשאר בתקופת ניסיון חינם)`
+                                    : trInline(getCurrency() === 'ILS'
+                                        ? '⚠️ Buying a number from us is charged immediately: {0} + VAT (your account itself stays on a free trial)'
+                                        : '⚠️ Buying a number from us is charged immediately: {0} (your account itself stays on a free trial)', [simChargeLabel])}
                             </p>
                             <button className="option-button">
                                 <span>{t('simSelection.options.purchase.button')}</span>
@@ -495,7 +497,7 @@ const SimSelection = ({
                                 </div>
                                 <div className="phone-input-wrapper">
                                     <PhoneInputWithModal
-                                        country={'il'}
+                                        country={defaultPhoneCountry(currentLanguage)}
                                         value={organizationPhoneNumber}
                                         onChange={handlePhoneNumberChange}
                                         onBlur={handlePhoneNumberBlur}
@@ -748,7 +750,7 @@ const SimSelection = ({
                             </div>
                             <div className="phone-input-wrapper">
                                 <PhoneInputWithModal
-                                    country={'il'}
+                                    country={defaultPhoneCountry(currentLanguage)}
                                     value={organizationPhoneNumber}
                                     onChange={handlePhoneNumberChange}
                                     onBlur={handlePhoneNumberBlur}
@@ -824,7 +826,7 @@ const SimSelection = ({
                                         </div>
                                         <div className="phone-input-wrapper">
                                             <PhoneInputWithModal
-                                                country={'il'}
+                                                country={defaultPhoneCountry(currentLanguage)}
                                                 value={forwardingPhoneNumber}
                                                 onChange={handleForwardingNumberChange}
                                                 onBlur={handleForwardingNumberBlur}

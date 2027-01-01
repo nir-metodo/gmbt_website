@@ -4,10 +4,12 @@
 //
 // Which pages (kept in sync with src/lib/globalEnPaths.js, parsed from that file so there is one list):
 //   - everything under /en/**                                   (the new English site)
+//   - the English MCP/API cluster (GLOBAL_EN_SSR_SEGMENTS, e.g. /whatsapp-mcp/**)
 //   - the English alias pages (EN_ALIAS_SEGMENTS, e.g. /whatsapp-chatbot/)
 //   - English pages published as /<something>/en/               (privacy, terms, Muse ... : exactly two segments, the second is "en")
+//   - the English campaign pages (EN_CAMPAIGN_SEGMENTS) and English blog posts (/blog/<id>/<latin-slug>/)
 //   - the translated marketing site /es/**, /pt/**, /ar/**      (INTL_SEGMENTS; lang=<code>, dir=rtl for Arabic)
-// Hebrew pages, the MCP/API cluster (CS-A3b, optional) and every other file are never touched.
+// Hebrew pages and every other file (including the bilingual /developers/) are never touched.
 //
 // Fail-safe by design: any problem only logs a warning and exits 0 (the pages simply keep lang="he", the status quo), so this
 // step can never break the owner's build. scripts/regression/check-chrome.js verifies the result.
@@ -43,7 +45,7 @@ function main() {
     const src = fs.readFileSync(path.join(ROOT, 'src', 'lib', 'globalEnPaths.js'), 'utf8');
     const alias = parseArray(src, 'EN_ALIAS_SEGMENTS');
     if (!alias || alias.length < 20) { console.warn('[set-html-lang] EN_ALIAS_SEGMENTS not found in globalEnPaths.js - skipped (pages keep lang="he")'); return; }
-    const aliasSet = new Set(alias);
+    const aliasSet = new Set([...alias, ...(parseArray(src, 'GLOBAL_EN_SSR_SEGMENTS') || []), ...(parseArray(src, 'EN_CAMPAIGN_SEGMENTS') || [])]);
     // Translated marketing site: /es/**, /pt/**, /ar/** (INTL_SEGMENTS in globalEnPaths.js) -> lang=<code>, dir=rtl for Arabic.
     const intl = parseArray(src, 'INTL_SEGMENTS') || [];
     const intlSet = new Set(intl);
@@ -57,7 +59,8 @@ function main() {
       let seg0 = segs[0];
       try { seg0 = decodeURIComponent(seg0); } catch { /* keep raw */ }
       const isIntl = intlSet.has(seg0);
-      const english = seg0 === 'en' || aliasSet.has(seg0) || (segs.length === 2 && segs[1] === 'en');
+      const english = seg0 === 'en' || aliasSet.has(seg0) || (segs.length === 2 && segs[1] === 'en')
+        || (seg0 === 'blog' && segs.length === 3 && /^[\x21-\x7e]+$/.test(decodeURIComponent(segs[2])));
       if (!english && !isIntl) continue;
       const targetTag = isIntl ? `<html lang="${seg0}" dir="${seg0 === 'ar' ? 'rtl' : 'ltr'}"` : EN_TAG;
       const html = fs.readFileSync(file, 'utf8');

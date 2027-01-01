@@ -12446,7 +12446,7 @@ const posts = [
 </div>
 
 <div style="background:#f0fdf4;border-inline-start:4px solid #128C7E;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#14532d;">
-  💡 <strong>Israel only:</strong> the prices in this article are Israeli shekel (₪) prices for Gambot customers in Israel. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>.
+  💡 <strong>Israel only:</strong> the prices in this article are Israeli shekel (₪) prices for Gambot customers in Israel. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>. Accounts outside Israel pay in US dollars with no VAT: $51 / $103 / $184 per month for Growth / Pro / Business, and extra AI credits from $11.14 per 500 (the price drops in tiers).
 </div>
 
 <h2>⚖️ The Simple Rule: A More Expensive Model = More Credits per Message</h2>
@@ -13123,7 +13123,7 @@ const posts = [
 </div>
 
 <div style="background:#f0fdf4;border-inline-start:4px solid #128C7E;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#14532d;">
-  💡 <strong>Israel only:</strong> the prices in this article are Israeli shekel (₪) prices for Gambot customers in Israel. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>.
+  💡 <strong>Israel only:</strong> the prices in this article are Israeli shekel (₪) prices for Gambot customers in Israel. Outside Israel, see the <a href="/en/pricing/">international pricing in US dollars</a>. Accounts outside Israel pay in US dollars with no VAT: each extra API/MCP credit costs $0.02 (Growth), $0.01 (Pro) or $0.005 (Business), up to $100 per billing cycle.
 </div>
 
 <div style="background:#f0f9ff;border-inline-start:4px solid #0891b2;border-radius:8px;padding:14px 18px;margin:0 0 26px;font-size:0.95rem;color:#0c4a6e;">
@@ -15834,6 +15834,42 @@ https://mcp.gambot.co.il/mcp
 `
   },
   seoUrl: getSeoUrl('WhatsApp API לעסקים לכל סוכן AI: Claude, ChatGPT, Cursor, Grok, Instinct ו-Meta Muse מתחברים לגמבוט')
+},
+{
+  id: 58,
+  seoTitle: { he: "ספקי WhatsApp API בישראל: איך בוחרים ומה באמת משלמים", en: "How to Choose a WhatsApp API Provider and What You Really Pay" },
+  metaDescription: { he: "מה לבדוק לפני שבוחרים ספק WhatsApp Business API: חיבור רשמי, מחיר, מחירי Meta, Coexistence, API ו-MCP.", en: "What to check before choosing a WhatsApp Business API provider: official access, price, Meta fees, Coexistence, API and MCP." },
+  keywords: { he: "ספקי WhatsApp API בישראל: איך בוחרים ומה באמת משלמים", en: "How to Choose a WhatsApp API Provider and What You Really Pay" },
+  publishedDate: '2027-01-01',
+  modifiedDate: '2027-01-01',
+  author: 'ניר סגס',
+  category: 'WhatsApp API',
+  faq: [],
+  title: { he: "ספקי WhatsApp API בישראל: איך בוחרים ומה באמת משלמים", en: "How to Choose a WhatsApp API Provider and What You Really Pay" },
+  description: { he: "מה לבדוק לפני שבוחרים ספק WhatsApp Business API: חיבור רשמי, מחיר, מחירי Meta, Coexistence, API ו-MCP.", en: "What to check before choosing a WhatsApp Business API provider: official access, price, Meta fees, Coexistence, API and MCP." },
+  content: { he: "<p>ספק WhatsApp API הוא מי שמחבר את המספר העסקי שלכם ל-WhatsApp Business API הרשמי ונותן מעליו כלים. לפני שבוחרים, כדאי לקבל תשובה כתובה לשאלות האלה.</p>\n<h2>1. זה חיבור רשמי?</h2>\n<p>חיבור רשמי עובר דרך Meta. כלים שסורקים קוד QR של WhatsApp Web אינם ה-API הרשמי, והמספר עלול להיחסם.</p>\n<h2>2. מה המחיר הכולל?</h2>\n<p>יש שני תשלומים נפרדים: מנוי לספק, ותשלום ל-Meta על הודעות תבנית לפי קטגוריה ומדינה. בקשו לראות את שניהם. בגמבוט המנוי מתחיל מ-₪179 לחודש, ואת <a href=\"/PriceList/MetaPricing/\">מחירי Meta</a> אפשר לבדוק בנפרד. כמה נציגים, אנשי קשר והודעות כלולים מופיע ב<a href=\"/PriceList/\">מחירון</a>.</p>\n<h2>3. אפשר להמשיך להשתמש באפליקציה בטלפון?</h2>\n<p>Coexistence מאפשר להפעיל את אותו מספר באפליקציית WhatsApp Business וב-API במקביל. הזכאות נקבעת על ידי Meta. <a href=\"/guide/whatsapp-coexistence/\">איך זה עובד</a>.</p>\n<h2>4. יש API, Webhooks ו-MCP?</h2>\n<p>אם תרצו לחבר מערכת משלכם או סוכן AI, בדקו שיש תיעוד פתוח. בגמבוט יש <a href=\"/developers/\">REST API ו-Webhooks</a> ו<a href=\"/חיבור-סוכן-ai-לוואטסאפ/\">שרת MCP לסוכני AI</a>.</p>\n<h2>5. אפשר לנסות?</h2>\n<p>בגמבוט יש ניסיון של 30 יום בלי כרטיס אשראי כשמחברים מספר שלכם או משתמשים ב-Coexistence. מספר חדש שנקנה מגמבוט משולם מראש, בלי ניסיון. <a href=\"/OnboardingProcess/\">פתיחת חשבון</a>.</p>", en: "<p>A WhatsApp API provider connects your business number to the official WhatsApp Business API and adds tools on top. Get a written answer to these questions before you choose.</p>\n<h2>1. Is the access official?</h2>\n<p>Official access goes through Meta. Tools that scan a WhatsApp Web QR code are not the official API, and the number can be blocked.</p>\n<h2>2. What is the total price?</h2>\n<p>There are two separate payments: a subscription to the provider, and Meta's fee for template messages, which depends on category and country. Ask to see both. Gambot's plans are on the <a href=\"https://gambot.app/en/pricing/\">pricing page</a>, and Meta's fees are explained in <a href=\"https://gambot.app/en/whatsapp-api-pricing/\">WhatsApp API pricing</a>.</p>\n<h2>3. Can you keep using the app on your phone?</h2>\n<p>Coexistence runs the same number in the WhatsApp Business app and on the API. Meta decides which numbers are eligible. <a href=\"https://gambot.app/en/whatsapp-coexistence/\">How Coexistence works</a>.</p>\n<h2>4. Is there an API, webhooks and MCP?</h2>\n<p>If you want to connect your own system or an AI agent, look for open documentation. See the <a href=\"https://gambot.app/en/whatsapp-api-capabilities/\">Gambot API capabilities</a> and the <a href=\"https://gambot.app/whatsapp-mcp/\">MCP server</a>.</p>\n<h2>5. How do providers compare?</h2>\n<p>Our <a href=\"https://gambot.app/en/compare/\">comparison pages</a> list prices and limits side by side, with a source and a date for each figure.</p>" },
+  date: '2027-01-01',
+  tags: ['WhatsApp API'],
+  image: '/new_logo.png',
+  seoUrl: getSeoUrl("ספקי WhatsApp API בישראל: איך בוחרים ומה באמת משלמים")
+},
+{
+  id: 59,
+  seoTitle: { he: "איך מחברים מספר ל-WhatsApp Business API בלי לכתוב קוד", en: "How to Connect WhatsApp Business API Without Coding" },
+  metaDescription: { he: "חיבור מספר עסקי ל-WhatsApp Business API בלי קוד: מה מכינים, השלבים מול Meta ומה עושים אחרי החיבור.", en: "Connect a business number to the WhatsApp Business API without code: what to prepare, the Meta steps and what comes next." },
+  keywords: { he: "איך מחברים מספר ל-WhatsApp Business API בלי לכתוב קוד", en: "How to Connect WhatsApp Business API Without Coding" },
+  publishedDate: '2027-01-01',
+  modifiedDate: '2027-01-01',
+  author: 'ניר סגס',
+  category: 'WhatsApp API',
+  faq: [],
+  title: { he: "איך מחברים מספר ל-WhatsApp Business API בלי לכתוב קוד", en: "How to Connect WhatsApp Business API Without Coding" },
+  description: { he: "חיבור מספר עסקי ל-WhatsApp Business API בלי קוד: מה מכינים, השלבים מול Meta ומה עושים אחרי החיבור.", en: "Connect a business number to the WhatsApp Business API without code: what to prepare, the Meta steps and what comes next." },
+  content: { he: "<p>לא צריך מפתח כדי להתחבר ל-WhatsApp Business API. התהליך נעשה בדפדפן.</p>\n<h2>מה מכינים</h2>\n<ul><li>מספר טלפון עסקי: קיים, או חדש</li><li>גישה לחשבון פייסבוק שמנהל את העסק</li><li>פרטי העסק, כפי ש-Meta תבקש</li></ul>\n<h2>השלבים</h2>\n<ol><li><a href=\"/OnboardingProcess/\">פותחים חשבון</a> בגמבוט.</li><li>בוחרים: Coexistence (ממשיכים להשתמש באפליקציית WhatsApp Business) או מספר שמשמש רק ב-API.</li><li>משלימים את תהליך ההרשמה של Meta בחלון שנפתח (Embedded Signup).</li><li>יוצרים תבנית הודעה ושולחים אותה לאישור Meta.</li></ol>\n<h2>מה עושים אחרי החיבור</h2>\n<p>בונים <a href=\"/בוט-וואטסאפ/\">בוט תפריטים או בוט AI</a>, שולחים <a href=\"/מערכת-דיוור-וואטסאפ/\">דיוור לרשימות תפוצה</a> למי שהסכים לקבל, מפעילים <a href=\"/אוטומציה-בוואטסאפ/\">אוטומציות</a> ומצרפים <a href=\"/מערכת-שיווק-בוואטסאפ/\">נציגים</a>.</p>\n<h2>ואם כן רוצים קוד</h2>\n<p>אותו חשבון פתוח גם ל<a href=\"/developers/\">REST API</a> ול<a href=\"/חיבור-סוכן-ai-לוואטסאפ/\">סוכני AI</a>.</p>", en: "<p>You do not need a developer to connect to the WhatsApp Business API. Everything happens in the browser.</p>\n<h2>What to prepare</h2>\n<ul><li>A business phone number, existing or new</li><li>Access to the Facebook account that manages the business</li><li>Your business details, as Meta asks for them</li></ul>\n<h2>The steps</h2>\n<ol><li><a href=\"/OnboardingProcess/?lang=en\">Create a Gambot account</a>.</li><li>Choose Coexistence (keep using the WhatsApp Business app) or an API-only number.</li><li>Complete Meta's Embedded Signup in the window that opens.</li><li>Create a message template and send it to Meta for approval.</li></ol>\n<h2>After you connect</h2>\n<p>Build a <a href=\"https://gambot.app/bot-whatsapp/\">menu bot or AI bot</a>, send <a href=\"https://gambot.app/whatsapp-broadcast/\">broadcasts</a> to people who opted in, turn on <a href=\"https://gambot.app/whatsapp-automation/\">automations</a> and add your <a href=\"https://gambot.app/whatsapp-shared-inbox/\">team</a>.</p>\n<h2>If you do want code</h2>\n<p>The same account works with the <a href=\"/developers/?lang=en\">REST API</a> and with <a href=\"https://gambot.app/whatsapp-mcp/\">AI agents</a>.</p>" },
+  date: '2027-01-01',
+  tags: ['WhatsApp API'],
+  image: '/new_logo.png',
+  seoUrl: getSeoUrl("איך מחברים מספר ל-WhatsApp Business API בלי לכתוב קוד")
 }
 ];
 

@@ -30,11 +30,11 @@ const related = (here) => ({
   type: 'bullets',
   title: 'Related',
   bullets: [
-    link('https://gambot.co.il/whatsapp-mcp/', 'WhatsApp MCP') + ' \u2014 give an AI agent the official WhatsApp API (local npx or hosted OAuth).',
-    link('https://gambot.co.il/whatsapp-api-for-ai-agents/', 'WhatsApp API for AI agents') + ' \u00B7 ' + link('https://gambot.co.il/whatsapp-api-for-developers/', 'WhatsApp API for developers'),
-    here !== 'cloud' ? link('https://gambot.co.il/whatsapp-cloud-api/', 'WhatsApp Cloud API explained') : link('https://gambot.co.il/whatsapp-business-api/', 'WhatsApp Business API explained'),
-    link('https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/', 'Gambot vs building on Meta\u2019s Cloud API directly') + ' \u00B7 ' + link('https://gambot.co.il/whatsapp-mcp-vs-whatsapp-web/', 'Official API vs WhatsApp Web automation'),
-    link('https://gambot.co.il/whatsapp-mcp/agent-skill/', 'Gambot Agent Skill') + ' \u00B7 ' + link(DOCS + '?lang=en', 'REST API docs') + ' \u00B7 ' + link(GITHUB, 'GitHub') + ' \u00B7 ' + link(NPM, 'npm'),
+    link('https://gambot.app/whatsapp-mcp/', 'WhatsApp MCP') + ' \u2014 give an AI agent the official WhatsApp API (local npx or hosted OAuth).',
+    link('https://gambot.app/whatsapp-api-for-ai-agents/', 'WhatsApp API for AI agents') + ' \u00B7 ' + link('https://gambot.app/whatsapp-api-for-developers/', 'WhatsApp API for developers'),
+    here !== 'cloud' ? link('https://gambot.app/whatsapp-cloud-api/', 'WhatsApp Cloud API explained') : link('https://gambot.app/whatsapp-business-api/', 'WhatsApp Business API explained'),
+    link('https://gambot.app/whatsapp-api-vs-meta-cloud-api/', 'Gambot vs building on Meta\u2019s Cloud API directly') + ' \u00B7 ' + link('https://gambot.app/whatsapp-mcp-vs-whatsapp-web/', 'Official API vs WhatsApp Web automation'),
+    link('https://gambot.app/whatsapp-mcp/agent-skill/', 'Gambot Agent Skill') + ' \u00B7 ' + link(DOCS + '?lang=en', 'REST API docs') + ' \u00B7 ' + link(GITHUB, 'GitHub') + ' \u00B7 ' + link(NPM, 'npm'),
   ],
 });
 
@@ -47,11 +47,11 @@ export const businessApi = {
     appName: 'Gambot WhatsApp Business API',
     description: 'What the official WhatsApp Business API is, how it differs from the WhatsApp Business app and WhatsApp Web automation, and how to get access through Gambot (an Official Meta Partner) with REST or MCP.',
     keywords: 'WhatsApp Business API, official WhatsApp Business API, WhatsApp Business API for developers, WhatsApp Business API provider, WhatsApp Business Platform, WhatsApp API for AI agents',
-    canonical: 'https://gambot.co.il/whatsapp-business-api/',
+    canonical: 'https://gambot.app/whatsapp-business-api/',
     ogTitle: 'WhatsApp Business API \u2014 the official API, explained',
     ogDescription: 'The official WhatsApp Business API for apps and AI agents: what it is, what it is not, and how to get started with REST or MCP.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp Business API', item: 'https://gambot.co.il/whatsapp-business-api/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp Business API', item: 'https://gambot.app/whatsapp-business-api/' }],
   hero: {
     badge: 'Official API \u00B7 REST + MCP',
     h1: 'The official WhatsApp Business API, for apps and AI agents',
@@ -113,11 +113,11 @@ export const cloudApi = {
     appName: 'Gambot WhatsApp Cloud API',
     description: 'A practical guide to the WhatsApp Cloud API: the building blocks (app, WABA, phone number, tokens, webhooks, templates), what you must build around them, and how Gambot exposes the same Cloud API through a simpler REST and MCP interface.',
     keywords: 'WhatsApp Cloud API, WhatsApp Cloud API tutorial, WhatsApp Cloud API webhook, WhatsApp Cloud API without Meta complexity, WhatsApp Cloud API MCP, WhatsApp Cloud API provider',
-    canonical: 'https://gambot.co.il/whatsapp-cloud-api/',
+    canonical: 'https://gambot.app/whatsapp-cloud-api/',
     ogTitle: 'WhatsApp Cloud API \u2014 building blocks and where Gambot fits',
     ogDescription: 'What the WhatsApp Cloud API gives you, what you still have to build, and a simpler REST/MCP interface to the same API.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp Cloud API', item: 'https://gambot.co.il/whatsapp-cloud-api/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp Cloud API', item: 'https://gambot.app/whatsapp-cloud-api/' }],
   hero: {
     badge: 'Cloud API \u00B7 REST + MCP',
     h1: 'WhatsApp Cloud API: building blocks, and a simpler way in',
@@ -152,7 +152,7 @@ export const cloudApi = {
     { type: 'code', title: 'Connect an AI agent', intro: 'Local, starts in onboarding mode when no token is set:', code: MCP_STDIO_CONFIG },
     { type: 'bullets', title: 'Next steps', bullets: [
       link(MCP, 'WhatsApp MCP') + ' \u2014 hosted OAuth endpoint ' + `<code>${HOSTED_MCP}</code>` + ' or <code>npx -y gambot-mcp</code>.',
-      link('https://gambot.co.il/whatsapp-api-vs-meta-cloud-api/', 'Detailed comparison: Gambot vs building on the Cloud API yourself') + '.',
+      link('https://gambot.app/whatsapp-api-vs-meta-cloud-api/', 'Detailed comparison: Gambot vs building on the Cloud API yourself') + '.',
       link(SIGNUP, 'Create a Gambot account') + ' and connect your number.',
     ] },
     related('cloud'),

@@ -678,5 +678,12 @@
  "Marketing": "تسويق",
  "Google Ads and Meta Pixel — conversion measurement and relevant advertising.": "إعلانات Google وMeta Pixel — قياس التحويل والإعلانات ذات الصلة.",
  "Always on": "دائما على",
- "Cookie settings": "إعدادات ملفات تعريف الارتباط"
+ "Cookie settings": "إعدادات ملفات تعريف الارتباط",
+  "Company registration or tax ID number": "رقم السجل التجاري أو الرقم الضريبي",
+  "e.g. tax ID / VAT number": "مثال: الرقم الضريبي",
+  "Your official business registration or tax number": "رقم التسجيل أو الرقم الضريبي الرسمي لنشاطك التجاري",
+  "Please enter your business registration or tax ID number (at least 4 digits, up to 20 characters).": "يرجى إدخال رقم السجل التجاري أو الرقم الضريبي (4 أرقام على الأقل، وحتى 20 خانة).",
+  "Buying a number from us is charged immediately: {0} (the first month of the SIM). We pay for the number as soon as it is assigned to you.": "يُحصَّل ثمن الرقم عند شرائه منا فورًا: {0} (الشهر الأول للشريحة). ندفع ثمن الرقم بمجرد تخصيصه لك.",
+  "I approve an immediate charge of {0} for the SIM": "أوافق على خصم فوري بقيمة {0} مقابل الشريحة",
+  "⚠️ Buying a number from us is charged immediately: {0} (your account itself stays on a free trial)": "⚠️ يُحصَّل ثمن الرقم عند شرائه منا فورًا: {0} (يبقى حسابك في فترة التجربة المجانية)"
 }

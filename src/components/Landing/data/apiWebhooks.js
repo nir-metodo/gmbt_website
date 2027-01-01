@@ -12,11 +12,11 @@ export const data = {
       'Receive real-time WhatsApp events at your endpoint: inbound messages and updates forwarded by Gambot. Configure a webhook, verify the payload, and react in your app \u2014 no Meta Graph plumbing required.',
     keywords:
       'WhatsApp webhooks, WhatsApp inbound webhook, WhatsApp API webhook, receive WhatsApp messages webhook, WhatsApp event forwarding, WhatsApp real-time API',
-    canonical: 'https://gambot.co.il/whatsapp-api/webhooks/',
+    canonical: 'https://gambot.app/whatsapp-api/webhooks/',
     ogTitle: 'WhatsApp Webhooks',
     ogDescription: 'Get inbound WhatsApp events forwarded to your endpoint in real time \u2014 configure a webhook and react.',
   },
-  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Webhooks', item: 'https://gambot.co.il/whatsapp-api/webhooks/' }],
+  breadcrumbs: [HOME, { name: 'WhatsApp API', item: DEVELOPERS }, { name: 'Webhooks', item: 'https://gambot.app/whatsapp-api/webhooks/' }],
   hero: {
     badge: 'REST API · WhatsApp Business API',
     h1: 'WhatsApp Webhooks',

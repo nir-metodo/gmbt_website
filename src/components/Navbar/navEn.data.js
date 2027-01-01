@@ -14,6 +14,15 @@ const EN = (href, label) => ({ href, label, en: true });
 
 export const PLATFORM_GROUPS = [
   {
+    title: 'WhatsApp API',
+    items: [
+      L('/whatsapp-business/', 'WhatsApp Business API'),
+      EN('/en/whatsapp-coexistence/', 'WhatsApp Coexistence'),
+      EN('/en/whatsapp-api-capabilities/', 'API capabilities'),
+      EN('/en/integrations/', 'Integrations'),
+    ],
+  },
+  {
     title: 'Conversations & bots',
     items: [
       L('/whatsapp-shared-inbox/', 'Shared team inbox'),
@@ -37,7 +46,7 @@ export const PLATFORM_GROUPS = [
     ],
   },
   {
-    title: 'Leads & business tools',
+    title: 'Leads & complementary tools',
     items: [
       L('/whatsapp-lead-management/', 'Lead management'),
       L('/whatsapp-ai-lead-bot/', 'AI lead bot'),
@@ -46,14 +55,6 @@ export const PLATFORM_GROUPS = [
       L('/whatsapp-task-management/', 'Task management'),
       L('/whatsapp-telephony/', 'Telephony'),
       L('/whatsapp-time-tracking/', 'Time tracking'),
-    ],
-  },
-  {
-    title: 'Get connected',
-    items: [
-      L('/whatsapp-business/', 'WhatsApp Business API'),
-      EN('/en/whatsapp-coexistence/', 'WhatsApp Coexistence'),
-      EN('/en/integrations/', 'Integrations'),
     ],
   },
 ];
@@ -140,6 +141,8 @@ export function buildFooterEn(isLive = () => true) {
       EN('/en/compare/', 'Compare'),
       EN('/en/compare/wati-alternative/', 'Gambot vs WATI'),
       EN('/en/integrations/', 'Integrations'),
+      EN('/en/uae/', 'United Arab Emirates'),
+      EN('/en/south-africa/', 'South Africa'),
       EN('/en/blog/', 'Blog'),
       EN('/en/about/', 'About'),
       EN('/en/contact/', 'Contact'),

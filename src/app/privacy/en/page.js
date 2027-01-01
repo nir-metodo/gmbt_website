@@ -4,10 +4,11 @@ export const metadata = {
   title: 'Privacy Policy',
   description: 'Privacy policy of the Gambot WhatsApp Business management platform',
   alternates: {
-    canonical: 'https://gambot.co.il/privacy/en/',
+    canonical: 'https://gambot.app/privacy/en/',
     languages: {
       he: 'https://gambot.co.il/privacy/',
-      en: 'https://gambot.co.il/privacy/en/',
+      en: 'https://gambot.app/privacy/en/',
+      'x-default': 'https://gambot.app/privacy/en/',
     },
   },
 };

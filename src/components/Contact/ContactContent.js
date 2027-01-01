@@ -77,7 +77,7 @@ export default function ContactContent() {
               <h3>🚀 רוצים הדגמה?</h3>
               <p>ראו את גמבוט בפעולה — הדגמה חינמית ב-30 דקות</p>
               <a
-                href="https://wa.me/97233768997?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%94%D7%93%D7%92%D7%9E%D7%94%20%F0%9F%9A%80"
+                href="https://wa.me/97233768997?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F%2F%D7%AA%20%D7%91-Gambot%20%F0%9F%9A%80"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.demoBtn}

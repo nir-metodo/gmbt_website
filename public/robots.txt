@@ -80,4 +80,5 @@ Sitemap: https://gambot.co.il/sitemap.xml
 Sitemap: https://gambot.co.il/video-sitemap.xml
 # International site (gambot.app): its own sitemaps, hosted on that domain
 Sitemap: https://gambot.app/sitemap-en.xml
+Sitemap: https://gambot.app/sitemap-en-pages.xml
 Sitemap: https://gambot.app/sitemap-intl.xml

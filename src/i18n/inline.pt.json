@@ -678,5 +678,12 @@
  "Marketing": "Marketing",
  "Google Ads and Meta Pixel — conversion measurement and relevant advertising.": "Google Ads e Meta Pixel — medição de conversão e publicidade relevante.",
  "Always on": "Sempre ligado",
- "Cookie settings": "Configurações de cookies"
+ "Cookie settings": "Configurações de cookies",
+  "Company registration or tax ID number": "Número de registro da empresa ou identificação fiscal",
+  "e.g. tax ID / VAT number": "ex.: CNPJ / NIF",
+  "Your official business registration or tax number": "O número oficial de registro ou fiscal da sua empresa",
+  "Please enter your business registration or tax ID number (at least 4 digits, up to 20 characters).": "Informe o número de registro ou fiscal da empresa (no mínimo 4 dígitos, até 20 caracteres).",
+  "Buying a number from us is charged immediately: {0} (the first month of the SIM). We pay for the number as soon as it is assigned to you.": "A compra de um número conosco é cobrada imediatamente: {0} (o primeiro mês do chip). Pagamos pelo número assim que ele é atribuído a você.",
+  "I approve an immediate charge of {0} for the SIM": "Aprovo uma cobrança imediata de {0} pelo chip",
+  "⚠️ Buying a number from us is charged immediately: {0} (your account itself stays on a free trial)": "⚠️ A compra de um número conosco é cobrada imediatamente: {0} (sua conta continua no período de teste gratuito)"
 }
